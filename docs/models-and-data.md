@@ -90,8 +90,10 @@ silent for 0.15 s or longer.
 
 ### Characters that the baseline does not know
 
-Its vocabulary has 3,439 common Chinese characters, with odd gaps: 啤, 饺, 碗, 筷, 椅, 帽, 喂, 咳 and 嗽 are missing, and so are nearly all traditional ones. 27% of the 10,000 CSMSC sentences have at least one unknown character, and 4% of the sentences of OMPAL, once they are in simplified characters. The library refuses such a phrase and
-names the character. The [pinyin model](../plans/09-pinyin-model.md) ends this problem.
+Its vocabulary has 3,441 common Chinese characters, with odd gaps: 啤, 饺, 碗, 筷, 椅, 帽, 喂, 咳 and 嗽 are missing, and so are nearly all traditional ones. 27% of the 10,000 CSMSC sentences have at least one unknown character, and 4% of the sentences of OMPAL, once they are in simplified characters. The library refuses such a phrase and
+names the character. The [pinyin model](../plans/09-pinyin-model.md) ends this problem; [Plan 12](../plans/12-unknown-characters.md) has the likely cause and two stopgaps.
+
+**Why this model, then?** The prototype used it from July 2025, only to time syllables, while Whisper wrote the text. No comparison from that time is recorded. The rebuild kept it as the starting point: it is ready to use, openly licensed, and writes what it hears without a language model. It times syllables well, but how well it *hears* learners is not measured yet; that is [Plan 07](../plans/07-test-sets.md).
 
 ## Training
 

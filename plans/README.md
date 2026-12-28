@@ -21,8 +21,9 @@ and pitch, then come the app and models of our own.
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
+| [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
 
-**Order.** 03 and 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them.
+**Order.** 03 and 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
