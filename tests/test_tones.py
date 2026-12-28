@@ -4,6 +4,7 @@ from mandarin_speech_coach.phrase import parse_phrase
 
 THIRD, NEUTRAL = "third before third", "neutral in this word"
 YI_FOURTH, YI_OTHER = "一 before a fourth tone", "一 before another tone than the fourth"
+REPEATED = "often neutral when repeated"
 
 
 @pytest.mark.parametrize(
@@ -22,16 +23,56 @@ YI_FOURTH, YI_OTHER = "一 before a fourth tone", "一 before another tone than 
         ("看一看", "4 5/2 4", {1: "一 between two equal words"}),
         ("谢谢", "4 5/4", {1: NEUTRAL}),
         ("东西", "1 5/1", {1: NEUTRAL}),
-        ("想想", "2 3/5", {0: THIRD, 1: "often neutral when repeated"}),
+        ("想想", "2 3/5", {0: THIRD, 1: REPEATED}),
         ("姐姐", "3 5/3", {1: NEUTRAL}),
         ("小姐", "2/3 5/3", {0: "before a third that may be neutral", 1: NEUTRAL}),
     ],
 )
 def test_tones_as_spoken(phrase, spoken, reasons):
+    check(phrase, spoken, reasons)
+
+
+def check(phrase, spoken, reasons):
     syllables = parse_phrase(phrase)
 
     assert " ".join("/".join(map(str, one.spoken)) for one in syllables) == spoken
     assert {n: one.reason for n, one in enumerate(syllables) if one.reason} == reasons
+
+
+# The tones of the words are those of CC-CEDICT. That a repeated verb is neutral, also before its
+# object, and a doubled noun or adverb is not:
+# https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese
+@pytest.mark.parametrize(
+    ("phrase", "spoken", "reasons"),
+    [
+        # Two words that meet in the same character
+        ("今天天气很好", "1 1 1 4 2 3", {4: THIRD}),
+        ("明天天气", "2 1 1 4", {}),
+        ("每天天亮", "3 1 1 4", {}),
+        ("星期天天气", "1 1 1 1 4", {}),
+        ("工作作业", "1 4 4 4", {}),
+        ("电话话费", "4 4 4 4", {}),
+        ("人民民主", "2 2 2 3", {}),
+        ("先生生气", "1 5/1 1 4", {1: NEUTRAL}),
+        ("北京京剧", "3 1 1 4", {}),
+        # A repeated verb
+        ("想想办法", "2 3/5 4 3", {0: THIRD, 1: REPEATED}),
+        ("听听音乐", "1 1/5 1 4", {1: REPEATED}),
+        ("看看书", "4 5/4 1", {1: NEUTRAL}),
+        ("皱皱眉", "4 4/5 2", {1: REPEATED}),
+        ("散散步", "4 4/5 4", {1: REPEATED}),
+        ("聊聊天", "2 2/5 1", {1: REPEATED}),
+        ("等等", "2 3/5", {0: THIRD, 1: REPEATED}),
+        # A doubled noun or adverb
+        ("天天学习", "1 1 2 2", {}),
+        ("常常", "2 2", {}),
+        ("慢慢走", "4 4 3", {}),
+        # A correction inside a word that only the list for splitting has
+        ("朋友圈", "2 5/3 1", {1: NEUTRAL}),
+    ],
+)
+def test_of_equal_neighbours_only_a_repeated_verb_may_be_neutral(phrase, spoken, reasons):
+    check(phrase, spoken, reasons)
 
 
 @pytest.mark.parametrize(

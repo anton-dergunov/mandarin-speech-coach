@@ -108,6 +108,7 @@ Praat does not solve it. It may be the same with OMPAL's learners, so Plan 07 ha
 - The artificial creaky voice is a simple one: every second pulse is weaker. An ear may hear it an octave lower than we set it.
 - The final sentences of CSMSC had served as reporting sentences for the [alignment](../alignment/README.md). Their pitch had not been looked at.
 - The benchmark that led us to SwiftF0 was made by its author.
+- The [tone rules](../spoken-tones/README.md#words-that-meet) changed after this experiment. That touches 4 of the 910 syllables of OMPAL's native speakers, and nothing else here, so it was not run again.
 
 ## Method
 

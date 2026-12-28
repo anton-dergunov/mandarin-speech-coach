@@ -3,6 +3,7 @@
 Where the rules come from, and how often they are right: ``docs/tones-and-pitch.md``.
 """
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from functools import cache
 from importlib.resources import files
@@ -34,11 +35,14 @@ def say(characters: str) -> list[SpokenSyllable]:
     """Characters without a break between them, with the tones as they are spoken."""
     words = split(characters)
     word_of = [number for number, word in enumerate(words) for _ in word]
-    listed = [one for word in words for one in corrections().get(word, (None,) * len(word))]
+    # Readings come from the words that have one: 朋友 in 朋友圈, which is one word for `split`.
+    read_as = _longest_matches(characters, _has_reading)
+    listed = [one for word in read_as for one in corrections().get(word, (None,) * len(word))]
+    single = [len(word) == 1 for word in read_as for _ in word]
     syllables = []
     neutral = set()
     for position, (one, correction) in enumerate(zip(read(characters), listed, strict=True)):
-        alone = len(words[word_of[position]]) == 1
+        alone = single[position] and len(words[word_of[position]]) == 1
         reading = correction or (_reading_alone(characters, position) if alone else None)
         if reading and reading != one.pinyin:
             if reading == f"{one.pinyin[:-1]}{NEUTRAL_TONE}" and correction:
@@ -58,6 +62,9 @@ def say(characters: str) -> list[SpokenSyllable]:
         word = words[word_of[position]]
         inside = 0 < position < last
         between_equals = inside and characters[position - 1] == characters[position + 1]
+        # 想想, and 皱皱眉 before an object, but not 今天天气.
+        starts_word = position > 0 and word_of[position - 1] != word_of[position]
+        repeated = starts_word and words[word_of[position] - 1] == one.character
         before_fourth = position < last and syllables[position + 1].tone == 4
         changed = 2 if before_fourth else 4
         if one.character == "一" and position < last and not _is_number(characters, position):
@@ -77,7 +84,7 @@ def say(characters: str) -> list[SpokenSyllable]:
             set_tones(position, "two readings", 2, 4)
         elif position in neutral:
             set_tones(position, "neutral in this word", NEUTRAL_TONE, one.tone)
-        elif position and word == words[word_of[position] - 1] == one.character not in _DIGITS:
+        elif repeated and one.character not in _DIGITS:
             if one.tone != NEUTRAL_TONE:
                 set_tones(position, "often neutral when repeated", one.tone, NEUTRAL_TONE)
 
@@ -106,27 +113,38 @@ def say(characters: str) -> list[SpokenSyllable]:
 
 def split(characters: str) -> list[str]:
     """Into words: always the longest known one."""
+    return _longest_matches(characters, lambda word: _has_reading(word) or word in _more_words())
+
+
+def _longest_matches(characters: str, known: Callable[[str], bool]) -> list[str]:
     words = []
     while characters:
-        length = next(
-            (
-                length
-                for length in range(min(_LONGEST_WORD, len(characters)), 1, -1)
-                if characters[:length] in PHRASES_DICT or characters[:length] in corrections()
-            ),
-            1,
-        )
+        lengths = range(min(_LONGEST_WORD, len(characters)), 1, -1)
+        length = next((length for length in lengths if known(characters[:length])), 1)
         words.append(characters[:length])
         characters = characters[length:]
     return words
 
 
+def _has_reading(word: str) -> bool:
+    return word in PHRASES_DICT or word in corrections()
+
+
 @cache
 def corrections() -> dict[str, tuple[str, ...]]:
     """Words that ``pypinyin`` reads otherwise than CC-CEDICT, with the reading of the latter."""
-    text = (files("mandarin_speech_coach") / "data" / "words.txt").read_text("utf-8")
-    rows = (line.split() for line in text.splitlines() if line and not line.startswith("#"))
-    return {word: tuple(readings) for word, *readings in rows}
+    return {word: tuple(readings) for word, *readings in _rows("words.txt")}
+
+
+@cache
+def _more_words() -> frozenset[str]:
+    """Words that only ``split`` needs, because ``pypinyin`` reads them right without a list."""
+    return frozenset(word for (word,) in _rows("split.txt"))
+
+
+def _rows(name: str) -> list[list[str]]:
+    text = (files("mandarin_speech_coach") / "data" / name).read_text("utf-8")
+    return [line.split() for line in text.splitlines() if line and not line.startswith("#")]
 
 
 def _reading_alone(characters: str, position: int) -> str | None:

@@ -70,4 +70,4 @@ uv run pytest -m slow   # with the real model, on the sample recordings
 
 ## License
 
-[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0. The word list in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) comes from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and is under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0.
+[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0. The word lists in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and are under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0.

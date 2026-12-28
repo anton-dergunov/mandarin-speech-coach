@@ -40,7 +40,7 @@ The speech and the measurement were right, and the expectation was wrong. A tool
 The library works them out from the text, without a model, in `tones.py`. Each syllable gets its accepted tones, the usual one first, and the reason if they are not simply the dictionary's.
 
 1. **Read** each character with `pypinyin`, corrected by a list of 4,581 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子.
-2. **Split** into words, always the longest known one. Nothing reaches across punctuation.
+2. **Split** into words, always the longest known one. A second list, 65,740 words from CC-CEDICT such as 今天 and 天气, serves only this step. Nothing reaches across punctuation.
 3. **Apply the rules:**
 
 | Rule | Accepted | From |
@@ -52,7 +52,8 @@ The library works them out from the text, without a model, in `tones.py`. Each s
 | 一 and 不 between equal words: 看一看, 好不好 | neutral, or as above | [Wikipedia](https://en.wikipedia.org/wiki/Standard_Chinese_phonology), after Duanmu |
 | Third before third, the last pair | 2 | [Textbook](https://www.polyu.edu.hk/bepth/introduction-to-phonetics/tones/tone-sandhi/) |
 | The thirds before that | 2 or 3 | They [depend on words, stress and dialect](https://en.wikipedia.org/wiki/Standard_Chinese_phonology); the order from CSMSC |
-| 个; a repeated word, 想想; 为 alone | two answers | CSMSC |
+| A repeated verb, also before its object: 想想, 皱皱眉. Not 天天 or 常常 | the full tone, or neutral | [A linguist's description](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese); the full tone from CSMSC |
+| 个; 为 alone | two answers | CSMSC |
 
 **[Measured](../experiments/spoken-tones/README.md)** on 28 December 2026 against the labels of CSMSC, which give tones as spoken: 7,982 sentences, 129,783 syllables, one professional speaker.
 
@@ -60,14 +61,14 @@ The library works them out from the text, without a model, in `tones.py`. Each s
 | --- | ---: | ---: |
 | `pypinyin` | 91.9% | 91.9% |
 | `pypinyin` with its tone changes | 92.8% | 92.8% |
-| **Ours** | 96.8% | **98.6%** |
+| **Ours** | 97.0% | **98.6%** |
 
-More than one tone is accepted for 4.1% of the syllables.
+More than one tone is accepted for 3.9% of the syllables.
 
 - **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 709 cases. So the full tone is never a mistake there.
 - **A full tone for 子 in 桌子** is not accepted yet, though southern speakers use it. [Plan 10](../plans/10-verdict-and-guidance.md) decides how to treat it.
 - **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause, and often there too.
-- **Known mistake:** `split` lacks everyday words such as 今天 and 天气, so 天天 in 今天天气 counts as a repeated word, and its second 天 may be neutral. [Plan 13](../plans/13-word-splitting.md) mends it.
+- **Known mistakes:** 安监局局长 looks like 皱皱眉, so its second 局 may be neutral. And in 等等我 the neutral tone of the second 等 is not accepted, because the rule for third tones comes last.
 - **When the text is not enough,** state the tones by hand, and they win: `--tones 11` makes 东西 mean east and west.
 
 ## Measuring pitch

@@ -1,6 +1,6 @@
 """How often do the tones of the library agree with the tones that a speaker used?
 
-Stages: ``dictionary`` makes the library's word list, ``work`` scores the working sentences and
+Stages: ``dictionary`` makes the library's word lists, ``work`` scores the working sentences and
 shows what is still wrong, ``final`` scores the other ones, once.
 """
 
@@ -22,6 +22,7 @@ from unittest.mock import patch
 
 import numpy as np
 from pypinyin import Style, lazy_pinyin, pinyin
+from pypinyin.constants import PHRASES_DICT
 
 from mandarin_speech_coach import tones
 from mandarin_speech_coach.phrase import stretches
@@ -34,6 +35,7 @@ RESULTS = HERE / "results.json"
 LABELS = ROOT / "data/experiments/alignment/csmsc/ProsodyLabeling/000001-010000.txt"
 CEDICT = ROOT / "data/experiments/spoken-tones/cedict_1_0_ts_utf-8_mdbg.txt.gz"
 WORDS = ROOT / "src/mandarin_speech_coach/data/words.txt"
+SPLIT = WORDS.with_name("split.txt")
 
 R_COLOURED = re.compile(r"(?!er\d)[a-z]+r\d")
 
@@ -204,7 +206,7 @@ def interval(rows: list[Counter[str]]) -> list[float]:
 
 
 def dictionary() -> None:
-    """The words that CC-CEDICT reads otherwise than ``pypinyin``."""
+    """The words that CC-CEDICT reads otherwise than ``pypinyin``, and those only for splitting."""
     source = CONFIG["cedict"]
     if not CEDICT.exists():
         CEDICT.parent.mkdir(parents=True, exist_ok=True)
@@ -218,7 +220,7 @@ def dictionary() -> None:
         if found and all(map(is_chinese, found[1])):
             entries[found[1]].append(found[2].replace("u:", "ü").split())
 
-    rows = []
+    corrected = {}
     for word, readings in sorted(entries.items()):
         own = [one.pinyin for one in read(word)]
         # A reading with a capital is a name. `r5` is 儿 without a syllable of its own.
@@ -237,17 +239,45 @@ def dictionary() -> None:
             wrong = len(common) == 1 and NEUTRAL_TONE not in digits(own)
             best = common[0] if common else own
         if wrong:
-            rows.append(f"{word} {' '.join(best)}")
+            corrected[word] = best
+    others = [
+        word
+        for word in sorted(entries)
+        if len(word) <= LONGEST_SPLIT
+        and word not in PHRASES_DICT
+        and word not in corrected
+        and word not in REPEATED_VERBS
+    ]
     WORDS.parent.mkdir(exist_ok=True)
-    WORDS.write_text(HEADER.format(date=source["date"]) + "\n".join(rows) + "\n", "utf-8")
-    print(f"{len(rows)} words")
+    write(WORDS, CORRECTED, [f"{word} {' '.join(best)}" for word, best in corrected.items()])
+    write(SPLIT, OTHERS, others)
 
 
+def write(path: Path, about: tuple[str, str], rows: list[str]) -> None:
+    what, changes = about
+    header = HEADER.format(what=what, changes=changes, date=CONFIG["cedict"]["date"])
+    path.write_text(header + "\n".join(rows) + "\n", "utf-8")
+    print(f"{path.name}: {len(rows)} words")
+
+
+LONGEST_SPLIT = 3
+"""星期天 is needed. Words of four characters changed nothing in the working sentences."""
+REPEATED_VERBS = frozenset({"等等", "谈谈", "抱抱"})
+"""As one word they would lose the neutral tone that a repeated verb may have."""
+
+CORRECTED = (
+    "Words that pypinyin reads otherwise than CC-CEDICT, with the reading of the latter. 5 is neutral.",
+    "only words of two to four characters that differ, only one reading, no meanings.",
+)
+OTHERS = (
+    "More words of CC-CEDICT, only to know where words end.",
+    "only words of two or three characters that no other list here has, no readings or meanings.",
+)
 HEADER = """\
-# Words that pypinyin reads otherwise than CC-CEDICT, with the reading of the latter. 5 is neutral.
+# {what}
 #
 # Derived from CC-CEDICT ({date}), https://www.mdbg.net/chinese/dictionary?page=cc-cedict
-# Changes: only words of two to four characters that differ, only one reading, no meanings.
+# Changes: {changes}
 # Licence of this file: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 # Made by experiments/spoken-tones/spoken_tones.py.
 """
