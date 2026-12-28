@@ -24,12 +24,14 @@ One model of base size replaces the large ready-made one. It writes the **sounds
 - [ ] **Pilot:** 30 minutes on one GPU, to measure steps per second and memory. Only then plan the real run. No estimate before that.
 - [ ] **Main runs,** within the week's 40 GPU hours: wav2vec2 on one GPU, HuBERT on the other, otherwise the same. Then one question at a time: frozen lower layers, more data from AISHELL-1, noise and phone microphones, **tones separate from finals**.
 - [ ] **Peaks.** CTC models answer in short spikes, which is bad for borders. If alignment suffers, compare a known remedy (label priors) with the widening of Plan 01.
-- [ ] **Measure** on the laptop: Plan 02 for borders, Plan 07 for verdicts, plus speed and memory. Beside it: the ready-made model with characters turned into pinyin.
+- [ ] **Measure** on the laptop: Plan 02 for borders, Plan 07 for verdicts, plus speed and memory. Beside it: the ready-made model with characters turned into pinyin, and the ready pinyin model from Plan 07. Include native speech at normal speed, and third tones called second.
 - [ ] **Publish** weights and a model card on Hugging Face, if it is better. The owner decides.
 
 ## The rule
 
-It replaces the baseline if, on OMPAL's test half, it finds more mistakes at the same false alarms, borders are no worse on CSMSC, and it is at least twice as fast. If verdicts are better and speed is not, it may still ship.
+It replaces the baseline if, on OMPAL's test half, it finds more mistakes at the same false alarms, native speech at normal speed is not blamed more often, borders are no worse on CSMSC, and it is at least twice as fast. If verdicts are better and speed is not, it may still ship.
+
+**Before the main runs,** look at what the ready pinyin model reached in Plan 07. If it is already about as good as one teacher, ours is still worth making for its size, its licence and the practice, but the goal is then to match it, not to beat it.
 
 ## If it fails
 
