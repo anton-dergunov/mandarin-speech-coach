@@ -36,6 +36,7 @@ LABELS = ROOT / "data/experiments/alignment/csmsc/ProsodyLabeling/000001-010000.
 CEDICT = ROOT / "data/experiments/spoken-tones/cedict_1_0_ts_utf-8_mdbg.txt.gz"
 WORDS = ROOT / "src/mandarin_speech_coach/data/words.txt"
 SPLIT = WORDS.with_name("split.txt")
+VERBS = WORDS.with_name("verbs.txt")
 
 R_COLOURED = re.compile(r"(?!er\d)[a-z]+r\d")
 
@@ -215,10 +216,13 @@ def dictionary() -> None:
         print("This is a newer CC-CEDICT than the one in config.json; the list may change.")
 
     entries: dict[str, list[list[str]]] = defaultdict(list)
+    verbs = set()
     for line in gzip.decompress(CEDICT.read_bytes()).decode("utf-8").splitlines():
-        found = re.match(r"\S+ (\S{2,4}) \[([^]]+)\] /", line)
+        found = re.match(r"\S+ (\S{2,4}) \[([^]]+)\] (/.*)", line)
         if found and all(map(is_chinese, found[1])):
             entries[found[1]].append(found[2].replace("u:", "ü").split())
+            if "/to " in found[3] and len(found[1]) <= LONGEST_SPLIT:
+                verbs.add(found[1])
 
     corrected = {}
     for word, readings in sorted(entries.items()):
@@ -251,6 +255,7 @@ def dictionary() -> None:
     WORDS.parent.mkdir(exist_ok=True)
     write(WORDS, CORRECTED, [f"{word} {' '.join(best)}" for word, best in corrected.items()])
     write(SPLIT, OTHERS, others)
+    write(VERBS, WITH_VERB_SENSE, sorted(verbs))
 
 
 def write(path: Path, about: tuple[str, str], rows: list[str]) -> None:
@@ -272,6 +277,10 @@ CORRECTED = (
 OTHERS = (
     "More words of CC-CEDICT, only to know where words end.",
     "only words of two or three characters that no other list here has, no readings or meanings.",
+)
+WITH_VERB_SENSE = (
+    "Words of CC-CEDICT with a meaning that begins with 'to', so mostly verbs.",
+    "only such words of two or three characters, no readings or meanings.",
 )
 HEADER = """\
 # {what}

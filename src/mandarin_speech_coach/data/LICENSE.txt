@@ -1,11 +1,12 @@
-words.txt and split.txt are derived from CC-CEDICT (https://www.mdbg.net/chinese/dictionary?page=cc-cedict),
+words.txt, split.txt and verbs.txt are derived from CC-CEDICT (https://www.mdbg.net/chinese/dictionary?page=cc-cedict),
 a community maintained Chinese-English dictionary published by MDBG.
 
-CC-CEDICT, words.txt and split.txt are licensed under the Creative Commons Attribution-ShareAlike 4.0
+CC-CEDICT, words.txt, split.txt and verbs.txt are licensed under the Creative Commons Attribution-ShareAlike 4.0
 International License: https://creativecommons.org/licenses/by-sa/4.0/
 
 Changes: in words.txt only words of two to four characters that pypinyin reads otherwise, with one
-reading for each; in split.txt only other words of two or three characters, without readings. No
+reading for each; in split.txt only other words of two or three characters, without readings;
+in verbs.txt only words of that length with a meaning that begins with "to", without readings. No
 meanings and no traditional characters.
 
 shapes.json holds average pitch curves of 40 speakers of AISHELL-3

@@ -5,6 +5,7 @@ from mandarin_speech_coach.phrase import parse_phrase
 THIRD, NEUTRAL = "third before third", "neutral in this word"
 YI_FOURTH, YI_OTHER = "一 before a fourth tone", "一 before another tone than the fourth"
 REPEATED = "often neutral when repeated"
+REPEATED_THIRD = "third before third, or neutral when repeated"
 
 
 @pytest.mark.parametrize(
@@ -63,6 +64,12 @@ def check(phrase, spoken, reasons):
         ("散散步", "4 4/5 4", {1: REPEATED}),
         ("聊聊天", "2 2/5 1", {1: REPEATED}),
         ("等等", "2 3/5", {0: THIRD, 1: REPEATED}),
+        ("等等我", "2 2/5 3", {0: THIRD, 1: REPEATED_THIRD}),
+        ("想想你", "2 2/5 3", {0: THIRD, 1: REPEATED_THIRD}),
+        # A noun after its own first character
+        ("安监局局长", "1 1 2 2 3", {}),
+        ("教育局局长", "4 4 2 2 3", {}),
+        ("班班长", "1 1 3", {}),
         # A doubled noun or adverb
         ("天天学习", "1 1 2 2", {}),
         ("常常", "2 2", {}),
@@ -73,6 +80,10 @@ def check(phrase, spoken, reasons):
 )
 def test_of_equal_neighbours_only_a_repeated_verb_may_be_neutral(phrase, spoken, reasons):
     check(phrase, spoken, reasons)
+
+
+def test_the_second_syllable_of_a_doubled_adjective_may_be_neutral():
+    assert parse_phrase("规规矩矩")[1].spoken == (1, 5)  # like piàopiao in the description above
 
 
 @pytest.mark.parametrize(

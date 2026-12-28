@@ -13,21 +13,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 2898,
-      "first": 0.8178,
-      "accepted": 0.8178,
+      "syllables": 2896,
+      "first": 0.8166,
+      "accepted": 0.8166,
       "several": 0.0
      },
      "other": {
-      "syllables": 27653,
+      "syllables": 27658,
       "first": 0.9845,
       "accepted": 0.9845,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 1533,
-      "first": 0.1402,
-      "accepted": 0.1402,
+      "syllables": 1530,
+      "first": 0.1405,
+      "accepted": 0.1405,
       "several": 0.0
      },
      "一": {
@@ -55,21 +55,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 2898,
-      "first": 0.8178,
-      "accepted": 0.8178,
+      "syllables": 2896,
+      "first": 0.8166,
+      "accepted": 0.8166,
       "several": 0.0
      },
      "other": {
-      "syllables": 27653,
+      "syllables": 27658,
       "first": 0.9843,
       "accepted": 0.9843,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 1533,
-      "first": 0.2609,
-      "accepted": 0.2609,
+      "syllables": 1530,
+      "first": 0.2614,
+      "accepted": 0.2614,
       "several": 0.0
      },
      "一": {
@@ -97,21 +97,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 2898,
-      "first": 0.8168,
-      "accepted": 0.8168,
+      "syllables": 2896,
+      "first": 0.8166,
+      "accepted": 0.8166,
       "several": 0.0
      },
      "other": {
-      "syllables": 27653,
+      "syllables": 27658,
       "first": 0.9845,
       "accepted": 0.9845,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 1533,
-      "first": 0.8545,
-      "accepted": 0.8545,
+      "syllables": 1530,
+      "first": 0.8542,
+      "accepted": 0.8542,
       "several": 0.0
      },
      "一": {
@@ -130,31 +130,31 @@
    },
    "ours": {
     "syllables": 32892,
-    "first": 0.9706,
+    "first": 0.9707,
     "accepted": 0.9866,
     "several": 0.0391,
     "accepted_interval": [
-     0.9852,
+     0.9853,
      0.9879
     ],
     "groups": {
      "neutral": {
-      "syllables": 2898,
-      "first": 0.8337,
+      "syllables": 2896,
+      "first": 0.8336,
       "accepted": 0.9848,
-      "several": 0.3147
+      "several": 0.3142
      },
      "other": {
-      "syllables": 27653,
+      "syllables": 27658,
       "first": 0.9881,
       "accepted": 0.989,
       "several": 0.0022
      },
      "third before third": {
-      "syllables": 1533,
-      "first": 0.9315,
-      "accepted": 0.9537,
-      "several": 0.184
+      "syllables": 1530,
+      "first": 0.932,
+      "accepted": 0.9542,
+      "several": 0.185
      },
      "一": {
       "syllables": 498,
@@ -177,26 +177,26 @@
     "several": 0.0376,
     "accepted_interval": [
      0.9845,
-     0.9872
+     0.9873
     ],
     "groups": {
      "neutral": {
-      "syllables": 2898,
-      "first": 0.8337,
-      "accepted": 0.979,
-      "several": 0.2943
+      "syllables": 2896,
+      "first": 0.8336,
+      "accepted": 0.9789,
+      "several": 0.2939
      },
      "other": {
-      "syllables": 27653,
+      "syllables": 27658,
       "first": 0.988,
       "accepted": 0.9889,
       "several": 0.0024
      },
      "third before third": {
-      "syllables": 1533,
-      "first": 0.9322,
-      "accepted": 0.9524,
-      "several": 0.1885
+      "syllables": 1530,
+      "first": 0.9327,
+      "accepted": 0.9529,
+      "several": 0.1895
      },
      "一": {
       "syllables": 498,
@@ -230,40 +230,46 @@
     }
    },
    "often neutral when repeated: 1 or 5": {
-    "cases": 23,
+    "cases": 21,
     "answer": {
-     "1": 18,
+     "1": 16,
      "2": 3,
      "none": 2
     }
    },
    "often neutral when repeated: 2 or 5": {
-    "cases": 17,
+    "cases": 16,
     "answer": {
-     "1": 8,
+     "1": 7,
      "2": 8,
      "none": 1
     }
    },
    "often neutral when repeated: 3 or 5": {
-    "cases": 23,
+    "cases": 22,
     "answer": {
-     "1": 23
+     "1": 22
     }
    },
    "often neutral when repeated: 4 or 5": {
-    "cases": 20,
+    "cases": 19,
     "answer": {
-     "1": 8,
+     "1": 7,
      "2": 11,
      "none": 1
     }
    },
-   "third before third: 2": {
-    "cases": 1236,
+   "third before third, or neutral when repeated: 2 or 5": {
+    "cases": 3,
     "answer": {
-     "1": 1168,
-     "none": 68
+     "1": 3
+    }
+   },
+   "third before third: 2": {
+    "cases": 1232,
+    "answer": {
+     "1": 1165,
+     "none": 67
     }
    },
    "third before third: 2 or 3": {
@@ -274,9 +280,9 @@
     }
    },
    "third before third: 3 or 2": {
-    "cases": 117,
+    "cases": 118,
     "answer": {
-     "1": 106,
+     "1": 107,
      "2": 11
     }
    },
@@ -344,7 +350,7 @@
   "still_wrong": {
    "neutral or not": 177,
    "another reading of the character": 132,
-   "second or third": 96,
+   "second or third": 95,
    "一 and 不": 22,
    "a tone that no dictionary gives": 14
   }
@@ -363,21 +369,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 11214,
-      "first": 0.8237,
-      "accepted": 0.8237,
+      "syllables": 11218,
+      "first": 0.8223,
+      "accepted": 0.8223,
       "several": 0.0
      },
      "other": {
-      "syllables": 109081,
+      "syllables": 109103,
       "first": 0.9853,
       "accepted": 0.9853,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 6174,
-      "first": 0.1399,
-      "accepted": 0.1399,
+      "syllables": 6148,
+      "first": 0.1392,
+      "accepted": 0.1392,
       "several": 0.0
      },
      "一": {
@@ -405,21 +411,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 11214,
-      "first": 0.8237,
-      "accepted": 0.8237,
+      "syllables": 11218,
+      "first": 0.8223,
+      "accepted": 0.8223,
       "several": 0.0
      },
      "other": {
-      "syllables": 109081,
+      "syllables": 109103,
       "first": 0.9852,
       "accepted": 0.9852,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 6174,
-      "first": 0.2598,
-      "accepted": 0.2598,
+      "syllables": 6148,
+      "first": 0.2596,
+      "accepted": 0.2596,
       "several": 0.0
      },
      "一": {
@@ -447,21 +453,21 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 11214,
-      "first": 0.8243,
-      "accepted": 0.8243,
+      "syllables": 11218,
+      "first": 0.8237,
+      "accepted": 0.8237,
       "several": 0.0
      },
      "other": {
-      "syllables": 109081,
+      "syllables": 109103,
       "first": 0.9853,
       "accepted": 0.9853,
       "several": 0.0
      },
      "third before third": {
-      "syllables": 6174,
-      "first": 0.8523,
-      "accepted": 0.8523,
+      "syllables": 6148,
+      "first": 0.8533,
+      "accepted": 0.8533,
       "several": 0.0
      },
      "一": {
@@ -480,7 +486,7 @@
    },
    "ours": {
     "syllables": 129783,
-    "first": 0.9697,
+    "first": 0.9698,
     "accepted": 0.9864,
     "several": 0.0393,
     "accepted_interval": [
@@ -489,22 +495,22 @@
     ],
     "groups": {
      "neutral": {
-      "syllables": 11214,
-      "first": 0.8253,
-      "accepted": 0.9825,
-      "several": 0.3163
+      "syllables": 11218,
+      "first": 0.8247,
+      "accepted": 0.9818,
+      "several": 0.3165
      },
      "other": {
-      "syllables": 109081,
+      "syllables": 109103,
       "first": 0.9886,
       "accepted": 0.9894,
       "several": 0.0023
      },
      "third before third": {
-      "syllables": 6174,
-      "first": 0.9145,
-      "accepted": 0.9485,
-      "several": 0.1923
+      "syllables": 6148,
+      "first": 0.9161,
+      "accepted": 0.9493,
+      "several": 0.1924
      },
      "一": {
       "syllables": 1943,

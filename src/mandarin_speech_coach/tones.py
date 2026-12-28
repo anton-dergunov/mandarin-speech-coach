@@ -62,9 +62,11 @@ def say(characters: str) -> list[SpokenSyllable]:
         word = words[word_of[position]]
         inside = 0 < position < last
         between_equals = inside and characters[position - 1] == characters[position + 1]
-        # 想想, and 皱皱眉 before an object, but not 今天天气.
+        # 想想, 皱皱眉 and 规规矩矩, but not 今天天气 or 教育局局长.
         starts_word = position > 0 and word_of[position - 1] != word_of[position]
-        repeated = starts_word and words[word_of[position] - 1] == one.character
+        doubled = starts_word and words[word_of[position] - 1] == one.character
+        both_doubled = position + 2 <= last and characters[position + 1] == characters[position + 2]
+        repeated = doubled and (word == one.character or word in _verbs() or both_doubled)
         before_fourth = position < last and syllables[position + 1].tone == 4
         changed = 2 if before_fourth else 4
         if one.character == "一" and position < last and not _is_number(characters, position):
@@ -98,6 +100,8 @@ def say(characters: str) -> list[SpokenSyllable]:
                 set_tones(position, "third before third", 2)
             elif characters[position] != characters[position + 1]:
                 set_tones(position, "before a third that may be neutral", 2, 3)
+        elif NEUTRAL_TONE in spoken[position]:  # 等等我
+            set_tones(position, "third before third, or neutral when repeated", 2, NEUTRAL_TONE)
         elif position + 2 > last or spoken[position + 2][0] != 3:
             set_tones(position, "third before third", 2)
         elif in_a_word or len(words[word_of[position]]) == len(words[word_of[position + 1]]) == 1:
@@ -140,6 +144,12 @@ def corrections() -> dict[str, tuple[str, ...]]:
 def _more_words() -> frozenset[str]:
     """Words that only ``split`` needs, because ``pypinyin`` reads them right without a list."""
     return frozenset(word for (word,) in _rows("split.txt"))
+
+
+@cache
+def _verbs() -> frozenset[str]:
+    """皱眉, which can be repeated as 皱皱眉, but not 局长."""
+    return frozenset(word for (word,) in _rows("verbs.txt"))
 
 
 def _rows(name: str) -> list[list[str]]:

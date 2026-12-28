@@ -52,7 +52,7 @@ The library works them out from the text, without a model, in `tones.py`. Each s
 | 一 and 不 between equal words: 看一看, 好不好 | neutral, or as above | [Wikipedia](https://en.wikipedia.org/wiki/Standard_Chinese_phonology), after Duanmu |
 | Third before third, the last pair | 2 | [Textbook](https://www.polyu.edu.hk/bepth/introduction-to-phonetics/tones/tone-sandhi/) |
 | The thirds before that | 2 or 3 | They [depend on words, stress and dialect](https://en.wikipedia.org/wiki/Standard_Chinese_phonology); the order from CSMSC |
-| A repeated verb, also before its object: 想想, 皱皱眉. Not 天天 or 常常 | the full tone, or neutral | [A linguist's description](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese); the full tone from CSMSC |
+| A repeated verb, also before its object: 想想, 皱皱眉, 等等我. Not 天天, 常常 or 教育局局长 | the tone it would have anyway, or neutral | [A linguist's description](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese); the full tone from CSMSC |
 | 个; 为 alone | two answers | CSMSC |
 
 **[Measured](../experiments/spoken-tones/README.md)** on 28 December 2026 against the labels of CSMSC, which give tones as spoken: 7,982 sentences, 129,783 syllables, one professional speaker.
@@ -68,7 +68,7 @@ More than one tone is accepted for 3.9% of the syllables.
 - **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 709 cases. So the full tone is never a mistake there.
 - **A full tone for 子 in 桌子** is not accepted yet, though southern speakers use it. [Plan 10](../plans/10-verdict-and-guidance.md) decides how to treat it.
 - **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause, and often there too.
-- **Known mistakes:** 安监局局长 looks like 皱皱眉, so its second 局 may be neutral. And in 等等我 the neutral tone of the second 等 is not accepted, because the rule for third tones comes last.
+- **皱眉 is a verb and 局长 is not,** as far as CC-CEDICT gives a meaning with "to" (18,470 words). Only so does 皱皱眉 differ from 教育局局长.
 - **When the text is not enough,** state the tones by hand, and they win: `--tones 11` makes 东西 mean east and west.
 
 ## Measuring pitch
