@@ -60,3 +60,7 @@ temp/
 # Gradio (optional local uploads / flagging dir)
 gradio_cached_examples/
 flagged/
+
+# Local only: the July 2026 review that the docs and plans were made from, and private audio
+/ANALYSIS.md
+/private/

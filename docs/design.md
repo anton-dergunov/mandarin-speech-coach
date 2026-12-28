@@ -1,0 +1,88 @@
+# Design
+
+What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
+[experiment index](../experiments/index.md) will hold the measured evidence.
+
+**State on 28 December 2026:** the code in this repository is an old prototype that is about to be replaced. This document
+describes the target. What exists is said in the roadmap.
+
+## The problem
+
+A learner says a Mandarin phrase and wants to know: *how close was that, and what should I change?*
+
+- A speech recognizer answers another question, whether the phrase could be guessed. Its language model repairs mistakes, so a wrong tone often passes.
+- A pitch curve alone leaves the reading to the learner, who compares it with the textbook shape of each tone. In a phrase that is often the wrong
+  shape: a correct 我喜欢 begins with a *rising* 我, though the dictionary says third tone ([tones and pitch](tones-and-pitch.md)).
+
+The app gives a phrase, records it, and shows what was heard beside what was expected, first in pinyin. Later it adds the curves, a verdict per
+syllable, and how to make the sound that went wrong.
+
+## Principles
+
+1. **Evidence first, then a careful verdict.** Every verdict points at a syllable, a sound and a curve that the learner can hear and see.
+2. **"Unsure" is an answer.** Experts agree only moderately on learners' tones ([numbers](models-and-data.md#how-well-experts-agree)). Calling correct speech wrong does
+   more harm than missing a mistake.
+3. **Measured in public.** How often the app is wrong is published, on speech of real learners judged by experts.
+4. **Your voice stays with you.** Everything runs on the learner's own computer.
+
+## What is distinctive
+
+Many of the features exist elsewhere: pitch curves, a verdict per syllable, tone changes, your own sentences ([similar projects](similar-projects.md)). What we
+found nowhere together is that it is **open** (code, training, models), **measured** (published error rates on learners' speech), and **private**.
+It is also a project for learning to build such models, and that is reason enough: being new is not a goal.
+
+## Architecture
+
+```text
+phone or desktop                     laptop
+┌──────────────────┐   HTTPS   ┌───────────────────────────────────────────────┐
+│ PWA              │ ────────► │ server      recordings in, one JSON result out │
+│ record, show,    │ (Tailscale│    │                                           │
+│ play             │ ◄──────── │    ▼                                           │
+└──────────────────┘   Serve)  │ library     audio → sounds → alignment         │
+                               │             tones, pitch, comparison, verdict  │
+                               │    ▲                                           │
+                               │ experiments and training use the same library │
+                               └───────────────────────────────────────────────┘
+```
+
+| Layer | Does | Must not |
+| --- | --- | --- |
+| **Library** `mandarin_speech_coach` | Takes audio and a phrase, returns one typed result. Usable from Python and the command line | Know about HTTP, a browser or any interface; load a model on import |
+| **Server** | Accepts recordings, calls the library, serves the web app. Loads models on first use and frees them when idle | Hold analysis logic |
+| **Web app** | Records, draws, plays | Compute verdicts |
+| **Experiments, training** | Import the library and measure it | Be imported by it |
+
+**One result.** An `Analysis` holds the target syllables (character, dictionary tone, tone as spoken), the heard syllables, how the two line up, the time of each
+syllable and its sounds, the pitch, and which model and version produced it. The command line, the server and the tests all use this one structure; the web app
+gets it as JSON.
+
+**One pass through one model.** The acoustic model runs once per recording. Its output gives what was heard, where each syllable is, and how sure the model is.
+
+## Decisions
+
+| Decision | Why |
+| --- | --- |
+| **Phone first, as a PWA**, with models on the laptop | That is where practice happens. A PWA is one code base for every device. Models on the phone may come later |
+| **HTTPS through Tailscale Serve** | A browser gives a page the microphone only over HTTPS or on `localhost`. Works for [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary) already |
+| **No Whisper** | It writes plausible text, which hides the mistakes we look for. A CTC model without a language model is more literal |
+| **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It becomes a tool in Docker that checks our alignment |
+| **`torchaudio.functional.forced_align`** | The prototype's own version was wrong ([evidence](models-and-data.md#the-prototypes-aligner)). This one was kept when torchaudio dropped most of its API |
+| **Semitones around the speaker's median**, not Hertz | Comparable between a low and a high voice, and between two attempts |
+| **Two small models of our own** | See below |
+| **No compatibility with the prototype** | Nobody uses it |
+
+### Two models of our own
+
+1. **Tone classifier.** Small, from the pitch curve of a syllable and its neighbours. In [OMPAL](models-and-data.md#speech-of-learners) learners get 13% of tones wrong, but under 2% of
+   consonants and of vowels, so tones come first.
+2. **Pinyin model.** A Chinese wav2vec2 or HuBERT of base size, fine-tuned to write initials and tonal finals instead of characters. A character hides the sound: 是 and 事 are the
+   same syllable, and a wrong tone turns into another plausible character.
+
+A third model, made only to find mispronunciations, comes if these two are not good enough on learners' speech.
+
+## Left out
+
+- Open conversation, a course by HSK level, points and streaks. This is an instrument for short phrases.
+- Streaming analysis. A tone cannot be judged before its syllable ends, so analysing a finished recording quickly is enough. The target is under a second for a phrase of ten seconds.
+- An aligner of our own for its own sake. The pinyin model gives alignment as a by-product.

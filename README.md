@@ -2,6 +2,11 @@
 
 [![Tests](https://github.com/anton-dergunov/mandarin-speech-coach/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/anton-dergunov/mandarin-speech-coach/actions/workflows/unit-tests.yml)
 
+> **This project is being rebuilt** (December 2026). The code here is an early prototype: its default alignment is wrong, and the setup below may not work.
+> It becomes a tested library, then a phone app that shows how close your pronunciation was, with models trained for it and published error rates.
+>
+> [Design](docs/design.md) · [Tones and pitch](docs/tones-and-pitch.md) · [Models and data](docs/models-and-data.md) · [Similar projects](docs/similar-projects.md) · [Roadmap](plans/README.md)
+
 ![Demo](assets/demo.png)
 
 A web app for **Mandarin pronunciation practice**. Record or upload your voice, compare it to a target phrase, and see **pitch (F0)**, **character-level alignment**, and **tone-colored** segments.
