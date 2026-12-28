@@ -19,8 +19,9 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
+| [13 · Words that the tone rules do not know](13-word-splitting.md) | Planned, small | –; best before 11 | Claude | – |
 
-**Order.** The app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed. 13 mends a mistake in the tone rules and fits in at any time.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 

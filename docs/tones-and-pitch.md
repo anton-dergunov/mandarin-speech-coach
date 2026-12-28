@@ -67,6 +67,7 @@ More than one tone is accepted for 4.1% of the syllables.
 - **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 709 cases. So the full tone is never a mistake there.
 - **A full tone for 子 in 桌子** is not accepted yet, though southern speakers use it. [Plan 10](../plans/10-verdict-and-guidance.md) decides how to treat it.
 - **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause, and often there too.
+- **Known mistake:** `split` lacks everyday words such as 今天 and 天气, so 天天 in 今天天气 counts as a repeated word, and its second 天 may be neutral. [Plan 13](../plans/13-word-splitting.md) mends it.
 - **When the text is not enough,** state the tones by hand, and they win: `--tones 11` makes 东西 mean east and west.
 
 ## Measuring pitch
