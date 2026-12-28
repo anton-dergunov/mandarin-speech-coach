@@ -12,7 +12,7 @@ Each syllable gets one of three answers: **fine**, **unsure**, **off**. With "of
 
 - [ ] **Combine** what is known: the tone classifier, the probability of each sound, the alignment's confidence. A logistic regression on OMPAL's development half is enough.
 - [ ] **Thresholds** from there: "off" only where at most 2 of 100 correct syllables would get it, "unsure" up to 10 of 100. Measured once on the test half and on native speech, read **and at normal speed**: the limit of 2 holds for both. If fluent speech breaks it, the app says "unsure" more often there. If "off" then finds almost nothing, that is the result, and the thresholds are discussed with the owner, not moved quietly.
-- [ ] **Bad recordings** get no verdict but a reason: too quiet, too noisy, another phrase, cut off.
+- [ ] **Bad recordings** get no verdict but a reason: too quiet, too noisy, another phrase, cut off. Also **a part said twice**: at least 7 of 50 learners' sentences had one, and then syllables are looked for in the wrong place ([evidence](../experiments/alignment/README.md#learners)).
 - [ ] **At most two things per attempt.** The most certain and most important first: a wrong tone before a slightly late rise.
 - [ ] **An accepted other reading is fine:** a full tone where a neutral one is usual, another grouping of third tones.
 - [ ] **State how sure the app is** in its own words on an "How good is this?" page, with the numbers and a link to the report.

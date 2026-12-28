@@ -52,10 +52,16 @@ def align(log_probabilities: np.ndarray, tokens: Sequence[int], blank: int) -> l
     return spikes
 
 
-def widen(spikes: Sequence[Stretch], silences: Sequence[Stretch], duration: float) -> list[Stretch]:
+def widen(
+    spikes: Sequence[Stretch],
+    silences: Sequence[Stretch],
+    duration: float,
+    border_share: float = BORDER,
+    growth: float = MAX_GROWTH_SECONDS,
+) -> list[Stretch]:
     """Let the characters fill the gaps between them, except where the recording is silent.
 
-    All times are in seconds. Neighbours meet at ``BORDER``; a pause stays a pause.
+    All times are in seconds. Neighbours meet at ``border_share`` of the gap; a pause stays a pause.
     """
     starts = [start for start, _ in spikes]
     ends = [end for _, end in spikes]
@@ -69,13 +75,13 @@ def widen(spikes: Sequence[Stretch], silences: Sequence[Stretch], duration: floa
             for start, end in silences
             if min(end, right) > max(start, left)
         ]
-        border = left + BORDER * (right - left)
+        border = left + border_share * (right - left)
         if before is not None:
             limit = pauses[0][0] if pauses else right if after is None else border
-            new_ends.append(min(limit, before + MAX_GROWTH_SECONDS))
+            new_ends.append(min(limit, before + growth))
         if after is not None:
             limit = pauses[-1][1] if pauses else left if before is None else border
-            new_starts.append(max(limit, after - MAX_GROWTH_SECONDS))
+            new_starts.append(max(limit, after - growth))
     return list(zip(new_starts, new_ends, strict=True))
 
 

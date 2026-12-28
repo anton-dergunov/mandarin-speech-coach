@@ -1,0 +1,3 @@
+# The model wants faint noise in every recording, and by default the program adds other noise each
+# time, so two runs differ by a frame here and there. mfa.py adds noise that is always the same.
+dither: 0

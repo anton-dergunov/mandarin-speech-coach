@@ -1,6 +1,6 @@
 # Plan 03: Tones as spoken
 
-**Status:** Planned. **Depends on:** nothing open. Independent of 02. **Needs the owner:** no.
+**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** no.
 
 ## Outcome
 

@@ -8,7 +8,7 @@ The most valuable data here: real mistakes, judged by people who teach Chinese.
 
 | Corpus | Content | Judged | Licence, access |
 | --- | --- | --- | --- |
-| **[OMPAL](https://github.com/phantomhsieh/OMPAL-corpus)** ([paper](https://www.isca-archive.org/interspeech_2025/hsieh25b_interspeech.html), 2025) | 46 French learners, 1,768 sentences, 19,775 characters; 3 native speakers with 82 sentences. Only 84 different sentences | Consonant, vowel and tone of every character, right or wrong, by 3 of 4 teachers; accuracy, fluency and prosody per sentence | CC BY 4.0, 250 MB on GitHub |
+| **[OMPAL](https://github.com/phantomhsieh/OMPAL-corpus)** ([paper](https://www.isca-archive.org/interspeech_2025/hsieh25b_interspeech.html), 2025) | 46 French learners, 1,768 sentences, 19,775 characters; 3 native speakers with 82 sentences. Only 84 different sentences, in traditional characters | Consonant, vowel and tone of every character, right or wrong, by 3 of 4 teachers; accuracy, fluency and prosody per sentence | CC BY 4.0, 250 MB on GitHub |
 | [LATIC](https://dx.doi.org/10.21227/mqtj-qh10) (2021) | 4 learners (Russian, Korean, French, Arabic), 2,579 utterances, 4 h | What was actually said | On IEEE DataPort; terms not checked |
 | [Griffith](https://doi.org/10.4225/01/549223A3704CF) (2014) | Australian beginners, 22 sentences | Annotated; kind not checked | CC BY-ND 4.0 |
 | iCALL (2015) | 305 learners, 142 h | Yes | Not public |
@@ -54,7 +54,7 @@ The last two columns take the cases in which the two others agree. *False alarms
 | [chinese-wav2vec2-base](https://huggingface.co/TencentGameMate/chinese-wav2vec2-base), [chinese-hubert-base](https://huggingface.co/TencentGameMate/chinese-hubert-base) | base, about 95 M | MIT | Not trained to write anything yet: the start for our pinyin model |
 | [Qwen3-ForcedAligner-0.6B](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B-hf) | 918 M | Apache 2.0 | Aligner to compare with |
 | [mms-300m-1130-forced-aligner](https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner) | 315 M | CC BY-NC 4.0 | Aligner to compare with; not for the app |
-| [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io/) with `mandarin_mfa` 3.0 | – | model CC BY 4.0 | Checks alignment where nobody labelled it. Its Docker image is for Intel processors only |
+| [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io/) with `mandarin_mfa` 3.0.0 | – | MIT; model and dictionary CC BY 4.0 | [Our tool](../tools/mfa/README.md) for checking alignment where nobody labelled it. Its Docker image is for Intel processors only and runs emulated on Apple silicon |
 | [Charsiu](https://github.com/lingjzhu/charsiu) | – | MIT (code) | Older neural aligner with Mandarin models, last news in 2022. A fallback |
 | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | 82 M | Apache 2.0 | Speech for test recordings; one candidate for the reference voice |
 
@@ -63,15 +63,21 @@ We found no ready model that writes pinyin with tones and can be used as it is. 
 
 ## Alignment: what is known
 
-[An experiment in `spoken-usage-retrieval`](https://github.com/anton-dergunov/spoken-usage-retrieval/blob/main/experiments/chinese-word-timing/README.md) compared aligners with the hand-checked times of CSMSC, on 200 sentences:
+[Measured](../experiments/alignment/README.md) on 28 December 2026 against the hand-checked times of CSMSC: 348 sentences, 9,692 starts and ends of syllables, one studio speaker, after removing the constant offset of each system.
 
-| Aligner | Median error of a word's start | Within 0.2 s |
-| --- | ---: | ---: |
-| MMS | 0.03 s | 100% |
-| Qwen3 | 0.03 s | 100% |
-| The baseline, `wav2vec2-large-xlsr-53-chinese-zh-cn` | 0.04 s | 96% |
+| Aligner | Within 50 ms | Median error | At a pause, within 50 ms |
+| --- | ---: | ---: | ---: |
+| **Ours**, with the baseline model | **97.2%** | 12 ms | 81% |
+| MMS | 98.7% | 10 ms | 98% |
+| Montreal aligner | 98.1% | 8 ms | 97% |
+| Qwen3 | 87.9% | 23 ms | 76% |
 
-It measured whole words, on one studio speaker. For tones we need the borders of syllables and finals, and learners' speech.
+- **Ours stays.** It needs no offset, and 0.12 s per sentence.
+- **After a silence, a hissing initial (`j q x z c s zh ch sh f`) starts about 50 ms late:** the hiss is quieter than the limit for silence. The final, which carries the tone, is hardly touched.
+- **The final** begins at our start plus the usual length of its initial, from 36 ms for `d` to 108 ms for `q`: 97.9% within 50 ms. A fixed 30 ms gives 70.9%.
+- **On learners it is less sure.** There, ours and the Montreal aligner agree within 50 ms on only 67% of the borders. Learners repeat words, so there is more speech than text, and their rooms are noisier. A syllable shorter than 60 ms means that it, or its neighbour, was not found.
+
+The [Montreal aligner](../tools/mfa/README.md) runs in Docker with one command. It is exact but not a truth: in 3 of the 20 learners' sentences with the largest differences, it was the one that was wrong.
 
 For English, [a survey of 2026](https://arxiv.org/abs/2606.18466) puts phone borders of the Montreal aligner at 12 to 14 ms mean error, and neural aligners at 11 to 47 ms. It has no Mandarin results.
 
@@ -80,23 +86,11 @@ For English, [a survey of 2026](https://arxiv.org/abs/2606.18466) puts phone bor
 The baseline model marks each character with a short spike of one or two frames of 20 ms. `forced_align` finds the spikes, and then the characters fill the gaps between them, except where the recording is
 silent for 0.15 s or longer.
 
-**Where in the gap does the next syllable begin?** Not in the middle: the spike comes about 0.03 s after its syllable has begun, so most of the gap belongs to the syllable before. On hand-checked times of CSMSC
-(150 sentences, 1,650 borders without a pause; one speaker):
-
-| Border, as a share of the gap | Median error | More than 50 ms off |
-| --- | ---: | ---: |
-| 0.5, the middle | −63 ms | 71.5% |
-| 0.7 | −26 ms | 11.5% |
-| **0.8, chosen** | −8 ms | **1.9%** |
-| 0.9 | +10 ms | 4.2% |
-| 1, at the spike | +28 ms | 17.2% |
-
-The [sample recordings](../samples/README.md), whose times are known from the synthesizer, agree: median error −10 ms, 94% of 50 starts and ends within 50 ms. **Preliminary,** 28 December 2026: the script was not kept, and the
-share was chosen on the same sentences that the table shows. [Plan 02](../plans/02-mfa-and-alignment.md) measures it properly, on others.
+**Where in the gap does the next syllable begin?** Not in the middle: the spike comes about 0.03 s after its syllable has begun, so most of the gap belongs to the syllable before. The border at 0.8 of the gap was within 1 point of the best of 198 combinations of settings.
 
 ### Characters that the baseline does not know
 
-Its vocabulary has 3,439 common Chinese characters, with odd gaps: 啤, 饺, 碗, 筷, 椅, 帽, 喂, 咳 and 嗽 are missing, and so are nearly all traditional ones. 27% of the 10,000 CSMSC sentences have at least one unknown character. The library refuses such a phrase and
+Its vocabulary has 3,439 common Chinese characters, with odd gaps: 啤, 饺, 碗, 筷, 椅, 帽, 喂, 咳 and 嗽 are missing, and so are nearly all traditional ones. 27% of the 10,000 CSMSC sentences have at least one unknown character, and 4% of the sentences of OMPAL, once they are in simplified characters. The library refuses such a phrase and
 names the character. The [pinyin model](../plans/09-pinyin-model.md) ends this problem.
 
 ## Training

@@ -69,7 +69,7 @@ gets it as JSON.
 | **Phone first, as a PWA**, with models on the laptop | That is where practice happens. A PWA is one code base for every device. Models on the phone may come later |
 | **HTTPS through Tailscale Serve** | A browser gives a page the microphone only over HTTPS or on `localhost`. Works for [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary) already |
 | **No Whisper** | It writes plausible text, which hides the mistakes we look for. A CTC model without a language model is more literal |
-| **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It becomes a tool in Docker that checks our alignment |
+| **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It is [a tool in Docker](../tools/mfa/README.md) that checks our alignment |
 | **`torchaudio.functional.forced_align`** | Ours to test, not to write: an own version in the prototype was wrong on known times, and its tests did not notice. This one was kept when torchaudio dropped most of its API |
 | **Pauses are found in the sound,** not in the model's output | A long gap between two characters may be a slow syllable or a pause. Only silence tells ([how alignment works](models-and-data.md#how-ours-works)) |
 | **PyAV** reads recordings | The decoders of ffmpeg without installing it, and from memory. A phone's MP4 can keep its index at the end, which a pipe into the `ffmpeg` program cannot read |

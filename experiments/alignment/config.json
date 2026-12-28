@@ -1,0 +1,39 @@
+{
+  "written_before_any_result": "28 December 2026",
+  "seed": 20261228,
+  "csmsc": {
+    "archive": "https://weixinxcxdb.oss-cn-beijing.aliyuncs.com/gwYinPinKu/BZNSYP.rar",
+    "bytes": 2293620016,
+    "choose": {"from": 1, "to": 635, "sentences": 300},
+    "report": {"from": 637, "sentences": 500}
+  },
+  "ompal": {
+    "revision": "98df343ab6e0b1523c45720f8bcec512e689e35b",
+    "sentences": 50
+  },
+  "mms": {
+    "name": "MahmoudAshraf/mms-300m-1130-forced-aligner",
+    "revision": "49402e9577b1158620820667c218cd494cc44486"
+  },
+  "qwen": {
+    "name": "Qwen/Qwen3-ForcedAligner-0.6B-hf",
+    "revision": "c07281df297b9905d24a508279258cccf987a064"
+  },
+  "settings_to_try": {
+    "border": [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0],
+    "shortest_pause": [0.05, 0.08, 0.1, 0.12, 0.15, 0.2],
+    "longest_growth": [0.3, 0.5, 0.8]
+  },
+  "rule": {
+    "borders": "all starts and all ends of syllables, counted separately, pauses included",
+    "offset": "one number per system: the median signed error on the choosing sentences, subtracted on the reporting ones",
+    "within_seconds": 0.05,
+    "share_to_pass": 0.9,
+    "new_defaults_need_a_gain_of": 0.01,
+    "ours_stays": "if it passes on the reporting sentences that it accepts; the others are reported as failures",
+    "otherwise": "the system with the highest share on the sentences that all could do, among those that pass, may be used in an open app and need less than a second for the median sentence",
+    "seconds_per_sentence": 1.0,
+    "only_compared": {"mms": "not for commercial use", "mfa": "a new process for every phrase"},
+    "if_none_passes": "continue with the best allowed one; Plan 09 gets the job"
+  }
+}

@@ -1,6 +1,6 @@
 # Plan 04: Pitch per syllable
 
-**Status:** Planned. **Depends on:** [02](02-mfa-and-alignment.md), [03](03-tones-as-spoken.md). **Needs the owner:** no.
+**Status:** Planned. **Depends on:** [03](03-tones-as-spoken.md). **Needs the owner:** no.
 
 ## Outcome
 
@@ -10,7 +10,8 @@ Each syllable has a clean pitch curve in semitones, an expected shape, and a dis
 
 - [ ] **Extract** with Praat (`praat-parselmouth`) in two passes, as [described](../docs/tones-and-pitch.md#measuring-pitch). Its licence is GPL 3, while this project is MIT: decide whether that is acceptable, or use another extractor. Compare with one neural extractor (for example FCPE or RMVPE; check state and licence) on creaky third tones, where Praat fails most.
 - [ ] **Clean:** median over a few frames, bridge short gaps, drop frames with weak voicing. Keep the raw curve too.
-- [ ] **Cut** to the final of each syllable. The baseline model aligns characters only, so begin with leaving out the unvoiced start and the first 30 ms. Check against CSMSC's hand-checked finals.
+- [ ] **Cut** to the final of each syllable. The baseline model aligns characters only. Its start plus the usual length of the initial is within 50 ms of the true final in [97.9% of cases](../experiments/alignment/README.md#where-the-final-begins); a fixed 30 ms only in 70.9%. Those lengths come from one studio speaker, and learners are slower, so also use where the voice begins.
+- [ ] **Borders that cannot be trusted.** A syllable shorter than 60 ms was not found: give no curve for it and its neighbours, and say why. Try a limit for silence that follows each recording's own noise instead of a fixed −30 dB, which makes hissing initials late after a pause. Run `experiments/alignment` again to judge it.
 - [ ] **Scale** to semitones around the speaker's median. The range comes from all recordings of a speaker when there are some, else from this one, and the result says which.
 - [ ] **Expected shapes:** the average curve of each spoken tone, measured on AISHELL-3 or CSMSC with the tone before and after, instead of lines drawn by hand. Neutral tone by the tone before it.
 - [ ] **Distance** between two curves of a syllable, each stretched to 20 points: difference in height and in shape, kept apart. Plain distance first; time warping only if it is better, because it can hide a late rise.

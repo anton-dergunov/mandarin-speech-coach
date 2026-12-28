@@ -69,6 +69,13 @@ def test_without_any_silence_a_character_does_not_grow_without_end():
     assert widen([(1.0, 1.1), (3.0, 3.1)], [], 5.0) == times((0.5, 1.6), (2.62, 3.6))
 
 
+def test_the_border_and_the_growth_can_be_chosen():
+    spikes = [(0.2, 0.22), (0.5, 0.54), (2.0, 2.02)]
+    assert widen(spikes, [], 2.5, border_share=0.5, growth=0.3) == times(
+        (0, 0.36), (0.36, 0.84), (1.7, 2.32)
+    )
+
+
 def test_the_best_path_merges_frames_but_not_syllables():
     assert best_path(spoken([0, 1, 1, 0, 1, 2, 2, 0], tokens=5), blank=0) == [1, 1, 2]
     assert best_path(spoken([0, 0, 0], tokens=5), blank=0) == []

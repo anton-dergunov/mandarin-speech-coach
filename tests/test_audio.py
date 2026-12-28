@@ -66,6 +66,11 @@ def test_silences_are_pauses_and_both_ends_but_not_closures():
     )
 
 
+def test_the_shortest_pause_can_be_chosen():
+    recording = trim(np.concatenate([tone(0.3), silence(0.08), tone(0.3)]), min_pause=0.05)
+    assert np.array(recording.silences) == pytest.approx(np.array([(0.3, 0.38)]), abs=0.011)
+
+
 def test_a_recording_without_silence_is_left_alone():
     recording = trim(tone(0.503))
 

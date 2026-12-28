@@ -3,27 +3,26 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said. Next the library learns tones
+**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. Next the library learns tones
 and pitch, then come the app and models of our own.
 
-**Next: Plan 02 or 03,** in any order.
+**Next: Plan 03.**
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [02 · Montreal aligner in Docker, and the first alignment numbers](02-mfa-and-alignment.md) | Planned | – | Claude | – |
 | [03 · Tones as spoken](03-tones-as-spoken.md) | Planned | – | Claude | – |
-| [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | 02, 03 | Claude | – |
+| [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | 03 | Claude | – |
 | [05 · Server and phone app](05-server-and-app.md) | Planned | 04 | Claude | **First use**, on the phone |
 | [06 · Reference voice](06-reference-voice.md) | Planned | 05 | Claude | Choose the voice, by ear |
 | [07 · Test sets for judging](07-test-sets.md) | Planned | 04 | Claude | Record about 60 phrases |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | 07 | **The owner writes the PyTorch** | The exercise |
-| [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 02, 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
+| [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
 
-**Order.** 02 to 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them.
+**Order.** 03 and 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 

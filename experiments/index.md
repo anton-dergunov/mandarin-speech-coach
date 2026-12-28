@@ -4,7 +4,7 @@ Small, reproducible investigations that decide something. One directory each, wi
 
 | Experiment | Date | Status | Main finding |
 | --- | --- | --- | --- |
-| None yet. The first comes with [Plan 02](../plans/02-mfa-and-alignment.md) | | | |
+| [Alignment](alignment/README.md) | 28 December 2026 | Complete | Ours stays: 97.2% of syllable borders within 50 ms of hand-checked times. On learners it agrees with the Montreal aligner on 67% only |
 
 ## A report says
 

@@ -77,7 +77,7 @@ def decode(data: bytes) -> np.ndarray:
     return np.concatenate(blocks).astype(np.float32)
 
 
-def trim(samples: np.ndarray) -> Recording:
+def trim(samples: np.ndarray, min_pause: float = MIN_PAUSE_SECONDS) -> Recording:
     duration = samples.size / SAMPLE_RATE
     if duration < MIN_SECONDS:
         raise AudioError("The recording is too short.")
@@ -99,7 +99,7 @@ def trim(samples: np.ndarray) -> Recording:
     silences = [
         ((max(start, first) - first) / 100, (end - first) / 100)
         for start, end in edges
-        if end > start and (start == 0 or end - start >= MIN_PAUSE_SECONDS * 100)
+        if end > start and (start == 0 or end - start >= min_pause * 100)
     ]
     ending = (audible[-1] + 1 - first) / 100
     if ending < seconds:
