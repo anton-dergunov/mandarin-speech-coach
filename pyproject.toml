@@ -8,8 +8,8 @@ version = "0.2.0"
 description = "Says how close a spoken Mandarin phrase was to the target, syllable by syllable"
 readme = "README.md"
 requires-python = ">=3.12"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "MIT AND CC-BY-SA-4.0"
+license-files = ["LICENSE", "src/mandarin_speech_coach/data/LICENSE.txt"]
 keywords = ["chinese", "forced-alignment", "language-learning", "mandarin", "pronunciation", "speech"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -41,7 +41,11 @@ speech-coach = "mandarin_speech_coach.cli:main"
 
 [dependency-groups]
 dev = ["mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
-experiments = ["matplotlib>=3.10,<4", "opencc-python-reimplemented>=0.1.7,<0.2"]
+experiments = [
+    "jieba>=0.42,<0.43",
+    "matplotlib>=3.10,<4",
+    "opencc-python-reimplemented>=0.1.7,<0.2",
+]
 
 # On Linux PyPI's torch brings gigabytes of CUDA libraries, which neither CI nor a laptop needs.
 [tool.uv.sources]
@@ -61,7 +65,7 @@ include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tools/mfa", "experiments/alignment"]
+pythonpath = ["tools/mfa", "experiments/alignment", "experiments/spoken-tones"]
 addopts = "-q -m 'not slow'"
 markers = ["slow: needs the acoustic model (1.2 GB); excluded by default, run with -m slow"]
 
@@ -75,7 +79,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests", "tools", "experiments"]
-mypy_path = "tests:tools/mfa:experiments/alignment"
+mypy_path = "tests:tools/mfa:experiments/alignment:experiments/spoken-tones"
 check_untyped_defs = true
 ignore_missing_imports = true
 warn_unused_configs = true

@@ -29,6 +29,17 @@ def test_a_phrase_needs_characters(phrase):
         parse_phrase(phrase)
 
 
+def test_tones_by_hand_win():
+    assert [one.spoken for one in parse_phrase("东西", tones="11")] == [(1,), (1,)]
+    assert parse_phrase("你好", tones="33")[0].spoken == (3,)
+
+
+@pytest.mark.parametrize("tones", ["1", "111", "16", "1 "])
+def test_tones_by_hand_must_fit(tones):
+    with pytest.raises(PhraseError, match="It has 2 syllables"):
+        parse_phrase("东西", tones)
+
+
 def test_a_character_that_the_model_lacks_is_named():
     with pytest.raises(PhraseError, match="does not know “說”"):
         require_known(parse_phrase("我說"), frozenset("我说"))

@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass
 
 from mandarin_speech_coach.difference import Pair
 from mandarin_speech_coach.phrase import PhraseSyllable
-from mandarin_speech_coach.pinyin import Syllable
+from mandarin_speech_coach.tones import SpokenSyllable
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ class Model:
 class Analysis:
     phrase: str
     target: tuple[TargetSyllable, ...]
-    heard: tuple[Syllable, ...]
+    heard: tuple[SpokenSyllable, ...]
     pairs: tuple[Pair, ...]
     duration: float
     model: Model

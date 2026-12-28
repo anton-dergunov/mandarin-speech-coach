@@ -1,11 +1,11 @@
 import pytest
 
 from mandarin_speech_coach.difference import Pair, compare
-from mandarin_speech_coach.pinyin import read, syllable
+from mandarin_speech_coach.tones import SpokenSyllable, say
 
 
 def pairs(target: str, heard: str) -> list[Pair]:
-    return compare(read(target), read(heard))[0]
+    return compare(say(target), say(heard))[0]
 
 
 @pytest.mark.parametrize(
@@ -31,8 +31,18 @@ def test_a_near_miss_is_paired_rather_than_the_syllable_beside_it():
     assert pairs("我买书", "我卖") == [Pair(0, 0), Pair(1, 1, ("tone",)), Pair(2, None)]
 
 
+@pytest.mark.parametrize(
+    ("target", "heard"),
+    [("你好", "泥好"), ("你好", "拟好"), ("喜欢", "洗寰"), ("不是", "醭是")],
+    ids=["second for a third", "both change", "a full tone is", "不 as second"],
+)
+def test_a_tone_as_spoken_is_no_mistake(target, heard):
+    assert "tone" not in pairs(target, heard)[0].wrong
+
+
 def test_the_same_character_is_right_whatever_the_dictionary_reads():
-    target, heard = [syllable("行", "hang2")], [syllable("行", "xing2")]
+    target = [SpokenSyllable("行", "hang2", "h", "ang", 2, (2,), None)]
+    heard = [SpokenSyllable("行", "xing2", "x", "ing", 2, (2,), None)]
 
     found, readings = compare(target, heard)
 

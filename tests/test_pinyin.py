@@ -39,6 +39,10 @@ def test_the_words_around_a_character_choose_its_reading():
     assert [one.pinyin for one in read("女的")] == ["nü3", "de5"]
 
 
+def test_the_dictionary_tone_is_the_one_before_any_change():
+    assert [one.pinyin for one in read("不是一个")] == ["bu4", "shi4", "yi1", "ge4"]
+
+
 def test_a_sound_outside_the_table_is_kept_whole():
     (syllable,) = read("嗯")  # in the model's vocabulary, and read as `n2`
     assert (syllable.initial, syllable.final, syllable.tone) == ("", "n", 2)

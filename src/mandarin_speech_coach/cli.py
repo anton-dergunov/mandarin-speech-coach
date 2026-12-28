@@ -7,8 +7,9 @@ from collections.abc import Sequence
 
 from mandarin_speech_coach.analysis import Analysis
 from mandarin_speech_coach.errors import SpeechCoachError
-from mandarin_speech_coach.pinyin import Syllable, with_tone_mark
+from mandarin_speech_coach.pinyin import NEUTRAL_TONE, Syllable, with_tone_mark
 from mandarin_speech_coach.pipeline import analyze
+from mandarin_speech_coach.tones import SpokenSyllable
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
@@ -19,11 +20,14 @@ def main(arguments: Sequence[str] | None = None) -> int:
     command = commands.add_parser("analyze", help="compare a recording with a phrase")
     command.add_argument("recording", help="WAV, MP3, WebM, MP4, Ogg or FLAC, up to 30 seconds")
     command.add_argument("phrase", help="what should have been said, in Chinese characters")
+    command.add_argument(
+        "--tones", help="the expected tones by hand, a digit for each syllable, 5 for neutral"
+    )
     command.add_argument("--json", action="store_true", help="print the whole result as JSON")
     options = parser.parse_args(arguments)
 
     try:
-        analysis = analyze(options.recording, options.phrase)
+        analysis = analyze(options.recording, options.phrase, tones=options.tones)
     except SpeechCoachError as error:
         print(error, file=sys.stderr)
         return 1
@@ -32,16 +36,17 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 
 def table(analysis: Analysis) -> str:
-    rows = [("target", "heard", "seconds", "sure", "")]
+    rows = [("target", "said as", "heard", "seconds", "sure", "")]
     for pair in analysis.pairs:
         heard = "–" if pair.heard is None else _shown(analysis.heard[pair.heard])
         if pair.target is None:
-            rows.append(("–", heard, "", "", "added"))
+            rows.append(("–", "", heard, "", "", "added"))
             continue
         target = analysis.target[pair.target]
         difference = "missing" if pair.heard is None else ", ".join(pair.wrong)
         seconds = f"{target.start:.2f}–{target.end:.2f}"
-        rows.append((_shown(target), heard, seconds, f"{target.confidence:.0%}", difference))
+        sure = f"{target.confidence:.0%}"
+        rows.append((_shown(target), _said_as(target), heard, seconds, sure, difference))
 
     widths = [max(map(_width, column)) for column in zip(*rows, strict=True)]
     return "\n".join(
@@ -54,6 +59,14 @@ def table(analysis: Analysis) -> str:
 
 def _shown(syllable: Syllable) -> str:
     return f"{syllable.character} {with_tone_mark(syllable.pinyin)}"
+
+
+def _said_as(syllable: SpokenSyllable) -> str:
+    """``3→2, third before third``; nothing where the dictionary's tone is the spoken one."""
+    if syllable.reason is None:
+        return ""
+    tones = " or ".join("neutral" if one == NEUTRAL_TONE else str(one) for one in syllable.spoken)
+    return f"{syllable.tone}→{tones}, {syllable.reason}"
 
 
 def _width(text: str) -> int:

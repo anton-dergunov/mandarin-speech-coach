@@ -1,10 +1,10 @@
 """What was heard against what was expected, syllable by syllable."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields
 from typing import Literal
 
-from mandarin_speech_coach.pinyin import Syllable
+from mandarin_speech_coach.tones import SpokenSyllable
 
 Part = Literal["initial", "final", "tone"]
 
@@ -23,8 +23,8 @@ class Pair:
 
 
 def compare(
-    target: Sequence[Syllable], heard: Sequence[Syllable]
-) -> tuple[list[Pair], list[Syllable]]:
+    target: Sequence[SpokenSyllable], heard: Sequence[SpokenSyllable]
+) -> tuple[list[Pair], list[SpokenSyllable]]:
     """Line both up with the fewest differences.
 
     Also returns the heard syllables again. Where the same character was heard as expected, it
@@ -53,13 +53,8 @@ def compare(
                 row, column = row - 1, column - 1
                 pairs.append(Pair(row, column, wrong))
                 if expected.character == actual.character:
-                    readings[column] = replace(
-                        actual,
-                        pinyin=expected.pinyin,
-                        initial=expected.initial,
-                        final=expected.final,
-                        tone=expected.tone,
-                    )
+                    same = {one.name: getattr(expected, one.name) for one in fields(SpokenSyllable)}
+                    readings[column] = SpokenSyllable(**same)
                 continue
         if row and costs[row][column] == costs[row - 1][column] + _GAP:
             row -= 1
@@ -70,8 +65,15 @@ def compare(
     return pairs[::-1], readings
 
 
-def wrong_parts(expected: Syllable, actual: Syllable) -> tuple[Part, ...]:
+def wrong_parts(expected: SpokenSyllable, actual: SpokenSyllable) -> tuple[Part, ...]:
+    """Tones are compared as spoken: 泥 heard for the 你 of 你好 is no mistake."""
     if expected.character == actual.character:
         return ()
-    parts: tuple[Part, ...] = ("initial", "final", "tone")
-    return tuple(one for one in parts if getattr(expected, one) != getattr(actual, one))
+    wrong: list[Part] = []
+    if expected.initial != actual.initial:
+        wrong.append("initial")
+    if expected.final != actual.final:
+        wrong.append("final")
+    if not set(expected.spoken) & set(actual.spoken):
+        wrong.append("tone")
+    return tuple(wrong)

@@ -1,21 +1,23 @@
 """The target phrase, as the syllables that should be heard."""
 
 import unicodedata
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 from mandarin_speech_coach.errors import PhraseError
-from mandarin_speech_coach.pinyin import Syllable, is_chinese, read
+from mandarin_speech_coach.pinyin import is_chinese
+from mandarin_speech_coach.tones import SpokenSyllable, say
 
 _BREAKS = frozenset("，。！？；：、…—,.!?;:")
 
 
 @dataclass(frozen=True)
-class PhraseSyllable(Syllable):
+class PhraseSyllable(SpokenSyllable):
     break_after: bool
     """Punctuation follows at which a speaker may pause. Quotes and brackets do not count."""
 
 
-def parse_phrase(text: str) -> list[PhraseSyllable]:
+def parse_phrase(text: str, tones: str | None = None) -> list[PhraseSyllable]:
+    """``tones`` states them by hand, a digit for each syllable: 东西 as ``11`` is east and west."""
     text = unicodedata.normalize("NFC", text)
     unreadable = [
         one
@@ -28,23 +30,37 @@ def parse_phrase(text: str) -> list[PhraseSyllable]:
             "numbers too (三, not 3)."
         )
 
-    # A reading depends on the words around a character, but not across a break.
-    stretches = [""]
-    for one in text:
-        if is_chinese(one):
-            stretches[-1] += one
-        elif one in _BREAKS and stretches[-1]:
-            stretches.append("")
-    stretches = [one for one in stretches if one]
-    if not stretches:
+    parts = stretches(text)
+    if not parts:
         raise PhraseError("The phrase has no Chinese characters.")
 
     syllables = []
-    for number, stretch in enumerate(stretches, 1):
-        for position, syllable in enumerate(read(stretch), 1):
-            at_break = position == len(stretch) and number < len(stretches)
+    for number, part in enumerate(parts, 1):
+        for position, syllable in enumerate(say(part), 1):
+            at_break = position == len(part) and number < len(parts)
             syllables.append(PhraseSyllable(**asdict(syllable), break_after=at_break))
-    return syllables
+    if tones is None:
+        return syllables
+    if len(tones) != len(syllables) or not set(tones) <= set("12345"):
+        raise PhraseError(
+            f"The tones “{tones}” do not fit the phrase. It has {len(syllables)} syllables, and "
+            "each needs a digit from 1 to 5, where 5 is the neutral tone."
+        )
+    return [
+        replace(one, spoken=(int(tone),), reason=None if int(tone) == one.tone else "given by hand")
+        for one, tone in zip(syllables, tones, strict=True)
+    ]
+
+
+def stretches(text: str) -> list[str]:
+    """The Chinese characters between breaks. Neither a reading nor a tone reaches across one."""
+    parts = [""]
+    for one in text:
+        if is_chinese(one):
+            parts[-1] += one
+        elif one in _BREAKS and parts[-1]:
+            parts.append("")
+    return [one for one in parts if one]
 
 
 def require_known(syllables: list[PhraseSyllable], vocabulary: frozenset[str]) -> None:

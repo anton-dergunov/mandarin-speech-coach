@@ -11,7 +11,7 @@ A small model hears which tone was said, for every syllable, and how sure it is.
 ## Data (Claude)
 
 - AISHELL-3: a part of its 218 speakers, about 60 to begin with, aligned with our own aligner, which [won](../experiments/alignment/README.md). Speakers of the test sets stay out.
-- **Which tones does its pinyin give, dictionary or spoken?** Check on pairs of third tones before anything else. If dictionary tones, apply the rules of Plan 03 and leave out syllables with more than one accepted answer.
+- **Which tones does its pinyin give, dictionary or spoken?** Check on pairs of third tones before anything else. If dictionary tones, apply [our rules](../docs/tones-and-pitch.md#how-to-know-which-tones-are-expected) and leave out syllables with more than one accepted answer.
 - **Mark the half third:** a third tone before a first, second, fourth or neutral one is mostly just low. It keeps the label 3, and a mark for its position, so that its errors can be counted apart.
 - Per syllable: the pitch curve at 20 points with a mark for unvoiced ones, loudness, length, and the same for the syllable before and after. A few MB in one file, so that a run does not touch audio.
 - Vary pitch height and range, because learners' voices differ from these speakers.

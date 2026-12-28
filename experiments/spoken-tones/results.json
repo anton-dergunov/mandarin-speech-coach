@@ -1,0 +1,524 @@
+{
+ "work": {
+  "sentences": 2000,
+  "systems": {
+   "pypinyin": {
+    "syllables": 32892,
+    "first": 0.9178,
+    "accepted": 0.9178,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9147,
+     0.9209
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 2961,
+      "first": 0.8213,
+      "accepted": 0.8213,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 27590,
+      "first": 0.9845,
+      "accepted": 0.9845,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 1533,
+      "first": 0.1402,
+      "accepted": 0.1402,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 498,
+      "first": 0.3233,
+      "accepted": 0.3233,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 310,
+      "first": 0.7,
+      "accepted": 0.7,
+      "several": 0.0
+     }
+    }
+   },
+   "pypinyin_with_its_tone_changes": {
+    "syllables": 32892,
+    "first": 0.9268,
+    "accepted": 0.9268,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9237,
+     0.9297
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 2961,
+      "first": 0.8213,
+      "accepted": 0.8213,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 27590,
+      "first": 0.9843,
+      "accepted": 0.9843,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 1533,
+      "first": 0.2609,
+      "accepted": 0.2609,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 498,
+      "first": 0.4378,
+      "accepted": 0.4378,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 310,
+      "first": 0.8871,
+      "accepted": 0.8871,
+      "several": 0.0
+     }
+    }
+   },
+   "pypinyin_and_third_before_third": {
+    "syllables": 32892,
+    "first": 0.951,
+    "accepted": 0.951,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9484,
+     0.9534
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 2961,
+      "first": 0.8203,
+      "accepted": 0.8203,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 27590,
+      "first": 0.9845,
+      "accepted": 0.9845,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 1533,
+      "first": 0.8545,
+      "accepted": 0.8545,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 498,
+      "first": 0.3233,
+      "accepted": 0.3233,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 310,
+      "first": 0.7,
+      "accepted": 0.7,
+      "several": 0.0
+     }
+    }
+   },
+   "ours": {
+    "syllables": 32892,
+    "first": 0.9689,
+    "accepted": 0.9865,
+    "several": 0.0407,
+    "accepted_interval": [
+     0.9852,
+     0.9878
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 2961,
+      "first": 0.8352,
+      "accepted": 0.9835,
+      "several": 0.3266
+     },
+     "other": {
+      "syllables": 27590,
+      "first": 0.9881,
+      "accepted": 0.9891,
+      "several": 0.0022
+     },
+     "third before third": {
+      "syllables": 1533,
+      "first": 0.8956,
+      "accepted": 0.9543,
+      "several": 0.1833
+     },
+     "一": {
+      "syllables": 498,
+      "first": 0.9558,
+      "accepted": 0.9639,
+      "several": 0.008
+     },
+     "不": {
+      "syllables": 310,
+      "first": 0.9129,
+      "accepted": 0.9871,
+      "several": 0.0839
+     }
+    }
+   },
+   "ours_with_words_of_jieba": {
+    "syllables": 32892,
+    "first": 0.9708,
+    "accepted": 0.9847,
+    "several": 0.0347,
+    "accepted_interval": [
+     0.9833,
+     0.9861
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 2961,
+      "first": 0.8419,
+      "accepted": 0.9669,
+      "several": 0.255
+     },
+     "other": {
+      "syllables": 27590,
+      "first": 0.9877,
+      "accepted": 0.9888,
+      "several": 0.0025
+     },
+     "third before third": {
+      "syllables": 1533,
+      "first": 0.9309,
+      "accepted": 0.9511,
+      "several": 0.1879
+     },
+     "一": {
+      "syllables": 498,
+      "first": 0.9558,
+      "accepted": 0.9639,
+      "several": 0.008
+     },
+     "不": {
+      "syllables": 310,
+      "first": 0.9161,
+      "accepted": 0.9871,
+      "several": 0.0806
+     }
+    }
+   }
+  },
+  "second_answers": {
+   "before a third that may be neutral: 2 or 3": {
+    "cases": 10,
+    "answer": {
+     "1": 8,
+     "2": 2
+    }
+   },
+   "neutral in this word": {
+    "cases": 709,
+    "answer": {
+     "1": 323,
+     "2": 379,
+     "none": 7
+    }
+   },
+   "often neutral when repeated: 1 or 5": {
+    "cases": 41,
+    "answer": {
+     "1": 37,
+     "2": 2,
+     "none": 2
+    }
+   },
+   "often neutral when repeated: 2 or 5": {
+    "cases": 22,
+    "answer": {
+     "1": 13,
+     "2": 8,
+     "none": 1
+    }
+   },
+   "often neutral when repeated: 3 or 5": {
+    "cases": 42,
+    "answer": {
+     "1": 42
+    }
+   },
+   "often neutral when repeated: 4 or 5": {
+    "cases": 32,
+    "answer": {
+     "1": 20,
+     "2": 12
+    }
+   },
+   "third before third: 2": {
+    "cases": 1238,
+    "answer": {
+     "1": 1171,
+     "none": 67
+    }
+   },
+   "third before third: 2 or 3": {
+    "cases": 223,
+    "answer": {
+     "1": 141,
+     "2": 82
+    }
+   },
+   "third before third: 3 or 2": {
+    "cases": 54,
+    "answer": {
+     "1": 47,
+     "2": 7
+    }
+   },
+   "two readings: 2 or 4": {
+    "cases": 54,
+    "answer": {
+     "1": 30,
+     "2": 24
+    }
+   },
+   "一 before a fourth tone: 2": {
+    "cases": 196,
+    "answer": {
+     "1": 191,
+     "none": 5
+    }
+   },
+   "一 before another tone than the fourth: 4": {
+    "cases": 252,
+    "answer": {
+     "1": 241,
+     "none": 11
+    }
+   },
+   "一 between two equal words: 5 or 2": {
+    "cases": 2,
+    "answer": {
+     "2": 2
+    }
+   },
+   "一 between two equal words: 5 or 4": {
+    "cases": 2,
+    "answer": {
+     "2": 2
+    }
+   },
+   "不 before a fourth tone: 2": {
+    "cases": 133,
+    "answer": {
+     "1": 131,
+     "none": 2
+    }
+   },
+   "不 between two equal words: 5 or 2": {
+    "cases": 7,
+    "answer": {
+     "2": 7
+    }
+   },
+   "不 between two equal words: 5 or 4": {
+    "cases": 3,
+    "answer": {
+     "1": 1,
+     "2": 2
+    }
+   },
+   "个 is often neutral: 5 or 4": {
+    "cases": 137,
+    "answer": {
+     "1": 85,
+     "2": 52
+    }
+   }
+  },
+  "still_wrong": {
+   "neutral or not": 180,
+   "another reading of the character": 133,
+   "second or third": 94,
+   "一 and 不": 22,
+   "a tone that no dictionary gives": 14
+  }
+ },
+ "final": {
+  "sentences": 7982,
+  "systems": {
+   "pypinyin": {
+    "syllables": 129783,
+    "first": 0.9185,
+    "accepted": 0.9185,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9169,
+     0.9201
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 11510,
+      "first": 0.8262,
+      "accepted": 0.8262,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 108785,
+      "first": 0.9855,
+      "accepted": 0.9855,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 6174,
+      "first": 0.1399,
+      "accepted": 0.1399,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 1943,
+      "first": 0.3392,
+      "accepted": 0.3392,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 1371,
+      "first": 0.7053,
+      "accepted": 0.7053,
+      "several": 0.0
+     }
+    }
+   },
+   "pypinyin_with_its_tone_changes": {
+    "syllables": 129783,
+    "first": 0.9278,
+    "accepted": 0.9278,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9263,
+     0.9293
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 11510,
+      "first": 0.8262,
+      "accepted": 0.8262,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 108785,
+      "first": 0.9854,
+      "accepted": 0.9854,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 6174,
+      "first": 0.2598,
+      "accepted": 0.2598,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 1943,
+      "first": 0.456,
+      "accepted": 0.456,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 1371,
+      "first": 0.8869,
+      "accepted": 0.8869,
+      "several": 0.0
+     }
+    }
+   },
+   "pypinyin_and_third_before_third": {
+    "syllables": 129783,
+    "first": 0.9524,
+    "accepted": 0.9524,
+    "several": 0.0,
+    "accepted_interval": [
+     0.9511,
+     0.9538
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 11510,
+      "first": 0.8268,
+      "accepted": 0.8268,
+      "several": 0.0
+     },
+     "other": {
+      "syllables": 108785,
+      "first": 0.9855,
+      "accepted": 0.9855,
+      "several": 0.0
+     },
+     "third before third": {
+      "syllables": 6174,
+      "first": 0.8523,
+      "accepted": 0.8523,
+      "several": 0.0
+     },
+     "一": {
+      "syllables": 1943,
+      "first": 0.3392,
+      "accepted": 0.3392,
+      "several": 0.0
+     },
+     "不": {
+      "syllables": 1371,
+      "first": 0.7053,
+      "accepted": 0.7053,
+      "several": 0.0
+     }
+    }
+   },
+   "ours": {
+    "syllables": 129783,
+    "first": 0.9683,
+    "accepted": 0.9864,
+    "several": 0.0411,
+    "accepted_interval": [
+     0.9857,
+     0.9871
+    ],
+    "groups": {
+     "neutral": {
+      "syllables": 11510,
+      "first": 0.8265,
+      "accepted": 0.9806,
+      "several": 0.3303
+     },
+     "other": {
+      "syllables": 108785,
+      "first": 0.9888,
+      "accepted": 0.9896,
+      "several": 0.0022
+     },
+     "third before third": {
+      "syllables": 6174,
+      "first": 0.8878,
+      "accepted": 0.9496,
+      "several": 0.1903
+     },
+     "一": {
+      "syllables": 1943,
+      "first": 0.9563,
+      "accepted": 0.9645,
+      "several": 0.0082
+     },
+     "不": {
+      "syllables": 1371,
+      "first": 0.9161,
+      "accepted": 0.981,
+      "several": 0.0737
+     }
+    }
+   }
+  }
+ }
+}

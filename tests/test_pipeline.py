@@ -66,6 +66,15 @@ def test_the_result_as_json_and_as_a_table(recording, model):
     ]
 
 
+def test_the_tones_as_spoken_are_in_the_result(recording, model):
+    analysis = analyze(recording, "我买书", model)
+
+    first = json.loads(analysis.to_json())["target"][0]
+    assert (first["tone"], first["spoken"], first["reason"]) == (3, [2], "third before third")
+    assert "3→2, third before third" in table(analysis).splitlines()[1]
+    assert analyze(recording, "我买书", model, tones="331").target[0].spoken == (3,)
+
+
 def test_nothing_heard(recording):
     analysis = analyze(recording, "我买书", StandIn([0] * 60))
 

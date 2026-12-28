@@ -9,15 +9,22 @@ from mandarin_speech_coach.alignment import align, best_path, widen
 from mandarin_speech_coach.analysis import Analysis, Model, TargetSyllable
 from mandarin_speech_coach.difference import compare
 from mandarin_speech_coach.phrase import parse_phrase, require_known
-from mandarin_speech_coach.pinyin import is_chinese, read
+from mandarin_speech_coach.pinyin import is_chinese
+from mandarin_speech_coach.tones import say
 
 
 def analyze(
-    recording: str | Path | bytes, phrase: str, model: AcousticModel | None = None
+    recording: str | Path | bytes,
+    phrase: str,
+    model: AcousticModel | None = None,
+    tones: str | None = None,
 ) -> Analysis:
-    """Compare a recording, given as a path or as the bytes of a file, with the target phrase."""
+    """Compare a recording, given as a path or as the bytes of a file, with the target phrase.
+
+    ``tones`` states the expected ones by hand, a digit for each syllable.
+    """
     # The quick checks come first: a typing mistake should not wait for the model.
-    expected = parse_phrase(phrase)
+    expected = parse_phrase(phrase, tones)
     sound = audio.load(recording)
     model = model or baseline()
     require_known(expected, frozenset(model.vocabulary))
@@ -45,7 +52,7 @@ def analyze(
 
     characters = {token: character for character, token in model.vocabulary.items()}
     written = (characters[token] for token in best_path(log_probabilities, model.blank))
-    pairs, heard = compare(expected, read("".join(one for one in written if is_chinese(one))))
+    pairs, heard = compare(expected, say("".join(one for one in written if is_chinese(one))))
 
     return Analysis(
         phrase=phrase,

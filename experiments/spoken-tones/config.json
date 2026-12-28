@@ -1,0 +1,19 @@
+{
+  "written_before_the_rules_were_finished": "28 December 2026, after a first look at the working sentences only",
+  "seed": 20261228,
+  "work_sentences": 2000,
+  "seen_while_reading_the_format": {"from": 1, "to": 20},
+  "cedict": {
+    "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+    "date": "2026-09-02",
+    "sha256": "606f1017d9f2442dae858d3a4d9f2ae55933da693e8a1b6e5fe3b3530e81cba0"
+  },
+  "rule": {
+    "second_answer": "accepted for a group of syllables when the speaker uses it in at least this share of the working cases, and the group has at least this many cases",
+    "share": 0.1,
+    "cases": 30,
+    "two_readings": "a character whose reading the text does not settle accepts both, and says so",
+    "final": "the other sentences are scored once, after the rules are finished; the rules are not changed afterwards"
+  },
+  "target": {"accepted_right": 0.97, "more_than_one_accepted": 0.05}
+}

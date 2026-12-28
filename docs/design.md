@@ -3,8 +3,7 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) will hold the measured evidence.
 
-**State on 28 December 2026:** the library exists up to alignment and the comparison of heard and expected syllables, with the command `speech-coach analyze`. Tones as spoken,
-pitch, verdict, server and web app are the target, not yet there.
+**State on 28 December 2026:** the library exists up to alignment, the tones as spoken, and the comparison of heard and expected syllables, with the command `speech-coach analyze`. Pitch, verdict, server and web app are the target, not yet there.
 
 ## The problem
 
@@ -53,12 +52,14 @@ phone or desktop                     laptop
 | **Web app** | Records, draws, plays | Compute verdicts |
 | **Experiments, training** | Import the library and measure it | Be imported by it |
 
-**One result.** An `Analysis` holds the target syllables (character, dictionary tone, tone as spoken), the heard syllables, how the two line up, the time of each
+**One result.** An `Analysis` holds the target syllables (character, dictionary tone, accepted tones as spoken and the reason), the heard syllables, how the two line up, the time of each
 syllable and its sounds, the pitch, and which model and version produced it. The command line, the server and the tests all use this one structure; the web app
 gets it as JSON.
 
 **A character that was heard as expected is always right,** and so is another character with the same sound: 事 for 是. Until there is a pinyin model, 儿 counts as a syllable of its own, so a correct
 `nǎr` for 哪儿 may show a missing one.
+
+**Tones are compared as spoken,** on both sides. A heard syllable has the wrong tone only if none of its tones is accepted for the target ([rules](tones-and-pitch.md#how-to-know-which-tones-are-expected)).
 
 **One pass through one model.** The acoustic model runs once per recording. Its output gives what was heard, where each syllable is, and how sure the model is.
 
@@ -72,6 +73,7 @@ gets it as JSON.
 | **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It is [a tool in Docker](../tools/mfa/README.md) that checks our alignment |
 | **`torchaudio.functional.forced_align`** | Ours to test, not to write: an own version in the prototype was wrong on known times, and its tests did not notice. This one was kept when torchaudio dropped most of its API |
 | **Pauses are found in the sound,** not in the model's output | A long gap between two characters may be a slow syllable or a pause. Only silence tells ([how alignment works](models-and-data.md#how-ours-works)) |
+| **Tones come from rules,** not from a model, and words from the longest match | 98.6% right, and every answer has a reason to show. `jieba` as a word splitter was [no better](../experiments/spoken-tones/README.md) |
 | **PyAV** reads recordings | The decoders of ffmpeg without installing it, and from memory. A phone's MP4 can keep its index at the end, which a pipe into the `ffmpeg` program cannot read |
 | **Semitones around the speaker's median**, not Hertz | Comparable between a low and a high voice, and between two attempts |
 | **Two small models of our own** | See below |

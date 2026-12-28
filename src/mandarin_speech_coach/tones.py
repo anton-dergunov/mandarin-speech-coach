@@ -1,0 +1,156 @@
+"""The tones that a speaker would really use, which are often not those of the dictionary.
+
+Where the rules come from, and how often they are right: ``docs/tones-and-pitch.md``.
+"""
+
+from dataclasses import asdict, dataclass
+from functools import cache
+from importlib.resources import files
+
+from pypinyin.constants import PHRASES_DICT
+
+from mandarin_speech_coach.pinyin import NEUTRAL_TONE, Syllable, read, syllable
+
+_LONGEST_WORD = 4
+_DIGITS = frozenset("零〇一二三四五六七八九十")
+_ENDS_IN_ONE = frozenset(
+    {"统一", "唯一", "万一", "单一", "专一", "之一", "周一", "星期一", "礼拜一"}
+)
+_COUNTS = _DIGITS | frozenset("两几百千万这那每半")
+_PRONOUNS = frozenset("我你您他她它")
+_BEFORE_MUST = _PRONOUNS | frozenset("们也就只还都又")
+_FINAL_PARTICLES = {"哦": "o5", "哟": "yo5", "喽": "lou5", "咧": "lie5", "哩": "li5", "耶": "ye5"}
+
+
+@dataclass(frozen=True)
+class SpokenSyllable(Syllable):
+    spoken: tuple[int, ...]
+    """The accepted tones, the usual one first. ``tone`` is the one of the dictionary."""
+    reason: str | None
+    """Why ``spoken`` is not simply the dictionary's tone."""
+
+
+def say(characters: str) -> list[SpokenSyllable]:
+    """Characters without a break between them, with the tones as they are spoken."""
+    words = split(characters)
+    word_of = [number for number, word in enumerate(words) for _ in word]
+    listed = [one for word in words for one in corrections().get(word, (None,) * len(word))]
+    syllables = []
+    neutral = set()
+    for position, (one, correction) in enumerate(zip(read(characters), listed, strict=True)):
+        alone = len(words[word_of[position]]) == 1
+        reading = correction or (_reading_alone(characters, position) if alone else None)
+        if reading and reading != one.pinyin:
+            if reading == f"{one.pinyin[:-1]}{NEUTRAL_TONE}" and correction:
+                neutral.add(position)  # it keeps its full tone as a second answer
+            else:
+                one = syllable(one.character, reading)
+        syllables.append(one)
+
+    spoken: list[tuple[int, ...]] = [(one.tone,) for one in syllables]
+    reasons: list[str | None] = [None] * len(syllables)
+    last = len(syllables) - 1
+
+    def set_tones(position: int, reason: str, *tones: int) -> None:
+        spoken[position], reasons[position] = tuple(dict.fromkeys(tones)), reason
+
+    for position, one in enumerate(syllables):
+        word = words[word_of[position]]
+        inside = 0 < position < last
+        between_equals = inside and characters[position - 1] == characters[position + 1]
+        before_fourth = position < last and syllables[position + 1].tone == 4
+        changed = 2 if before_fourth else 4
+        if one.character == "一" and position < last and not _is_number(characters, position):
+            if between_equals:
+                set_tones(position, "一 between two equal words", NEUTRAL_TONE, changed)
+            elif before_fourth:
+                set_tones(position, "一 before a fourth tone", 2)
+            else:
+                set_tones(position, "一 before another tone than the fourth", 4)
+        elif one.character == "不" and between_equals:
+            set_tones(position, "不 between two equal words", NEUTRAL_TONE, changed)
+        elif one.character == "不" and before_fourth:
+            set_tones(position, "不 before a fourth tone", 2)
+        elif one.character == "个" and (word == "个" or not word.startswith("个")):
+            set_tones(position, "个 is often neutral", NEUTRAL_TONE, 4)
+        elif word == "为":
+            set_tones(position, "two readings", 2, 4)
+        elif position in neutral:
+            set_tones(position, "neutral in this word", NEUTRAL_TONE, one.tone)
+        elif position and word == words[word_of[position] - 1] == one.character not in _DIGITS:
+            if one.tone != NEUTRAL_TONE:
+                set_tones(position, "often neutral when repeated", one.tone, NEUTRAL_TONE)
+
+    for position in range(last):
+        if spoken[position][0] != 3 or syllables[position + 1].tone != 3:
+            continue
+        in_a_word = word_of[position] == word_of[position + 1]
+        if NEUTRAL_TONE in spoken[position + 1]:
+            # 小姐 is 2-3 or 2-5, but 耳朵 is 3-5, and so is 姐姐 always. 想想 is 2-3 or 2-5.
+            if not in_a_word:
+                set_tones(position, "third before third", 2)
+            elif characters[position] != characters[position + 1]:
+                set_tones(position, "before a third that may be neutral", 2, 3)
+        elif position + 2 > last or spoken[position + 2][0] != 3:
+            set_tones(position, "third before third", 2)
+        elif in_a_word or len(words[word_of[position]]) == len(words[word_of[position + 1]]) == 1:
+            set_tones(position, "third before third", 2, 3)
+        else:
+            set_tones(position, "third before third", 3, 2)
+
+    return [
+        SpokenSyllable(**asdict(one), spoken=tones, reason=reason)
+        for one, tones, reason in zip(syllables, spoken, reasons, strict=True)
+    ]
+
+
+def split(characters: str) -> list[str]:
+    """Into words: always the longest known one."""
+    words = []
+    while characters:
+        length = next(
+            (
+                length
+                for length in range(min(_LONGEST_WORD, len(characters)), 1, -1)
+                if characters[:length] in PHRASES_DICT or characters[:length] in corrections()
+            ),
+            1,
+        )
+        words.append(characters[:length])
+        characters = characters[length:]
+    return words
+
+
+@cache
+def corrections() -> dict[str, tuple[str, ...]]:
+    """Words that ``pypinyin`` reads otherwise than CC-CEDICT, with the reading of the latter."""
+    text = (files("mandarin_speech_coach") / "data" / "words.txt").read_text("utf-8")
+    rows = (line.split() for line in text.splitlines() if line and not line.startswith("#"))
+    return {word: tuple(readings) for word, *readings in rows}
+
+
+def _reading_alone(characters: str, position: int) -> str | None:
+    """For a character that is no part of a longer word, where ``pypinyin`` is often wrong."""
+    one = characters[position]
+    if one == "教" and characters[position + 1 : position + 2] in _PRONOUNS:
+        return "jiao1"
+    if position == 0:
+        return None
+    if one == "只" and characters[position - 1] in _COUNTS:
+        return "zhi1"
+    if one == "得":  # 你得听我的, but 冷得发抖
+        return "dei3" if characters[position - 1] in _BEFORE_MUST else "de5"
+    at_end = position == len(characters) - 1
+    if one == "地" and not at_end:
+        return "de5"
+    return _FINAL_PARTICLES.get(one) if at_end else None
+
+
+def _is_number(characters: str, position: int) -> bool:
+    """Whether 一 counts or orders: 第一, 十一, 一九八一, 一号. There it keeps its first tone."""
+    before, after = characters[:position], characters[position + 1 :]
+    if before.endswith(("第", "月", *_DIGITS)) or after.startswith((*_DIGITS, "月", "号")):
+        return True
+    if after.startswith("点"):  # 一点零 and 一点钟, but not 一点儿
+        return after[1:].startswith((*_DIGITS, "钟", "半"))
+    return any((before + "一").endswith(word) for word in _ENDS_IN_ONE)

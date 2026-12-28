@@ -32,11 +32,13 @@ def is_chinese(character: str) -> bool:
 
 def read(characters: str) -> list[Syllable]:
     """The dictionary reading of Chinese characters, chosen by the words that they form."""
+    # `pypinyin` gives 一 and 不 the tones that they take in some words: 不是 as `bu2 shi4`.
+    own = {"一": "yi1", "不": "bu4"}
     readings = lazy_pinyin(
         characters, style=Style.TONE3, neutral_tone_with_five=True, v_to_u=True, errors=list
     )
     return [
-        syllable(character, reading)
+        syllable(character, own.get(character, reading))
         for character, reading in zip(characters, readings, strict=True)
     ]
 

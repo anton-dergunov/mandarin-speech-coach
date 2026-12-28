@@ -6,7 +6,7 @@ Say a Mandarin phrase and see how close it was, syllable by syllable. Everything
 
 A speech recognizer guesses the phrase from its context and so repairs your mistakes. This project listens more literally: it writes down the sounds, compares them in pinyin with what you wanted to say, and tells when each syllable was said.
 
-**State:** a Python library and one command. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. Next come tones as they are spoken, pitch curves, a phone app, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
+**State:** a Python library and one command. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. Next come pitch curves, a phone app, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
 
 ## Install
 
@@ -27,13 +27,14 @@ uv run speech-coach analyze samples/exhibition-hall.wav 展览馆
 ```
 
 ```text
-target   heard    seconds    sure
-展 zhǎn  展 zhǎn  0.39–0.59  58%
-览 lǎn   览 lǎn   0.59–0.84  76%
-馆 guǎn  官 guān  0.84–1.18  2%    tone
+target   said as                       heard    seconds    sure
+展 zhǎn  3→2 or 3, third before third  展 zhǎn  0.39–0.59  58%
+览 lǎn   3→2, third before third       览 lǎn   0.59–0.84  76%
+馆 guǎn                                官 guān  0.84–1.18  2%    tone
 ```
 
 - **target** and **heard**: what should have been said, and what the model wrote down without knowing the target.
+- **said as**: the tones that speakers really use, where they are not the dictionary's, and why. They are [right for 98.6% of the syllables](experiments/spoken-tones/README.md) of one professional speaker. `--tones 223` states them by hand.
 - **seconds**: where the syllable is in the recording.
 - **sure**: how strongly the model hears this very character there.
 - The last column names what differs: `initial`, `final`, `tone`, `missing` or `added`.
@@ -63,4 +64,4 @@ uv run pytest -m slow   # with the real model, on the sample recordings
 
 ## License
 
-[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0.
+[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0. The word list in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) comes from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and is under CC BY-SA 4.0.

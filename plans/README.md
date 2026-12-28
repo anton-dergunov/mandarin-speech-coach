@@ -3,17 +3,15 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. Next the library learns tones
-and pitch, then come the app and models of our own.
+**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. Next the library learns pitch, then come the app and models of our own.
 
-**Next: Plan 03.**
+**Next: Plan 04.**
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [03 · Tones as spoken](03-tones-as-spoken.md) | Planned | – | Claude | – |
-| [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | 03 | Claude | – |
+| [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | – | Claude | – |
 | [05 · Server and phone app](05-server-and-app.md) | Planned | 04 | Claude | **First use**, on the phone |
 | [06 · Reference voice](06-reference-voice.md) | Planned | 05 | Claude | Choose the voice, by ear |
 | [07 · Test sets for judging](07-test-sets.md) | Planned | 04 | Claude | Record about 60 phrases |
@@ -23,7 +21,7 @@ and pitch, then come the app and models of our own.
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
 
-**Order.** 03 and 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
+**Order.** 04 completes the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
