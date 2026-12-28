@@ -23,7 +23,7 @@ And some tones change:
 
 The prototype was given 我喜欢机器学习 from a speech synthesizer, and the plot looked wrong: 我 rises, although it has the third tone.
 
-![The prototype's plot](../assets/demo.png)
+![The prototype's plot](assets/prototype-plot.png)
 
 | Syllable | Dictionary | What the plot shows | Explanation |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Two correct readings are often possible. The expected tones are therefore a smal
 
 ## Measuring pitch
 
-The prototype calls Praat with its defaults. Known problems, from the review of July 2026:
+Praat with its default settings, as in the plot above, has known problems, from the review of July 2026:
 
 | Problem | What one sees | Remedy |
 | --- | --- | --- |

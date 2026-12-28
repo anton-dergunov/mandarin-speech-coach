@@ -50,7 +50,7 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 | Model | Size | Licence | Role |
 | --- | --- | --- | --- |
-| [wav2vec2-large-xlsr-53-chinese-zh-cn](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn) | about 315 M parameters | Apache 2.0 | Writes characters. **The baseline**, used by the prototype |
+| [wav2vec2-large-xlsr-53-chinese-zh-cn](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn) | about 315 M parameters | Apache 2.0 | Writes characters. **The baseline**, used by the library |
 | [chinese-wav2vec2-base](https://huggingface.co/TencentGameMate/chinese-wav2vec2-base), [chinese-hubert-base](https://huggingface.co/TencentGameMate/chinese-hubert-base) | base, about 95 M | MIT | Not trained to write anything yet: the start for our pinyin model |
 | [Qwen3-ForcedAligner-0.6B](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B-hf) | 918 M | Apache 2.0 | Aligner to compare with |
 | [mms-300m-1130-forced-aligner](https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner) | 315 M | CC BY-NC 4.0 | Aligner to compare with; not for the app |
@@ -69,24 +69,35 @@ We found no ready model that writes pinyin with tones and can be used as it is. 
 | --- | ---: | ---: |
 | MMS | 0.03 s | 100% |
 | Qwen3 | 0.03 s | 100% |
-| The prototype's model, with a correct aligner | 0.04 s | 96% |
+| The baseline, `wav2vec2-large-xlsr-53-chinese-zh-cn` | 0.04 s | 96% |
 
 It measured whole words, on one studio speaker. For tones we need the borders of syllables and finals, and learners' speech.
 
 For English, [a survey of 2026](https://arxiv.org/abs/2606.18466) puts phone borders of the Montreal aligner at 12 to 14 ms mean error, and neural aligners at 11 to 47 ms. It has no Mandarin results.
 
-### The prototype's aligner
+### How ours works
 
-It is wrong, not only slow. On artificial input with known times (preliminary, 28 December 2026):
+The baseline model marks each character with a short spike of one or two frames of 20 ms. `forced_align` finds the spikes, and then the characters fill the gaps between them, except where the recording is
+silent for 0.15 s or longer.
 
-| Input | Prototype | `forced_align` |
-| --- | --- | --- |
-| Three characters of three frames, with pauses | Each gets one frame, at or just after its end | exact |
-| The same without pauses | the same | exact |
-| A character said twice, as in 谢谢 | One segment, the first is lost | exact |
+**Where in the gap does the next syllable begin?** Not in the middle: the spike comes about 0.03 s after its syllable has begun, so most of the gap belongs to the syllable before. On hand-checked times of CSMSC
+(150 sentences, 1,650 borders without a pause; one speaker):
 
-Three causes: the "log-prior smoothing" adds 9.2 to the log-probability of silence at every frame; the path is read back one frame late; and the rule for skipping a blank is the wrong way round, so it is
-allowed between equal characters and forbidden between different ones. The tests missed it because they only checked the number and order of the segments.
+| Border, as a share of the gap | Median error | More than 50 ms off |
+| --- | ---: | ---: |
+| 0.5, the middle | −63 ms | 71.5% |
+| 0.7 | −26 ms | 11.5% |
+| **0.8, chosen** | −8 ms | **1.9%** |
+| 0.9 | +10 ms | 4.2% |
+| 1, at the spike | +28 ms | 17.2% |
+
+The [sample recordings](../samples/README.md), whose times are known from the synthesizer, agree: median error −10 ms, 94% of 50 starts and ends within 50 ms. **Preliminary,** 28 December 2026: the script was not kept, and the
+share was chosen on the same sentences that the table shows. [Plan 02](../plans/02-mfa-and-alignment.md) measures it properly, on others.
+
+### Characters that the baseline does not know
+
+Its vocabulary has 3,439 common Chinese characters, with odd gaps: 啤, 饺, 碗, 筷, 椅, 帽, 喂, 咳 and 嗽 are missing, and so are nearly all traditional ones. 27% of the 10,000 CSMSC sentences have at least one unknown character. The library refuses such a phrase and
+names the character. The [pinyin model](../plans/09-pinyin-model.md) ends this problem.
 
 ## Training
 

@@ -1,6 +1,6 @@
 # Plan 02: Montreal aligner in Docker, and the first alignment numbers
 
-**Status:** Planned. **Depends on:** [01](01-core-library.md). **Needs the owner:** no.
+**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** no.
 
 ## Outcome
 
@@ -20,9 +20,9 @@ Installing MFA by hand cost a lot of time before. And pitch is read inside the b
 - [ ] **Reader** for words and phones, and a mapping from MFA's phones to initials and finals.
 - [ ] **Experiment** `experiments/alignment/`:
   - *Hand-checked times:* 500 sentences of CSMSC. `spoken-usage-retrieval` keeps a local copy in its ignored `data/experiments/chinese-word-timing/csmsc`; its `run_timing.py` shows how to fetch it.
-  - *Systems:* ours (with and without widening to the gaps), MFA, Qwen3, MMS.
+  - *Systems:* ours, MFA, Qwen3, MMS. For ours also the border inside a gap (`BORDER`, 0.8), the shortest pause and the longest growth. The [first look](../docs/models-and-data.md#how-ours-works) used 150 of the 636 sentences that are there, so choose on some sentences and report on others.
   - *Other voices:* on 50 learners' sentences of OMPAL nobody marked times. There, report how far ours is from MFA, and look at the 20 worst.
-  - *Numbers:* median and 95th percentile error of syllable starts and ends, the share within 50 ms, a constant offset if there is one, failures, seconds per second of audio, memory.
+  - *Numbers:* median and 95th percentile error of syllable starts and ends, the share within 50 ms, a constant offset if there is one, failures (a third of the sentences have a character that the baseline does not know), seconds per second of audio, memory.
 - [ ] **Decide** by the rule below, and write the result into `docs/models-and-data.md`.
 
 ## The rule, fixed in advance

@@ -36,7 +36,7 @@ A mistake made on purpose has a known answer, so no linguist is needed. A learne
   - the same per learner, because an average hides a voice for which the app is useless;
   - **confidence intervals, drawn by speaker**, not by syllable.
 - [ ] **One teacher as the yardstick:** for tones 57% found at 4.5% false alarms, on the cases in which the two others agree. Compute the systems on the same cases.
-- [ ] **Baselines:** the difference between heard and target (Plan 01), the expected shapes (Plan 04), and the probability that the baseline model gives to the target. The last is the classic "goodness of pronunciation".
+- [ ] **Baselines:** the difference between heard and target (`difference.py`), the expected shapes (Plan 04), and the probability that the baseline model gives to the target. The last is the classic "goodness of pronunciation".
 - [ ] **One more baseline: a ready model that writes pinyin with tones,** [snu-nia-12](https://huggingface.co/snu-nia-12/wav2vec2-large-xlsr-53_nia12_phone-pinyin_chinese). It has the same units as our Plan 09, so it shows before any training what such a model can reach. It has no licence and no model card, so we do not know what it was trained on: ask the authors, use it only for this comparison, publish the numbers but not the weights. They come as a pickle file, so load them with `weights_only=True`.
 - [ ] **Say the same ten phrases to three apps** ([list](../docs/similar-projects.md)), if the owner wants to.
 

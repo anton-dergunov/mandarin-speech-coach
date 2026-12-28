@@ -3,18 +3,17 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (28 December 2026):** the repository holds an old prototype whose default aligner is [wrong](../docs/models-and-data.md#the-prototypes-aligner). It is replaced step by step: first a clean library, then the app, then
-models of our own.
+**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said. Next the library learns tones
+and pitch, then come the app and models of our own.
 
-**Next: Plan 01.**
+**Next: Plan 02 or 03,** in any order.
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [01 · Clean core library](01-core-library.md) | Planned | – | Claude | – |
-| [02 · Montreal aligner in Docker, and the first alignment numbers](02-mfa-and-alignment.md) | Planned | 01 | Claude | – |
-| [03 · Tones as spoken](03-tones-as-spoken.md) | Planned | 01 | Claude | – |
+| [02 · Montreal aligner in Docker, and the first alignment numbers](02-mfa-and-alignment.md) | Planned | – | Claude | – |
+| [03 · Tones as spoken](03-tones-as-spoken.md) | Planned | – | Claude | – |
 | [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | 02, 03 | Claude | – |
 | [05 · Server and phone app](05-server-and-app.md) | Planned | 04 | Claude | **First use**, on the phone |
 | [06 · Reference voice](06-reference-voice.md) | Planned | 05 | Claude | Choose the voice, by ear |
@@ -24,14 +23,14 @@ models of our own.
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
 
-**Order.** 01 to 04 build the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them.
+**Order.** 02 to 04 complete the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
 ## How to use these plans
 
 1. Take a plan whose dependencies are done. Read the documents it names, and the code as it is now.
-2. **Build for the target, not for today.** The app need not run before Plan 05, and nothing has to stay compatible with the prototype. Remove what is replaced in the same change.
+2. **Build for the target, not for today.** The app need not run before Plan 05, and nothing has to stay compatible. Remove what is replaced in the same change.
 3. **Leave a good state.** Whatever exists works, has tests, and passes the checks. Fixed bugs get a test that would have caught them.
 4. Keep it small. No options, layers or settings for needs that have not appeared.
 5. A model or tool named in a plan is a researched start, not a promise. Check its state and licence again when the session begins.

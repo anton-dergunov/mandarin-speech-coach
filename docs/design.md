@@ -3,8 +3,8 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) will hold the measured evidence.
 
-**State on 28 December 2026:** the code in this repository is an old prototype that is about to be replaced. This document
-describes the target. What exists is said in the roadmap.
+**State on 28 December 2026:** the library exists up to alignment and the comparison of heard and expected syllables, with the command `speech-coach analyze`. Tones as spoken,
+pitch, verdict, server and web app are the target, not yet there.
 
 ## The problem
 
@@ -57,6 +57,9 @@ phone or desktop                     laptop
 syllable and its sounds, the pitch, and which model and version produced it. The command line, the server and the tests all use this one structure; the web app
 gets it as JSON.
 
+**A character that was heard as expected is always right,** and so is another character with the same sound: 事 for 是. Until there is a pinyin model, 儿 counts as a syllable of its own, so a correct
+`nǎr` for 哪儿 may show a missing one.
+
 **One pass through one model.** The acoustic model runs once per recording. Its output gives what was heard, where each syllable is, and how sure the model is.
 
 ## Decisions
@@ -67,7 +70,9 @@ gets it as JSON.
 | **HTTPS through Tailscale Serve** | A browser gives a page the microphone only over HTTPS or on `localhost`. Works for [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary) already |
 | **No Whisper** | It writes plausible text, which hides the mistakes we look for. A CTC model without a language model is more literal |
 | **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It becomes a tool in Docker that checks our alignment |
-| **`torchaudio.functional.forced_align`** | The prototype's own version was wrong ([evidence](models-and-data.md#the-prototypes-aligner)). This one was kept when torchaudio dropped most of its API |
+| **`torchaudio.functional.forced_align`** | Ours to test, not to write: an own version in the prototype was wrong on known times, and its tests did not notice. This one was kept when torchaudio dropped most of its API |
+| **Pauses are found in the sound,** not in the model's output | A long gap between two characters may be a slow syllable or a pause. Only silence tells ([how alignment works](models-and-data.md#how-ours-works)) |
+| **PyAV** reads recordings | The decoders of ffmpeg without installing it, and from memory. A phone's MP4 can keep its index at the end, which a pipe into the `ffmpeg` program cannot read |
 | **Semitones around the speaker's median**, not Hertz | Comparable between a low and a high voice, and between two attempts |
 | **Two small models of our own** | See below |
 | **No compatibility with the prototype** | Nobody uses it |

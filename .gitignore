@@ -55,12 +55,8 @@ Thumbs.db
 *.log
 tmp/
 temp/
-*.wav.tmp
 
-# Gradio (optional local uploads / flagging dir)
-gradio_cached_examples/
-flagged/
-
-# Local only: the July 2026 review that the docs and plans were made from, and private audio
+# Local only: the July 2026 review that the docs and plans were made from, private audio, and downloaded data
 /ANALYSIS.md
+/data/
 /private/

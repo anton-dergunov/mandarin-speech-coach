@@ -1,55 +1,83 @@
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "mandarin-speech-coach"
-version = "0.1.0"
-description = "Gradio app for Mandarin pronunciation practice with Whisper, CTC alignment, and pitch visualization."
-requires-python = ">=3.10"
-license = { text = "MIT" }
-authors = [{ name = "Project contributors" }]
-keywords = ["mandarin", "chinese", "pronunciation", "speech", "gradio", "whisper", "forced-alignment"]
+version = "0.2.0"
+description = "Says how close a spoken Mandarin phrase was to the target, syllable by syllable"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["chinese", "forced-alignment", "language-learning", "mandarin", "pronunciation", "speech"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Topic :: Education",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-  "gradio>=4.44,<6",
-  "numpy>=1.24",
-  "torch>=2.1",
-  "torchaudio>=2.1",
-  "torchcodec>=0.12",
-  "transformers>=4.40",
-  "praat-parselmouth>=0.4.3",
-  "pypinyin>=0.50",
-  "praatio>=6.0",
-  "librosa>=0.10",
-  "soundfile>=0.12",
-  "plotly>=5.18",
+  "av>=17",
+  "huggingface-hub>=1",
+  "numpy>=2",
+  "pypinyin>=0.55,<1",
+  "torch>=2.11,<3",
+  "torchaudio>=2.11,<3",
+  "transformers>=5,<6",
 ]
 
-[project.optional-dependencies]
-# Required by the MFA CLI for Mandarin tokenization (install in your `aligner` conda env).
-# If you see numpy/sklearn conflicts after pip install, use: pip install "spacy-pkuseg==0.0.33"
-mfa = [
-  "spacy-pkuseg>=0.0.33",
-  "dragonmapper>=0.2.6",
-  "hanziconv>=0.3.2",
-]
-test = [
-  "pytest>=8.0"
-]
+[project.urls]
+Homepage = "https://github.com/anton-dergunov/mandarin-speech-coach"
+Repository = "https://github.com/anton-dergunov/mandarin-speech-coach"
+Issues = "https://github.com/anton-dergunov/mandarin-speech-coach/issues"
+
+[project.scripts]
+speech-coach = "mandarin_speech_coach.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
+
+# On Linux PyPI's torch brings gigabytes of CUDA libraries, which neither CI nor a laptop needs.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mandarin_speech_coach"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
-markers = [
-  "integration: end-to-end tests with real models (not run in CI)",
-]
+testpaths = ["tests"]
+addopts = "-q -m 'not slow'"
+markers = ["slow: needs the acoustic model (1.2 GB); excluded by default, run with -m slow"]
 
-[tool.setuptools]
-package-dir = { "" = "src" }
-packages = ["mandarin_speech_coach"]
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tests"]
+mypy_path = "tests"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = "mandarin_speech_coach.*"
+disallow_untyped_defs = true
