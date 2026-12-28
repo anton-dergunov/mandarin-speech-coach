@@ -38,3 +38,24 @@ def spoken(frames: Sequence[int], tokens: int, sure: float = 0.9) -> np.ndarray:
     probabilities = np.full((len(frames), tokens), (1 - sure) / (tokens - 1), dtype=np.float32)
     probabilities[np.arange(len(frames)), list(frames)] = sure
     return np.log(probabilities)
+
+
+def voice(
+    hertz: np.ndarray, level: float = 0.3, creaky: float = 0.0, rate: int = 16_000
+) -> np.ndarray:
+    """A buzz with overtones, like a vowel, that has the given pitch at every sample.
+
+    ``creaky`` makes every second pulse of the voice weaker, 0 to 1, as at the bottom of a voice.
+    """
+    phase = np.cumsum(hertz) / rate
+    sound = np.zeros(hertz.size)
+    for overtone in range(1, 40):
+        frequency = overtone * hertz
+        formants = sum(np.exp(-(((frequency - at) / 250) ** 2)) for at in (500, 1500, 2500))
+        strength = (0.1 + formants) / overtone * (frequency < rate / 2 - 500)
+        sound += strength * np.sin(2 * np.pi * overtone * phase)
+    sound *= 1 - creaky * (np.floor(phase) % 2)
+    edge = min(rate // 100, hertz.size // 2)
+    sound[:edge] *= np.linspace(0, 1, edge)
+    sound[-edge:] *= np.linspace(1, 0, edge)
+    return (level * sound / np.abs(sound).max()).astype(np.float32)

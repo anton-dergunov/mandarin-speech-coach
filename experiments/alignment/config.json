@@ -35,5 +35,22 @@
     "seconds_per_sentence": 1.0,
     "only_compared": {"mms": "not for commercial use", "mfa": "a new process for every phrase"},
     "if_none_passes": "continue with the best allowed one; Plan 09 gets the job"
+  },
+  "silence": {
+    "question": "does a limit for silence that follows the noise of each recording cure the late starts of hissing initials?",
+    "written": "28 December 2026, after the results above and before any result of this part",
+    "limit": "the given percentile of the loudness of all moments, plus the margin; never above highest_db and never below lowest_db, both relative to the loudest moment",
+    "noise_percentile": [5, 10, 20],
+    "margin_db": [6, 10, 15],
+    "shortest_pause": [0.1, 0.15],
+    "highest_db": -30,
+    "lowest_db": -45,
+    "rule": {
+      "candidate": "the combination with the most borders within 50 ms on the choosing sentences, among those that keep the learners",
+      "gain_needed": 0.01,
+      "learners_may_lose": 0.01,
+      "learners_measure": "agreement with MFA within 50 ms, on all borders and on the first and last ones",
+      "confirmation": "one look at the reporting sentences: the candidate must not be worse there than the present limit"
+    }
   }
 }

@@ -6,6 +6,8 @@ from sounds import encode, silence, spoken, tone
 
 from mandarin_speech_coach import SpeechCoachError, analyze
 from mandarin_speech_coach.cli import table
+from mandarin_speech_coach.pitch import Voice
+from mandarin_speech_coach.plotting import save_picture
 
 VOCABULARY = {"<pad>": 0, "|": 1, "我": 2, "买": 3, "卖": 4, "书": 5}
 
@@ -86,3 +88,55 @@ def test_nothing_heard(recording):
 def test_an_unknown_character_is_named(recording, model):
     with pytest.raises(SpeechCoachError, match="“買”"):
         analyze(recording, "我買书", model)
+
+
+def test_pitch_is_in_the_result_at_the_times_of_the_original_recording(recording, model):
+    analysis = analyze(recording, "我买书", model)
+
+    result = json.loads(analysis.to_json())
+    assert len(result["pitch"]["times"]) == len(result["pitch"]["semitones"])
+    assert result["pitch"]["voice"]["median"] == pytest.approx(220, abs=3)
+    assert result["pitch"]["voice_known_before"] is False
+    said = result["target"][2]["melody"]["said"]
+    assert said["points"] == pytest.approx([0] * 20, abs=0.3)
+    assert 1.79 <= said["start"] < said["end"] <= 2.01
+    assert set(result["target"][2]["melody"]["distance"]) == {"height", "shape"}
+
+
+def test_a_known_voice_moves_the_curves(recording, model):
+    higher = Voice(median=220 * 2 ** (3 / 12), lowest=100, highest=500)
+
+    analysis = analyze(recording, "我买书", model, voice=higher)
+
+    assert analysis.pitch.voice_known_before
+    assert analysis.target[2].melody.said.points == pytest.approx([-3] * 20, abs=0.3)
+
+
+def test_a_recording_without_a_voice_gets_reasons(model):
+    noise = np.random.default_rng(1).normal(0, 0.1, 6_400).astype(np.float32)
+    sound = [silence(1), noise, silence(0.4), noise[:3_200], silence(1)]
+
+    analysis = analyze(encode(np.concatenate(sound), "wav", "pcm_s16le", 16_000), "我买书", model)
+
+    assert analysis.pitch.voice is None
+    assert {one.melody.said.reason for one in analysis.target} == {"no voice"}
+
+
+def test_a_picture_is_drawn(recording, model, tmp_path):
+    pytest.importorskip("matplotlib")
+    path = tmp_path / "picture.png"
+
+    save_picture(analyze(recording, "我买书", model), path)
+
+    assert path.read_bytes().startswith(b"\x89PNG")
+
+
+def test_a_syllable_is_compared_with_the_nearest_of_its_accepted_tones(recording, model):
+    """Said high and level, 欢 in 喜欢 has its first tone, which is as right as the neutral one."""
+    model.vocabulary = VOCABULARY | {"喜": 4, "欢": 5}
+    lower = Voice(median=220 * 2 ** (-3 / 12), lowest=100, highest=500)
+
+    last = analyze(recording, "我喜欢", model, voice=lower).target[2]
+
+    assert last.spoken == (5, 1)
+    assert last.melody.tone == 1

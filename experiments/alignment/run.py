@@ -5,6 +5,7 @@
     align      --system ours | mms | qwen | mfa   (mfa needs the image, see tools/mfa)
     report     choose settings, apply the rule, write results.json
     pictures   the learners' sentences where ours and MFA differ most
+    silence    a limit for silence that follows the noise; needs `align` of ours and mfa
 
     nice -n 15 uv run --group experiments python experiments/alignment/run.py sample
 
@@ -673,6 +674,114 @@ def silence_limits(known: list[Item], learners: list[Item], raw: dict) -> list[d
     return result
 
 
+def silence() -> None:
+    """Writes silence.json. The spikes stay those of the first run: only the filling differs."""
+    config = CONFIG["silence"]
+    rule = config["rule"]
+    items = read_json(OUTPUT / "items.json")
+    ours, theirs = ({row["id"]: row for row in read_rows(name)} for name in ("ours", "mfa"))
+    known = [one for one in items if "times" in ours[one["id"]]]
+    truth = {
+        one["id"]: one["truth"] if "truth" in one else theirs[one["id"]]["times"] for one in known
+    }
+    groups = {
+        name: [one for one in known if one["set"] == name]
+        for name in ("choose", "learners", "report")
+    }
+    samples = {
+        one["id"]: audio.decode((RECORDINGS / one["wav"]).read_bytes()) for one in known
+    }  # about 200 MB
+
+    offsets = {name: audio.trim(one).offset for name, one in samples.items()}
+
+    def trimmed(key: str, pause: float, noise: tuple[float, float] | None) -> audio.Recording:
+        usual = audio.SILENCE_DB
+        if noise is not None:
+            audio.SILENCE_DB = limit_by_noise(samples[key], *noise)
+        try:
+            return audio.trim(samples[key], pause)
+        finally:
+            audio.SILENCE_DB = usual
+
+    def score(
+        name: str, pause: float, noise: tuple[float, float] | None = None
+    ) -> dict[str, float]:
+        errors: list[float] = []
+        kinds: list[str] = []
+        late: list[float] = []
+        for item in groups[name]:
+            key = item["id"]
+            sound = trimmed(key, pause, noise)
+            moved = offsets[key] - sound.offset
+            found = alignment.widen(
+                [(start + moved, end + moved) for start, end in ours[key]["times"]],
+                sound.silences,
+                sound.samples.size / audio.SAMPLE_RATE,
+            )
+            times = [(sound.offset + start, sound.offset + end) for start, end in found]
+            both = measure.border_errors(times, truth[key])
+            names = measure.border_kinds(truth[key])
+            errors += flat(both)
+            kinds += flat(names)
+            for (error, _), (kind, _), initial in zip(
+                both, names, item.get("initials", [""] * len(both)), strict=True
+            ):
+                if kind != "inner" and initial in HISSING:
+                    late.append(error)
+        offset = np.median(errors)
+        near = np.abs(np.array(errors) - offset) <= CONFIG["rule"]["within_seconds"]
+        shares = {"all": near.mean()} | {
+            kind: near[np.array(kinds) == kind].mean() for kind in ("edge", "pause", "inner")
+        }
+        if late:
+            shares["hiss_after_silence"] = (np.abs(np.array(late) - offset) <= 0.05).mean()
+        return {kind: round(float(share), 4) for kind, share in shares.items()}
+
+    now = audio.MIN_PAUSE_SECONDS
+    present = {name: score(name, now) for name in groups}
+    tried: list[dict[str, Any]] = []
+    for percentile, margin, pause in itertools.product(
+        config["noise_percentile"], config["margin_db"], config["shortest_pause"]
+    ):
+        settings = {"percentile": percentile, "margin_db": margin, "shortest_pause": pause}
+        scores = {name: score(name, pause, (percentile, margin)) for name in ("choose", "learners")}
+        keeps = all(
+            scores["learners"][kind] >= present["learners"][kind] - rule["learners_may_lose"]
+            for kind in ("all", "edge")
+        )
+        tried.append({"settings": settings, "keeps_learners": keeps} | scores)
+    allowed = [one for one in tried if one["keeps_learners"]]
+    result: dict[str, Any] = {"present": present, "tried": tried, "candidate": None}
+    if allowed:
+        best = max(allowed, key=lambda one: one["choose"]["all"])
+        gain = round(best["choose"]["all"] - present["choose"]["all"], 4)
+        result |= {"candidate": best["settings"], "gain": gain}
+        if gain >= rule["gain_needed"]:
+            percentile, margin, pause = best["settings"].values()
+            result["confirmation"] = score("report", pause, (percentile, margin))
+            result["adopted"] = result["confirmation"]["all"] >= present["report"]["all"]
+    result.setdefault("adopted", False)
+    write_json(HERE / "silence.json", result)
+    print("present", json.dumps(present))
+    for one in tried:
+        print(json.dumps(one))
+    print(
+        json.dumps(
+            {key: result.get(key) for key in ("candidate", "gain", "confirmation", "adopted")}
+        )
+    )
+
+
+def limit_by_noise(samples: np.ndarray, percentile: float, margin: float) -> float:
+    """In dB below the loudest moment: low in a quiet room, and never above the usual limit."""
+    step = audio.SAMPLE_RATE // 100
+    moments = samples[: samples.size // step * step].reshape(-1, step)
+    loudness = np.sqrt(np.mean(moments**2, axis=1)) + 1e-9
+    noise = 20 * np.log10(np.percentile(loudness, percentile) / loudness.max()) + margin
+    config = CONFIG["silence"]
+    return float(np.clip(noise, config["lowest_db"], config["highest_db"]))
+
+
 def pictures() -> None:
     import matplotlib
 
@@ -752,6 +861,7 @@ def write_results(results: dict[str, Any]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n", 1)[0])
     stages = {"corpus": corpus, "sample": sample, "report": report, "pictures": pictures}
+    stages["silence"] = silence
     parser.add_argument("stage", choices=[*stages, "align"])
     parser.add_argument("--system", choices=SYSTEMS)
     arguments = parser.parse_args()

@@ -39,7 +39,21 @@ Each system on its own sentences.
 
 *Found afterwards; the decision does not use it.* **After a silence, syllables that begin with a hiss (`j q x z c s zh ch sh f`) start too late,** typically by 50 ms: only 47% of 210 are within 50 ms, against 83% of the 464 others. The hiss is quieter than our limit for silence, 30 dB below the loudest moment. It hardly touches the pitch, which is read in the final.
 
-A lower limit is no simple cure. At −35 dB and with pauses from 0.1 s, the choosing sentences rise from 97.0 to 98.1%, but learners' recordings are noisier, and there the first and last borders move away from MFA (59 to 56%; at −40 dB 53%). A limit measured from each recording's own noise may do both.
+A lower limit is no simple cure. At −35 dB and with pauses from 0.1 s, the choosing sentences rise from 97.0 to 98.1%, but learners' recordings are noisier, and there the first and last borders move away from MFA (59 to 56%; at −40 dB 53%). So a limit measured from each recording's own noise was tried next.
+
+### A limit that follows the noise: not adopted
+
+*28 December 2026, after the results above.* The rule, in `config.json` under `silence`, was written before this part: at least 1 point more on the choosing sentences, and no loss on learners. The limit is a low percentile of the loudness plus a margin, between 45 and 30 dB below the loudest moment. 18 combinations were tried on the stored spikes.
+
+| Borders within 50 ms | Now | Best of 18 |
+| --- | ---: | ---: |
+| Choosing sentences, all | 97.0% | 97.8% |
+| – at a pause | 79.3% | 90.9% |
+| – first start and last end | 89.9% | 93.6% |
+| – starts with a hiss after silence | 57.9% | 72.9% |
+| Learners, agreement with MFA | 67.5% | 70.5% |
+
+**The gain is 0.8 points, so −30 dB and 0.15 s stay,** and the reporting sentences were not looked at. The best one takes the 20th percentile plus 10 dB, and pauses from 0.1 s. Shorter pauses alone, at the fixed −30 dB, already give 97.6%, so most of the gain is not from the noise. On learners, 17 of the 18 agree better with MFA than now, or as well, but with 50 sentences and no truth this is a hint. If late starts ever hurt a verdict, begin here. All numbers are in [`silence.json`](silence.json).
 
 ## Where the final begins
 
@@ -104,4 +118,5 @@ R="uv run --group experiments python experiments/alignment/run.py"
 $R corpus && $R sample
 for system in ours mms qwen mfa; do $R align --system $system; done
 $R report && $R pictures
+$R silence
 ```

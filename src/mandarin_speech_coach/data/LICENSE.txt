@@ -7,4 +7,10 @@ International License: https://creativecommons.org/licenses/by-sa/4.0/
 Changes: only words of two to four characters that pypinyin reads otherwise, only one reading for
 each, no meanings and no traditional characters.
 
+shapes.json holds average pitch curves of 40 speakers of AISHELL-3
+(https://www.openslr.org/93), published by Beijing Shell Shell Technology Co., Ltd under the
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Changes: only averages over at least 30 syllables, no recordings and no texts.
+
 The rest of this project is under the MIT License.

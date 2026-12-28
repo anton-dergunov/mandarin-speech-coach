@@ -9,6 +9,7 @@ from mandarin_speech_coach.analysis import Analysis
 from mandarin_speech_coach.errors import SpeechCoachError
 from mandarin_speech_coach.pinyin import NEUTRAL_TONE, Syllable, with_tone_mark
 from mandarin_speech_coach.pipeline import analyze
+from mandarin_speech_coach.plotting import save_picture
 from mandarin_speech_coach.tones import SpokenSyllable
 
 
@@ -24,10 +25,15 @@ def main(arguments: Sequence[str] | None = None) -> int:
         "--tones", help="the expected tones by hand, a digit for each syllable, 5 for neutral"
     )
     command.add_argument("--json", action="store_true", help="print the whole result as JSON")
+    command.add_argument(
+        "--plot", metavar="FILE", help="also draw the pitch of every syllable, as PNG, SVG or PDF"
+    )
     options = parser.parse_args(arguments)
 
     try:
         analysis = analyze(options.recording, options.phrase, tones=options.tones)
+        if options.plot:
+            save_picture(analysis, options.plot)
     except SpeechCoachError as error:
         print(error, file=sys.stderr)
         return 1

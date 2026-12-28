@@ -8,7 +8,7 @@ Why a correct phrase does not look like the textbook, and how pitch should be me
 | --- | --- | --- |
 | 1 | high and level (55) | the same |
 | 2 | rising (35) | often dips a little before it rises |
-| 3 | falling, then rising (214) | mostly just low (21), the "half third". The full shape appears alone or at the end |
+| 3 | falling, then rising (214) | mostly just low (21), the "half third". The full shape appears alone or at the end, but even there [often not](#the-shape-to-expect) |
 | 4 | falling (51) | the same; before another fourth tone it falls less far |
 | neutral | – | short, at a height that the tone before it decides |
 
@@ -66,29 +66,41 @@ More than one tone is accepted for 4.1% of the syllables.
 
 - **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 709 cases. So the full tone is never a mistake there.
 - **A full tone for 子 in 桌子** is not accepted yet, though southern speakers use it. [Plan 10](../plans/10-verdict-and-guidance.md) decides how to treat it.
-- **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause.
+- **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause, and often there too.
 - **When the text is not enough,** state the tones by hand, and they win: `--tones 11` makes 东西 mean east and west.
 
 ## Measuring pitch
 
-Praat with its default settings, as in the plot above, has known problems, from the review of July 2026:
+`pitch.py` does it in five steps. [Measured](../experiments/pitch/README.md) on 28 December 2026.
 
-| Problem | What one sees | Remedy |
+| Step | How | Why |
 | --- | --- | --- |
-| Octave errors and creaky voice, mostly in the third tone | A stray dot near 75 Hz under 喜 | Two passes: estimate the speaker's range, then search only between 0.75 × the first quartile and 1.5 × the third (after De Looze and Hirst). Drop frames with weak voicing |
-| Consonants bend the start of a syllable | Wrong shape in the first 30 to 50 ms | Use only the final, the part of the syllable that carries the tone |
-| Jitter and small gaps | Wiggly, broken lines | A median over 3 to 5 frames; bridge gaps under 50 ms inside a syllable |
-| Hertz from zero | All tone movement squeezed into a third of the plot | Semitones around the speaker's median |
-| Trimming silence at 20 dB | Quiet starts (x, h) and creaky ends may be cut | About 30 dB, with 100 ms kept on both sides |
+| **Extract** | SwiftF0, a small neural network | Better than Praat on both of our tests, with far fewer leaps, and an MIT licence. 8 ms for a short phrase |
+| **Clean** | Drop unsure frames, and those outside the speaker's range: from 0.55 × the first quartile to 1.5 × the third. Then a median over 3 frames of 16 ms | The usual limit of 0.75 cuts off real third tones |
+| **Cut** | Only the final. It begins with the voice after a voiceless initial, and after the usual length of a voiced one | Consonants bend the pitch. 99.4% of these starts are within 50 ms of the hand-checked ones |
+| **Scale** | Semitones around the speaker's median | Comparable between voices |
+| **Stretch** | 20 points. Gaps under 50 ms are bridged, longer ones stay | Slow and fast syllables become comparable |
 
-The numbers are starting points, to be checked in [Plan 04](../plans/04-pitch-per-syllable.md).
+**No curve is an answer too,** and comes with its reason: the syllable was not found (shorter than 60 ms), a neighbour was not found, no voice, or too little voice. Creaky third tones are the usual case. A missing curve is no sign of a mistake.
 
-**The learner's range.** One short phrase says little about a voice. A phrase of only high tones would be drawn in the middle. The range should come from several recordings of the same person.
+**The learner's voice.** The median of one phrase is off by 0.6 semitones in the middle, but for one short phrase in ten by 2.5. So `analyze` accepts a `voice`, measured on earlier recordings with `measure_voice`, and the result says whether it had one.
+
+### The shape to expect
+
+The curve that a tone usually has **between its two neighbours**, averaged over 40 native speakers of AISHELL-3. It is measured, not drawn by hand, so the low third tone inside a phrase and the height of a neutral one come out by themselves. Where several tones are accepted, the closest one counts: 欢 in 喜欢 may be neutral or have its first tone.
+
+**The third tone before a break only falls** in these averages. Only 8% of such syllables rise by more than a semitone at the end. The full shape from the textbook is just as right, so a rise there must never count as a mistake.
+
+**The distance** between two curves has two parts: how much higher one is, and how different their shapes are. It describes; it does not judge. The nearest expected shape names the right tone for only 62% of the syllables of a professional speaker, and that is the number that the [tone classifier](../plans/08-tone-classifier.md) has to beat.
+
+![我喜欢机器学习, as the library draws it](assets/pitch-per-syllable.png)
+
+This is `speech-coach analyze samples/machine-learning.wav 我喜欢机器学习 --plot picture.png`, another synthetic voice than in the first picture: 我 rises, 喜 only falls, 器 falls steeply, 学 and 习 dip and rise. This voice says 欢 with its full first tone.
 
 ## Showing it
 
 1. **What was expected:** each character with its syllable, coloured by the tone as spoken, with a small mark where it differs from the dictionary ("3→2").
-2. **The shape to aim for:** first a template, later the curve of a reference voice, stretched to the same syllable so that speed does not matter.
+2. **The shape to aim for:** first the average of native speakers, later the curve of a reference voice, stretched to the same syllable so that speed does not matter.
 3. **The verdict,** and the sound to practise.
 
 [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary/blob/main/docs/features/articles.md) draws a syllable and a small tone contour over each character, in colours that Pleco and MDBG made familiar: 1 red, 2 orange, 3 green, 4 blue,

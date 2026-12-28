@@ -1,6 +1,6 @@
 # Plan 05: Server and phone app
 
-**Status:** Planned. **Depends on:** [04](04-pitch-per-syllable.md). **Needs the owner:** yes, the first real use, on the phone.
+**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** yes, the first real use, on the phone.
 
 Two sessions: the server with a plain page that records, then the design.
 
@@ -25,6 +25,7 @@ No verdict yet. The page says "heard", never "wrong", until [Plan 10](10-verdict
 - [ ] **Web app** in `web/`: React, TypeScript, Vite, `vite-plugin-pwa`, vitest, as in Acervo. Take over `pinyin.ts` and its test vectors, the syllable columns and contours of `Reading.tsx`, the `--tone-*` colours, and the letters-and-marks font.
 - [ ] **Recording:** switch off echo cancelling, noise suppression and automatic gain, which can bend pitch and cut quiet starts. Show the level. Stop by hand, and after two seconds of silence. Handle: no permission, no microphone, laptop asleep, a call that interrupts.
 - [ ] **Keep** the owner's recordings on the laptop, in the ignored `data/recordings/`, with phrase and result, **switched on by the owner**. They are the best test material that [Plan 07](07-test-sets.md) can get. Deleting one is one tap.
+- [ ] **Remember the voice.** One short phrase says little about it, so measure it on all kept recordings (`measure_voice`) and give it to `analyze` ([why](../docs/tones-and-pitch.md#measuring-pitch)).
 - [ ] **Design** with two or three variants of the first view on a real phone before building one of them in full.
 
 ## Tests

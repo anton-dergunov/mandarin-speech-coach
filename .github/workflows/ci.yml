@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Install locked dependencies
-        run: uv sync --locked
+        run: uv sync --locked --extra plot
 
       - name: Check
         run: |

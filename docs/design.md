@@ -1,9 +1,9 @@
 # Design
 
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
-[experiment index](../experiments/index.md) will hold the measured evidence.
+[experiment index](../experiments/index.md) holds the measured evidence.
 
-**State on 28 December 2026:** the library exists up to alignment, the tones as spoken, and the comparison of heard and expected syllables, with the command `speech-coach analyze`. Pitch, verdict, server and web app are the target, not yet there.
+**State on 28 December 2026:** the library exists: alignment, the tones as spoken, the comparison of heard and expected syllables, and the pitch of every syllable beside the usual one, with the command `speech-coach analyze`. Verdict, server and web app are the target, not yet there.
 
 ## The problem
 
@@ -53,7 +53,7 @@ phone or desktop                     laptop
 | **Experiments, training** | Import the library and measure it | Be imported by it |
 
 **One result.** An `Analysis` holds the target syllables (character, dictionary tone, accepted tones as spoken and the reason), the heard syllables, how the two line up, the time of each
-syllable and its sounds, the pitch, and which model and version produced it. The command line, the server and the tests all use this one structure; the web app
+syllable, its pitch and the pitch to expect, and which model and version produced it. The command line, the server and the tests all use this one structure; the web app
 gets it as JSON.
 
 **A character that was heard as expected is always right,** and so is another character with the same sound: 事 for 是. Until there is a pinyin model, 儿 counts as a syllable of its own, so a correct
@@ -75,6 +75,8 @@ gets it as JSON.
 | **Pauses are found in the sound,** not in the model's output | A long gap between two characters may be a slow syllable or a pause. Only silence tells ([how alignment works](models-and-data.md#how-ours-works)) |
 | **Tones come from rules,** not from a model, and words from the longest match | 98.6% right, and every answer has a reason to show. `jieba` as a word splitter was [no better](../experiments/spoken-tones/README.md) |
 | **PyAV** reads recordings | The decoders of ffmpeg without installing it, and from memory. A phone's MP4 can keep its index at the end, which a pipe into the `ffmpeg` program cannot read |
+| **SwiftF0** extracts the pitch | [Better than Praat](../experiments/pitch/README.md) on our tests, tiny, and MIT, while Praat is GPL 3. Praat stays a tool for comparing |
+| **Expected shapes are measured,** not drawn | Averages of 40 native speakers, for each tone between its neighbours ([why](tones-and-pitch.md#the-shape-to-expect)) |
 | **Semitones around the speaker's median**, not Hertz | Comparable between a low and a high voice, and between two attempts |
 | **Two small models of our own** | See below |
 | **No compatibility with the prototype** | Nobody uses it |

@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from mandarin_speech_coach import analyze
@@ -30,3 +31,10 @@ def test_a_sample_is_analyzed_as_before_and_as_it_was_spoken(name):
     assert starts == pytest.approx(true_starts, abs=0.08)
     # The synthesizer counts the silence at the end to the last syllable.
     assert ends[:-1] == pytest.approx(true_ends[:-1], abs=0.08)
+
+    # The prototype had leaps by an octave here, down to 75 Hz.
+    for one in analysis.target:
+        points = one.melody.said.points
+        assert points is not None, one.melody.said.reason
+        known = [point for point in points if point is not None]
+        assert np.abs(np.diff(known)).max() < 6

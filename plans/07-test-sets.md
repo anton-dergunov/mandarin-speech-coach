@@ -1,6 +1,6 @@
 # Plan 07: Test sets for judging
 
-**Status:** Planned. **Depends on:** [04](04-pitch-per-syllable.md). **Needs the owner:** about 60 short recordings, one sitting.
+**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** about 60 short recordings, one sitting.
 
 ## Outcome
 
@@ -11,7 +11,7 @@ Before any model is trained, it is fixed how a verdict is judged: which recordin
 | Set | Says | Size |
 | --- | --- | --- |
 | **[OMPAL](../docs/models-and-data.md#speech-of-learners)** | Do verdicts agree with teachers? | 19,775 characters, 2,567 wrong tones |
-| Native speech: OMPAL's 82 sentences, 500 of AISHELL-3 (speakers never used for training), 500 of CSMSC | How often is correct speech called wrong? | roughly 15,000 syllables |
+| Native speech: OMPAL's 82 sentences, 500 of AISHELL-3 (speakers never used for training, nor for the [pitch shapes](../experiments/pitch/README.md#method)), 500 of CSMSC | How often is correct speech called wrong? | roughly 15,000 syllables |
 | Native speech **at normal speed**: YouTube and MagicData-RAMC, for testing only | Does the app blame people who simply speak fluently? | about 300 phrases |
 | The owner: 30 phrases said as well as possible, 30 with **one mistake on purpose**, chosen beforehand | Does it work for this voice, this phone, this room? | 60 |
 | LATIC | A second opinion on other mother tongues | if its terms allow |
@@ -33,10 +33,11 @@ A mistake made on purpose has a known answer, so no linguist is needed. A learne
   - area under the ROC curve, which needs no threshold;
   - on native speech, false alarms by speed (syllables per second) and by length of the phrase;
   - **third tones called second,** apart for third tones inside a phrase and at its end. Third tones that are really said as second (before another third) do not count;
+  - **syllables without a pitch curve,** counted apart. Of OMPAL's native speakers a deep voice lost 27%, and over half of its third tones;
   - the same per learner, because an average hides a voice for which the app is useless;
   - **confidence intervals, drawn by speaker**, not by syllable.
 - [ ] **One teacher as the yardstick:** for tones 57% found at 4.5% false alarms, on the cases in which the two others agree. Compute the systems on the same cases.
-- [ ] **Baselines:** the difference between heard and target (`difference.py`), the expected shapes (Plan 04), and the probability that the baseline model gives to the target. The last is the classic "goodness of pronunciation".
+- [ ] **Baselines:** the difference between heard and target (`difference.py`), the expected shapes ([by their distance](../experiments/pitch/README.md#the-baseline)), and the probability that the baseline model gives to the target. The last is the classic "goodness of pronunciation".
 - [ ] **One more baseline: a ready model that writes pinyin with tones,** [snu-nia-12](https://huggingface.co/snu-nia-12/wav2vec2-large-xlsr-53_nia12_phone-pinyin_chinese). It has the same units as our Plan 09, so it shows before any training what such a model can reach. It has no licence and no model card, so we do not know what it was trained on: ask the authors, use it only for this comparison, publish the numbers but not the weights. They come as a pickle file, so load them with `weights_only=True`.
 - [ ] **Say the same ten phrases to three apps** ([list](../docs/similar-projects.md)), if the owner wants to.
 

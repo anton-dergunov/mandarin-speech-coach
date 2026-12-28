@@ -1,0 +1,832 @@
+{
+ "choose": {
+  "ms_per_second_of_sound": {
+   "swift": 3.37,
+   "praat": 1.74
+  },
+  "extractors": {
+   "swift": {
+    "named": 0.5985,
+    "interval": [
+     0.581,
+     0.6148
+    ],
+    "curves": 3915,
+    "without_a_curve": {
+     "too little voice": 26
+    },
+    "third_tones_with_a_curve": 0.9888,
+    "jumps_per_1000_syllables": 0.3,
+    "artificial": {
+     "frames": 690,
+     "voiced": 0.9435,
+     "hits": 0.9435,
+     "hits_by_contour": {
+      "level": 1.0,
+      "rising": 1.0,
+      "falling": 1.0,
+      "dipping": 1.0,
+      "low and creaky": 0.7174
+     },
+     "hits_by_noise_db": {
+      "-40": 0.9348,
+      "-20": 0.9522,
+      "-10": 0.9435
+     }
+    },
+    "named_on_the_same_syllables": 0.5966
+   },
+   "praat": {
+    "named": 0.5563,
+    "interval": [
+     0.539,
+     0.573
+    ],
+    "curves": 3881,
+    "without_a_curve": {
+     "too little voice": 60
+    },
+    "third_tones_with_a_curve": 0.951,
+    "jumps_per_1000_syllables": 5.9,
+    "artificial": {
+     "frames": 1080,
+     "voiced": 1.0,
+     "hits": 0.9,
+     "hits_by_contour": {
+      "level": 1.0,
+      "rising": 1.0,
+      "falling": 1.0,
+      "dipping": 1.0,
+      "low and creaky": 0.5
+     },
+     "hits_by_noise_db": {
+      "-40": 0.9,
+      "-20": 0.9,
+      "-10": 0.9
+     }
+    },
+    "named_on_the_same_syllables": 0.5566
+   }
+  },
+  "extractor": {
+   "praat_minus_swift": -0.0422,
+   "winner": "swift"
+  },
+  "final_start": {
+   "syllables": 1874,
+   "usual_lengths": {
+    "within_50_ms": 0.9808,
+    "median_ms": 13.8,
+    "signed_median_ms": -3.6
+   },
+   "onset_of_the_voice": {
+    "within_50_ms": 0.9909,
+    "median_ms": 9.7,
+    "signed_median_ms": 5.4
+   },
+   "rule": "the onset of the voice is used if at least as many finals start within 50 ms as with the usual lengths alone, on the choosing sentences; the reporting ones confirm"
+  },
+  "distances": {
+   "both": 0.5985,
+   "height": 0.4105,
+   "shape": 0.6708,
+   "warped": 0.6179,
+   "both, shape warped": 0.5957
+  },
+  "time_warping": {
+   "gain_on_whole_curves": 0.0194,
+   "gain_with_height_and_shape_apart": -0.0028,
+   "used": false
+  },
+  "one_phrase": {
+   "8-12": {
+    "phrases": 1083,
+    "median_semitones": 0.61,
+    "p90_semitones": 1.77
+   },
+   "all": {
+    "phrases": 2400,
+    "median_semitones": 0.62,
+    "p90_semitones": 1.84
+   },
+   "4-7": {
+    "phrases": 478,
+    "median_semitones": 0.81,
+    "p90_semitones": 2.52
+   },
+   "13-25": {
+    "phrases": 839,
+    "median_semitones": 0.52,
+    "p90_semitones": 1.53
+   }
+  },
+  "range": [
+   {
+    "of_the_first_quartile": 0.75,
+    "choose": {
+     "third_tones_before_a_break": 106,
+     "with_a_curve": 0.811,
+     "jumps_per_1000_syllables": 0.0,
+     "named_by_shape": 0.671
+    },
+    "shapes": {
+     "third_tones_before_a_break": 401,
+     "with_a_curve": 0.571,
+     "jumps_per_1000_syllables": 0.5,
+     "named_by_shape": 0.532
+    }
+   },
+   {
+    "of_the_first_quartile": 0.65,
+    "choose": {
+     "third_tones_before_a_break": 106,
+     "with_a_curve": 0.953,
+     "jumps_per_1000_syllables": 0.0,
+     "named_by_shape": 0.674
+    },
+    "shapes": {
+     "third_tones_before_a_break": 401,
+     "with_a_curve": 0.618,
+     "jumps_per_1000_syllables": 0.7,
+     "named_by_shape": 0.53
+    }
+   },
+   {
+    "of_the_first_quartile": 0.55,
+    "choose": {
+     "third_tones_before_a_break": 106,
+     "with_a_curve": 1.0,
+     "jumps_per_1000_syllables": 0.5,
+     "named_by_shape": 0.671
+    },
+    "shapes": {
+     "third_tones_before_a_break": 401,
+     "with_a_curve": 0.631,
+     "jumps_per_1000_syllables": 1.2,
+     "named_by_shape": 0.529
+    }
+   },
+   {
+    "of_the_first_quartile": 0.45,
+    "choose": {
+     "third_tones_before_a_break": 106,
+     "with_a_curve": 1.0,
+     "jumps_per_1000_syllables": 1.8,
+     "named_by_shape": 0.664
+    },
+    "shapes": {
+     "third_tones_before_a_break": 401,
+     "with_a_curve": 0.668,
+     "jumps_per_1000_syllables": 6.5,
+     "named_by_shape": 0.513
+    }
+   },
+   {
+    "of_the_first_quartile": 0.35,
+    "choose": {
+     "third_tones_before_a_break": 106,
+     "with_a_curve": 1.0,
+     "jumps_per_1000_syllables": 2.0,
+     "named_by_shape": 0.658
+    },
+    "shapes": {
+     "third_tones_before_a_break": 401,
+     "with_a_curve": 0.673,
+     "jumps_per_1000_syllables": 7.8,
+     "named_by_shape": 0.506
+    }
+   }
+  ]
+ },
+ "final": {
+  "csmsc": {
+   "sentences": 300,
+   "syllables": 4124,
+   "without_a_curve": {
+    "too little voice": 22,
+    "a neighbour was not found": 10,
+    "not found": 6,
+    "no voice": 1
+   },
+   "always_the_most_frequent_tone": 0.3063,
+   "both": {
+    "named": 0.5451,
+    "interval": [
+     0.5292,
+     0.561
+    ],
+    "voice_from_one_sentence": 0.5483,
+    "by_tone": {
+     "1": {
+      "syllables": 804,
+      "named": 0.8159,
+      "called": {
+       "1": 656,
+       "2": 51,
+       "3": 10,
+       "4": 65,
+       "5": 22
+      }
+     },
+     "2": {
+      "syllables": 1126,
+      "named": 0.4361,
+      "called": {
+       "1": 195,
+       "2": 491,
+       "3": 222,
+       "4": 36,
+       "5": 182
+      }
+     },
+     "3": {
+      "syllables": 727,
+      "named": 0.8308,
+      "called": {
+       "1": 6,
+       "2": 9,
+       "3": 604,
+       "4": 39,
+       "5": 69
+      }
+     },
+     "4": {
+      "syllables": 1263,
+      "named": 0.3428,
+      "called": {
+       "1": 510,
+       "2": 28,
+       "3": 155,
+       "4": 433,
+       "5": 137
+      }
+     },
+     "5": {
+      "syllables": 204,
+      "named": 0.3137,
+      "called": {
+       "1": 36,
+       "2": 20,
+       "3": 44,
+       "4": 40,
+       "5": 64
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 643,
+     "named": 0.8103,
+     "called": {
+      "1": 6,
+      "2": 9,
+      "3": 521,
+      "4": 38,
+      "5": 69
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 84,
+     "named": 0.9881,
+     "called": {
+      "1": 0,
+      "2": 0,
+      "3": 83,
+      "4": 1,
+      "5": 0
+     }
+    },
+    "with_hand_checked_times": 0.5695
+   },
+   "shape": {
+    "named": 0.6193,
+    "interval": [
+     0.6034,
+     0.6352
+    ],
+    "voice_from_one_sentence": 0.6193,
+    "by_tone": {
+     "1": {
+      "syllables": 804,
+      "named": 0.5274,
+      "called": {
+       "1": 424,
+       "2": 270,
+       "3": 26,
+       "4": 7,
+       "5": 77
+      }
+     },
+     "2": {
+      "syllables": 1126,
+      "named": 0.8073,
+      "called": {
+       "1": 50,
+       "2": 909,
+       "3": 109,
+       "4": 13,
+       "5": 45
+      }
+     },
+     "3": {
+      "syllables": 727,
+      "named": 0.6878,
+      "called": {
+       "1": 4,
+       "2": 13,
+       "3": 500,
+       "4": 172,
+       "5": 38
+      }
+     },
+     "4": {
+      "syllables": 1263,
+      "named": 0.5352,
+      "called": {
+       "1": 81,
+       "2": 17,
+       "3": 348,
+       "4": 676,
+       "5": 141
+      }
+     },
+     "5": {
+      "syllables": 204,
+      "named": 0.2206,
+      "called": {
+       "1": 29,
+       "2": 41,
+       "3": 56,
+       "4": 33,
+       "5": 45
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 643,
+     "named": 0.6843,
+     "called": {
+      "1": 4,
+      "2": 9,
+      "3": 440,
+      "4": 152,
+      "5": 38
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 84,
+     "named": 0.7143,
+     "called": {
+      "1": 0,
+      "2": 4,
+      "3": 60,
+      "4": 20,
+      "5": 0
+     }
+    },
+    "with_hand_checked_times": 0.648
+   },
+   "height": {
+    "named": 0.4023,
+    "interval": [
+     0.3882,
+     0.4159
+    ],
+    "voice_from_one_sentence": 0.3921,
+    "by_tone": {
+     "1": {
+      "syllables": 804,
+      "named": 0.7463,
+      "called": {
+       "1": 600,
+       "2": 37,
+       "3": 13,
+       "4": 130,
+       "5": 24
+      }
+     },
+     "2": {
+      "syllables": 1126,
+      "named": 0.2087,
+      "called": {
+       "1": 128,
+       "2": 235,
+       "3": 345,
+       "4": 186,
+       "5": 232
+      }
+     },
+     "3": {
+      "syllables": 727,
+      "named": 0.7345,
+      "called": {
+       "1": 17,
+       "2": 63,
+       "3": 534,
+       "4": 18,
+       "5": 95
+      }
+     },
+     "4": {
+      "syllables": 1263,
+      "named": 0.1924,
+      "called": {
+       "1": 666,
+       "2": 146,
+       "3": 97,
+       "4": 243,
+       "5": 111
+      }
+     },
+     "5": {
+      "syllables": 204,
+      "named": 0.2304,
+      "called": {
+       "1": 43,
+       "2": 27,
+       "3": 54,
+       "4": 33,
+       "5": 47
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 643,
+     "named": 0.7045,
+     "called": {
+      "1": 17,
+      "2": 63,
+      "3": 453,
+      "4": 17,
+      "5": 93
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 84,
+     "named": 0.9643,
+     "called": {
+      "1": 0,
+      "2": 0,
+      "3": 81,
+      "4": 1,
+      "5": 2
+     }
+    },
+    "with_hand_checked_times": 0.4056
+   },
+   "final_start": {
+    "syllables": 3257,
+    "usual_lengths": {
+     "within_50_ms": 0.9853,
+     "median_ms": 13.0,
+     "signed_median_ms": -3.9
+    },
+    "onset_of_the_voice": {
+     "within_50_ms": 0.9942,
+     "median_ms": 9.5,
+     "signed_median_ms": 5.9
+    }
+   }
+  },
+  "ompal": {
+   "sentences": 76,
+   "syllables": 642,
+   "without_a_curve": {
+    "too little voice": 108,
+    "no voice": 39
+   },
+   "always_the_most_frequent_tone": 0.3302,
+   "both": {
+    "named": 0.4315,
+    "interval": [
+     0.3881,
+     0.4744
+    ],
+    "voice_from_one_sentence": 0.4688,
+    "by_tone": {
+     "1": {
+      "syllables": 141,
+      "named": 0.7518,
+      "called": {
+       "1": 106,
+       "2": 9,
+       "3": 4,
+       "4": 16,
+       "5": 6
+      }
+     },
+     "2": {
+      "syllables": 148,
+      "named": 0.4527,
+      "called": {
+       "1": 17,
+       "2": 67,
+       "3": 14,
+       "4": 13,
+       "5": 37
+      }
+     },
+     "3": {
+      "syllables": 89,
+      "named": 0.3371,
+      "called": {
+       "1": 2,
+       "2": 13,
+       "3": 30,
+       "4": 11,
+       "5": 33
+      }
+     },
+     "4": {
+      "syllables": 212,
+      "named": 0.2783,
+      "called": {
+       "1": 74,
+       "2": 22,
+       "3": 26,
+       "4": 59,
+       "5": 31
+      }
+     },
+     "5": {
+      "syllables": 52,
+      "named": 0.2885,
+      "called": {
+       "1": 8,
+       "2": 8,
+       "3": 6,
+       "4": 15,
+       "5": 15
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 86,
+     "named": 0.3372,
+     "called": {
+      "1": 1,
+      "2": 13,
+      "3": 29,
+      "4": 10,
+      "5": 33
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 3,
+     "named": 0.3333,
+     "called": {
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 0
+     }
+    }
+   },
+   "shape": {
+    "named": 0.3816,
+    "interval": [
+     0.3442,
+     0.4192
+    ],
+    "voice_from_one_sentence": 0.3801,
+    "by_tone": {
+     "1": {
+      "syllables": 141,
+      "named": 0.6028,
+      "called": {
+       "1": 85,
+       "2": 39,
+       "3": 4,
+       "4": 3,
+       "5": 10
+      }
+     },
+     "2": {
+      "syllables": 148,
+      "named": 0.4392,
+      "called": {
+       "1": 49,
+       "2": 65,
+       "3": 12,
+       "4": 5,
+       "5": 17
+      }
+     },
+     "3": {
+      "syllables": 89,
+      "named": 0.191,
+      "called": {
+       "1": 23,
+       "2": 5,
+       "3": 17,
+       "4": 23,
+       "5": 21
+      }
+     },
+     "4": {
+      "syllables": 212,
+      "named": 0.2736,
+      "called": {
+       "1": 43,
+       "2": 5,
+       "3": 33,
+       "4": 58,
+       "5": 73
+      }
+     },
+     "5": {
+      "syllables": 52,
+      "named": 0.3846,
+      "called": {
+       "1": 16,
+       "2": 6,
+       "3": 6,
+       "4": 4,
+       "5": 20
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 86,
+     "named": 0.186,
+     "called": {
+      "1": 23,
+      "2": 4,
+      "3": 16,
+      "4": 22,
+      "5": 21
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 3,
+     "named": 0.3333,
+     "called": {
+      "1": 0,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 0
+     }
+    }
+   },
+   "height": {
+    "named": 0.3255,
+    "interval": [
+     0.2848,
+     0.3666
+    ],
+    "voice_from_one_sentence": 0.3411,
+    "by_tone": {
+     "1": {
+      "syllables": 141,
+      "named": 0.6028,
+      "called": {
+       "1": 85,
+       "2": 9,
+       "3": 1,
+       "4": 41,
+       "5": 5
+      }
+     },
+     "2": {
+      "syllables": 148,
+      "named": 0.25,
+      "called": {
+       "1": 13,
+       "2": 37,
+       "3": 34,
+       "4": 20,
+       "5": 44
+      }
+     },
+     "3": {
+      "syllables": 89,
+      "named": 0.3483,
+      "called": {
+       "1": 2,
+       "2": 20,
+       "3": 31,
+       "4": 9,
+       "5": 27
+      }
+     },
+     "4": {
+      "syllables": 212,
+      "named": 0.2123,
+      "called": {
+       "1": 87,
+       "2": 31,
+       "3": 23,
+       "4": 45,
+       "5": 26
+      }
+     },
+     "5": {
+      "syllables": 52,
+      "named": 0.2115,
+      "called": {
+       "1": 7,
+       "2": 10,
+       "3": 7,
+       "4": 17,
+       "5": 11
+      }
+     }
+    },
+    "third_inside": {
+     "syllables": 86,
+     "named": 0.3488,
+     "called": {
+      "1": 1,
+      "2": 20,
+      "3": 30,
+      "4": 8,
+      "5": 27
+     }
+    },
+    "third_before_a_break": {
+     "syllables": 3,
+     "named": 0.3333,
+     "called": {
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 0
+     }
+    }
+   }
+  }
+ },
+ "looked_at_afterwards": {
+  "third_tones_before_a_break": {
+   "choose": {
+    "syllables": 106,
+    "end_1_semitone_above_their_lowest": 0.311,
+    "end_2_semitones_above_their_lowest": 0.17
+   },
+   "csmsc": {
+    "syllables": 84,
+    "end_1_semitone_above_their_lowest": 0.595,
+    "end_2_semitones_above_their_lowest": 0.405
+   },
+   "shapes": {
+    "syllables": 251,
+    "end_1_semitone_above_their_lowest": 0.084,
+    "end_2_semitones_above_their_lowest": 0.052
+   }
+  },
+  "ompal": {
+   "001001": {
+    "median_hertz": 193,
+    "syllables": 158,
+    "without_a_curve": 9,
+    "without_a_curve_with_praat": 10,
+    "share_without_a_curve_by_tone": {
+     "1": 0.05,
+     "2": 0.0,
+     "3": 0.188,
+     "4": 0.0,
+     "5": 0.038
+    },
+    "named": 0.562,
+    "named_by_shape": 0.453
+   },
+   "001002": {
+    "median_hertz": 94,
+    "syllables": 345,
+    "without_a_curve": 94,
+    "without_a_curve_with_praat": 87,
+    "share_without_a_curve_by_tone": {
+     "1": 0.125,
+     "2": 0.301,
+     "3": 0.537,
+     "4": 0.172,
+     "5": 0.408
+    },
+    "named": 0.37,
+    "named_by_shape": 0.374
+   },
+   "001003": {
+    "median_hertz": 244,
+    "syllables": 330,
+    "without_a_curve": 44,
+    "without_a_curve_with_praat": 29,
+    "share_without_a_curve_by_tone": {
+     "1": 0.0,
+     "2": 0.087,
+     "3": 0.185,
+     "4": 0.065,
+     "5": 0.373
+    },
+    "named": 0.419,
+    "named_by_shape": 0.352
+   }
+  },
+  "semitones_above_the_expected_height_by_position": {
+   "1-3": 1.49,
+   "4-15": -0.53,
+   "16 and later": -1.23
+  }
+ }
+}

@@ -6,6 +6,7 @@ Small, reproducible investigations that decide something. One directory each, wi
 | --- | --- | --- | --- |
 | [Alignment](alignment/README.md) | 28 December 2026 | Complete | Ours stays: 97.2% of syllable borders within 50 ms of hand-checked times. On learners it agrees with the Montreal aligner on 67% only |
 | [Tones as spoken](spoken-tones/README.md) | 28 December 2026 | Complete | Our rules accept the tone that was said for 98.6% of syllables; `pypinyin` alone 91.9%. "Neutral" syllables are said in full about half the time |
+| [Pitch](pitch/README.md) | 28 December 2026 | Complete | SwiftF0 extracts the pitch better than Praat. The nearest average shape names the labelled tone for 61.9% of a studio speaker's syllables: the baseline for the classifier |
 
 ## A report says
 

@@ -41,7 +41,7 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 | Corpus | Content | Use | Licence |
 | --- | --- | --- | --- |
-| **[AISHELL-3](https://www.openslr.org/93)** | 218 speakers, 85 h, 88,035 utterances, 19 GB; characters and pinyin with tones (over 98% right, says the publisher) | Training both models | Apache 2.0 |
+| **[AISHELL-3](https://www.openslr.org/93)** | 218 speakers, 85 h, 88,035 utterances, 19 GB; characters and pinyin with tones (over 98% right, says the publisher), as spoken. Single files are at `shenyunhang/AISHELL-3` on Hugging Face; the copy at `AISHELL/AISHELL-3` is incomplete | The [expected pitch shapes](tones-and-pitch.md#the-shape-to-expect), from 40 speakers; training both models | Apache 2.0 |
 | [AISHELL-1](https://www.openslr.org/33/) | about 178 h, characters only | More training data if needed | Apache 2.0 according to its page; check before use |
 | CSMSC (Biaobei) | One speaker, 10,000 sentences; hand-checked times of initials and finals; tones as spoken | Testing alignment and tone rules | Not found in writing: stays local, only numbers are published |
 | [Tone Perfect](https://tone.lib.msu.edu/) | Every syllable in four tones, 6 speakers | Not planned: single syllables, and now given on request only | Not found |
@@ -56,6 +56,8 @@ The last two columns take the cases in which the two others agree. *False alarms
 | [mms-300m-1130-forced-aligner](https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner) | 315 M | CC BY-NC 4.0 | Aligner to compare with; not for the app |
 | [Montreal Forced Aligner](https://montreal-forced-aligner.readthedocs.io/) with `mandarin_mfa` 3.0.0 | – | MIT; model and dictionary CC BY 4.0 | [Our tool](../tools/mfa/README.md) for checking alignment where nobody labelled it. Its Docker image is for Intel processors only and runs emulated on Apple silicon |
 | [Charsiu](https://github.com/lingjzhu/charsiu) | – | MIT (code) | Older neural aligner with Mandarin models, last news in 2022. A fallback |
+| [SwiftF0](https://github.com/lars76/swift-f0) 0.3.0 | 14,386 parameters | MIT | **Extracts the pitch**, used by the library |
+| [Praat](https://www.fon.hum.uva.nl/praat/) through [Parselmouth](https://github.com/YannickJadoul/Parselmouth) | – | GPL 3 | Extractor to compare with, in experiments only |
 | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | 82 M | Apache 2.0 | Speech for test recordings; one candidate for the reference voice |
 
 We found no ready model that writes pinyin with tones and can be used as it is. The nearest research: [phonological features with wav2vec2](https://arxiv.org/abs/2606.22022) (2026, [code](https://github.com/Evanchan1923/MDD_SpeechAttribute)) and

@@ -1,0 +1,50 @@
+{
+  "written_before_any_result": "28 December 2026",
+  "seen_before": "the raw pitch of the six synthetic samples, from SwiftF0",
+  "seed": 20261228,
+  "aishell3": {
+    "repository": "shenyunhang/AISHELL-3",
+    "revision": "e1af0fa23933585f1844b3c07b71006f86589bab",
+    "women": 20,
+    "men": 20,
+    "sentences_each": 60,
+    "changed_before_any_result": "planned were 30 and 30 with 40 each, but the training part has only 29 such men, and some must stay unheard for the tests of Plans 07 and 08",
+    "sentence": "4 to 25 syllables, one label for each character, all characters known to the baseline",
+    "break": "the label file's mark for the end of a major phrase ($)"
+  },
+  "csmsc": {
+    "choose": "the 300 choosing sentences of the alignment experiment",
+    "final": "300 drawn from the reporting sentences of the alignment experiment that our aligner could do"
+  },
+  "ompal": {
+    "revision": "98df343ab6e0b1523c45720f8bcec512e689e35b",
+    "final": "all 82 sentences of the 3 native speakers, except those with a character that the baseline lacks"
+  },
+  "shapes": {
+    "examples_needed": 30,
+    "average": "mean and standard deviation at each of 20 points; speakers' medians from all their sentences"
+  },
+  "nearest": {
+    "distance": "square root of height squared plus shape squared, in semitones",
+    "candidates": "the shapes of the five tones between the labelled tones of the neighbours",
+    "voice": "the median from all sentences of the speaker in the set; from the one sentence alone as a second number",
+    "without_a_curve": "left out of the share, and counted apart"
+  },
+  "artificial": {
+    "voices_hertz": [120, 220],
+    "contours": ["level", "rising", "falling", "dipping", "low and creaky"],
+    "noise_db_below_the_voice": [40, 20, 10],
+    "hit": "within half a semitone of the pitch that was set"
+  },
+  "rules": {
+    "extractor": "SwiftF0, unless Praat names the labelled tone at least 0.01 more often on the choosing sentences with hand-checked times. Praat then wins only if on the artificial voices its share of hits is not more than 0.02 below that of SwiftF0, and only after the owner has decided about its licence",
+    "final_start": "the onset of the voice is used if at least as many finals start within 50 ms as with the usual lengths alone, on the choosing sentences; the reporting ones confirm",
+    "time_warping": "only if it names the labelled tone at least 0.01 more often on the choosing sentences",
+    "baseline": "no threshold. The nearest shape on the final sentences, computed once, with our times"
+  },
+  "added_after_choosing_and_before_the_final_run": {
+    "range": "the lower limit of the speaker's range became 0.55 instead of 0.75 of the first quartile, because one of our samples lost a third tone. Chosen on the choosing sentences and the AISHELL-3 ones: the lowest third tones get a curve, and jumps stay rare",
+    "time_warping": "it passed on whole curves, but the library keeps height and shape apart. In that form it has to pass too",
+    "baseline": "on the choosing sentences the shape alone names more tones than height and shape together. Both are reported, and the better one on the final sentences of CSMSC is the baseline"
+  }
+}

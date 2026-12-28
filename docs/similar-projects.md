@@ -109,7 +109,7 @@ Numbers 1, 2, 4 and 9 are steps in the plans named. The rest are proposals.
 4. **Several accepted readings, and a low third tone** (Plans 03, 07, 08, 09). Make sure that a half third is not heard as a second tone; ChineseTutor had to work around it.
 5. **Ignore blank frames when scoring a sound** (Plans 01, 09), with a test that puts a second of silence first.
 6. **Check for learned words** (Plan 09): replace one syllable in a common word (中国 with another second syllable) and see whether the model still writes the word.
-7. **Creaky voice is evidence for a third tone** (Plan 04), not only a gap in the pitch.
+7. **Creaky voice is evidence for a third tone** (Plan 08), not only a gap in the pitch.
 8. **Which tone, after which tone** (Plan 11): a map of the 20 pairs, as MandaTone and Atone have it.
 9. **Hear your mistake** (Plan 10): the reference voice with the tone you said, then with the right one. Only tonemi does something like it, for listening.
 10. **Never let recording fail silently** (Plan 05). Hanging and missed speech are what reviews of paid apps complain about.

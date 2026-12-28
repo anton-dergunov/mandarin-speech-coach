@@ -3,25 +3,24 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. Next the library learns pitch, then come the app and models of our own.
+**Where things stand (28 December 2026):** the clean library replaced the prototype. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. The library is complete for now; next come the app and models of our own.
 
-**Next: Plan 04.**
+**Next: Plan 05,** or 07 to begin with the models.
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [04 · Pitch per syllable](04-pitch-per-syllable.md) | Planned | – | Claude | – |
-| [05 · Server and phone app](05-server-and-app.md) | Planned | 04 | Claude | **First use**, on the phone |
+| [05 · Server and phone app](05-server-and-app.md) | Planned | – | Claude | **First use**, on the phone |
 | [06 · Reference voice](06-reference-voice.md) | Planned | 05 | Claude | Choose the voice, by ear |
-| [07 · Test sets for judging](07-test-sets.md) | Planned | 04 | Claude | Record about 60 phrases |
+| [07 · Test sets for judging](07-test-sets.md) | Planned | – | Claude | Record about 60 phrases |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | 07 | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
 | [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
 
-**Order.** 04 completes the library. After that the app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 12 is a stopgap until 09, only if it is needed.
 
 Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
