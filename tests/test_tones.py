@@ -1,6 +1,7 @@
 import pytest
 
 from mandarin_speech_coach.phrase import parse_phrase
+from mandarin_speech_coach.pinyin import NEUTRAL_TONE
 
 THIRD, NEUTRAL = "third before third", "neutral in this word"
 YI_FOURTH, YI_OTHER = "一 before a fourth tone", "一 before another tone than the fourth"
@@ -82,8 +83,38 @@ def test_of_equal_neighbours_only_a_repeated_verb_may_be_neutral(phrase, spoken,
     check(phrase, spoken, reasons)
 
 
-def test_the_second_syllable_of_a_doubled_adjective_may_be_neutral():
-    assert parse_phrase("规规矩矩")[1].spoken == (1, 5)  # like piàopiao in the description above
+@pytest.mark.parametrize(
+    ("phrase", "pinyin"),
+    [
+        ("漂漂亮亮", "piao4 piao4 liang4 liang4"),
+        ("仔仔细细", "zi3 zi3 xi4 xi4"),
+        ("结结实实", "jie1 jie1 shi2 shi2"),
+        ("吵吵嚷嚷", "chao3 chao3 rang3 rang3"),
+        # The full tone returns: 大方 is da4 fang5
+        ("大大方方", "da4 da4 fang1 fang1"),
+        # Not from 爸妈 and 姐妹
+        ("爸爸妈妈", "ba4 ba5 ma1 ma5"),
+        ("姐姐妹妹", "jie3 jie5 mei4 mei5"),
+        # In the dictionary with a reading of its own
+        ("马马虎虎", "ma3 ma5 hu1 hu1"),
+    ],
+)
+def test_a_doubled_adjective_is_read_like_the_adjective(phrase, pinyin):
+    # The usual spoken tone, but the dictionary's where a third only changes before a third
+    usual = [
+        one.pinyin[:-1] + str(NEUTRAL_TONE if one.spoken[0] == NEUTRAL_TONE else one.tone)
+        for one in parse_phrase(phrase)
+    ]
+    assert " ".join(usual) == pinyin
+
+
+def test_a_doubled_adjective_with_a_third_tone_changes_like_a_repeated_verb():
+    check("冷冷清清", "2 3/5 1 1", {0: THIRD, 1: REPEATED})
+
+
+@pytest.mark.parametrize("phrase", ["规规矩矩", "漂漂亮亮"])
+def test_the_second_syllable_of_a_doubled_adjective_may_be_neutral(phrase):
+    assert parse_phrase(phrase)[1].spoken[1] == NEUTRAL_TONE  # piàopiao, see the source above
 
 
 @pytest.mark.parametrize(

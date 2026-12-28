@@ -39,7 +39,7 @@ The speech and the measurement were right, and the expectation was wrong. A tool
 
 The library works them out from the text, without a model, in `tones.py`. Each syllable gets its accepted tones, the usual one first, and the reason if they are not simply the dictionary's.
 
-1. **Read** each character with `pypinyin`, corrected by a list of 4,581 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子.
+1. **Read** each character with `pypinyin`, corrected by a list of 4,581 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子. A doubled adjective is read like the simple one: 漂漂亮亮 like 漂亮.
 2. **Split** into words, always the longest known one. A second list, 65,740 words from CC-CEDICT such as 今天 and 天气, serves only this step. Nothing reaches across punctuation.
 3. **Apply the rules:**
 
@@ -52,7 +52,7 @@ The library works them out from the text, without a model, in `tones.py`. Each s
 | 一 and 不 between equal words: 看一看, 好不好 | neutral, or as above | [Wikipedia](https://en.wikipedia.org/wiki/Standard_Chinese_phonology), after Duanmu |
 | Third before third, the last pair | 2 | [Textbook](https://www.polyu.edu.hk/bepth/introduction-to-phonetics/tones/tone-sandhi/) |
 | The thirds before that | 2 or 3 | They [depend on words, stress and dialect](https://en.wikipedia.org/wiki/Standard_Chinese_phonology); the order from CSMSC |
-| A repeated verb, also before its object: 想想, 皱皱眉, 等等我. Not 天天, 常常 or 教育局局长 | the tone it would have anyway, or neutral | [A linguist's description](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese); the full tone from CSMSC |
+| A repeated verb, also before its object: 想想, 皱皱眉, 等等我. The second syllable of a doubled adjective: 漂漂亮亮. Not 天天, 常常 or 教育局局长 | the tone it would have anyway, or neutral | [A linguist's description](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese); the full tone from CSMSC |
 | 个; 为 alone | two answers | CSMSC |
 
 **[Measured](../experiments/spoken-tones/README.md)** on 28 December 2026 against the labels of CSMSC, which give tones as spoken: 7,982 sentences, 129,783 syllables, one professional speaker.
@@ -65,7 +65,7 @@ The library works them out from the text, without a model, in `tones.py`. Each s
 
 More than one tone is accepted for 3.9% of the syllables.
 
-- **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 709 cases. So the full tone is never a mistake there.
+- **Words with a "neutral" syllable are often said in full:** by this speaker in 379 of 707 cases. So the full tone is never a mistake there.
 - **A full tone for 子 in 桌子** is not accepted yet, though southern speakers use it. [Plan 10](../plans/10-verdict-and-guidance.md) decides how to treat it.
 - **The half third is a shape, not another tone.** Such a syllable keeps the 3. It is low wherever it is not the last before a pause, and often there too.
 - **皱眉 is a verb and 局长 is not,** as far as CC-CEDICT gives a meaning with "to" (18,470 words). Only so does 皱皱眉 differ from 教育局局长.

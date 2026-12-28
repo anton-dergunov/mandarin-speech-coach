@@ -38,6 +38,9 @@ def say(characters: str) -> list[SpokenSyllable]:
     # Readings come from the words that have one: 朋友 in 朋友圈, which is one word for `split`.
     read_as = _longest_matches(characters, _has_reading)
     listed = [one for word in read_as for one in corrections().get(word, (None,) * len(word))]
+    adjectives = _doubled_adjectives(characters)
+    for start, (first, second) in adjectives.items():
+        listed[start : start + 4] = [first, first, second, second]
     single = [len(word) == 1 for word in read_as for _ in word]
     syllables = []
     neutral = set()
@@ -67,6 +70,10 @@ def say(characters: str) -> list[SpokenSyllable]:
         doubled = starts_word and words[word_of[position] - 1] == one.character
         both_doubled = position + 2 <= last and characters[position + 1] == characters[position + 2]
         repeated = doubled and (word == one.character or word in _verbs() or both_doubled)
+        if position - 1 in adjectives:
+            repeated = True  # 漂 in 漂漂亮亮, however it was split
+        elif position - 3 in adjectives:
+            repeated = False  # the last 亮 keeps its full tone
         before_fourth = position < last and syllables[position + 1].tone == 4
         changed = 2 if before_fourth else 4
         if one.character == "一" and position < last and not _is_number(characters, position):
@@ -96,7 +103,7 @@ def say(characters: str) -> list[SpokenSyllable]:
         in_a_word = word_of[position] == word_of[position + 1]
         if NEUTRAL_TONE in spoken[position + 1]:
             # 小姐 is 2-3 or 2-5, but 耳朵 is 3-5, and so is 姐姐 always. 想想 is 2-3 or 2-5.
-            if not in_a_word:
+            if not in_a_word or position in adjectives:
                 set_tones(position, "third before third", 2)
             elif characters[position] != characters[position + 1]:
                 set_tones(position, "before a third that may be neutral", 2, 3)
@@ -155,6 +162,32 @@ def _verbs() -> frozenset[str]:
 def _rows(name: str) -> list[list[str]]:
     text = (files("mandarin_speech_coach") / "data" / name).read_text("utf-8")
     return [line.split() for line in text.splitlines() if line and not line.startswith("#")]
+
+
+def _doubled_adjectives(characters: str) -> dict[int, tuple[str, str]]:
+    """Where 漂漂亮亮 begins, with the readings of 漂 and 亮 in 漂亮."""
+    found = {}
+    for start in range(len(characters) - 3):
+        doubled = characters[start : start + 4]
+        first, second = doubled[0], doubled[2]
+        word = first + second
+        if doubled != first * 2 + second * 2 or first == second or _has_reading(doubled):
+            continue
+        if not (_has_reading(word) or word in _more_words()):
+            continue
+        readings = _readings(word)
+        pairs = zip(word, readings, strict=True)
+        if any(_readings(one * 2) == (own, f"{own[:-1]}{NEUTRAL_TONE}") for one, own in pairs):
+            continue  # 爸爸妈妈 is not made from 爸妈
+        full = read(second)[0].pinyin
+        if readings[1] == f"{full[:-1]}{NEUTRAL_TONE}":  # 方 in 大方, but not in 大大方方
+            readings = (readings[0], full)
+        found[start] = (readings[0], readings[1])
+    return found
+
+
+def _readings(word: str) -> tuple[str, ...]:
+    return corrections().get(word) or tuple(one.pinyin for one in read(word))
 
 
 def _reading_alone(characters: str, position: int) -> str | None:

@@ -4,7 +4,7 @@
 
 **Decision: the library's rules stay, now with more words to split by.** On 7,982 sentences that no rule was made from, the tone that the speaker used is among the accepted ones for **98.6%** of the syllables (95% interval 98.6 to 98.7). More than one tone is accepted for 3.9% of them. The target was 97% and at most 5%.
 
-**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only.
+**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only. A last change, to [doubled adjectives](#doubled-adjectives), was not scored on them again: it touches 29 of their 129,783 syllables, so it can move no share by more than 0.02 points.
 
 **That holds for one professional speaker from the north, reading.** Other voices, southern ones above all, use fewer neutral tones.
 
@@ -25,7 +25,7 @@ A first look at the working sentences came before the rule was written, so the 1
 | `pypinyin` and "a third before a third becomes a second" | 95.2% | 95.2% | – |
 | Ours, first round | 96.8% | 98.6% | 4.1% |
 | Ours, second round | 97.0% | 98.6% | 3.9% |
-| **Ours, now (third round)** | **97.0%** | **98.6%** | 3.9% |
+| **Ours, third round** | **97.0%** | **98.6%** | 3.9% |
 
 The preliminary numbers were 91.9, 92.8 and 95.2%, so they are confirmed.
 
@@ -43,11 +43,11 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 
 | Case | Cases | The speaker said |
 | --- | ---: | --- |
-| A syllable that the dictionary calls neutral and `pypinyin` does not | 709 | neutral 323, **the full tone 379** |
+| A syllable that the dictionary calls neutral and `pypinyin` does not | 707 | neutral 323, **the full tone 379** |
 | 个 | 136 | neutral 85, fourth 51 |
 | A repeated word, as in 想想 | 81 | the full tone 55, neutral 22 |
 | A doubled word of the dictionary, as 天天 or 常常 | 76 | the full tone 74, neutral 2 |
-| Third before third, the last pair | 1,232 | second 1,165 |
+| Third before third, the last pair | 1,234 | second 1,166 |
 | The third before that, in one word or between two single characters | 161 | second 139, third 22 |
 | The third before that, at the border of a longer word | 118 | third 107, second 11 |
 | 为 as a word of its own | 56 | second 31, fourth 25 |
@@ -58,15 +58,15 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 
 ### What is still wrong
 
-440 of the 32,892 working syllables, sorted by a program:
+439 of the 32,892 working syllables, sorted by a program:
 
 | Kind | Syllables | Example |
 | --- | ---: | --- |
-| Neutral or not | 177 | 父亲 with a neutral 亲; 十 inside a number, 五十七 |
+| Neutral or not | 175 | 父亲 with a neutral 亲; 十 inside a number, 五十七 |
 | Another reading of the character | 132 | 血 as `xiě`, 长 as `cháng` |
 | Second or third | 95 | A third tone kept before a third, probably at a small pause |
 | 一 and 不 | 22 | 一 as a plain number: 一加一 |
-| A tone that no dictionary gives | 14 | Names, slips, or mistakes in the labels |
+| A tone that no dictionary gives | 15 | Names, slips, or mistakes in the labels |
 
 ## Words that meet
 
@@ -79,7 +79,8 @@ In 今天天气很好 the library once accepted a neutral tone for the 天 of �
 | Before | 443 | 96.9% | 4.1% |
 | All words of CC-CEDICT with two to four characters, always the longest | 460 | 97.1% | 3.7% |
 | Second round | 441 | 97.1% | 3.9% |
-| **Now, third round** | **440** | **97.1%** | **3.9%** |
+| Third round | 440 | 97.1% | 3.9% |
+| **Now, with doubled adjectives** | **439** | **97.1%** | **3.9%** |
 
 - **More words alone make it worse.** 朋友圈 as one word hides 朋友 with its neutral 友. So the new list, 65,740 words of two or three characters, only says where words end, and readings are still looked up without it.
 - **A verb is repeated before its object too:** 皱皱眉 is 皱 and 皱眉. The rule for 想想 now covers it.
@@ -87,6 +88,14 @@ In 今天天气很好 the library once accepted a neutral tone for the 天 of �
 - **等等我 may be neutral like 等等** (third round). The rule for third tones had overwritten that answer.
 - **天天, 常常 and 往往 keep their full tone,** as CC-CEDICT writes them: the speaker used a neutral one in 2 of 76 such cases, under the 10% for a second answer. A [description by a linguist](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese) agrees: neutral in repeated verbs, full in doubled nouns and adverbs. 等等, 谈谈 and 抱抱 are in the dictionary too, but are verbs, so they stay out of the list.
 - **Third tones gain most:** the first answer for a third before a third is right for 91.6% instead of 88.8%. Accepted ones lose 0.1 points there.
+
+### Doubled adjectives
+
+`pypinyin` does not know 漂漂亮亮 and read it as `piāo piāo`. Of 33 everyday adjectives of this form 6 were read wrongly, 仔仔细细 and 暖暖和和 among them. Now AABB is read like AB, unless a dictionary lists it as a whole.
+
+- **Checked against CC-CEDICT,** which lists 114 such words whose AB we know: AB gives its reading for 111. The other three, such as 吱吱嘎嘎, are listed as a whole, so they stay right.
+- **A neutral B gets its full tone back:** 大方 is `dà fang`, but 大大方方 ends in `fāng fāng`, as CC-CEDICT writes it. The second A may be neutral, as [described](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese) for `piàopiao`.
+- **爸爸妈妈 is not a doubled 爸妈:** where AA is a word with the same reading and a neutral second syllable, nothing changes.
 
 ## Exceptions to the 10% rule
 
@@ -99,7 +108,8 @@ Four second answers rest on too few cases for it:
 ## Limitations
 
 - One speaker. The labels are the work of listeners, and were not checked against the sound here.
-- A noun that also has a verbal meaning still passes for a repeated verb if its first character stands alone before it.
+- A noun that also has a verbal meaning still passes for a repeated verb if its first character stands alone before it, as in 风光. In all 10,000 sentences that is 2 of 46 cases, too few for another rule.
+- 和 in 暖暖和和 is only accepted as neutral, because no source here gives its full tone.
 - The text does not show where a speaker pauses, and a pause can stop the change of a third tone.
 - The half third is not in the labels, so nothing here tests it.
 - The licence of CSMSC was not found in writing. Its texts and labels stay local; here are only counts and single words.
