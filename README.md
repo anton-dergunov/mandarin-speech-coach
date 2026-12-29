@@ -103,7 +103,7 @@ Recordings may be WAV, MP3, WebM, MP4, Ogg or FLAC, up to 30 seconds. Phrases mu
 
 ## Read more
 
-[Design](docs/design.md) · [Tones and pitch](docs/tones-and-pitch.md) · [Models and data](docs/models-and-data.md) · [Similar projects](docs/similar-projects.md) · [Roadmap](plans/README.md)
+[Design](docs/design.md) · [Tones and pitch](docs/tones-and-pitch.md) · [How a tone is judged](docs/judging.md) · [Models and data](docs/models-and-data.md) · [Similar projects](docs/similar-projects.md) · [Roadmap](plans/README.md)
 
 ## Development
 

@@ -2,6 +2,8 @@
 
 **Status:** complete, 29 December 2026. One command scores any system on the same recordings, so [Plan 08](../../plans/08-tone-classifier.md) and [Plan 09](../../plans/09-pinyin-model.md) only have to write a file of scores.
 
+**New to this?** [How a tone is judged, in simple terms](../../docs/judging.md) explains the methods and what "one teacher" means.
+
 **Findings**
 
 - **Without any training we find 42% of learners' wrong tones where one teacher finds 57%,** both at 4.9% false alarms. This takes the probabilities of the present model, not the characters that it writes.

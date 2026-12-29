@@ -40,7 +40,7 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 ### How well the baselines judge
 
-[Measured](../experiments/test-sets/README.md) on 29 December 2026: wrong tones of the 23 test learners, on the cases in which two teachers agree, at the false alarms of the third (4.9%).
+[Measured](../experiments/test-sets/README.md) on 29 December 2026: wrong tones of the 23 test learners, on the cases in which two teachers agree, at the false alarms of the third (4.9%). [In simple terms](judging.md).
 
 | | Wrong tones found |
 | --- | ---: |

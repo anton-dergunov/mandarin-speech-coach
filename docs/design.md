@@ -9,7 +9,7 @@ What this project is, how it is built, and why. The [roadmap](../plans/README.md
 
 A learner says a Mandarin phrase and wants to know: *how close was that, and what should I change?*
 
-- A speech recognizer answers another question, whether the phrase could be guessed. Its language model repairs mistakes, so a wrong tone often passes.
+- A speech recognizer answers another question, whether the phrase could be guessed. Its language model repairs mistakes, so a wrong tone may pass ([more](judging.md#why-not-simply-use-speech-recognition)).
 - A pitch curve alone leaves the reading to the learner, who compares it with the textbook shape of each tone. In a phrase that is often the wrong
   shape: a correct 我喜欢 begins with a *rising* 我, though the dictionary says third tone ([tones and pitch](tones-and-pitch.md)).
 
