@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  #question { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  #phrase { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 16px; }
+  #phrase span { display: grid; justify-items: center; font-size: 28px; line-height: 1.25; }
+  #phrase small { font-size: 16px; color: var(--muted); }
+  #phrase .asked { background: var(--accent-soft); border-radius: 8px; padding: 0 8px; }
+  #voices { display: grid; gap: 10px; }
+  .voice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .voice.last { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .play { min-width: 74px; font-weight: 600; }
+  .play.playing { background: var(--accent-soft); border-color: var(--accent); }
+  .wrong[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  #ends { display: flex; justify-content: space-between; margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+  #ends[hidden] { display: none; }
+  #hint { min-height: 1.4em; }
+  #note { min-height: 48px; margin-top: 12px; }
+  .nav { margin-top: 14px; }
+  @media (max-width: 560px) {
+    .voice { grid-template-columns: auto 1fr; }
+    .voice .scale { grid-column: 1 / -1; grid-row: 2; }
+    .voice .wrong { justify-self: end; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p id="question"></p>
+    <div id="phrase" lang="zh-Hans"></div>
+    <div id="voices"></div>
+    <p id="ends"><span>1: I would not want to learn from it</span><span>5: clear and natural</span></p>
+    <p id="hint" class="muted"></p>
+    <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <span class="spacer"></span>
+    <button id="next">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+const LETTERS = "ABCDEFG";
+const ANSWERS = [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]];
+const QUESTIONS = {
+  compare: "The same phrase in several voices. Would you like to learn from this voice? Mark each one; the pinyin is how it should sound here, tone changes included.",
+  check: "Does this voice say the marked syllable as it is written? “Not sure” is a good answer.",
+};
+
+const t = await goldset.open();
+t.header();
+
+let value = {}, shown = null, noteTimer = null, playing = null, last = 0;
+const item = () => t.items[shown];       // not t.current: a late note still belongs to the item we leave
+const complete = () => (item().kind === "check" ? !!value.answer
+  : item().clips.every((_, i) => (value.marks || {})[LETTERS[i]]));
+
+// One element for all recordings: after the first tap, iPad and iPhone let it play again.
+const audio = new Audio();
+audio.preload = "auto";
+for (const name of ["ended", "pause"]) audio.addEventListener(name, () => { playing = null; paint(); });
+audio.addEventListener("error", () => { $("hint").textContent = "This recording could not be loaded."; });
+function play(index) {
+  if (index >= item().clips.length) return;
+  last = index;
+  audio.src = t.url(item().clips[index]);
+  audio.play().then(() => {
+    playing = index;
+    value.plays = { ...value.plays, [LETTERS[index]]: ((value.plays || {})[LETTERS[index]] || 0) + 1 };
+    paint();
+  }).catch(() => paint());
+}
+function paint() {
+  document.querySelectorAll(".voice").forEach((node, index) => {
+    node.classList.toggle("last", index === last && item().clips.length > 1);
+    const button = node.querySelector(".play");
+    button.classList.toggle("playing", playing === index);
+    button.firstChild.textContent = playing === index ? "◼" : "▶";
+  });
+}
+
+function save() {
+  clearTimeout(noteTimer);
+  noteTimer = null;
+  // What was behind the letters, by file name: the names say nothing about the voice.
+  const answer = { ...value, shown: item().clips };
+  const begun = Object.keys(value.marks || {}).length || Object.keys(value.wrong || {}).length || value.note;
+  if (complete()) t.save(shown, answer);
+  else if (begun) t.flag(shown, answer);
+  else t.clear(shown);
+  $("hint").textContent = complete() ? "Complete." : "";
+}
+function mark(index, number) {
+  last = index;
+  value.marks = { ...value.marks, [LETTERS[index]]: number };
+  save();
+  render();
+}
+function wrong(index) {
+  last = index;
+  value.wrong = { ...value.wrong };
+  if (value.wrong[LETTERS[index]]) delete value.wrong[LETTERS[index]];
+  else value.wrong[LETTERS[index]] = true;
+  save();
+  render();
+}
+function answer(key) {
+  value.answer = value.answer === key ? undefined : key;
+  save();
+  render();
+}
+
+function render() {
+  const { kind, clips, syllables, asked } = item();
+  $("question").textContent = QUESTIONS[kind];
+  $("ends").hidden = kind === "check";
+  $("phrase").replaceChildren(...syllables.map(([character, pinyin], at) =>
+    el("span", { class: at === asked ? "asked" : "" }, el("small", {}, pinyin), character)));
+  $("voices").replaceChildren(...clips.map((_, index) => {
+    const name = LETTERS[index];
+    const button = el("button", { class: "play", type: "button", onclick: () => play(index) },
+      "▶", kind === "check" ? " Play" : ` ${name}`);
+    if (kind === "check") {
+      return el("div", { class: "voice" }, button, el("div", { class: "seg" }, ANSWERS.map(([key, label]) =>
+        el("button", { type: "button", "aria-pressed": String(value.answer === key), onclick: () => answer(key) }, label))));
+    }
+    const isWrong = !!(value.wrong || {})[name];
+    return el("div", { class: "voice" }, button,
+      el("div", { class: "scale" }, [1, 2, 3, 4, 5].map((number) => el("button", { type: "button",
+        "aria-label": `Voice ${name}: ${number}`, "aria-pressed": String((value.marks || {})[name] === number),
+        onclick: () => mark(index, number) }, String(number)))),
+      el("button", { class: "wrong", type: "button", "aria-pressed": String(isWrong), onclick: () => wrong(index) },
+        "Something is wrong"));
+  }));
+  paint();
+}
+
+t.onItem((id, _, label) => {
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  audio.pause();
+  shown = id;
+  last = 0;
+  value = JSON.parse(JSON.stringify((label && label.value) || {}));
+  delete value.shown;
+  $("hint").textContent = "";
+  $("note").value = value.note || "";
+  render();
+  goldset.prefetch([...item().clips, ...t.upcoming(2).flatMap((next) => t.items[next].clips)].map((one) => t.url(one)));
+});
+
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+t.navKeys({
+  ...Object.fromEntries([..."abcdefg"].map((key, index) => [key, () => play(index)])),
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((number) => [String(number), () => {
+    if (item().kind === "compare") mark(last, number);
+    else if (ANSWERS[number - 1]) answer(ANSWERS[number - 1][0]);
+  }])),
+  " ": () => play(last),
+  x: () => { if (item().kind === "compare") wrong(last); },
+});
+</script>
+</body>
+</html>

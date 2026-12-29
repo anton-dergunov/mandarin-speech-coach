@@ -20,6 +20,7 @@ _ENDS_IN_ONE = frozenset(
 _COUNTS = _DIGITS | frozenset("两几百千万这那每半")
 _PRONOUNS = frozenset("我你您他她它")
 _BEFORE_MUST = _PRONOUNS | frozenset("们也就只还都又")
+_DEGREES = frozenset("很太真最更不挺好多么")
 _FINAL_PARTICLES = {"哦": "o5", "哟": "yo5", "喽": "lou5", "咧": "lie5", "哩": "li5", "耶": "ye5"}
 
 
@@ -202,6 +203,8 @@ def _reading_alone(characters: str, position: int) -> str | None:
     if one == "得":  # 你得听我的, but 冷得发抖
         return "dei3" if characters[position - 1] in _BEFORE_MUST else "de5"
     at_end = position == len(characters) - 1
+    if one == "长" and characters[position - 1] in _DEGREES:  # 路很长, but 他很长个儿
+        return "chang2" if at_end or characters[position + 1] in "的了吗吧" else None
     if one == "地" and not at_end:
         return "de5"
     return _FINAL_PARTICLES.get(one) if at_end else None

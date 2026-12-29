@@ -1,0 +1,462 @@
+{
+ "recordings": 1394,
+ "tones_by_way": {
+  "chirp3-hd": {
+   "dictionary": [
+    32,
+    52
+   ],
+   "free": [
+    29,
+    52
+   ],
+   "spoken": [
+    33,
+    52
+   ]
+  },
+  "kokoro-1.0": {
+   "dictionary": [
+    9,
+    26
+   ],
+   "spoken": [
+    64,
+    104
+   ],
+   "free": [
+    9,
+    26
+   ]
+  },
+  "kokoro-1.1": {
+   "dictionary": [
+    19,
+    26
+   ],
+   "spoken": [
+    223,
+    260
+   ],
+   "free": [
+    21,
+    26
+   ]
+  },
+  "wavenet": {
+   "dictionary": [
+    33,
+    52
+   ],
+   "free": [
+    31,
+    52
+   ],
+   "spoken": [
+    34,
+    52
+   ]
+  },
+  "gemini-2.5": {
+   "free": [
+    21,
+    26
+   ]
+  },
+  "gemini-3.1": {
+   "free": [
+    20,
+    26
+   ]
+  },
+  "qwen3-tts": {
+   "free": [
+    20,
+    39
+   ]
+  }
+ },
+ "mistakes_noticed": {
+  "chirp3-hd cmn-CN-Chirp3-HD-Kore": [
+   6,
+   10
+  ],
+  "kokoro-1.0 zm_yunxi": [
+   6,
+   10
+  ],
+  "kokoro-1.1 zf_003": [
+   6,
+   10
+  ],
+  "wavenet cmn-CN-Wavenet-C": [
+   5,
+   10
+  ]
+ },
+ "flagged_for_half_of_the_voices": [
+  [
+   "好",
+   0,
+   34
+  ]
+ ],
+ "voices": {
+  "kokoro-1.0": {
+   "women": [
+    {
+     "voice": "zf_xiaoyi",
+     "stays": 9,
+     "suspicious": 9,
+     "flags": 10
+    },
+    {
+     "voice": "zf_xiaobei",
+     "stays": 12,
+     "suspicious": 12,
+     "flags": 13
+    },
+    {
+     "voice": "zf_xiaoxiao",
+     "stays": 13,
+     "suspicious": 13,
+     "flags": 14
+    },
+    {
+     "voice": "zf_xiaoni",
+     "stays": 41,
+     "suspicious": 41,
+     "flags": 42
+    }
+   ],
+   "men": [
+    {
+     "voice": "zm_yunxi",
+     "stays": 5,
+     "suspicious": 6,
+     "flags": 7
+    },
+    {
+     "voice": "zm_yunxia",
+     "stays": 9,
+     "suspicious": 9,
+     "flags": 10
+    },
+    {
+     "voice": "zm_yunjian",
+     "stays": 10,
+     "suspicious": 10,
+     "flags": 10
+    },
+    {
+     "voice": "zm_yunyang",
+     "stays": 15,
+     "suspicious": 15,
+     "flags": 16
+    }
+   ]
+  },
+  "kokoro-1.1": {
+   "women": [
+    {
+     "voice": "zf_078",
+     "stays": 0,
+     "suspicious": 1,
+     "flags": 2
+    },
+    {
+     "voice": "zf_086",
+     "stays": 1,
+     "suspicious": 1,
+     "flags": 2
+    },
+    {
+     "voice": "zf_093",
+     "stays": 2,
+     "suspicious": 2,
+     "flags": 3
+    },
+    {
+     "voice": "zf_028",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 4
+    },
+    {
+     "voice": "zf_047",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 4
+    },
+    {
+     "voice": "zf_003",
+     "stays": 4,
+     "suspicious": 4,
+     "flags": 5
+    },
+    {
+     "voice": "zf_008",
+     "stays": 4,
+     "suspicious": 4,
+     "flags": 5
+    },
+    {
+     "voice": "zf_040",
+     "stays": 6,
+     "suspicious": 6,
+     "flags": 7
+    },
+    {
+     "voice": "zf_060",
+     "stays": 7,
+     "suspicious": 7,
+     "flags": 8
+    },
+    {
+     "voice": "zf_022",
+     "stays": 11,
+     "suspicious": 11,
+     "flags": 11
+    },
+    {
+     "voice": "zf_073",
+     "stays": 18,
+     "suspicious": 18,
+     "flags": 19
+    }
+   ],
+   "men": [
+    {
+     "voice": "zm_029",
+     "stays": 1,
+     "suspicious": 1,
+     "flags": 1
+    },
+    {
+     "voice": "zm_095",
+     "stays": 2,
+     "suspicious": 2,
+     "flags": 2
+    },
+    {
+     "voice": "zm_057",
+     "stays": 2,
+     "suspicious": 2,
+     "flags": 3
+    },
+    {
+     "voice": "zm_064",
+     "stays": 2,
+     "suspicious": 2,
+     "flags": 3
+    },
+    {
+     "voice": "zm_009",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 4
+    },
+    {
+     "voice": "zm_035",
+     "stays": 4,
+     "suspicious": 4,
+     "flags": 5
+    },
+    {
+     "voice": "zm_052",
+     "stays": 4,
+     "suspicious": 4,
+     "flags": 5
+    },
+    {
+     "voice": "zm_080",
+     "stays": 4,
+     "suspicious": 4,
+     "flags": 5
+    },
+    {
+     "voice": "zm_014",
+     "stays": 5,
+     "suspicious": 5,
+     "flags": 6
+    }
+   ]
+  },
+  "wavenet": {
+   "women": [
+    {
+     "voice": "cmn-CN-Wavenet-A",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 4
+    },
+    {
+     "voice": "cmn-CN-Wavenet-D",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 4
+    }
+   ],
+   "men": [
+    {
+     "voice": "cmn-CN-Wavenet-C",
+     "stays": 0,
+     "suspicious": 0,
+     "flags": 0
+    },
+    {
+     "voice": "cmn-CN-Wavenet-B",
+     "stays": 3,
+     "suspicious": 3,
+     "flags": 3
+    }
+   ]
+  },
+  "chirp3-hd": {
+   "women": [
+    {
+     "voice": "cmn-CN-Chirp3-HD-Kore",
+     "stays": 0,
+     "suspicious": 2,
+     "flags": 3
+    },
+    {
+     "voice": "cmn-CN-Chirp3-HD-Aoede",
+     "stays": 1,
+     "suspicious": 4,
+     "flags": 5
+    }
+   ],
+   "men": [
+    {
+     "voice": "cmn-CN-Chirp3-HD-Charon",
+     "stays": 0,
+     "suspicious": 3,
+     "flags": 4
+    },
+    {
+     "voice": "cmn-CN-Chirp3-HD-Puck",
+     "stays": 2,
+     "suspicious": 4,
+     "flags": 5
+    }
+   ]
+  },
+  "gemini-2.5": {
+   "women": [
+    {
+     "voice": "Kore",
+     "stays": 0,
+     "suspicious": 0,
+     "flags": 0
+    }
+   ],
+   "men": [
+    {
+     "voice": "Charon",
+     "stays": 0,
+     "suspicious": 1,
+     "flags": 1
+    }
+   ]
+  },
+  "gemini-3.1": {
+   "women": [
+    {
+     "voice": "Kore",
+     "stays": 0,
+     "suspicious": 0,
+     "flags": 1
+    }
+   ],
+   "men": [
+    {
+     "voice": "Charon",
+     "stays": 0,
+     "suspicious": 0,
+     "flags": 0
+    }
+   ]
+  },
+  "qwen3-tts": {
+   "women": [
+    {
+     "voice": "Vivian",
+     "stays": 1,
+     "suspicious": 10,
+     "flags": 11
+    },
+    {
+     "voice": "Serena",
+     "stays": 5,
+     "suspicious": 15,
+     "flags": 16
+    }
+   ],
+   "men": [
+    {
+     "voice": "Uncle_Fu",
+     "stays": 9,
+     "suspicious": 26,
+     "flags": 27
+    }
+   ]
+  }
+ },
+ "chosen_for_listening": {
+  "women": [
+   [
+    "kokoro-1.1",
+    "zf_078"
+   ],
+   [
+    "wavenet",
+    "cmn-CN-Wavenet-A"
+   ],
+   [
+    "chirp3-hd",
+    "cmn-CN-Chirp3-HD-Kore"
+   ],
+   [
+    "gemini-2.5",
+    "Kore"
+   ]
+  ],
+  "men": [
+   [
+    "kokoro-1.1",
+    "zm_029"
+   ],
+   [
+    "wavenet",
+    "cmn-CN-Wavenet-C"
+   ],
+   [
+    "chirp3-hd",
+    "cmn-CN-Chirp3-HD-Charon"
+   ],
+   [
+    "gemini-3.1",
+    "Charon"
+   ]
+  ]
+ },
+ "left_over": [
+  [
+   "wavenet/cmn-CN-Wavenet-A/spoken/04-1.wav",
+   2
+  ],
+  [
+   "wavenet/cmn-CN-Wavenet-A/spoken/08-1.wav",
+   1
+  ],
+  [
+   "wavenet/cmn-CN-Wavenet-A/spoken/10-1.wav",
+   2
+  ],
+  [
+   "kokoro-1.1/zm_029/spoken/04-1.wav",
+   4
+  ]
+ ]
+}

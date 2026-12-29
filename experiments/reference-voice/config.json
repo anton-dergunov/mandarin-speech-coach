@@ -1,0 +1,113 @@
+{
+  "written_before_any_result": "29 December 2026",
+  "seen_before": "ten recordings of Kokoro v1.0 (samples/), which serve as test material",
+  "seed": 20261229,
+  "phrases": [
+    ["今天天气很好", "example of the page"],
+    ["谢谢", "example of the page, two syllables, neutral"],
+    ["你好，我很好", "example of the page, thirds, a pause"],
+    ["他不是老师", "example of the page, 不 before a fourth"],
+    ["我喜欢机器学习", "example of the page"],
+    ["明天我想跟老师一起去北京看电影", "example of the page, long"],
+    ["我吃完饭了", "了 is le"],
+    ["他跑得很快", "得 is de"],
+    ["你得听我的", "得 is děi"],
+    ["这条路很长", "长 is cháng"],
+    ["他长大了", "长 is zhǎng"],
+    ["银行在哪里", "行 is háng"],
+    ["我还没还钱", "还 is hái, then huán"],
+    ["我觉得他在睡觉", "觉 is jué, then jiào"],
+    ["桌子上有东西", "neutral syllables"],
+    ["他一定不去", "一 and 不 before a fourth"],
+    ["请你给我五本书", "a chain of six thirds"],
+    ["展览馆", "three thirds in one word"],
+    ["绿色", "ü, two syllables"],
+    ["好", "one syllable"]
+  ],
+  "tones_test": [2, 3, 15, 16, 17],
+  "systems": {
+    "kokoro-1.0": {
+      "model": "hexgrad/Kokoro-82M", "told": true,
+      "women": ["zf_xiaobei", "zf_xiaoni", "zf_xiaoxiao", "zf_xiaoyi"],
+      "men": ["zm_yunjian", "zm_yunxi", "zm_yunxia", "zm_yunyang"]
+    },
+    "kokoro-1.1": {
+      "model": "hexgrad/Kokoro-82M-v1.1-zh", "told": true,
+      "chosen": "every fifth of the list of women and of men, before anything was heard",
+      "women": ["zf_003", "zf_008", "zf_022", "zf_028", "zf_040", "zf_047", "zf_060", "zf_073", "zf_078", "zf_086", "zf_093"],
+      "men": ["zm_009", "zm_014", "zm_029", "zm_035", "zm_052", "zm_057", "zm_064", "zm_080", "zm_095"]
+    },
+    "wavenet": {
+      "told": true,
+      "women": ["cmn-CN-Wavenet-A", "cmn-CN-Wavenet-D"],
+      "men": ["cmn-CN-Wavenet-B", "cmn-CN-Wavenet-C"]
+    },
+    "chirp3-hd": {
+      "told": true,
+      "women": ["cmn-CN-Chirp3-HD-Aoede", "cmn-CN-Chirp3-HD-Kore"],
+      "men": ["cmn-CN-Chirp3-HD-Charon", "cmn-CN-Chirp3-HD-Puck"]
+    },
+    "gemini-2.5": {
+      "model": "gemini-2.5-flash-tts", "told": false,
+      "prompt": "Say this in standard Mandarin Chinese, clearly and naturally, as a teacher who gives a learner an example.",
+      "women": ["Kore"], "men": ["Charon"]
+    },
+    "gemini-3.1": {
+      "model": "gemini-3.1-flash-tts-preview", "told": false,
+      "prompt": "Say this in standard Mandarin Chinese, clearly and naturally, as a teacher who gives a learner an example.",
+      "women": ["Kore"], "men": ["Charon"]
+    },
+    "qwen3-tts": {
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit", "told": false,
+      "women": ["Serena", "Vivian"], "men": ["Uncle_Fu"]
+    }
+  },
+  "ways": {
+    "free": "the system gets the characters and reads them itself. This also checks our own readings",
+    "spoken": "the system is told our pinyin with the usual spoken tone: ni2 hao3",
+    "dictionary": "the system is told our pinyin with the dictionary's tone, but neutral where that is usual: ni3 hao3"
+  },
+  "mistakes": {
+    "what": "wrong pinyin told on purpose, one syllable in each phrase, to see whether the check notices",
+    "said": [
+      [0, 5, "hao4"], [3, 3, "lao2"], [4, 4, "ji4"], [6, 2, "wan4"], [7, 4, "guai4"],
+      [9, 2, "nu4"], [10, 1, "chang2"], [11, 1, "xing2"], [13, 6, "jue2"], [18, 0, "lu4"]
+    ]
+  },
+  "rules": {
+    "way": "told, in the way whose thirds, 一 and 不 come out as spoken on the five phrases of tones_test; the two are compared by the nearest expected shape. If they are equal, spoken",
+    "flagged": "a syllable whose heard initial or final differs from the target, or whose heard tone is not accepted while the nearest expected shape is not that of an accepted tone either",
+    "suspicious": "flagged for this voice, but for fewer than half of the other voices that were asked to say the same",
+    "second_take": "each phrase with a suspicious syllable is made once more, if the system does not always give the same sound; the suspicion stays only if the same syllable is flagged again",
+    "of_each_system": "the woman and the man with the fewest suspicious syllables; if equal, with the fewest flagged ones",
+    "out": "a voice with a wrong reading or tone that stays after the second take and that the owner also hears, or that is plain from its pitch and sound",
+    "default": "the highest average mark of the owner. If its lead over the best local voice is smaller than the average difference between the owner's marks on repeated screens, the local voice",
+    "offered_in_the_settings": "the best woman and the best man of the best local and of the best Google system"
+  },
+  "readings": {
+    "why": "added when the mistakes on purpose showed that the check cannot notice another reading of the same character: our model writes 长, and the library reads it as we expect",
+    "how": "ten voices say each trap in both readings. A recording belongs to the reading whose average is nearer, by the cosine of the acoustic model's inner layer in three thirds of the syllable. The layer is the one that sorts told recordings best when their own voice is left out",
+    "swapped": {
+      "6": {"4": "liao3"}, "7": {"2": "dei3"}, "8": {"1": "de5"}, "9": {"4": "zhang3"},
+      "10": {"1": "chang2"}, "11": {"1": "xing2"}, "12": {"1": "huan2", "3": "hai2"},
+      "13": {"1": "jiao4", "6": "jue2"}
+    },
+    "voices": {
+      "wavenet": ["cmn-CN-Wavenet-A", "cmn-CN-Wavenet-B", "cmn-CN-Wavenet-C", "cmn-CN-Wavenet-D"],
+      "chirp3-hd": ["cmn-CN-Chirp3-HD-Aoede", "cmn-CN-Chirp3-HD-Kore", "cmn-CN-Chirp3-HD-Charon", "cmn-CN-Chirp3-HD-Puck"],
+      "kokoro-1.1": ["zf_078", "zm_029"]
+    }
+  },
+  "changed_before_any_listening": {
+    "gemini": "its two models count as one system, so that a screen has fewer voices",
+    "second_take": "only for the voices that can still be the best of their system",
+    "most_suspicious": 5,
+    "why": "after the program check: a voice with more than 5 suspicious syllables of 107 in the first take is not listened to. That is about one in twenty, and the app plays first takes. It takes out Kokoro 1.0 and Qwen3-TTS",
+    "controls": "the owner also gets as many syllables without a doubt as left-over ones, mixed, with the same question"
+  },
+  "listening": {
+    "phrases_for_women": [0, 3, 4, 13, 17, 19],
+    "phrases_for_men": [1, 2, 5, 12, 14, 18],
+    "repeated_screens": 3
+  }
+}

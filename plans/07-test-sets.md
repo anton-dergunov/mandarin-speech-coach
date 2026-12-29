@@ -16,7 +16,7 @@ Before any model is trained, it is fixed how a verdict is judged: which recordin
 | The owner: 30 phrases said as well as possible, 30 with **one mistake on purpose**, chosen beforehand | Does it work for this voice, this phone, this room? | 60 |
 | LATIC | A second opinion on other mother tongues | if its terms allow |
 
-A mistake made on purpose has a known answer, so no linguist is needed. A learner may still miss the intended tone, so the 30 are listened to again, and unclear ones are dropped.
+A mistake made on purpose has a known answer, so no linguist is needed. A learner may still miss the intended tone, so the 30 are listened to again, and unclear ones are dropped. This listening, and that of the captions below, is a task in Goldset, like that of the [reference voice](../experiments/reference-voice/goldset_task.py).
 
 ## Steps
 

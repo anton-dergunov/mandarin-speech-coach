@@ -11,6 +11,10 @@ def test_punctuation_is_a_break_and_not_a_syllable():
     assert [one.break_after for one in syllables] == [False, True, False, False, False]
 
 
+def test_syllables_of_a_word_share_its_number():
+    assert [one.word for one in parse_phrase("你好，我喜欢北京")] == [0, 0, 1, 2, 2, 3, 3]
+
+
 def test_quotes_are_no_break():
     assert not any(one.break_after for one in parse_phrase("我喜欢“机器学习”"))
 

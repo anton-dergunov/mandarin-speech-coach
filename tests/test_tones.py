@@ -137,6 +137,9 @@ def test_a_number_or_an_order_keeps_the_first_tone_of_yi(phrase):
         ("他冷得发抖", "得", "de5"),
         ("慢慢地走", "地", "de5"),
         ("土地", "地", "di4"),
+        ("这条路很长", "长", "chang2"),
+        ("时间不长吗", "长", "chang2"),
+        ("他长大了", "长", "zhang3"),
     ],
 )
 def test_the_dictionary_reading_is_the_right_one(phrase, character, pinyin):

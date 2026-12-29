@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass, replace
 
 from mandarin_speech_coach.errors import PhraseError
 from mandarin_speech_coach.pinyin import is_chinese
-from mandarin_speech_coach.tones import SpokenSyllable, say
+from mandarin_speech_coach.tones import SpokenSyllable, say, split
 
 _BREAKS = frozenset("，。！？；：、…—,.!?;:")
 
@@ -14,6 +14,8 @@ _BREAKS = frozenset("，。！？；：、…—,.!?;:")
 class PhraseSyllable(SpokenSyllable):
     break_after: bool
     """Punctuation follows at which a speaker may pause. Quotes and brackets do not count."""
+    word: int
+    """The number of its word in the phrase, from 0. Syllables of one word share it."""
 
 
 def parse_phrase(text: str, tones: str | None = None) -> list[PhraseSyllable]:
@@ -34,11 +36,14 @@ def parse_phrase(text: str, tones: str | None = None) -> list[PhraseSyllable]:
     if not parts:
         raise PhraseError("The phrase has no Chinese characters.")
 
-    syllables = []
+    syllables: list[PhraseSyllable] = []
+    words = 0
     for number, part in enumerate(parts, 1):
-        for position, syllable in enumerate(say(part), 1):
+        word_of = [words + at for at, word in enumerate(split(part)) for _ in word]
+        words = word_of[-1] + 1
+        for position, (syllable, word) in enumerate(zip(say(part), word_of, strict=True), 1):
             at_break = position == len(part) and number < len(parts)
-            syllables.append(PhraseSyllable(**asdict(syllable), break_after=at_break))
+            syllables.append(PhraseSyllable(**asdict(syllable), break_after=at_break, word=word))
     if tones is None:
         return syllables
     if len(tones) != len(syllables) or not set(tones) <= set("12345"):

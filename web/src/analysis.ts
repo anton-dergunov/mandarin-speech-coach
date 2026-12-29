@@ -25,6 +25,8 @@ export interface Shape {
 
 export interface ExpectedSyllable extends SpokenSyllable {
   break_after: boolean;
+  /** Syllables of one word share this number. */
+  word: number;
   expected: Shape;
 }
 
@@ -33,6 +35,8 @@ export type Points = (number | null)[];
 
 export interface TargetSyllable extends SpokenSyllable {
   break_after: boolean;
+  /** Syllables of one word share this number. */
+  word: number;
   start: number;
   end: number;
   confidence: number;
