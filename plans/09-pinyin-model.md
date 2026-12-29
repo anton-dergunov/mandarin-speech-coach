@@ -25,6 +25,7 @@ One model of base size replaces the large ready-made one. It writes the **sounds
 - [ ] **Main runs,** within the week's 40 GPU hours: wav2vec2 on one GPU, HuBERT on the other, otherwise the same. Then one question at a time: frozen lower layers, more data from AISHELL-1, noise and phone microphones, **tones separate from finals**.
 - [ ] **Peaks.** CTC models answer in short spikes, which is bad for borders. If alignment suffers, compare a known remedy (label priors) with the widening in `alignment.py`.
 - [ ] **Measure** on the laptop: [`experiments/alignment`](../experiments/alignment/README.md) for borders, Plan 07 for verdicts, plus speed and memory. Beside it: the ready-made model with characters turned into pinyin, and the ready pinyin model from Plan 07. Include native speech at normal speed, and third tones called second.
+- [ ] **Fit for a phone?** Export to ONNX, and give size, time and the numbers of Plan 07 at 32, 16 and 8 bit. [Plan 13](13-where-the-app-runs.md) decides with them where the app runs.
 - [ ] **Publish** weights and a model card on Hugging Face, if it is better. The owner decides.
 
 ## The rule

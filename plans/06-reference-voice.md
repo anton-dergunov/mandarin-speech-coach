@@ -1,6 +1,6 @@
 # Plan 06: Reference voice
 
-**Status:** Planned. **Depends on:** [05](05-server-and-app.md). **Needs the owner:** choose the voice by ear.
+**Status:** Planned. **Depends on:** [05](05-practice-page.md). **Needs the owner:** choose the voice by ear.
 
 ## Outcome
 

@@ -33,22 +33,23 @@ It is also a project for learning to build such models, and that is reason enoug
 ## Architecture
 
 ```text
-phone or desktop                     laptop
-┌──────────────────┐   HTTPS   ┌───────────────────────────────────────────────┐
-│ PWA              │ ────────► │ server      recordings in, one JSON result out │
-│ record, show,    │ (Tailscale│    │                                           │
+┌──────────────────┐           ┌───────────────────────────────────────────────┐
+│ web app          │ ────────► │ server      recordings in, one JSON result out │
+│ record, show,    │ localhost │    │                                           │
 │ play             │ ◄──────── │    ▼                                           │
-└──────────────────┘   Serve)  │ library     audio → sounds → alignment         │
+└──────────────────┘           │ library     audio → sounds → alignment         │
                                │             tones, pitch, comparison, verdict  │
                                │    ▲                                           │
                                │ experiments and training use the same library │
                                └───────────────────────────────────────────────┘
 ```
 
+**Where this runs for the learner is open:** wholly on the phone, or on the laptop with the phone as its screen. It was to be the laptop while an analysis took seconds. Now it takes a tenth of a second, and [our own model](#two-models-of-our-own) will have a third of the size. [Plan 13](../plans/13-where-the-app-runs.md) decides once that model exists. Until then the app is used on the laptop, and the web app knows the analysis only through one small interface, so that either way fits behind it.
+
 | Layer | Does | Must not |
 | --- | --- | --- |
 | **Library** `mandarin_speech_coach` | Takes audio and a phrase, returns one typed result. Usable from Python and the command line | Know about HTTP, a browser or any interface; load a model on import |
-| **Server** | Accepts recordings, calls the library, serves the web app. Loads models on first use and frees them when idle | Hold analysis logic |
+| **Server** | Accepts recordings, calls the library, serves the web app. Holds the model | Hold analysis logic |
 | **Web app** | Records, draws, plays | Compute verdicts |
 | **Experiments, training** | Import the library and measure it | Be imported by it |
 
@@ -67,8 +68,7 @@ gets it as JSON.
 
 | Decision | Why |
 | --- | --- |
-| **Phone first, as a PWA**, with models on the laptop | That is where practice happens. A PWA is one code base for every device. Models on the phone may come later |
-| **HTTPS through Tailscale Serve** | A browser gives a page the microphone only over HTTPS or on `localhost`. Works for [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary) already |
+| **A web app for laptop, tablet and phone** | Practice happens on all three, and it is one code base. Larger screens show more at once |
 | **No Whisper** | It writes plausible text, which hides the mistakes we look for. A CTC model without a language model is more literal |
 | **No Montreal Forced Aligner in the app** | Hard to install, and a new process for every phrase. It is [a tool in Docker](../tools/mfa/README.md) that checks our alignment |
 | **`torchaudio.functional.forced_align`** | Ours to test, not to write: an own version in the prototype was wrong on known times, and its tests did not notice. This one was kept when torchaudio dropped most of its API |

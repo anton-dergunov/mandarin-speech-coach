@@ -1,6 +1,6 @@
 # Sample recordings
 
-Six short phrases for trying the command and for the slow tests. **No person was recorded:** the voices are synthetic.
+Nine recordings for trying the command and for the slow tests. **No person was recorded:** the voices are synthetic.
 
 | File | Phrase | Voice |
 | --- | --- | --- |
@@ -10,8 +10,12 @@ Six short phrases for trying the command and for the slow tests. **No person was
 | `fine-thanks.wav` | 你好，我很好 | `zm_yunxi` |
 | `weather.wav` | 今天天气很好 | `zf_xiaoxiao` |
 | `teacher.wav` | 他不是老师 | `zm_yunxi` |
+| `cinema.wav` | 明天我想跟老师一起去北京看电影 | `zm_yunxi` |
+| `weather-two-mistakes.wav` | 今天天气很好, said as 今天天**骑**很**号** | `zf_xiaoxiao` |
+| `weather-one-mistake.wav` | 今天天气很好, said as 今天天气很**号** | `zf_xiaoxiao` |
 
 - **Origin:** made on 28 December 2026 with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache 2.0), package `kokoro` 0.9.4, by [`make_samples.py`](make_samples.py).
+- **Two hold mistakes on purpose:** the synthesizer got other characters, whose tones are wrong for the phrase.
 - **`times.json`** says when each syllable was spoken. The synthesizer decides how long every sound lasts, so these times do not depend on any aligner. They are exact to about 25 ms, its unit of time. The last syllable includes the silence after it.
 - They are good test material, not a model for a learner's ear. The reference voice is chosen in [Plan 06](../plans/06-reference-voice.md).
 

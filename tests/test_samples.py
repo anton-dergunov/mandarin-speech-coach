@@ -29,12 +29,17 @@ def test_a_sample_is_analyzed_as_before_and_as_it_was_spoken(name):
     starts, ends = zip(*times, strict=True)
     _, true_starts, true_ends = zip(*spoken["syllables"], strict=True)
     assert starts == pytest.approx(true_starts, abs=0.08)
-    # The synthesizer counts the silence at the end to the last syllable.
-    assert ends[:-1] == pytest.approx(true_ends[:-1], abs=0.08)
+    # The synthesizer counts the silence before a pause, and at the end, to the syllable before it.
+    for end, true_end, following in zip(ends, true_ends, starts[1:], strict=False):
+        if following - end < 0.1:
+            assert end == pytest.approx(true_end, abs=0.08)
 
     # The prototype had leaps by an octave here, down to 75 Hz.
     for one in analysis.target:
         points = one.melody.said.points
+        if one.character in stored.get("without a curve", ""):
+            assert one.melody.said.reason == "too little voice"
+            continue
         assert points is not None, one.melody.said.reason
         known = [point for point in points if point is not None]
         assert np.abs(np.diff(known)).max() < 6

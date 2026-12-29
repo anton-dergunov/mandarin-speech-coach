@@ -1,6 +1,6 @@
 # Plan 11: Phrases and progress
 
-**Status:** Planned. **Depends on:** [05](05-server-and-app.md). Tone pairs are more useful after [10](10-verdict-and-guidance.md). **Needs the owner:** choose phrases.
+**Status:** Planned. **Depends on:** [05](05-practice-page.md); the history on [13](13-where-the-app-runs.md), which decides where recordings are kept. Tone pairs are more useful after [10](10-verdict-and-guidance.md). **Needs the owner:** choose phrases.
 
 ## Outcome
 
@@ -12,7 +12,7 @@ There is always something sensible to practise next, and one can hear one's own 
 - [ ] **Sound pairs:** the confusions listed in Plan 10, with words that differ in one sound.
 - [ ] **Everyday phrases:** about 50, from 3 to 10 characters, written for this project. Each is checked: accepted tones (`parse_phrase`, by hand where the rules are wrong), reference recording (Plan 06), and one look by the owner.
 - [ ] **Own phrases:** type or paste, keep, delete.
-- [ ] **History** of a phrase: the last attempts, playable, with small curves; first and latest side by side. Stored on the laptop only, and deletable.
+- [ ] **History** of a phrase: the last attempts, playable, with small curves; first and latest side by side. Stored only where the analysis runs, and deletable.
 - [ ] **What next?** After Plan 10: the pairs with the most "off", mixed with some that went well. A simple count first, no learning algorithm.
 - [ ] **Words from Acervo,** read through its export, as a small test of whether the two belong together.
 

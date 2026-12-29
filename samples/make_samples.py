@@ -34,7 +34,12 @@ PHRASES = {
     "fine-thanks": ("zm_yunxi", "你好，我很好"),
     "weather": ("zf_xiaoxiao", "今天天气很好"),
     "teacher": ("zm_yunxi", "他不是老师"),
+    "cinema": ("zm_yunxi", "明天我想跟老师一起去北京看电影"),
+    "weather-two-mistakes": ("zf_xiaoxiao", "今天天气很好"),
+    "weather-one-mistake": ("zf_xiaoxiao", "今天天气很好"),
 }
+SAID_INSTEAD = {"weather-two-mistakes": "今天天骑很号", "weather-one-mistake": "今天天气很号"}
+"""Mistakes on purpose: other characters, whose tones are wrong for the phrase."""
 
 # A syllable: its sounds, the arrow of its tone, and an `n` or `ŋ` that closes it.
 SYLLABLE = re.compile(r"[^→↗↓↘\s,]+[→↗↓↘](?:[nŋ](?![aeiouyəɤɛʊɨɥjw]))?")
@@ -46,7 +51,7 @@ def main() -> None:
     times = {}
     for name, (voice, phrase) in PHRASES.items():
         torch.manual_seed(0)  # the synthesizer adds noise
-        (spoken,) = pipeline(phrase, voice=voice)
+        (spoken,) = pipeline(SAID_INSTEAD.get(name, phrase), voice=voice)
         # One duration before the first sound, one for every sound, one after the last.
         borders = np.cumsum(spoken.pred_dur.numpy()) * FRAME / RATE
         syllables = [
