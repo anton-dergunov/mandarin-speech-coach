@@ -67,6 +67,16 @@ it("finds the right syllable of the reference after one too many", async () => {
   ], 1);
 });
 
+it("offers yours before theirs, for the phrase as for a syllable", async () => {
+  await open("two-mistakes");
+  await speak();
+
+  const offered = (place: Element) =>
+    [...place.querySelectorAll("button")].map((one) => one.textContent).filter((one) => one!.startsWith("▶"));
+  expect(offered(document.querySelector("footer")!)).toEqual(["▶ You", "▶ Reference"]);
+  expect(offered(screen.getByLabelText("One syllable"))).toEqual(["▶ You", "▶ Reference"]);
+});
+
 it("plays the whole word when asked to", async () => {
   const { player, recording, reference } = await open("two-mistakes");
   await speak();

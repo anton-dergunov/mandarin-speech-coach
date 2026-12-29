@@ -40,7 +40,7 @@ Then open <http://localhost:8530>, press the button or the space bar, and say th
 - **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
 - **A tap on a syllable** plays yours and then the reference, and compares its sound and its tone with what was heard. Before the first attempt it plays the reference alone.
 - **Slower:** 1×, 0.75× or 0.5×, without changing the pitch.
-- **Keys:** `Space` records, `R` plays the reference, `P` plays you, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
+- **Keys:** `Space` records, `P` plays you, `R` the reference, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
 
 Here a synthetic voice said `hào` for `hǎo` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Your recordings stay in the open page and in the memory of the server; they are never written to disk or sent anywhere.
 

@@ -40,7 +40,7 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
-- [ ] **Slow recordings of their own,** not stretched ones, which sound metallic. Find a direction that makes Gemini slow *and* natural: compare a few on ten phrases, by the check and by ear. Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
+- [ ] **Slow recordings of their own,** if they are worth it: the page can stretch any recording to 0.75× and 0.5×, and to the owner that does not sound metallic (29 December 2026). Compare both on a few phrases first. Then find a direction that makes Gemini slow *and* natural: compare a few on ten phrases, by the check and by ear. Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
 - [ ] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
 - [ ] **Keep the uncompressed originals too,** as FLAC, about 2 GB, outside the app. These recordings cannot be made again for nothing. Opus for the app is about 0.6 GB.
 - [ ] **Check every recording** by our model: missing, added or wrong syllables, unusual length. In doubt it is made again, twice at most. What stays in doubt is listed, and a sample goes to Goldset.

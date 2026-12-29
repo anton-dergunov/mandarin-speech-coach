@@ -1,6 +1,6 @@
 # Plan 10: Verdict and guidance
 
-**Status:** Planned. **Depends on:** [06](06-reference-voice.md), [08](08-tone-classifier.md); better with [09](09-pinyin-model.md). **Needs the owner:** a week of use.
+**Status:** Planned. **Depends on:** [08](08-tone-classifier.md); better with [09](09-pinyin-model.md). **Needs the owner:** a week of use.
 
 ## Outcome
 

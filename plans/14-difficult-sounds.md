@@ -1,6 +1,6 @@
 # Plan 14: Telling similar sounds apart
 
-**Status:** Planned. **Depends on:** [06](06-reference-voice.md) for the recordings; the checking is better with [09](09-pinyin-model.md). **Needs the owner:** try the exercises.
+**Status:** Planned. **Depends on:** nothing open; the checking is better with [09](09-pinyin-model.md). **Needs the owner:** try the exercises.
 
 ## Why
 

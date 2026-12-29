@@ -11,19 +11,18 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [06 · Reference voice](06-reference-voice.md) | **Waiting**: built | – | Claude | Hear ten phrases in the app |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | – | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
-| [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
+| [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 08; better with 09 | Claude | A week of use |
 | [11 · Phrases, and their recordings](11-phrases.md) | **Next**, until the end of January 2027 | – | Claude | Look through the phrases, agree to the cost |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | – | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
-| [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | 06; better with 09 | Claude | Try the exercises |
+| [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | –; better with 09 | Claude | Try the exercises |
 | [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | Planned | – | Claude | Read and listen |
 | [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
 
-**Order.** The app (06, 11, 14, 15, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. 15 explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (11, 14, 15, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. 15 explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
 
 Statuses: `Planned`, `Next`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 

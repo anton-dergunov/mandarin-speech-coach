@@ -334,8 +334,8 @@ export function App({ coach, record, player }: Props) {
       </main>
       <footer>
         <div className="listen">
-          <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference</button>
           {attempt && <button className="button" disabled={phase !== "idle"} onClick={playYours}>▶ You</button>}
+          <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference</button>
           <button className="button speed" aria-label={`Speed: ${speed}×`} disabled={phase !== "idle"} onClick={nextSpeed}>{speed}×</button>
         </div>
         <button ref={button} className="record" disabled={!ready || phase === "waiting" || phase === "starting"}
@@ -363,7 +363,7 @@ function hint(phase: Phase, status: Status | "unreachable", again: boolean, fetc
   if (fetching) return <b>Fetching the voice…</b>;
   return (
     <>{again ? "Try again" : "Press and say it"}<br />
-      <span className="keys"><kbd>Space</kbd> <kbd>R</kbd>{again && <> <kbd>P</kbd></>} <kbd>S</kbd> <kbd>←</kbd> <kbd>→</kbd></span></>
+      <span className="keys"><kbd>Space</kbd>{again && <> <kbd>P</kbd></>} <kbd>R</kbd> <kbd>S</kbd> <kbd>←</kbd> <kbd>→</kbd></span></>
   );
 }
 

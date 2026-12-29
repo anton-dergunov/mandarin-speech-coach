@@ -110,6 +110,7 @@ The owner marked "something is wrong" five times. Three were long phrases of Chi
 - **The slowest voice came last,** so slow alone does not win. To the owner `zm_080` sounds strained and unnatural, like somebody who has shouted a lot. It is not slowed down by program. It is not offered.
 - **`zm_052` is not always better:** in 我喜欢机器学习 it got a 2, the lowest mark of this listening.
 - **It was never on one screen with Gemini Kore.** Its 4.6 and Kore's 5.00 come from different listenings, so they do not show how far apart the two are. If they could be compared, the lead of 0.4 would be smaller than the 0.5 by which the owner's marks varied in the first listening, and by the first rule the local voice would then be the default.
+- **Kore stays the default.** Afterwards the owner heard both in the app, knowing which was which, and found Kore clearer and crisper, with Kokoro second.
 
 ## How they are stored
 
