@@ -704,6 +704,16 @@
    "median": 119.8,
    "lowest": 51.5,
    "highest": 280.0
+  },
+  "kokoro-1.1 zm_080": {
+   "median": 125.7,
+   "lowest": 58.4,
+   "highest": 213.8
+  },
+  "kokoro-1.1 zm_052": {
+   "median": 142.7,
+   "lowest": 64.7,
+   "highest": 273.1
   }
  },
  "pace": {
@@ -757,25 +767,41 @@
    "voice": "kokoro-1.1 zm_029",
    "seconds_per_syllable": 0.26,
    "suspicious": 1,
-   "stays": 1
+   "stays": 1,
+   "mark": 4.3,
+   "variation_of_marks": 0,
+   "place": 2.4,
+   "variation_of_places": 0.0
   },
   {
    "voice": "kokoro-1.1 zm_080",
    "seconds_per_syllable": 0.36,
    "suspicious": 4,
-   "stays": 4
+   "stays": 4,
+   "mark": 3.7,
+   "variation_of_marks": 0,
+   "place": 3.35,
+   "variation_of_places": 0.0
   },
   {
    "voice": "kokoro-1.1 zm_052",
    "seconds_per_syllable": 0.29,
    "suspicious": 4,
-   "stays": 4
+   "stays": 4,
+   "mark": 4.6,
+   "variation_of_marks": 0,
+   "place": 1.75,
+   "variation_of_places": 0.0
   },
   {
    "voice": "gemini-3.1 Charon",
    "seconds_per_syllable": 0.31,
    "suspicious": 0,
-   "stays": 0
+   "stays": 0,
+   "mark": 4.3,
+   "variation_of_marks": 0,
+   "place": 2.5,
+   "variation_of_places": 0.0
   }
  ]
 }

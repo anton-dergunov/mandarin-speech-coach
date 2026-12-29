@@ -3,7 +3,7 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) holds the measured evidence.
 
-**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. The library and the server can also say a phrase well, in eight voices; the page does not play them yet. How good a verdict is can be [measured](../experiments/test-sets/README.md), but the page gives none yet: verdict and our own models are still to come.
+**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. A reference voice says each phrase well, before and after an attempt, and its curve lies beside the learner's. How good a verdict is can be [measured](../experiments/test-sets/README.md), but the page gives none yet: verdict and our own models are still to come.
 
 ## The problem
 
@@ -74,6 +74,10 @@ gets it as JSON.
 - **The details of a syllable are a table,** not sentences: sound and tone below each other, "say" and "heard" beside each other. It says "heard", never "wrong".
 - **Echo cancelling, noise suppression and automatic gain are off.** They are made for calls, and can bend the pitch and cut quiet beginnings.
 - **The recording ends** by hand, after two seconds of silence, or at 29 seconds. Silence is the lower half between the quietest and the loudest moment. Where speech stands out from the room by less than 12 decibels, only the hand stops it.
+- **Listen first.** Before the first attempt ▶ plays the phrase in the reference voice, and a tap on a column its syllable. After an attempt a tap plays yours, then theirs. One syllable cut from speech sounds strange, so a switch takes the whole word.
+- **The reference is a thin dark line** over the band and under your curve. Both are in semitones around each speaker's own median. A missing syllable shows the reference alone, an added one shows none. The overlay shows; it does not score.
+- **A phrase goes to the reference voice only on a wish:** on ▶, on a tap, on record, or when an example is chosen. Never while typing, or half-typed phrases would go to Google. If no voice can speak, one can still practise, and only who wants to listen is told why.
+- **Yours and theirs are joined to one sound,** made equally loud, and played by one audio element. A phone allows one sound for each tap, and only an audio element can go slower (0.75×, 0.5×) without a lower voice.
 - **An earlier attempt** is drawn on the pitch scale of the shown one, because each is measured around the median of its own voice.
 - **The voice:** the server remembers the pitch of the attempts while it runs, and uses it from the fifth on. It takes them all for one speaker, so start it again when another person practises.
 - **Speed:** 0.16 to 0.23 seconds from the end of the recording to the result, for a recording of 3.7 seconds on an M1 (29 December 2026). After some idle seconds the model's next pass can take a second, so pressing the button wakes it. Loading takes 6 seconds, and more on a busy machine; a recording made meanwhile waits.
@@ -82,6 +86,7 @@ gets it as JSON.
 
 `reference.py` has the table of voices, best first, and the store. [How they were chosen](../experiments/reference-voice/README.md).
 
+- **The learner chooses** the voice in the page, for each browser. "Automatic" is the first of the table. If another voice speaks in its place, the page says so once, and asks Google again after a minute.
 - **A recording is made once** and kept in `data/references/`: Ogg Opus and a small JSON. It is found by what was sent to the voice, so another phrase, voice, pace or model is another recording. For a voice that is told our pinyin the tones count too. For one that reads the characters itself they do not, so a better tone rule does not throw away recordings that cost money.
 - **The store is asked before the network.** What Google has said once still plays when there is no access to Google any more.
 - **From Google to this computer, never the other way.** If Google cannot speak, the best local voice does, and the answer names it. It is stored under its own name, so Google is asked again next time. Who picks a local voice sends nothing.

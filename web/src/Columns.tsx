@@ -22,12 +22,13 @@ export function Columns({ columns, scale, width, selected, onSelect }: Props) {
         <div className="row" key={row[0]!.index} style={{ "--columns": length }}>
           {row.map(({ column, index }) => (
             <button key={index} className="column" aria-pressed={index === selected}
-              disabled={column.heard === undefined} onClick={() => onSelect(index)}>
+              onClick={() => onSelect(index)}>
               <Target column={column} />
               <span className="figure">
                 {column.tone && column.expected && (
                   <Curve tone={column.tone} expected={column.expected} scale={scale}
-                    said={column.said?.melody.said.points} />
+                    said={column.said?.melody.said.points}
+                    reference={column.reference?.melody.said.points} />
                 )}
                 {column.said?.melody.said.reason && (
                   <span className="no-curve">{column.said.melody.said.reason}</span>

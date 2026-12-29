@@ -10,6 +10,31 @@ export interface Coach {
   wake(): void;
   describe(phrase: string): Promise<ExpectedSyllable[]>;
   analyze(recording: Blob, phrase: string): Promise<Analysis>;
+  /** The voices that can say a phrase, the best first. */
+  voices(): Promise<Voice[]>;
+  /** Without a voice the best one speaks. Google's voices get the text of the phrase. */
+  say(phrase: string, voice: string | null): Promise<Spoken>;
+  /** Of what a voice has said. Waits for the speech model, which `say` does not. */
+  analyzeSpoken(id: string): Promise<Analysis>;
+}
+
+export interface Voice {
+  id: string;
+  name: string;
+  speaker: "woman" | "man";
+  runs: "local" | "google";
+  /** Whether it is set up. What it has said before always plays. */
+  speaks_new_phrases: boolean;
+}
+
+/** A phrase said by a reference voice. */
+export interface Spoken {
+  id: string;
+  /** The voice that really spoke. */
+  voice: string;
+  /** Google could not, so a voice on this computer did. */
+  fallback: boolean;
+  sound: Blob;
 }
 
 export type Status = "loading" | "ready" | "failed";
@@ -38,20 +63,47 @@ export const serverCoach: Coach = {
     body.append("phrase", phrase);
     return ask("/api/analyses", { method: "POST", body });
   },
+  voices() {
+    return ask("/api/voices");
+  },
+  async say(phrase, voice) {
+    const made = await ask<Omit<Spoken, "sound">>("/api/references", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(voice ? { phrase, voice } : { phrase }),
+    });
+    const answer = await reach(`/api/references/${made.id}/sound`);
+    if (!answer.ok) throw await problemIn(answer);
+    return { ...made, sound: await answer.blob() };
+  },
+  analyzeSpoken(id) {
+    return ask(`/api/references/${id}/analysis`);
+  },
 };
 
 async function ask<T>(url: string, init?: RequestInit): Promise<T> {
-  let answer: Response;
+  const answer = await reach(url, init);
+  if (!answer.ok) throw await problemIn(answer);
   try {
-    answer = await fetch(url, init);
+    return await answer.json();
+  } catch {
+    // Whatever stands between page and server may answer with something else than JSON.
+    throw await problemIn(answer);
+  }
+}
+
+async function reach(url: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
   } catch {
     throw new CoachError("The server does not answer. Is it still running?", true);
   }
-  // Whatever stands between page and server may answer with something else than JSON.
-  const content: unknown = await answer.json().catch(() => null);
-  if (answer.ok && content !== null) return content as T;
-  const detail = (content as { detail?: unknown } | null)?.detail;
+}
+
+async function problemIn(answer: Response): Promise<CoachError> {
+  const content: { detail?: unknown } | null = await answer.json().catch(() => null);
+  const detail = content?.detail;
   const known = typeof detail === "string";
-  throw new CoachError(known ? detail : "The analysis failed. The server's window says why.",
+  return new CoachError(known ? detail : "The server failed. Its window says why.",
     !known || answer.status >= 500);
 }

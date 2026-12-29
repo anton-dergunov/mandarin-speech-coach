@@ -3,15 +3,15 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Eight [reference voices](../experiments/reference-voice/README.md) can say any phrase, chosen by the owner's ear. How good a verdict is can be [measured](../experiments/test-sets/README.md) with one command: without any training we find 42% of learners' wrong tones where one teacher finds 57%, and what the page shows now is not yet a verdict. Next come phrases with recordings, and models of our own.
+**Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Nine [reference voices](../experiments/reference-voice/README.md) can say any phrase, chosen by the owner's ear, and the page plays them and draws them beside the learner's curve. How good a verdict is can be [measured](../experiments/test-sets/README.md) with one command: without any training we find 42% of learners' wrong tones where one teacher finds 57%, and what the page shows now is not yet a verdict. Next come phrases with recordings, and models of our own.
 
-**Next:** the phrases and their recordings (11, parts A and B), because Google's credits end about the end of January 2027. Then the page plays them (06, part C). 08 can begin meanwhile: the [test sets](../experiments/test-sets/README.md) are ready. After the first use of the practice page the owner's first wish is to hear how a phrase should sound.
+**Next:** the phrases and their recordings (11, parts A and B), because Google's credits end about the end of January 2027. 08 can begin meanwhile: the [test sets](../experiments/test-sets/README.md) are ready.
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [06 · Reference voice](06-reference-voice.md) | **In progress**: voice chosen, server speaks; the page after 11 B | – | Claude | A second listening |
+| [06 · Reference voice](06-reference-voice.md) | **Waiting**: built | – | Claude | Hear ten phrases in the app |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | – | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |

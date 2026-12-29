@@ -70,6 +70,7 @@ def _google(
 VOICES = (
     _google("gemini-kore", "Gemini Kore", "woman", "gemini-2.5-flash-tts", "Kore",
             184.8, 84.5, 379.3),
+    _kokoro("kokoro-052", "Kokoro 52", "man", "zm_052", 142.7, 64.7, 273.1),
     _kokoro("kokoro-029", "Kokoro 29", "man", "zm_029", 104.9, 51.7, 173.4),
     _google("wavenet-c", "WaveNet C", "man", "wavenet", "cmn-CN-Wavenet-C", 118.6, 50.0, 249.9),
     _google("gemini-charon", "Gemini Charon", "man", "gemini-3.1-flash-tts-preview", "Charon",

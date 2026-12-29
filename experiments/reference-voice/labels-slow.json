@@ -1,0 +1,282 @@
+[
+ {
+  "screen": "f14f46210317",
+  "group": "men",
+  "phrase": 7,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-3.1/Charon/free/07-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/07-1.wav": 3,
+   "kokoro-1.1/zm_052/spoken/07-1.wav": 5,
+   "kokoro-1.1/zm_080/spoken/07-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "3c8c981d9077",
+  "group": "men",
+  "phrase": 9,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_052/spoken/09-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/09-1.wav": 5,
+   "gemini-3.1/Charon/free/09-1.wav": 4,
+   "kokoro-1.1/zm_080/spoken/09-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "845bfbeb7463",
+  "group": "men",
+  "phrase": 10,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_029/spoken/10-1.wav": 5,
+   "kokoro-1.1/zm_080/spoken/10-1.wav": 4,
+   "gemini-3.1/Charon/free/10-1.wav": 4,
+   "kokoro-1.1/zm_052/spoken/10-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "ff1a70d54fc3",
+  "group": "men",
+  "phrase": 0,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_080/spoken/00-1.wav": 4,
+   "kokoro-1.1/zm_052/spoken/00-1.wav": 5,
+   "gemini-3.1/Charon/free/00-1.wav": 3,
+   "kokoro-1.1/zm_029/spoken/00-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "8689ec4cb034",
+  "group": "men",
+  "phrase": 3,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_029/spoken/03-1.wav": 4,
+   "gemini-3.1/Charon/free/03-1.wav": 5,
+   "kokoro-1.1/zm_052/spoken/03-1.wav": 5,
+   "kokoro-1.1/zm_080/spoken/03-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "764892ac790b",
+  "group": "men",
+  "phrase": 9,
+  "repeat": true,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_080/spoken/09-1.wav": 4,
+   "gemini-3.1/Charon/free/09-1.wav": 4,
+   "kokoro-1.1/zm_029/spoken/09-1.wav": 5,
+   "kokoro-1.1/zm_052/spoken/09-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "8f7d312593e0",
+  "group": "men",
+  "phrase": 7,
+  "repeat": true,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_052/spoken/07-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/07-1.wav": 3,
+   "gemini-3.1/Charon/free/07-1.wav": 5,
+   "kokoro-1.1/zm_080/spoken/07-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "8d9176bbf09d",
+  "group": "men",
+  "phrase": 4,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-3.1/Charon/free/04-1.wav": 5,
+   "kokoro-1.1/zm_052/spoken/04-1.wav": 2,
+   "kokoro-1.1/zm_080/spoken/04-1.wav": 3,
+   "kokoro-1.1/zm_029/spoken/04-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "a0ad6bc80c5c",
+  "group": "men",
+  "phrase": 16,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-3.1/Charon/free/16-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/16-1.wav": 4,
+   "kokoro-1.1/zm_080/spoken/16-1.wav": 4,
+   "kokoro-1.1/zm_052/spoken/16-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "6ac67599a684",
+  "group": "men",
+  "phrase": 8,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_080/spoken/08-1.wav": 3,
+   "gemini-3.1/Charon/free/08-1.wav": 4,
+   "kokoro-1.1/zm_029/spoken/08-1.wav": 5,
+   "kokoro-1.1/zm_052/spoken/08-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "22ff4dd2a949",
+  "group": "men",
+  "phrase": 6,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_052/spoken/06-1.wav": 4,
+   "kokoro-1.1/zm_029/spoken/06-1.wav": 5,
+   "kokoro-1.1/zm_080/spoken/06-1.wav": 3,
+   "gemini-3.1/Charon/free/06-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "dc11b2989276",
+  "check": "gemini-3.1/Charon/free/14-1.wav",
+  "syllable": 2,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "01cc97df61c8",
+  "check": "kokoro-1.1/zm_080/spoken/12-1.wav",
+  "syllable": 4,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "9f7f115710f7",
+  "check": "kokoro-1.1/zm_052/spoken/01-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "4f38e20164d2",
+  "check": "kokoro-1.1/zm_052/spoken/05-1.wav",
+  "syllable": 12,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "71900f6628d6",
+  "check": "kokoro-1.1/zm_052/spoken/09-1.wav",
+  "syllable": 3,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "98f4fcb3d794",
+  "check": "kokoro-1.1/zm_080/spoken/16-1.wav",
+  "syllable": 3,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "afe4997aa323",
+  "check": "kokoro-1.1/zm_052/spoken/04-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "2a1644e84473",
+  "check": "kokoro-1.1/zm_080/spoken/16-1.wav",
+  "syllable": 2,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "fdf8fc87100e",
+  "check": "kokoro-1.1/zm_052/spoken/13-1.wav",
+  "syllable": 0,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "ac115342334f",
+  "check": "gemini-3.1/Charon/free/16-1.wav",
+  "syllable": 0,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "0a71f1081d6c",
+  "check": "kokoro-1.1/zm_080/spoken/04-1.wav",
+  "syllable": 3,
+  "note": null,
+  "answer": "unsure"
+ },
+ {
+  "screen": "5846ff9af737",
+  "check": "kokoro-1.1/zm_080/spoken/08-1.wav",
+  "syllable": 4,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "4db9ead6427b",
+  "check": "kokoro-1.1/zm_052/spoken/03-1.wav",
+  "syllable": 4,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "3f2d39aa98b5",
+  "check": "kokoro-1.1/zm_080/spoken/08-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "unsure"
+ },
+ {
+  "screen": "bb15593de47b",
+  "check": "gemini-3.1/Charon/free/04-1.wav",
+  "syllable": 6,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "24f81ed9bb6d",
+  "check": "kokoro-1.1/zm_052/spoken/06-1.wav",
+  "syllable": 0,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "515ad463bbba",
+  "group": "men",
+  "phrase": 13,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_080/spoken/13-1.wav": 4,
+   "kokoro-1.1/zm_052/spoken/13-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/13-1.wav": 4,
+   "gemini-3.1/Charon/free/13-1.wav": 4
+  },
+  "wrong": []
+ }
+]

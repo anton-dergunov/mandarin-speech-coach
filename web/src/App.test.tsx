@@ -1,66 +1,11 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { Analysis } from "./analysis";
+import { expect, it } from "vitest";
 import { App } from "./App";
-import { type Coach, CoachError } from "./coach";
-import { MicrophoneError, type Take } from "./recorder";
-import { type Name, outlineOf, stored } from "./stored";
-
-let width = 1200;
-beforeEach(() => {
-  width = 1200;
-  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
-  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width);
-});
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-  vi.unstubAllGlobals();
-});
-
-/** The page with a coach that knows the phrase of the first result and answers with one after another. */
-async function open(...given: (Name | Analysis)[]) {
-  const results = given.map((one) => (typeof one === "string" ? stored(one) : one));
-  const outline = outlineOf(results[0]!);
-  const phrase = results[0]!.phrase;
-  const coach = {
-    status: vi.fn<Coach["status"]>(async () => "ready"),
-    wake: vi.fn<Coach["wake"]>(),
-    describe: vi.fn<Coach["describe"]>(async () => outline),
-    analyze: vi.fn<Coach["analyze"]>(async () => results.shift()!),
-  };
-  const recording = new Blob(["sound"]);
-  const take: Take = { stop: vi.fn(), finished: Promise.resolve(recording) };
-  const record = vi.fn(async () => take);
-  const player = { play: vi.fn(async () => {}), stop: vi.fn() };
-  const view = render(<App coach={coach} record={record} player={player} />);
-  fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: phrase } });
-  await waitFor(() => expect(columns()).toHaveLength(outline.length));
-  return { coach, record, player, recording, take, view };
-}
-
-const columns = () => [...document.querySelectorAll<HTMLButtonElement>(".column")];
-const heard = () => columns().map((one) => one.querySelector(".heard")?.textContent);
-/** The yellow parts of each column: letters, or the name of a tone. */
-const marked = () => columns().map(marksIn);
-const marksIn = (place: Element) => [...place.querySelectorAll("mark")].map(read);
-/** As a reader with eyes or a screen reader gets it. */
-function read(place: Element): string {
-  const copy = place.cloneNode(true) as Element;
-  copy.querySelectorAll("[role=img]").forEach((one) => one.replaceWith(`(${one.getAttribute("aria-label")})`));
-  return copy.textContent!;
-}
-/** What the details say about "Sound" or "Tone", one text for each cell. */
-const row = (name: string) =>
-  [...screen.getByRole("rowheader", { name }).parentElement!.querySelectorAll("td")].map(read);
-const attempts = () => [...document.querySelectorAll(".attempt")].map((one) => one.textContent);
-async function speak() {
-  const before = attempts().length;
-  await waitFor(() => expect(screen.getByLabelText("Record")).toHaveProperty("disabled", false));
-  fireEvent.click(screen.getByLabelText("Record"));
-  await waitFor(() => expect(attempts()).toHaveLength(before + 1));
-}
+import { CoachError } from "./coach";
+import { attempts, button, columns, heard, marked, marksIn, open, read, row, setWidth, speak, THEIRS, times } from "./page";
+import { MicrophoneError } from "./recorder";
+import { outlineOf, stored } from "./stored";
 
 it("shows how to say the phrase before anybody has spoken", async () => {
   await open("as-expected");
@@ -153,12 +98,12 @@ it("says once that nothing was heard, and not six times that something is missin
   expect(screen.getByRole("alert").textContent).toContain("Nothing was heard");
   expect(document.body.textContent).not.toContain("missing");
   expect(attempts()).toEqual(["1nothing heard"]);
-  fireEvent.click(screen.getByText("▶ Play"));
-  expect(player.play).toHaveBeenCalledWith(recording, undefined, undefined);
+  fireEvent.click(button("▶ You"));
+  expect(player.play).toHaveBeenCalledWith([{ recording }], 1);
 });
 
 it("puts a long phrase into boxes of equal length on a phone", async () => {
-  width = 366;
+  setWidth(366);
   await open("long");
 
   const rows = [...document.querySelectorAll(".row")];
@@ -173,15 +118,17 @@ it("gives the reason for a missing curve", async () => {
 });
 
 it("plays a syllable on a tap, and shows it in a sheet on a phone", async () => {
-  width = 390;
-  const { player, recording } = await open("two-mistakes");
+  setWidth(390);
+  const { player, recording, reference } = await open("two-mistakes");
   await speak();
   expect(screen.queryByRole("dialog")).toBeNull();
 
   fireEvent.click(columns()[5]!);
 
-  const { start, end } = stored("two-mistakes").target[5]!;
-  expect(player.play).toHaveBeenLastCalledWith(recording, start, end);
+  expect(player.play).toHaveBeenLastCalledWith([
+    { recording, ...times(stored("two-mistakes").target[5]!) },
+    { recording: THEIRS, ...times(reference.target[5]!) },
+  ], 1);
   expect(screen.getByRole("dialog").textContent).toContain("hǎo");
   fireEvent.keyDown(window, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();

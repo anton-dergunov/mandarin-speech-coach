@@ -49,7 +49,8 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
   - Acervo heard Gemini read its direction aloud, 3 times in 2,032.
   - Our check cannot hear another reading of the same character. The method of [`readings.py`](../experiments/reference-voice/readings.py) can, for phrases with such characters.
 - [ ] **Pilot with 100 phrases:** real cost, real share of doubtful ones, time. **Then the owner agrees to the whole amount.**
-- [ ] **All of them.** The run can stop and continue, asks at most 150 times a minute, and uses only the login of the [README](../README.md#reference-voices).
+- [ ] **All of them.** The run can stop and continue, keeps to Google's limit, and uses only the login of the [README](../README.md#reference-voices).
+  - **The limit is low:** on 29 December 2026 the eighth request within half a minute to `gemini-2.5-flash-tts` was refused (429, `global_generate_content_requests_per_minute_per_project_per_base_model`). Look up the real number first, and ask for more early: at 10 a minute, 10,000 recordings take 17 hours.
 - [ ] **A backup,** outside this computer.
 - [ ] **Afterwards:** does the owner's free Gemini key, of another account, offer the same voice? How many requests a day, on what terms? Then single phrases could still be made for nothing.
 
@@ -58,6 +59,7 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
 ## C. On the page
 
 - [ ] **Choosing:** the menu becomes a panel. First what to practise (a sound, a tone pair, everyday), then the phrases from easy to hard. "Next" goes to the following phrase without opening it again.
+- [ ] **Slower:** 0.75× and 0.5× stretch the sound today. Where there is a slow recording, play that instead.
 - [ ] **Own phrases:** type or paste, keep, delete. They appear under the sounds that they contain, like all others.
 
 ## Left out

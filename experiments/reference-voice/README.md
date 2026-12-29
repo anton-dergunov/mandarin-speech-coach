@@ -1,8 +1,8 @@
 # Which voice should a learner copy?
 
-**Status:** the voice is chosen, 29 December 2026. A second, shorter listening about a slower local voice is open.
+**Status:** done, 29 December 2026.
 
-**Google's Gemini 2.5 "Kore" is the default. Without Google the local Kokoro 1.1 `zm_029` speaks.** The owner compared eight voices from four systems without knowing which was which. All stay available, in this order:
+**Google's Gemini 2.5 "Kore" is the default. Without Google the local Kokoro 1.1 `zm_052` speaks.** The owner compared eight voices from four systems without knowing which was which, and then two more local ones. `zm_052` comes from that [second listening](#a-slower-local-voice), where it beat `zm_029`. It and the eight of the first listening stay available:
 
 | Voice | Runs | Average mark, 1 to 5 | Average place on its screen | Seconds per syllable |
 | --- | --- | ---: | ---: | ---: |
@@ -17,7 +17,7 @@
 
 Six screens for each voice, first showings only. Women and men were never on one screen.
 
-- **It is a narrow pass.** Kore leads the best local voice by 0.67 marks, and the owner's marks for a repeated screen differ by 0.5 on average. A smaller lead would have made the local voice the default. Among the women Kore was first on all six screens.
+- **It is a narrow pass.** Kore leads `zm_029`, the best local voice of this listening, by 0.67 marks, and the owner's marks for a repeated screen differ by 0.5 on average. A smaller lead would have made the local voice the default. Among the women Kore was first on all six screens.
 - **Slow and clear wins.** That is what the owner says about the choice, and among the women the order of the marks is nearly that of the pace.
 - **Chirp 3 is last for a fault of ours,** see [below](#chirp-3-must-not-be-told-the-pinyin). It now reads the characters itself, and nobody has listened to that yet.
 
@@ -97,7 +97,19 @@ The owner marked "something is wrong" five times. Three were long phrases of Chi
 - The slow speech itself is not the reason: Gemini Kore is as slow as 0.8, with no flag.
 - The pace of 0.9 was added after the slower two had failed. The two voices were chosen for few flags at their own pace, which favours that pace a little.
 
-**A voice that is slow by nature** may do better. `zm_080` takes 0.36 seconds for a syllable, like Gemini Kore. It has 4 suspicious syllables, under the limit, and all 4 stay in a second recording. A second listening compares it with `zm_029`, `zm_052` and Gemini Charon: 12 screens and 16 questions about one syllable. The rule is `slow_voices` in [`config.json`](config.json).
+**A voice that is slow by nature** might do better. A second listening compared the two slowest men that the check allowed with `zm_029` and Gemini Charon: 12 screens, two of them repeated, and 16 questions about one syllable. The rule is `slow_voices` in [`config.json`](config.json), the answers are in [`labels-slow.json`](labels-slow.json).
+
+| Voice | Average mark, 1 to 5 | Average place on its screen | Seconds per syllable |
+| --- | ---: | ---: | ---: |
+| **Kokoro 1.1 `zm_052`** | **4.6** | **1.75** | 0.29 |
+| Kokoro 1.1 `zm_029` | 4.3 | 2.40 | 0.26 |
+| Gemini 3.1 Charon | 4.3 | 2.50 | 0.31 |
+| Kokoro 1.1 `zm_080` | 3.7 | 3.35 | **0.36** |
+
+- **`zm_052` is now the first local voice.** The owner gave the repeated screens exactly the same marks, so any lead counts by the rule, and heard every doubtful syllable of `zm_052` as written.
+- **The slowest voice came last,** so slow alone does not win. To the owner `zm_080` sounds strained and unnatural, like somebody who has shouted a lot. It is not slowed down by program. It is not offered.
+- **`zm_052` is not always better:** in 我喜欢机器学习 it got a 2, the lowest mark of this listening.
+- **It was never on one screen with Gemini Kore.** Its 4.6 and Kore's 5.00 come from different listenings, so they do not show how far apart the two are. If they could be compared, the lead of 0.4 would be smaller than the 0.5 by which the owner's marks varied in the first listening, and by the first rule the local voice would then be the default.
 
 ## How they are stored
 
@@ -142,7 +154,7 @@ One syllable was flagged for 34 of the 43 voices: 好, said alone. That is the c
 
 ## The listening
 
-It was a task in [Goldset](https://github.com/anton-dergunov/goldset): 23 screens. The answers are in [`labels.json`](labels.json).
+The first one was a task in [Goldset](https://github.com/anton-dergunov/goldset): 23 screens. The answers are in [`labels.json`](labels.json).
 
 - **12 screens** with one phrase each in four voices, women and men apart; a mark from 1 to 5 for each, and "something is wrong".
 - **3 of them again** in the second half, to see how steady the marks are.
@@ -158,6 +170,7 @@ Voices have letters, in another order on each screen. All clips are equally loud
 - **20 phrases** are few. A rare character may still be said wrong by a voice that is not told the pinyin.
 - **CosyVoice 3 and IndexTTS** were not tried. They copy a voice from a recording, and there is none that we may use.
 - **Gemini speaks a phrase differently each time.** The first recording of 你得听我的 by Charon was right, a later one had two syllables that our model doubts.
+- **Google allows only a few requests a minute** for `gemini-2.5-flash-tts`: in our project the eighth phrase within half a minute was refused (429). The local voice then speaks.
 - **Google changes its voices without notice.** A recording is therefore kept once it is made.
 
 ## Data and versions

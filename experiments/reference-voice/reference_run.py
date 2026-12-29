@@ -477,10 +477,11 @@ def with_added() -> dict[str, dict[str, list[int]]]:
 
 
 def ranges() -> dict[str, Row]:
-    """The pitch of the chosen voices, over all their phrases, for the library's table."""
+    """The pitch of the voices listened to, over all their phrases, for the library's table."""
     found = {}
-    for group in ("women", "men"):
-        for system, voice in chosen(group):
+    slow = [(system, voice) for system, voice in CONFIG["slow_voices"]["voices"]]
+    for group in (chosen("women"), chosen("men"), slow):
+        for system, voice in group:
             # Chirp 3 will read freely: told the pinyin, it says more than it should.
             way = "free" if system == "chirp3-hd" else final_way(system)
             paths = sorted((SOUND / system / voice / way).glob("*-1.wav"))

@@ -23,20 +23,21 @@ export interface Shape {
   spread: number[];
 }
 
-export interface ExpectedSyllable extends SpokenSyllable {
+/** A syllable of the phrase. */
+export interface PhraseSyllable extends SpokenSyllable {
   break_after: boolean;
   /** Syllables of one word share this number. */
   word: number;
+}
+
+export interface ExpectedSyllable extends PhraseSyllable {
   expected: Shape;
 }
 
 /** Semitones above the speaker's median; null where the voice breaks off. */
 export type Points = (number | null)[];
 
-export interface TargetSyllable extends SpokenSyllable {
-  break_after: boolean;
-  /** Syllables of one word share this number. */
-  word: number;
+export interface TargetSyllable extends PhraseSyllable {
   start: number;
   end: number;
   confidence: number;

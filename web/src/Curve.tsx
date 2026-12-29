@@ -4,17 +4,19 @@ interface Props {
   tone: Tone;
   expected: Shape;
   said?: Points | null;
+  reference?: Points | null;
   before?: Points | null;
   scale: [number, number];
 }
 
-/** The usual shape of a tone as a band, and over it what was said. Stretched to the box it is in. */
-export function Curve({ tone, expected, said, before, scale }: Props) {
+/** The usual shape of a tone as a band, over it the reference voice, and over both what was said. Stretched to the box it is in. */
+export function Curve({ tone, expected, said, reference, before, scale }: Props) {
   const y = (semitones: number) => (100 * (scale[1] - semitones)) / (scale[1] - scale[0]);
   return (
     <svg className={`curve tone-${tone}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
       <path className="middle" d={`M0 ${y(0)}H100`} />
       <path className="band" d={band(expected, y)} />
+      {reference && <path className="reference" d={line(reference, y)} />}
       {before && <path className="before" d={line(before, y)} />}
       {said && <path className="said" d={line(said, y)} />}
     </svg>

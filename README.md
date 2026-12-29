@@ -6,7 +6,7 @@ Say a Mandarin phrase and see how close it was, syllable by syllable. Everything
 
 A speech recognizer guesses the phrase from its context and so repairs your mistakes. This project listens more literally: it writes down the sounds, compares them in pinyin with what you wanted to say, tells when each syllable was said, and draws its pitch beside that of native speakers.
 
-**State:** a practice page for the browser, a command, and the Python library behind both. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. A [reference voice](#reference-voices) says each phrase well, so far for programs only, not on the page. Next come many phrases to practise, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
+**State:** a practice page for the browser, a command, and the Python library behind both. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. A [reference voice](#reference-voices) says each phrase well, to listen to and to compare with. Next come many phrases to practise, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
 
 ## Install
 
@@ -31,27 +31,29 @@ npm --prefix web run build
 uv run speech-coach serve
 ```
 
-Then open <http://localhost:8530>, press the button or the space bar, and say the phrase. The recording stops by itself when you do.
+Then open <http://localhost:8530>, press the button or the space bar, and say the phrase. To hear it first, install the [reference voices](#reference-voices). The recording stops by itself when you do.
 
 ![The practice page after an attempt at 今天天气很好](docs/assets/practice-page.png)
 
 - **Above:** how to say it, with the tones that speakers really use, each drawn as a small line that moves as the voice does. Two lines with an arrow mean that the dictionary has another tone.
-- **In the middle:** your pitch over the shape that is usual for native speakers.
+- **In the middle:** your pitch over the shape that is usual for native speakers. The thin dark line is the reference voice.
 - **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
-- **A tap on a syllable** plays it, and compares its sound and its tone with what was heard.
+- **A tap on a syllable** plays yours and then the reference, and compares its sound and its tone with what was heard. Before the first attempt it plays the reference alone.
+- **Slower:** 1×, 0.75× or 0.5×, without changing the pitch.
+- **Keys:** `Space` records, `R` plays the reference, `P` plays you, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
 
 Here a synthetic voice said `hào` for `hǎo` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Your recordings stay in the open page and in the memory of the server; they are never written to disk or sent anywhere.
 
 ## Reference voices
 
-The server can say every phrase well, in eight voices. The page will play them soon; for now they are at `/api/voices` and `/api/references`.
+The page can say every phrase well, in nine voices. The loudspeaker at the top chooses one.
 
 ```bash
 uv sync --extra server --extra voice    # Python 3.12, for the voices on this computer
 ```
 
-- **Two voices run on this computer** ([Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), 330 MB, downloaded once) and send nothing.
-- **Six are Google's,** among them the one that [won a blind listening](experiments/reference-voice/README.md). They get **the text of the phrase**, never a recording. Without a login the local voice speaks, and the answer says so.
+- **Three voices run on this computer** ([Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), 330 MB, downloaded once) and send nothing.
+- **Six are Google's,** among them the one that [won a blind listening](experiments/reference-voice/README.md). They get **the text of the phrase**, never a recording. A phrase is sent when you play it, record it or choose it as an example, never while you type. Without a login a local voice speaks, and the page says so.
 - **Every phrase is made once** and kept in `data/references/`, about 22 KB each.
 
 Google's voices need a Google Cloud project with the Text-to-Speech API, which may cost money, and three variables, for example in an ignored `.env` that `uv run --env-file .env speech-coach serve` reads:

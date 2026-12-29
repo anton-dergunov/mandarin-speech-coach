@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ExpectedSyllable } from "./analysis";
 import { Attempts } from "./Attempts";
-import { type Coach, CoachError, type Status } from "./coach";
+import { type Coach, CoachError, type Spoken, type Status, type Voice } from "./coach";
 import { Columns } from "./Columns";
-import { type Attempt, columnsOf, firstToLookAt, nothingHeard, onScaleOf, scaleOf } from "./comparison";
+import {
+  type Attempt, columnsOf, firstToLookAt, nothingHeard, onScaleOf, referenceAt, saidAt, scaleOf,
+  type Unit, wordAround,
+} from "./comparison";
 import { Detail } from "./Detail";
-import type { Player } from "./player";
+import { Menu } from "./Menu";
+import type { Part, Player } from "./player";
 import type { Record as StartRecording, Take } from "./recorder";
+import { rememberedVoice, rememberVoice, Settings } from "./Settings";
+import { useReference } from "./useReference";
 import { useWidth } from "./useWidth";
 
 const EXAMPLES = [
@@ -14,6 +20,7 @@ const EXAMPLES = [
 ];
 const WIDE = 980;
 const TYPING_MILLISECONDS = 350;
+const SPEEDS = [1, 0.75, 0.5];
 
 type Phase = "idle" | "starting" | "recording" | "waiting";
 interface Problem {
@@ -34,10 +41,24 @@ export function App({ coach, record, player }: Props) {
   const [unusable, setUnusable] = useState<Problem>();
   const [attempts, setAttempts] = useState<Record<string, Attempt[]>>({});
   const [current, setCurrent] = useState(0);
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const [sheet, setSheet] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [problem, setProblem] = useState<Problem>();
+  const [speed, setSpeed] = useState(1);
+  const [unit, setUnit] = useState<Unit>("syllable");
+  const voices = useVoices(coach);
+  const [chosen, setChosen] = useState(rememberedVoice);
+  // One that is gone since then counts as none.
+  const voice = voices.length && !voices.some((one) => one.id === chosen) ? null : chosen;
+  const reference = useReference(coach);
+  /** Somebody waits to hear the reference voice. */
+  const [fetching, setFetching] = useState(false);
+  const [silent, setSilent] = useState<Problem>();
+  const [substitute, setSubstitute] = useState<string>();
+  const substituteNamed = useRef(false);
+  /** Goes up with everything that is played or recorded, so that a late sound does not disturb. */
+  const turn = useRef(0);
   const status = useStatus(coach);
   const take = useRef<Take | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -49,11 +70,14 @@ export function App({ coach, record, player }: Props) {
   const phrase = outline?.phrase ?? "";
   const tries = useMemo(() => attempts[phrase] ?? [], [attempts, phrase]);
   const attempt = tries[current];
+  const model = reference.known(phrase, voice)?.analysis ?? null;
   const columns = useMemo(
-    () => columnsOf(outline?.syllables ?? [], attempt?.analysis ?? null), [outline, attempt]);
-  const scale = useMemo(() => scaleOf(outline?.syllables ?? [], tries), [outline, tries]);
+    () => columnsOf(outline?.syllables ?? [], attempt?.analysis ?? null, model),
+    [outline, attempt, model]);
+  const scale = useMemo(
+    () => scaleOf(outline?.syllables ?? [], tries, model), [outline, tries, model]);
   const heardSomething = attempt !== undefined && !nothingHeard(attempt.analysis);
-  const column = heardSomething ? columns[selected] : undefined;
+  const column = selected === null ? undefined : columns[selected];
   const ready = outline !== undefined && phrase === text.trim() && !unusable;
 
   // Look at the phrase as soon as the typing pauses.
@@ -85,7 +109,8 @@ export function App({ coach, record, player }: Props) {
   useLayoutEffect(() => {
     const latest = attempts[phrase]?.at(-1);
     setCurrent(Math.max(0, (attempts[phrase]?.length ?? 0) - 1));
-    setSelected(latest ? firstToLookAt(columnsOf([], latest.analysis)) : 0);
+    setSelected(latest && !nothingHeard(latest.analysis)
+      ? firstToLookAt(columnsOf([], latest.analysis)) : null);
     setSheet(false);
   }, [attempts, phrase]);
 
@@ -106,11 +131,36 @@ export function App({ coach, record, player }: Props) {
     setPhase("idle");
   };
 
+  /** Every request goes through here. Only for a phrase that is complete: Google may get it. */
+  const ask = (wanted: string, by: string | null) => {
+    const asked = reference.ask(wanted, by);
+    asked.spoken.then((one) => {
+      if (!one.fallback || substituteNamed.current) return;
+      substituteNamed.current = true;
+      setSubstitute(one.voice);
+    }, () => {}); // who wants to hear it is told
+    return asked;
+  };
+  /** Stops what is playing or awaited. The answer says later whether this is still wanted. */
+  const begin = () => {
+    const mine = ++turn.current;
+    player.stop();
+    setFetching(false);
+    setSilent(undefined);
+    return () => mine === turn.current;
+  };
+  useEffect(() => {
+    turn.current += 1;
+    setFetching(false);
+    setSilent(undefined);
+  }, [text]);
+
   const recordOrStop = async () => {
     if (take.current) return take.current.stop();
     if (phase !== "idle" || !ready) return;
     coach.wake();
-    player.stop();
+    begin();
+    ask(phrase, voice);
     setSheet(false);
     setProblem(undefined);
     setPhase("starting");
@@ -130,29 +180,82 @@ export function App({ coach, record, player }: Props) {
     await send(recording, phrase);
   };
 
-  const play = (start?: number, end?: number) => {
+  const play = (parts: Part[]) =>
+    player.play(parts, speed).catch(() =>
+      setSilent({ message: "The browser cannot play this recording." }));
+  const playYours = () => {
     if (!attempt || phase !== "idle") return;
-    player.play(attempt.recording, start, end).catch(() =>
-      setProblem({ message: "The browser cannot play this recording." }));
+    begin();
+    void play([{ recording: attempt.recording }]);
   };
+  /** Waits for the reference voice if need be, and says why if it stays silent. */
+  const playReference = async (index?: number, by: Unit = unit) => {
+    if (!ready || phase !== "idle") return;
+    const wanted = begin();
+    const there = reference.known(phrase, voice);
+    const enough = index === undefined ? there : there?.analysis;
+    if (!enough || !reference.wanted(phrase, voice)) setFetching(true);
+    try {
+      const asked = ask(phrase, voice);
+      const spoken: Spoken = await asked.spoken;
+      let at: { start: number; end: number } | null = null;
+      if (index !== undefined) {
+        const analysis = await asked.analysis;
+        at = referenceAt(columnsOf(outline.syllables, attempt?.analysis ?? null, analysis), index, by);
+      }
+      // If nothing was heard in it, there are no times, and the whole phrase plays.
+      if (wanted()) await play([{ recording: spoken.sound, ...at }]);
+    } catch (error) {
+      if (wanted()) setSilent({ message: messageOf(error) });
+    }
+    if (wanted()) setFetching(false);
+  };
+  const playYourPart = (index: number, by: Unit = unit) => {
+    const at = attempt && phase === "idle" && saidAt(columns, index, by);
+    if (!at) return;
+    begin();
+    void play([{ recording: attempt.recording, ...at }]);
+  };
+  /** Yours, then theirs. */
   const select = (index: number) => {
     setSelected(index);
-    const said = columns[index]?.said;
-    if (said) play(said.start, said.end);
+    if (phase !== "idle" || !columns[index]?.target) return;
+    const yours = attempt && saidAt(columns, index, unit);
+    if (!yours) return void playReference(index);
+    const spoken = reference.known(phrase, voice)?.spoken;
+    const theirs = referenceAt(columns, index, unit);
+    begin();
+    const parts: Part[] = [{ recording: attempt.recording, ...yours }];
+    if (spoken && theirs) parts.push({ recording: spoken.sound, ...theirs });
+    else if (ready) ask(phrase, voice); // for the next tap
+    void play(parts);
   };
-  const step = (by: 1 | -1) => select((selected + by + columns.length) % columns.length);
+  const step = (by: 1 | -1) =>
+    select(selected === null ? (by === 1 ? 0 : columns.length - 1)
+      : (selected + by + columns.length) % columns.length);
+  const nextSpeed = () => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]!);
+  const chooseVoice = (id: string | null) => {
+    if (reference.wanted(phrase, voice)) ask(phrase, id);
+    setChosen(id);
+    rememberVoice(id);
+  };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target === field.current || event.metaKey || event.ctrlKey || event.altKey) return;
+      const key = event.key.toLowerCase();
       if (event.key === " ") {
         // Also when a button has the focus: after a tap on a syllable, space means "again".
         event.preventDefault();
         if (!event.repeat) void recordOrStop();
       } else if (phase !== "idle") return;
-      else if (event.key === "p") play();
-      else if (event.key === "ArrowRight" && column) step(1);
-      else if (event.key === "ArrowLeft" && column) step(-1);
+      else if (key === "p" && !event.shiftKey) playYours();
+      else if (key === "r" && !event.shiftKey) void playReference();
+      else if (key === "p" && selected !== null) playYourPart(selected);
+      else if (key === "r" && selected !== null && column?.target) void playReference(selected);
+      else if (key === "s") nextSpeed();
+      else if (event.key === "ArrowRight" && columns.length) step(1);
+      else if (event.key === "ArrowLeft" && columns.length) step(-1);
       else if (event.key === "Escape") setSheet(false);
     };
     const onKeyUp = (event: KeyboardEvent) => {
@@ -167,17 +270,19 @@ export function App({ coach, record, player }: Props) {
   });
 
   const earlier = tries[current - 1];
-  const position = attempt && attempt.analysis.pairs[selected]?.target;
-  const detail = column && attempt && (
+  const position = column?.position ?? null;
+  const detail = column && selected !== null && (
     <Detail column={column} scale={scale} onStep={step}
-      before={earlier && typeof position === "number"
+      before={attempt && earlier && heardSomething && position !== null
         ? onScaleOf(attempt.analysis, earlier.analysis, position) : null}
-      onPlay={() => column.said && play(column.said.start, column.said.end)}
+      unit={wordAround(columns, column).length > 1 ? unit : null} onUnit={setUnit}
+      onPlay={saidAt(columns, selected, unit) ? () => playYourPart(selected) : undefined}
+      onPlayReference={column.target ? () => void playReference(selected) : undefined}
       onClose={wide ? undefined : () => setSheet(false)} />
   );
   const list = <Attempts attempts={tries} current={current} onChoose={(index) => {
     setCurrent(index);
-    setSelected((at) => Math.min(at, tries[index]!.analysis.pairs.length - 1));
+    setSelected((at) => at === null ? null : Math.min(at, tries[index]!.analysis.pairs.length - 1));
   }} />;
 
   return (
@@ -192,13 +297,27 @@ export function App({ coach, record, player }: Props) {
               event.currentTarget.blur();
             }
           }} />
-        <Examples disabled={phase !== "idle"} onChoose={setText} />
+        <Menu sign="Examples" disabled={phase !== "idle"}>
+          {(close) => EXAMPLES.map((one) => (
+            <button key={one} lang="zh-Hans" onClick={() => {
+              setText(one);
+              ask(one, voice);
+              close();
+            }}>{one}</button>
+          ))}
+        </Menu>
+        <Settings voices={voices} chosen={voice} disabled={phase !== "idle"} onChoose={chooseVoice} />
       </header>
       <main>
         <div className="content" ref={rows}>
           {status === "failed" && <Notice message="The speech model could not be loaded. The server's window says why." />}
           {text.trim() && unusable && <Notice {...unusable} />}
           {problem && <Notice {...problem} />}
+          {silent && <Notice {...silent} />}
+          {substitute && (
+            <Notice message={`Google's voice cannot speak now. ${nameOf(voices, substitute)}, on this computer, speaks instead.`}
+              again={() => setSubstitute(undefined)} label="OK" />
+          )}
           {attempt && !heardSomething && phase === "idle" && (
             <Notice message="Nothing was heard. Play the recording: is your voice in it?" />
           )}
@@ -214,12 +333,16 @@ export function App({ coach, record, player }: Props) {
         </div>
       </main>
       <footer>
-        {attempt ? <button className="button" disabled={phase !== "idle"} onClick={() => play()}>▶ Play</button> : <span />}
+        <div className="listen">
+          <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference</button>
+          {attempt && <button className="button" disabled={phase !== "idle"} onClick={playYours}>▶ You</button>}
+          <button className="button speed" aria-label={`Speed: ${speed}×`} disabled={phase !== "idle"} onClick={nextSpeed}>{speed}×</button>
+        </div>
         <button ref={button} className="record" disabled={!ready || phase === "waiting" || phase === "starting"}
           aria-label={phase === "recording" ? "Stop" : "Record"} onClick={() => void recordOrStop()}>
           {phase === "recording" ? <StopSign /> : <Microphone />}
         </button>
-        <p className="hint" role="status">{hint(phase, status, attempt !== undefined)}</p>
+        <p className="hint" role="status">{hint(phase, status, attempt !== undefined, fetching)}</p>
       </footer>
       {wide && <aside>{detail}{list}</aside>}
       {!wide && sheet && detail && (
@@ -232,14 +355,15 @@ export function App({ coach, record, player }: Props) {
   );
 }
 
-function hint(phase: Phase, status: Status | "unreachable", again: boolean) {
+function hint(phase: Phase, status: Status | "unreachable", again: boolean, fetching: boolean) {
   if (phase === "starting") return "One moment…";
   if (phase === "recording") return <><b>Speak now</b><br />stops when you do</>;
   if (status === "loading") return <><b>Getting ready…</b><br />{phase === "waiting" ? "your recording waits" : "you can already speak"}</>;
   if (phase === "waiting") return <b>Listening…</b>;
+  if (fetching) return <b>Fetching the voice…</b>;
   return (
     <>{again ? "Try again" : "Press and say it"}<br />
-      <span className="keys"><kbd>Space</kbd>{again && <> <kbd>P</kbd> <kbd>←</kbd> <kbd>→</kbd></>}</span></>
+      <span className="keys"><kbd>Space</kbd> <kbd>R</kbd>{again && <> <kbd>P</kbd></>} <kbd>S</kbd> <kbd>←</kbd> <kbd>→</kbd></span></>
   );
 }
 
@@ -252,25 +376,22 @@ function Notice({ message, again, label = "Try again" }: Problem) {
   );
 }
 
-function Examples({ disabled, onChoose }: { disabled: boolean; onChoose(phrase: string): void }) {
-  const box = useRef<HTMLDetailsElement>(null);
-  return (
-    <details className="examples" ref={box} inert={disabled}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-      }}>
-      <summary className="button">Examples</summary>
-      <div className="menu">
-        {EXAMPLES.map((one) => (
-          <button key={one} lang="zh-Hans" onClick={() => {
-            onChoose(one);
-            box.current!.open = false;
-          }}>{one}</button>
-        ))}
-      </div>
-    </details>
-  );
+/** Empty until they are known. */
+function useVoices(coach: Coach): Voice[] {
+  const [voices, setVoices] = useState<Voice[]>([]);
+  useEffect(() => {
+    let gone = false;
+    // Without them the best voice still speaks; there is only nothing to choose.
+    coach.voices().then((all) => gone || setVoices(all), () => {});
+    return () => {
+      gone = true;
+    };
+  }, [coach]);
+  return voices;
 }
+
+const nameOf = (voices: Voice[], id: string): string =>
+  voices.find((one) => one.id === id)?.name ?? "Another voice";
 
 /** Asks until the model is there. */
 function useStatus(coach: Coach): Status | "unreachable" {
