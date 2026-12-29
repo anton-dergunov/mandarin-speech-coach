@@ -101,12 +101,12 @@ This is `speech-coach analyze samples/machine-learning.wav 我喜欢机器学习
 
 ## Showing it
 
-1. **What was expected:** each character with its syllable, coloured by the tone as spoken, with a small mark where it differs from the dictionary ("3→2").
+1. **What was expected:** each character with its syllable, with the contour, number and colour of the tone as spoken, and a small mark where it differs from the dictionary: contour → contour, `3→2` in the command.
 2. **The shape to aim for:** first the average of native speakers, later the curve of a reference voice, stretched to the same syllable so that speed does not matter.
 3. **The verdict,** and the sound to practise.
 
 [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary/blob/main/docs/features/articles.md) draws a syllable and a small tone contour over each character, in colours that Pleco and MDBG made familiar: 1 red, 2 orange, 3 green, 4 blue,
-neutral grey. This project uses the same look, except that Acervo shows dictionary tones on purpose.
+neutral grey. This project uses the same look with the number beside the contour, except that Acervo shows dictionary tones on purpose. The contours are signs with the textbook shape, so the third tone dips; the band under the curve shows what speakers really do.
 
 ## Does seeing pitch help?
 

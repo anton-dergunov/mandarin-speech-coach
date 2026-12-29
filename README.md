@@ -35,12 +35,12 @@ Then open <http://localhost:8530>, press the button or the space bar, and say th
 
 ![The practice page after an attempt at 今天天气很好](docs/assets/practice-page.png)
 
-- **Above:** how to say it, with the tones that speakers really use. `3→2` means that the dictionary has another tone.
+- **Above:** how to say it, with the tones that speakers really use, each drawn as a small line that moves as the voice does. Two lines with an arrow mean that the dictionary has another tone.
 - **In the middle:** your pitch over the shape that is usual for native speakers.
-- **Below:** what was heard. Yellow marks what differs: a consonant, a vowel, or the tone.
-- **A tap on a syllable** plays it, and tells more about its sound and its tone.
+- **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
+- **A tap on a syllable** plays it, and compares its sound and its tone with what was heard.
 
-Here a synthetic voice said `hào` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Recordings stay in the open page and in the memory of the server; nothing is written to disk.
+Here a synthetic voice said `hào` for `hǎo` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Recordings stay in the open page and in the memory of the server; nothing is written to disk.
 
 ## The command
 

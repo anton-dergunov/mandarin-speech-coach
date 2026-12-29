@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { Fragment } from "react";
 import type { Points, SpokenSyllable } from "./analysis";
-import { Character, Pinyin } from "./Columns";
+import { Character, Letters, Marked, Pinyin } from "./Columns";
+import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import type { Column } from "./comparison";
-import { HOW_IT_SOUNDS, toneName, usualTone, withToneMark } from "./pinyin";
+import { HOW_IT_SOUNDS, usualTone } from "./pinyin";
 
 interface Props {
   column: Column;
@@ -24,14 +25,13 @@ export function Detail({ column, before, scale, onPlay, onStep, onClose }: Props
   return (
     <section className="detail" aria-label="One syllable">
       <h2><Pinyin syllable={shown} /> <Character of={shown} /></h2>
-      {target ? (
-        <dl>
-          <dt>Sound</dt>
-          <dd>{sound(column, target)}</dd>
-          <dt>Tone</dt>
-          <dd>{tone(column, target)}</dd>
-        </dl>
-      ) : <p>Heard in addition to the phrase.</p>}
+      {target ? <Comparison column={column} target={target} /> : <p>Heard in addition to the phrase.</p>}
+      {target?.reason && (
+        <p className="why">
+          {usualTone(target) !== target.tone && <>Dictionary: <Contour tone={target.tone} /> · </>}
+          {target.reason}
+        </p>
+      )}
       {said && curve && (
         <figure>
           <div className="figure">
@@ -46,7 +46,7 @@ export function Detail({ column, before, scale, onPlay, onStep, onClose }: Props
           </figcaption>
         </figure>
       )}
-      <p className="caption">The model can mishear, tones above all. Compare by ear, and with the curve.</p>
+      <p className="caption">The model can mishear. Compare by ear.</p>
       <div className="actions">
         {said && <button className="button" onClick={onPlay}>▶ This syllable</button>}
         <button className="button round push" aria-label="Syllable before" onClick={() => onStep(-1)}>‹</button>
@@ -57,36 +57,52 @@ export function Detail({ column, before, scale, onPlay, onStep, onClose }: Props
   );
 }
 
-function sound({ heard, wrong }: Column, target: SpokenSyllable): ReactNode {
-  if (!heard) return "Not heard.";
-  const [initial, final] = [wrong.includes("initial"), wrong.includes("final")];
-  if (!initial && !final) return "Heard as expected.";
-  const [wanted, got] = [spelled(target), spelled(heard)];
-  // `yi` for `ni`: without an initial there is no letter to name, so name the whole syllable.
-  const at = initial && final ? null : initial ? 0 : 1;
-  const [there, here] = at === null || !wanted[at] || !got[at]
-    ? [got.join(""), wanted.join("")] : [got[at], wanted[at]];
-  return <>Heard <mark>{there}</mark> in place of <b>{here}</b>.</>;
+/** What to say beside what was heard: the sound, then the tone. */
+function Comparison({ column: { heard, wrong }, target }: { column: Column; target: SpokenSyllable }) {
+  const wrongTone = wrong.includes("tone");
+  const wrongSound = wrong.some((part) => part !== "tone");
+  return (
+    <table>
+      <thead>
+        <tr><td /><th scope="col">Say</th><th scope="col">Heard</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Sound</th>
+          <td><span className="letters"><Letters parts={spelled(target)} wrong={[]} /></span></td>
+          {heard ? (
+            <td>
+              <span className="letters"><Letters parts={spelled(heard)} wrong={wrong} /></span>
+              {!wrongSound && <Tick />}
+            </td>
+          ) : heard === null && <td rowSpan={2}><mark>not heard</mark></td>}
+        </tr>
+        <tr>
+          <th scope="row">Tone</th>
+          <td>
+            {target.spoken.map((tone, at) => (
+              <Fragment key={tone}>{at > 0 && " or "}<Contour tone={tone} /></Fragment>
+            ))}
+            <span className="how">{HOW_IT_SOUNDS[usualTone(target)]}</span>
+          </td>
+          {heard && (
+            <td>
+              <Marked when={wrongTone}><Contour tone={usualTone(heard)} /></Marked>
+              {!wrongTone && <Tick />}
+              <span className="how">{HOW_IT_SOUNDS[usualTone(heard)]}</span>
+            </td>
+          )}
+        </tr>
+      </tbody>
+    </table>
+  );
 }
+
+const Tick = () => <span className="tick" role="img" aria-label="as expected">✓</span>;
 
 /** Without the tone, cut before the final: `q`, `i`. */
 function spelled({ pinyin, initial }: SpokenSyllable): [string, string] {
   const letters = pinyin.slice(0, -1);
   const length = letters.startsWith(initial) ? initial.length : 0;
   return [letters.slice(0, length), letters.slice(length)];
-}
-
-function tone({ heard, wrong }: Column, target: SpokenSyllable): ReactNode {
-  const usual = usualTone(target);
-  return (
-    <>
-      {heard && (wrong.includes("tone")
-        ? <>Heard <mark>{withToneMark(heard.pinyin)}</mark>, {toneName(usualTone(heard))}: {HOW_IT_SOUNDS[usualTone(heard)]}. </>
-        : "Heard as expected. ")}
-      <span className="expected">
-        Expected: {target.spoken.map(toneName).join(" or ")}, {HOW_IT_SOUNDS[usual]}.
-        {target.reason && ` In the dictionary it is ${toneName(target.tone)}; here: ${target.reason}.`}
-      </span>
-    </>
-  );
 }

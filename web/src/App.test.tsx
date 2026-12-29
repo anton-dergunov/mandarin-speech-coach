@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { Analysis } from "./analysis";
 import { App } from "./App";
 import { type Coach, CoachError } from "./coach";
 import { MicrophoneError, type Take } from "./recorder";
@@ -19,13 +20,14 @@ afterEach(() => {
 });
 
 /** The page with a coach that knows the phrase of the first result and answers with one after another. */
-async function open(...names: Name[]) {
-  const results = names.map(stored);
+async function open(...given: (Name | Analysis)[]) {
+  const results = given.map((one) => (typeof one === "string" ? stored(one) : one));
+  const outline = outlineOf(results[0]!);
   const phrase = results[0]!.phrase;
   const coach = {
     status: vi.fn<Coach["status"]>(async () => "ready"),
     wake: vi.fn<Coach["wake"]>(),
-    describe: vi.fn<Coach["describe"]>(async () => outlineOf(results[0]!)),
+    describe: vi.fn<Coach["describe"]>(async () => outline),
     analyze: vi.fn<Coach["analyze"]>(async () => results.shift()!),
   };
   const recording = new Blob(["sound"]);
@@ -34,13 +36,24 @@ async function open(...names: Name[]) {
   const player = { play: vi.fn(async () => {}), stop: vi.fn() };
   const view = render(<App coach={coach} record={record} player={player} />);
   fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: phrase } });
-  await waitFor(() => expect(columns()).toHaveLength(outlineOf(stored(names[0]!)).length));
+  await waitFor(() => expect(columns()).toHaveLength(outline.length));
   return { coach, record, player, recording, take, view };
 }
 
 const columns = () => [...document.querySelectorAll<HTMLButtonElement>(".column")];
 const heard = () => columns().map((one) => one.querySelector(".heard")?.textContent);
-const marked = () => columns().map((one) => one.querySelector("mark")?.textContent ?? "");
+/** The yellow parts of each column: letters, or the name of a tone. */
+const marked = () => columns().map(marksIn);
+const marksIn = (place: Element) => [...place.querySelectorAll("mark")].map(read);
+/** As a reader with eyes or a screen reader gets it. */
+function read(place: Element): string {
+  const copy = place.cloneNode(true) as Element;
+  copy.querySelectorAll("[role=img]").forEach((one) => one.replaceWith(`(${one.getAttribute("aria-label")})`));
+  return copy.textContent!;
+}
+/** What the details say about "Sound" or "Tone", one text for each cell. */
+const row = (name: string) =>
+  [...screen.getByRole("rowheader", { name }).parentElement!.querySelectorAll("td")].map(read);
 const attempts = () => [...document.querySelectorAll(".attempt")].map((one) => one.textContent);
 async function speak() {
   const before = attempts().length;
@@ -54,7 +67,8 @@ it("shows how to say the phrase before anybody has spoken", async () => {
 
   expect(columns().map((one) => one.querySelector(".pinyin")!.textContent))
     .toEqual(["jīn", "tiān", "tiān", "qì", "hěn", "hǎo"]);
-  expect(columns()[4]!.textContent).toContain("3→2");
+  expect(read(columns()[4]!.querySelector(".change")!)).toBe("(tone 3)→(tone 2)");
+  expect(columns()[3]!.querySelector(".change")!.textContent).toBe("");
   expect(columns()[4]!.querySelector(".pinyin")!.className).toContain("tone-2");
   expect(document.querySelectorAll(".heard")).toHaveLength(0);
 });
@@ -63,31 +77,63 @@ it("marks nothing when all was heard as expected", async () => {
   await open("as-expected");
   await speak();
 
-  expect(heard()[3]).toBe("qì气");
-  expect(marked().join("")).toBe("");
+  expect(heard()[3]).toBe("4qì气");
+  expect(marked().flat()).toEqual([]);
   expect(attempts()).toEqual(["1as expected"]);
 });
 
-it("marks a wrong tone on the whole syllable, and opens the first one", async () => {
+it("marks a wrong tone on the contour alone, and opens the first one", async () => {
   await open("two-mistakes");
   await speak();
 
-  expect(marked()).toEqual(["", "", "", "qí", "", "hào"]);
+  expect(marked()).toEqual([[], [], [], ["(tone 2)"], [], ["(tone 4)"]]);
   expect(attempts()).toEqual(["12 differ"]);
-  const detail = within(screen.getByLabelText("One syllable"));
-  expect(detail.getByText("Sound").nextSibling!.textContent).toBe("Heard as expected.");
-  expect(detail.getByText("Tone").nextSibling!.textContent)
-    .toBe("Heard qí, tone 2: rises. Expected: tone 4, falls steeply.");
+  expect(row("Sound")).toEqual(["qi", "qi(as expected)"]);
+  expect(row("Tone")).toEqual(["(tone 4)falls steeply", "(tone 2)rises"]);
 });
 
 it("marks only the consonant when only that is wrong", async () => {
   await open("wrong-sound");
   await speak();
 
-  expect(marked()).toEqual(["", "", "", "j", "", ""]);
-  const detail = within(screen.getByLabelText("One syllable"));
-  expect(detail.getByText("Sound").nextSibling!.textContent).toBe("Heard j in place of q.");
-  expect(detail.getByText("Tone").nextSibling!.textContent).toMatch(/^Heard as expected/);
+  expect(marked()).toEqual([[], [], [], ["j"], [], []]);
+  expect(row("Sound")).toEqual(["qi", "ji"]);
+  expect(row("Tone")).toEqual(["(tone 4)falls steeply", "(tone 4)(as expected)falls steeply"]);
+  expect(marksIn(screen.getByLabelText("One syllable"))).toEqual(["j"]);
+});
+
+it("marks sound and tone apart when both are wrong", async () => {
+  const both = stored("wrong-sound");
+  both.pairs[3]!.wrong = ["initial", "tone"];
+  Object.assign(both.heard[3]!, { pinyin: "yi1", initial: "", final: "i", tone: 1, spoken: [1] });
+  await open(both);
+  await speak();
+
+  // Without an initial there is no letter to mark, so the whole syllable is.
+  expect(marked()[3]).toEqual(["(tone 1)", "yī"]);
+  expect(marksIn(screen.getByLabelText("One syllable"))).toEqual(["yi", "(tone 1)"]);
+});
+
+it("shows every accepted tone, the neutral one too, and where they come from", async () => {
+  const neutral = stored("wrong-sound");
+  Object.assign(neutral.target[3]!, { spoken: [5, 4], reason: "neutral in this word" });
+  await open(neutral);
+  await speak();
+
+  expect(read(columns()[3]!.querySelector(".change")!)).toBe("(tone 4)→(neutral tone)");
+  expect(row("Tone")[0]).toBe("(neutral tone) or (tone 4)short and light");
+  expect(read(document.querySelector(".why")!)).toBe("Dictionary: (tone 4) · neutral in this word");
+});
+
+it("says once in the details that a syllable is missing", async () => {
+  const missing = stored("wrong-sound");
+  missing.pairs[3] = { target: 3, heard: null, wrong: [] };
+  await open(missing);
+  await speak();
+
+  expect(marked()[3]).toEqual(["missing"]);
+  expect(row("Sound")).toEqual(["qi", "not heard"]);
+  expect(row("Tone")).toEqual(["(tone 4)falls steeply"]);
 });
 
 it("gives a syllable too many a column of its own", async () => {

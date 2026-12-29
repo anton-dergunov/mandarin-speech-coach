@@ -1,10 +1,10 @@
 # Plan 06: Reference voice
 
-**Status:** Planned. **Depends on:** [05](05-practice-page.md). **Needs the owner:** choose the voice by ear.
+**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** choose the voice by ear.
 
 ## Outcome
 
-Every phrase can be heard, spoken well. Your curve lies over the reference, syllable by syllable, and a tap on a syllable plays yours and then theirs.
+Every phrase can be heard, spoken well, **before** one says it and after. Your curve lies over the reference, syllable by syllable, and a tap on a syllable plays yours and then theirs.
 
 This also answers "what should it look like?" better than a drawn shape: like this voice, tone changes included.
 
@@ -15,7 +15,8 @@ This also answers "what should it look like?" better than a drawn shape: like th
 - [ ] **The voice must be right more often than our check is wrong.** Look at every phrase where they disagree. A synthesizer that says 了 as `liǎo` teaches a mistake.
 - [ ] **Store** a recording once per phrase and voice, with its `Analysis`, model and settings. A phrase typed by the user gets one on first use. Without a network or a key, the local voice speaks.
 - [ ] **Overlay:** both curves on the learner's time, each reference syllable stretched to the learner's syllable, in semitones around each speaker's own median.
-- [ ] **Compare by ear:** yours, then theirs, for the whole phrase and for one syllable, each with one tap and one key. The owner asked for both.
+- [ ] **Listen first:** before the first attempt, ▶ plays the whole phrase, and a tap on a column plays that syllable. Today a column can be tapped only after an attempt.
+- [ ] **Compare by ear:** yours, then theirs, for the whole phrase and for one syllable, each with one tap and one key. In the details of a syllable "▶ You" and "▶ Reference" stand side by side.
 - [ ] **Playback** of single syllables: 30 ms more on each side, soft edges. One syllable cut from speech sounds strange, so offer the word as well.
 - [ ] **Slower speech** (0.75× and 0.5×) without changing the pitch, by the browser, for the reference voice and for one's own recording.
 

@@ -44,7 +44,7 @@ It is also a project for learning to build such models, and that is reason enoug
                                └───────────────────────────────────────────────┘
 ```
 
-**Where this runs for the learner is open:** wholly on the phone, or on the laptop with the phone as its screen. It was to be the laptop while an analysis took seconds. Now it takes a tenth of a second, and [our own model](#two-models-of-our-own) will have a third of the size. [Plan 13](../plans/13-where-the-app-runs.md) decides once that model exists. Until then the app is used on the laptop, and the web app knows the analysis only through one small interface, so that either way fits behind it.
+**Where this runs for the learner is open:** wholly on the phone, or on the laptop with the phone as its screen. It was to be the laptop while an analysis took seconds. Now it takes a tenth of a second, and [our own model](#two-models-of-our-own) will have a third of the size. [Plan 13](../plans/13-where-the-app-runs.md) decides once that model exists. Until then the app is used on the laptop, and the web app knows the analysis only through one small interface, `Coach` in `web/src/coach.ts`, so that either way fits behind it.
 
 | Layer | Does | Must not |
 | --- | --- | --- |
@@ -69,8 +69,9 @@ gets it as JSON.
 `speech-coach serve` starts the server on `localhost` only. The page is in `web/` (React, TypeScript, Vite).
 
 - **One column per syllable:** how to say it, the curve over the usual shape, what was heard. Each row of a long phrase is a box, so that one sees what belongs together.
-- **Sound and tone are two answers,** side by side in the details of a syllable. It says "heard", never "wrong".
-- **Colours belong to the tones.** Yellow is the only other one: heard differently. Tone marks and curves say the same as the colours, for eyes that mix up red and green.
+- **Every tone has its contour,** a small line that moves as the voice does, with its number. Colours alone have to be learned first, and some eyes mix up red and green.
+- **Sound and tone are two answers.** Yellow on the letters means that another sound was heard, yellow on the contour another tone. It is the only colour that does not belong to a tone.
+- **The details of a syllable are a table,** not sentences: sound and tone below each other, "say" and "heard" beside each other. It says "heard", never "wrong".
 - **Echo cancelling, noise suppression and automatic gain are off.** They are made for calls, and can bend the pitch and cut quiet beginnings.
 - **The recording ends** by hand, after two seconds of silence, or at 29 seconds. Silence is the lower half between the quietest and the loudest moment. Where speech stands out from the room by less than 12 decibels, only the hand stops it.
 - **An earlier attempt** is drawn on the pitch scale of the shown one, because each is measured around the median of its own voice.

@@ -5,31 +5,32 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 
 **Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Next come a reference voice, and models of our own.
 
-**Next:** the first use of the page (05), then the reference voice (06), or 07 to begin with the models.
+**Next:** the reference voice (06), or 07 to begin with the models. After the first use of the practice page the owner's first wish is to hear how a phrase should sound.
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [05 · The practice page](05-practice-page.md) | In progress | – | Claude | **First use**, on the laptop |
-| [06 · Reference voice](06-reference-voice.md) | Planned | 05 | Claude | Choose the voice, by ear |
+| [06 · Reference voice](06-reference-voice.md) | **Next** | – | Claude | Choose the voice, by ear |
 | [07 · Test sets for judging](07-test-sets.md) | Planned | – | Claude | Record about 60 phrases |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | 07 | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
-| [11 · Phrases and progress](11-phrases-and-progress.md) | Planned | 05 | Claude | Choose phrases |
+| [11 · Phrases](11-phrases.md) | Planned | – | Claude | Look through the phrases |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
-| [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 05, 09 | Claude | Try it on phone and tablet, and choose |
-| [14 · Difficult sounds](14-difficult-sounds.md) | Planned | 05, 06; better with 09 | Claude | Say which sounds are hard |
+| [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
+| [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | 06; better with 09 | Claude | Try the exercises |
+| [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | Planned | – | Claude | Read and listen |
+| [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 
-**Order.** The app (05, 06, 11) and the models (07, 08, 09) do not depend on each other and can alternate. 10 joins them. 14 helps with single sounds, and its first half needs no model. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (06, 11, 14, 15, 16) and the models (07, 08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. 15 explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
 
-Statuses: `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
+Statuses: `Planned`, `Next`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
 ## How to use these plans
 
 1. Take a plan whose dependencies are done. Read the documents it names, and the code as it is now.
-2. **Build for the target, not for today.** The app need not run before Plan 05, and nothing has to stay compatible. Remove what is replaced in the same change.
+2. **Build for the target, not for today.** Nothing has to stay compatible. Remove what is replaced in the same change.
 3. **Leave a good state.** Whatever exists works, has tests, and passes the checks. Fixed bugs get a test that would have caught them.
 4. Keep it small. No options, layers or settings for needs that have not appeared.
 5. A model or tool named in a plan is a researched start, not a promise. Check its state and licence again when the session begins.

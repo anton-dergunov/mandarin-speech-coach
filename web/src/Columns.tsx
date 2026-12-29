@@ -1,4 +1,6 @@
-import type { SpokenSyllable } from "./analysis";
+import type { ReactNode } from "react";
+import type { Part, SpokenSyllable } from "./analysis";
+import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import { type Column, inRows, rowLength } from "./comparison";
 import { parts, usualTone, withToneMark } from "./pinyin";
@@ -44,43 +46,47 @@ function Target({ column: { target } }: { column: Column }) {
   if (!target) return <span className="target"><span className="note">added</span></span>;
   return (
     <span className="target">
+      <Contour tone={usualTone(target)} />
       <Pinyin syllable={target} />
       <Character of={target} />
-      <span className="change">{change(target)}</span>
+      <span className="change"><Change of={target} /></span>
     </span>
   );
 }
 
-/** `3→2` where the tone as spoken is not that of the dictionary. */
-export function change(syllable: SpokenSyllable): string {
-  const usual = usualTone(syllable);
-  return usual === syllable.tone ? "" : `${syllable.tone}→${usual === 5 ? "neutral" : usual}`;
+/** From the tone of the dictionary to the one that is spoken, where they differ. */
+function Change({ of }: { of: SpokenSyllable }) {
+  const usual = usualTone(of);
+  if (usual === of.tone) return null;
+  return <><Contour tone={of.tone} />→<Contour tone={usual} /></>;
 }
 
-function Heard({ column }: { column: Column }) {
-  const { heard } = column;
+/** What was heard. Yellow is on the letters for a wrong sound, and on the contour for a wrong tone. */
+function Heard({ column: { target, heard, wrong } }: { column: Column }) {
+  if (!heard) return <span className="heard"><mark className="note">missing</mark></span>;
+  const tone = usualTone(heard);
   return (
     <span className="heard">
-      {heard ? <><Marked column={column} heard={heard} /><Character of={heard} /></>
-        : <mark className="note">missing</mark>}
+      <Marked when={!target || wrong.includes("tone")}><Contour tone={tone} /></Marked>
+      <span className={`pinyin tone-${tone}`}>
+        {target ? <Letters parts={parts(heard)} wrong={wrong} />
+          : <mark>{withToneMark(heard.pinyin)}</mark>}
+      </span>
+      <Character of={heard} />
     </span>
   );
 }
 
-/** What was heard, with the part marked that differs. A tone belongs to the whole syllable. */
-function Marked({ column: { target, wrong }, heard }: { column: Column; heard: SpokenSyllable }) {
-  const [initial, final] = parts(heard);
-  const tone = `pinyin tone-${usualTone(heard)}`;
-  const partly = target && !wrong.includes("tone") && wrong.length === 1;
-  if (target && !wrong.length) return <Pinyin syllable={heard} />;
-  if (partly && wrong[0] === "initial" && initial) {
-    return <span className={tone}><mark>{initial}</mark>{final}</span>;
-  }
-  if (partly && wrong[0] === "final") {
-    return <span className={tone}>{initial}<mark>{final}</mark></span>;
-  }
-  return <span className={tone}><mark>{initial + final}</mark></span>;
+/** Initial and final, with the one marked that differs. */
+export function Letters({ parts: [initial, final], wrong }: { parts: [string, string]; wrong: Part[] }) {
+  const [first, second] = [wrong.includes("initial"), wrong.includes("final")];
+  // `yi` for `ni`: without an initial there is no letter to mark, so mark the whole syllable.
+  if (first && (second || !initial)) return <mark>{initial + final}</mark>;
+  return <><Marked when={first}>{initial}</Marked><Marked when={second}>{final}</Marked></>;
 }
+
+export const Marked = ({ when, children }: { when: boolean; children: ReactNode }) =>
+  when ? <mark>{children}</mark> : children;
 
 export function Pinyin({ syllable }: { syllable: SpokenSyllable }) {
   return (
