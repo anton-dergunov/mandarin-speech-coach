@@ -5,7 +5,7 @@ import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import type { Column, Unit } from "./comparison";
 import { type Page, pageAbout, pageOf } from "./guide/content";
-import { HOW_IT_SOUNDS, usualTone } from "./pinyin";
+import { HOW_IT_SOUNDS, usualTone, writtenTone } from "./pinyin";
 
 interface Props {
   column: Column;
@@ -37,7 +37,7 @@ export function Detail(props: Props) {
       {target ? <Comparison column={column} target={target} onExplain={onExplain} /> : <p>Heard in addition to the phrase.</p>}
       {target?.reason && (
         <p className="why">
-          {usualTone(target) !== target.tone && <>Dictionary: <Contour tone={target.tone} /> · </>}
+          {usualTone(target) !== writtenTone(target) && <>Dictionary: <Contour tone={writtenTone(target)} /> · </>}
           <Explained by={pageAbout(target.reason)} onExplain={onExplain}>{target.reason}</Explained>
         </p>
       )}

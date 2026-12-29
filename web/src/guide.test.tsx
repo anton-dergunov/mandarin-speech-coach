@@ -105,6 +105,7 @@ it("plays the person also when no voice can speak, and says why the voice is sil
   fireEvent.click(inGuide().getByText(/qī/, { selector: ".person" }));
 
   await waitFor(() => expect(player.play).toHaveBeenLastCalledWith([{ recording: person }], 1));
+  expect(player.prepare).toHaveBeenCalledWith(person); // when the page opened, so that it starts at once
   expect(inGuide().getByRole("status").textContent).toBe("");
 });
 
@@ -143,4 +144,22 @@ it("shows the word instead of the guide on a phone, and forgets the old phrase w
   await act(async () =>
     void fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: "谢谢" } }));
   expect(screen.queryByText(/Back to/)).toBeNull();
+});
+
+it("says that the voice is awaited only when it takes a while", async () => {
+  const { coach } = await open("as-expected");
+  let speak = () => {};
+  coach.say.mockImplementation((id) => new Promise((done) => {
+    speak = () => done({ id, voice: "cloud", fallback: false, sound: THEIRS });
+  }));
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "x" }));
+  const status = () => inGuide().getByRole("status").textContent;
+
+  fireEvent.click(inGuide().getByLabelText("Hear 西"));
+
+  expect(status()).toBe("");
+  await waitFor(() => expect(status()).toBe("Fetching the voice…"));
+  await act(async () => speak());
+  await waitFor(() => expect(status()).toBe(""));
 });

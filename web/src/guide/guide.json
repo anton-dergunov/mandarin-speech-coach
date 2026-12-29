@@ -319,7 +319,7 @@
   "x": {
    "ipa": "ɕ",
    "name": "voiceless alveolo-palatal fricative",
-   "recording": "xie4",
+   "recording": "xin1",
    "mouth": "down",
    "do": [
     "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
@@ -452,7 +452,7 @@
   },
   "2": {
    "name": "Rising",
-   "recording": "ma2",
+   "recording": "mang2",
    "do": "Start in the middle and go up to the top, as in a surprised “What?”",
    "trap": "Go all the way up. It ends as high as a first tone.",
    "words": [
@@ -492,7 +492,7 @@
   },
   "4": {
    "name": "Falling",
-   "recording": "ma4",
+   "recording": "da4",
    "do": "Start at the top and fall fast to the bottom, as in a firm “No!”",
    "trap": "Start high enough, or there is no room to fall.",
    "words": [

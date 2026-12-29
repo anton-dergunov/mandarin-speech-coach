@@ -3,7 +3,7 @@ import type { Part, SpokenSyllable } from "./analysis";
 import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import { type Column, inRows, rowLength } from "./comparison";
-import { parts, usualTone, withToneMark } from "./pinyin";
+import { parts, usualTone, withToneMark, writtenTone } from "./pinyin";
 
 interface Props {
   columns: Column[];
@@ -58,8 +58,9 @@ function Target({ column: { target } }: { column: Column }) {
 /** From the tone of the dictionary to the one that is spoken, where they differ. */
 function Change({ of }: { of: SpokenSyllable }) {
   const usual = usualTone(of);
-  if (usual === of.tone) return null;
-  return <><Contour tone={of.tone} />→<Contour tone={usual} /></>;
+  const written = writtenTone(of);
+  if (usual === written) return null;
+  return <><Contour tone={written} />→<Contour tone={usual} /></>;
 }
 
 /** What was heard. Yellow is on the letters for a wrong sound, and on the contour for a wrong tone. */
@@ -71,7 +72,7 @@ function Heard({ column: { target, heard, wrong } }: { column: Column }) {
       <Marked when={!target || wrong.includes("tone")}><Contour tone={tone} /></Marked>
       <span className={`pinyin tone-${tone}`}>
         {target ? <Letters parts={parts(heard)} wrong={wrong} />
-          : <mark>{withToneMark(heard.pinyin)}</mark>}
+          : <mark>{withToneMark(heard.written)}</mark>}
       </span>
       <Character of={heard} />
     </span>
@@ -91,7 +92,7 @@ export const Marked = ({ when, children }: { when: boolean; children: ReactNode 
 
 export function Pinyin({ syllable }: { syllable: SpokenSyllable }) {
   return (
-    <span className={`pinyin tone-${usualTone(syllable)}`}>{withToneMark(syllable.pinyin)}</span>
+    <span className={`pinyin tone-${usualTone(syllable)}`}>{withToneMark(syllable.written)}</span>
   );
 }
 

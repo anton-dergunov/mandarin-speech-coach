@@ -71,16 +71,28 @@ gets it as JSON.
 - **One column per syllable:** how to say it, the curve over the usual shape, what was heard. Each row of a long phrase is a box, so that one sees what belongs together.
 - **Every tone has its contour,** a small line that moves as the voice does, with its number. Colours alone have to be learned first, and some eyes mix up red and green.
 - **Sound and tone are two answers.** Yellow on the letters means that another sound was heard, yellow on the contour another tone. It is the only colour that does not belong to a tone.
+- **Pinyin is written as dictionaries write it:** 妈妈 is `māma`, 你好 is `nǐ hǎo`. The contour shows the tone that is spoken, and an arrow leads to it only where it differs from the written one. The full tone of a neutral syllable is still accepted.
 - **The details of a syllable are a table,** not sentences: sound and tone below each other, "say" and "heard" beside each other. It says "heard", never "wrong".
 - **Echo cancelling, noise suppression and automatic gain are off.** They are made for calls, and can bend the pitch and cut quiet beginnings.
 - **The recording ends** by hand, after two seconds of silence, or at 29 seconds. Silence is the lower half between the quietest and the loudest moment. Where speech stands out from the room by less than 12 decibels, only the hand stops it.
 - **Listen first.** Before the first attempt ▶ plays the phrase in the reference voice, and a tap on a column its syllable. After an attempt a tap plays yours, then theirs. One syllable cut from speech sounds strange, so a switch takes the whole word.
 - **The reference is a thin dark line** over the band and under your curve. Both are in semitones around each speaker's own median. A missing syllable shows the reference alone, an added one shows none. The overlay shows; it does not score.
 - **A phrase goes to the reference voice only on a wish:** on ▶, on a tap, on record, or when an example is chosen. Never while typing, or half-typed phrases would go to Google. If no voice can speak, one can still practise, and only who wants to listen is told why.
-- **Yours and theirs are joined to one sound,** made equally loud, and played by one audio element. A phone allows one sound for each tap, and only an audio element can go slower (0.75×, 0.5×) without a lower voice.
+- **Yours and theirs are joined to one sound** and played by one audio element. They are made equally loud, and then yours 2 decibels quieter, because at the same level it seemed the louder one to the owner. What is more than 12 decibels below the loudest moment counts as a pause: with a lower limit the noise of a room counted as speech, and made a noisy recording 5 decibels too loud. A phone allows one sound for each tap, and only an audio element can go slower (0.75×, 0.5×) without a lower voice.
 - **An earlier attempt** is drawn on the pitch scale of the shown one, because each is measured around the median of its own voice.
 - **The voice:** the server remembers the pitch of the attempts while it runs, and uses it from the fifth on. It takes them all for one speaker, so start it again when another person practises.
 - **Speed:** 0.16 to 0.23 seconds from the end of the recording to the result, for a recording of 3.7 seconds on an M1 (29 December 2026). After some idle seconds the model's next pass can take a second, so pressing the button wakes it. Loading takes 6 seconds, and more on a busy machine; a recording made meanwhile waits.
+
+## The guide to sounds and tones
+
+A tap on a letter, a tone or a reason in the details opens the page that explains it. If `j` was heard for `q`, that page begins with the two compared. The book button opens the list of all pages. So far there are pages for j q x, zh ch sh, the five tones and the changes of tones; [Plan 15](../plans/15-sounds-and-tones-explained.md) adds the rest.
+
+- **For beginners first:** what to do, how to check it, what it is confused with, words to try. Phonetic letters, differences between speakers and sources are folded away under "More".
+- **All texts and example words are in one file,** `web/src/guide/guide.json`. Tests hold its pinyin and tones to those of the library, and every text needs a source.
+- **No phonetician and no teacher has checked the texts or the drawing.** They follow the sources that each page names.
+- **The tongue for zh ch sh is our own drawing.** The open drawing of such a sound shows the tip curled back, as in some other languages. In Mandarin it is only raised, to just behind the gum ridge ([Li, Chen & Xiong](https://doi.org/10.1017/S0025100317000287), after Lee & Zee). We drew it from such descriptions, not from an X-ray or a scan. The rest of the mouth, and the tongue for j q x, are from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Voiceless_alveolo-palatal_fricative_articulation.svg).
+- **Single syllables are said by people,** in 54 recordings from Wikimedia Commons that the owner has listened to. 47 are from one collection and 7 from another with a higher voice, so we choose the voice only by choosing the file. The pages use the first collection where it has a fitting syllable. The page of credits names every author.
+- **Example words are said by the reference voice,** when somebody listens.
 
 ## The reference voice
 

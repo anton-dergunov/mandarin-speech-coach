@@ -10,12 +10,14 @@ export interface SpokenSyllable {
   initial: string;
   /** In full spelling: `iou` in both `you` and `liu`. */
   final: string;
-  /** Of the dictionary. */
+  /** Of the character by itself. */
   tone: Tone;
   /** The accepted tones, the usual one first. */
   spoken: Tone[];
   /** Why `spoken` is not simply the dictionary's tone. */
   reason: string | null;
+  /** As dictionaries write it in this word: `ma5` in 妈妈, where `pinyin` has the full tone. */
+  written: string;
 }
 
 export interface Shape {

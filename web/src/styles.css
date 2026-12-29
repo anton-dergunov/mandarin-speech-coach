@@ -147,11 +147,13 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 /* The guide */
 @font-face { font-family: "Guide IPA"; font-display: swap; src: url("./guide/ipa.woff2") format("woff2"); }
 .ipa { font-family: "Guide IPA", "IBM Plex Sans", sans-serif; }
-.guide { padding: 14px 18px 22px; border-radius: 16px; background: var(--box); outline: 0; }
+.guide { position: relative; padding: 14px 18px 22px; border-radius: 16px; background: var(--box); outline: 0; }
 .guide nav { display: flex; gap: 8px; align-items: center; }
 .guide .plain { border-color: transparent; padding: 0 10px; font-size: 14px; color: var(--ink-2); }
 .guide .status:empty { display: none; }
 .guide .status { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 10px; font-size: 14px; }
+/* Over the page, which stays where it is. */
+.guide .waiting { position: absolute; top: 58px; right: 18px; z-index: 1; margin: 0; background: var(--paper); }
 .guide h2 { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 14px 0 0; font-size: 24px; line-height: 1.2; }
 .guide h2 .letters { font-size: 44px; line-height: 1; }
 .guide h2 .contour { font-size: 34px; }

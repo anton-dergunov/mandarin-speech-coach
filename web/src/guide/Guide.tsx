@@ -19,12 +19,17 @@ interface Props {
   onTry(word: string): void;
   /** Plays one after another as one sound. Fails with a message for the learner. */
   hear(sounds: Promise<Blob>[]): Promise<void>;
+  /** Makes a sound ready, so that it starts at once. */
+  prepare(sound: Blob): Promise<void>;
   /** The reference voice. */
   say(word: string): Promise<Blob>;
   /** What the reference voice has said of it. */
   known(word: string): Analysis | undefined;
   describe(word: string): Promise<ExpectedSyllable[]>;
 }
+
+/** A sound that starts sooner needs no notice. One that flashes up only disturbs. */
+const PATIENCE_MILLISECONDS = 400;
 
 /** How to make every sound and every tone, and what changes when they meet. */
 export function Guide(props: Props) {
@@ -44,12 +49,14 @@ export function Guide(props: Props) {
   const play = async (...sounds: Promise<Blob>[]) => {
     const mine = ++turn.current;
     setProblem(undefined);
-    setWaiting(true);
+    setWaiting(false);
+    const late = setTimeout(() => mine === turn.current && setWaiting(true), PATIENCE_MILLISECONDS);
     try {
       await props.hear(sounds);
     } catch (error) {
       if (mine === turn.current) setProblem(error instanceof Error ? error.message : "This cannot be played.");
     }
+    clearTimeout(late);
     if (mine === turn.current) setWaiting(false);
   };
   const tools: Tools = {
@@ -67,7 +74,9 @@ export function Guide(props: Props) {
         )}
         <button className="button round push" aria-label="Close the guide" onClick={onClose}>✕</button>
       </nav>
-      <p className="status" role="status">{problem ?? (waiting && !busy ? "Fetching the voice…" : "")}</p>
+      <p className={problem ? "status" : "status waiting"} role="status">
+        {problem ?? (waiting && !busy ? "Fetching the voice…" : "")}
+      </p>
       {page.at === "start" ? <Start {...tools} />
         : page.at === "credits" ? <Credits />
         : page.at === "rule" ? <RulePage id={page.id} {...tools} />
@@ -166,7 +175,10 @@ function RulePage({ id, ...tools }: Tools & { id: string }) {
 }
 
 /** A syllable said by a person, not by a synthetic voice. */
-function Person({ of, busy, playRecording }: Tools & { of: string }) {
+function Person({ of, busy, playRecording, prepare }: Tools & { of: string }) {
+  useEffect(() => {
+    recordingOf(of).then(prepare).catch(() => {}); // who wants to hear it is told
+  }, [of, prepare]);
   return (
     <button className="button person" disabled={busy} onClick={() => playRecording(of)}>
       ▶ {withToneMark(of)}<small>a person</small>

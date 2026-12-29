@@ -41,8 +41,8 @@ def test_a_tone_as_spoken_is_no_mistake(target, heard):
 
 
 def test_the_same_character_is_right_whatever_the_dictionary_reads():
-    target = [SpokenSyllable("行", "hang2", "h", "ang", 2, (2,), None)]
-    heard = [SpokenSyllable("行", "xing2", "x", "ing", 2, (2,), None)]
+    target = [SpokenSyllable("行", "hang2", "h", "ang", 2, (2,), None, "hang2")]
+    heard = [SpokenSyllable("行", "xing2", "x", "ing", 2, (2,), None, "xing2")]
 
     found, readings = compare(target, heard)
 

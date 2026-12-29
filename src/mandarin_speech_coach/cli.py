@@ -7,7 +7,7 @@ from collections.abc import Sequence
 
 from mandarin_speech_coach.analysis import Analysis
 from mandarin_speech_coach.errors import SpeechCoachError
-from mandarin_speech_coach.pinyin import NEUTRAL_TONE, Syllable, with_tone_mark
+from mandarin_speech_coach.pinyin import NEUTRAL_TONE, with_tone_mark
 from mandarin_speech_coach.pipeline import analyze
 from mandarin_speech_coach.plotting import save_picture
 from mandarin_speech_coach.tones import SpokenSyllable
@@ -81,8 +81,8 @@ def table(analysis: Analysis) -> str:
     )
 
 
-def _shown(syllable: Syllable) -> str:
-    return f"{syllable.character} {with_tone_mark(syllable.pinyin)}"
+def _shown(syllable: SpokenSyllable) -> str:
+    return f"{syllable.character} {with_tone_mark(syllable.written)}"
 
 
 def _said_as(syllable: SpokenSyllable) -> str:
@@ -90,6 +90,8 @@ def _said_as(syllable: SpokenSyllable) -> str:
     if syllable.reason is None:
         return ""
     tones = " or ".join("neutral" if one == NEUTRAL_TONE else str(one) for one in syllable.spoken)
+    if syllable.written[-1] == str(syllable.spoken[0]):
+        return f"{tones}, {syllable.reason}"
     return f"{syllable.tone}→{tones}, {syllable.reason}"
 
 

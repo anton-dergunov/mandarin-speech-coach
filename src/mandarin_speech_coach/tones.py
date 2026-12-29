@@ -49,6 +49,8 @@ class SpokenSyllable(Syllable):
     """The accepted tones, the usual one first. ``tone`` is the one of the dictionary."""
     reason: Reason | None
     """Why ``spoken`` is not simply the dictionary's tone."""
+    written: str
+    """As dictionaries write it in this word: ``ma5`` in 妈妈, where ``pinyin`` has the full tone."""
 
 
 def say(characters: str) -> list[SpokenSyllable]:
@@ -141,9 +143,20 @@ def say(characters: str) -> list[SpokenSyllable]:
             set_tones(position, Reason.THIRD_BEFORE_THIRD, 3, 2)
 
     return [
-        SpokenSyllable(**asdict(one), spoken=tones, reason=reason)
+        SpokenSyllable(
+            **asdict(one),
+            spoken=tones,
+            reason=reason,
+            written=with_tone(one, NEUTRAL_TONE)
+            if reason is Reason.NEUTRAL_IN_WORD
+            else one.pinyin,
+        )
         for one, tones, reason in zip(syllables, spoken, reasons, strict=True)
     ]
+
+
+def with_tone(syllable: Syllable, tone: int) -> str:
+    return f"{syllable.pinyin[:-1]}{tone}"
 
 
 def split(characters: str) -> list[str]:

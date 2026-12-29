@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import type { Analysis } from "./analysis";
-import { App } from "./App";
+import { App, OWN_VOLUME } from "./App";
 import type { Coach, Spoken, Voice } from "./coach";
 import type { Player } from "./player";
 import type { Take } from "./recorder";
@@ -57,14 +57,19 @@ export async function open(...given: (Name | Analysis)[]) {
   };
   const reference = saidByReference(stored(typeof given[0] === "string" ? given[0] : "wrong-sound"));
   const recording = new Blob(["sound"]);
+  /** What the player gets of it. */
+  const yours = { recording, volume: OWN_VOLUME };
   const take: Take = { stop: vi.fn(), finished: Promise.resolve(recording) };
   const record = vi.fn(async () => take);
-  const player = { play: vi.fn<Player["play"]>(async () => {}), stop: vi.fn() };
+  const player = {
+    play: vi.fn<Player["play"]>(async () => {}), stop: vi.fn(),
+    prepare: vi.fn<Player["prepare"]>(async () => {}),
+  };
   const view = render(<App coach={coach} record={record} player={player} />);
   fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: phrase } });
   await waitFor(() => expect(columns()).toHaveLength(outline.length));
   await waitFor(() => expect(button("▶ Reference").disabled).toBe(false));
-  return { coach, record, player, recording, take, view, reference };
+  return { coach, record, player, recording, yours, take, view, reference };
 }
 
 /** In the row at the bottom, not in the details of a syllable. */

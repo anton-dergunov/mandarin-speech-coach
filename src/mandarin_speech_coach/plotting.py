@@ -107,14 +107,14 @@ def _draw(axes, one: TargetSyllable, lowest: float, highest: float) -> None:  # 
         axes.plot(times, points, color=colour, linewidth=2, solid_capstyle="round", zorder=3)
 
     name = "neutral" if tone == NEUTRAL_TONE else str(tone)
-    if tone != one.tone:
-        name = f"{one.tone}→{name}"
+    if one.written[-1] != str(tone):
+        name = f"{one.written[-1]}→{name}"
     elif tone != NEUTRAL_TONE:
         name = f"tone {name}"
     room = highest - lowest
     for height, text, size, ink in (
         (0.99, one.character, 17, _INK),
-        (0.90, with_tone_mark(one.pinyin), 10, _INK),
+        (0.90, with_tone_mark(one.written), 10, _INK),
         (0.845, name, 7.5, _SECOND_INK),
     ):
         axes.text(

@@ -272,8 +272,9 @@ LONGEST_SPLIT = 3
 REPEATED_VERBS = frozenset({"等等", "谈谈", "抱抱"})
 """As one word they would lose the neutral tone that a repeated verb may have."""
 
-TODAY = {"大夫": ["dai4", "fu5"]}
-"""A doctor. CC-CEDICT also has `da4 fu1`, an official in imperial China."""
+TODAY = {"大夫": ["dai4", "fu5"], "不是": ["bu4", "shi4"]}
+"""A doctor, and "is not". CC-CEDICT also has `da4 fu1`, an official in imperial China, and
+`bu4 shi5`, a fault."""
 
 CORRECTED = (
     "Words that pypinyin reads otherwise than CC-CEDICT, with the reading of the latter. 5 is neutral.",

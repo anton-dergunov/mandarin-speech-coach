@@ -17,7 +17,7 @@ REPEATED_THIRD = "third before third, or neutral when repeated"
         ("展览馆", "2/3 2 3", {0: THIRD, 1: THIRD}),
         ("我很好", "2/3 2 3", {0: THIRD, 1: THIRD}),
         ("你好，我很好", "2 3 2/3 2 3", {0: THIRD, 2: THIRD, 3: THIRD}),
-        ("不是", "2 5/4", {0: "不 before a fourth tone", 1: NEUTRAL}),
+        ("不是", "2 4", {0: "不 before a fourth tone"}),
         ("不好", "4 3", {}),
         ("好不好", "3 5/4 3", {1: "不 between two equal words"}),
         ("一个", "2 5/4", {0: YI_FOURTH, 1: "个 is often neutral"}),
@@ -146,3 +146,14 @@ def test_a_number_or_an_order_keeps_the_first_tone_of_yi(phrase):
 )
 def test_the_dictionary_reading_is_the_right_one(phrase, character, pinyin):
     assert [one.pinyin for one in parse_phrase(phrase) if one.character == character] == [pinyin]
+
+
+def test_a_neutral_syllable_is_written_without_its_full_tone():
+    def written(phrase, tones=None):
+        return " ".join(one.written for one in parse_phrase(phrase, tones))
+
+    assert written("妈妈") == "ma1 ma5"
+    assert written("你好") == "ni3 hao3"  # a change of tone is not written
+    assert written("他不是") == "ta1 bu4 shi4"
+    assert written("东西") == "dong1 xi5"
+    assert written("东西", "11") == "dong1 xi1"  # east and west

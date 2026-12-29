@@ -52,7 +52,7 @@ it("shows and plays only the reference where a syllable is missing", async () =>
 });
 
 it("finds the right syllable of the reference after one too many", async () => {
-  const { player, recording, reference } = await open("one-too-many");
+  const { player, yours, reference } = await open("one-too-many");
   await speak();
   const added = columns().findIndex((one) => one.textContent!.includes("added"));
   expect(columns()[added]!.querySelector(".reference")).toBeNull();
@@ -62,7 +62,7 @@ it("finds the right syllable of the reference after one too many", async () => {
 
   fireEvent.click(columns().at(-1)!);
   expect(player.play).toHaveBeenLastCalledWith([
-    { recording, ...times(stored("one-too-many").target.at(-1)!) },
+    { ...yours, ...times(stored("one-too-many").target.at(-1)!) },
     { recording: THEIRS, ...times(reference.target.at(-1)!) },
   ], 1);
 });
@@ -78,7 +78,7 @@ it("offers yours before theirs, for the phrase as for a syllable", async () => {
 });
 
 it("plays the whole word when asked to", async () => {
-  const { player, recording, reference } = await open("two-mistakes");
+  const { player, yours, reference } = await open("two-mistakes");
   await speak();
   fireEvent.click(columns()[2]!);
   fireEvent.click(inDetails("word"));
@@ -86,20 +86,20 @@ it("plays the whole word when asked to", async () => {
 
   const word = (all: Analysis) => ({ start: all.target[2]!.start, end: all.target[3]!.end });
   expect(player.play).toHaveBeenLastCalledWith([
-    { recording, ...word(stored("two-mistakes")) }, { recording: THEIRS, ...word(reference) },
+    { ...yours, ...word(stored("two-mistakes")) }, { recording: THEIRS, ...word(reference) },
   ], 1);
 });
 
 it("has a key for each voice, for phrase and syllable, and for the speed", async () => {
-  const { player, recording, reference } = await open("two-mistakes");
+  const { player, yours, reference } = await open("two-mistakes");
   await speak(); // the first mistake, syllable 3, is chosen
   const last = () => player.play.mock.lastCall;
   const mine = stored("two-mistakes");
 
   press("p");
-  expect(last()).toEqual([[{ recording }], 1]);
+  expect(last()).toEqual([[yours], 1]);
   press("p", true);
-  expect(last()).toEqual([[{ recording, ...times(mine.target[3]!) }], 1]);
+  expect(last()).toEqual([[{ ...yours, ...times(mine.target[3]!) }], 1]);
   press("s");
   press("r");
   await waitFor(() => expect(last()).toEqual([[{ recording: THEIRS }], 0.75]));
@@ -141,14 +141,14 @@ it("does not play a phrase that came too late", async () => {
 });
 
 it("lets one practise without a reference voice, and says why only to who asks", async () => {
-  const { coach, player, recording } = await open("two-mistakes");
+  const { coach, player, yours } = await open("two-mistakes");
   coach.say.mockRejectedValue(new CoachError("The voices are not installed.", true));
   await speak();
 
   expect(screen.queryByRole("alert")).toBeNull();
   fireEvent.click(columns()[5]!);
   expect(player.play).toHaveBeenLastCalledWith(
-    [{ recording, ...times(stored("two-mistakes").target[5]!) }], 1);
+    [{ ...yours, ...times(stored("two-mistakes").target[5]!) }], 1);
   expect(screen.queryByRole("alert")).toBeNull();
 
   fireEvent.click(button("▶ Reference"));

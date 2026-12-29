@@ -17,6 +17,7 @@ import numpy as np
 from mandarin_speech_coach import audio, google_voices, kokoro_voices, pitch
 from mandarin_speech_coach.errors import PhraseError, SpeechCoachError, VoiceError
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
+from mandarin_speech_coach.tones import with_tone
 
 RATE = 24_000
 """Of every voice here."""
@@ -131,7 +132,7 @@ def speak(phrase: str, syllables: Sequence[PhraseSyllable], voice: ReferenceVoic
 
 def reading(syllables: Sequence[PhraseSyllable]) -> list[str]:
     """The pinyin with the tones as they are spoken: `ni2 hao3`."""
-    return [f"{one.pinyin[:-1]}{one.spoken[0]}" for one in syllables]
+    return [with_tone(one, one.spoken[0]) for one in syllables]
 
 
 class References:

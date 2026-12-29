@@ -23,6 +23,8 @@ const EXAMPLES = [
 const WIDE = 980;
 const TYPING_MILLISECONDS = 350;
 const SPEEDS = [1, 0.75, 0.5];
+/** Two decibels below the reference: at the same level one's own voice seemed the louder one. */
+export const OWN_VOLUME = 0.8;
 
 type Phase = "idle" | "starting" | "recording" | "waiting";
 interface Problem {
@@ -193,7 +195,7 @@ export function App({ coach, record, player }: Props) {
   const playYours = () => {
     if (!attempt || phase !== "idle") return;
     begin();
-    void play([{ recording: attempt.recording }]);
+    void play([{ recording: attempt.recording, volume: OWN_VOLUME }]);
   };
   /** Waits for the reference voice if need be, and says why if it stays silent. */
   const playReference = async (index?: number, by: Unit = unit) => {
@@ -221,7 +223,7 @@ export function App({ coach, record, player }: Props) {
     const at = attempt && phase === "idle" && saidAt(columns, index, by);
     if (!at) return;
     begin();
-    void play([{ recording: attempt.recording, ...at }]);
+    void play([{ recording: attempt.recording, volume: OWN_VOLUME, ...at }]);
   };
   /** Yours, then theirs. */
   const select = (index: number) => {
@@ -233,7 +235,7 @@ export function App({ coach, record, player }: Props) {
     const spoken = reference.known(phrase, voice)?.spoken;
     const theirs = referenceAt(columns, index, unit);
     begin();
-    const parts: Part[] = [{ recording: attempt.recording, ...yours }];
+    const parts: Part[] = [{ recording: attempt.recording, volume: OWN_VOLUME, ...yours }];
     if (spoken && theirs) parts.push({ recording: spoken.sound, ...theirs });
     else if (ready) ask(phrase, voice); // for the next tap
     void play(parts);
@@ -318,7 +320,7 @@ export function App({ coach, record, player }: Props) {
     <Guide page={pages.at(-1)!} busy={phase !== "idle"} describe={coach.describe}
       onGo={(page) => setPages((all) => [...all, page])}
       onBack={() => pages.length > 1 ? setPages(pages.slice(0, -1)) : setGuide(false)}
-      onClose={() => setGuide(false)} onTry={tryWord} hear={hear}
+      onClose={() => setGuide(false)} onTry={tryWord} hear={hear} prepare={player.prepare}
       say={async (word) => (await ask(word, voice).spoken).sound}
       known={(word) => reference.known(word, voice)?.analysis} />
   );

@@ -15,11 +15,11 @@ A reference inside the app, opened by a tap on a sound or a tone in the details 
 
 ## State, 29 December 2026
 
-The form is there, with the first pages: j q x, zh ch sh, the five tones, the rules. **The owner looks at them before the other texts are written.**
+The form is there, with the first pages: j q x, zh ch sh, the five tones, the rules. **The owner has seen and likes them,** so the other texts can follow in the same form.
 
 - **All texts and example words are in `web/src/guide/guide.json`,** and `tests/test_guide.py` holds them to the library. `content.ts` reads them, `Guide.tsx` shows them, `Mouth.tsx` draws. A letter without a text is simply no link yet.
 - **Acervo's texts are a start, not a finished text.** For zh ch sh r they say "curled back". In Mandarin the tip is raised, not curled ([Li, Chen & Xiong](https://doi.org/10.1017/S0025100317000287) after Lee & Zee). The drawing of Wikimedia's series for "retroflex" has the same fault, so that tongue is our own.
-- **Acervo's recordings are whole syllables too,** said by people. There is no bare `q` anywhere. All 54 are taken over; `yo` and `weng` have none.
+- **Acervo's recordings are whole syllables too,** said by people. There is no bare `q` anywhere. All 54 are taken over, and the owner approved them there; `yo` and `weng` have none. Seven are in a higher voice, from another collection: bo1, dou4, ge1, ma2, ma4, xie4, xiong2. Use one of the others where it fits.
 - **Example words are said by the reference voice,** made when somebody listens. [Plan 11](11-phrases.md) takes them from the guide.
 - **The neutral tone:** textbooks put it highest after a third tone. In our averages it is low there, and level. The page says "level", and names the difference under "More".
 - **The present speech model does not limit the words,** because Plan 09 replaces it.
@@ -46,9 +46,10 @@ The form is there, with the first pages: j q x, zh ch sh, the five tones, the ru
 **Both**
 
 - [x] **Placement:** in the side column on a laptop, a sheet on a phone. A word can be tried, and one tap leads back to the phrase and its attempts.
-- [ ] **Listening:** every example word once in the voice of the settings, slowly because of Google's limit (well under $1). The owner hears in Goldset the 54 recordings, the pairs, and whatever our model doubts. It is only a sieve.
+- [ ] **Listening:** every example word once in the voice of the settings, slowly because of Google's limit (well under $1). The owner hears in Goldset the pairs, and whatever our model doubts. It is only a sieve.
 - [ ] **A task for Acervo,** in its `docs/plans/`: the texts for zh ch sh r, as they are here once they are all checked. "Curled back" stays for the phonetic letters in general.
-- [ ] **Documents:** `docs/design.md`, `README.md`.
+- [x] **`docs/design.md`** has a section on the guide. Keep its list of pages up to date.
+- [ ] **`README.md`:** a line on the guide.
 - [ ] A native speaker or teacher reads the texts when there is one.
 
 ## Tests

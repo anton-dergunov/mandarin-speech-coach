@@ -28,12 +28,7 @@ def parts(syllable: PhraseSyllable) -> dict[str, str]:
 def test_every_word_is_read_as_the_library_reads_it():
     for text, word in GUIDE["words"].items():
         syllables = parse_phrase(text)
-        # As dictionaries write it: `ma1 ma5`, where the library keeps the full tone beside it.
-        written = [
-            said if one.reason is Reason.NEUTRAL_IN_WORD else one.pinyin
-            for one, said in zip(syllables, reading(syllables), strict=True)
-        ]
-        assert " ".join(written) == word["pinyin"], text
+        assert " ".join(one.written for one in syllables) == word["pinyin"], text
         assert " ".join(reading(syllables)) == word.get("spoken", word["pinyin"]), text
 
 

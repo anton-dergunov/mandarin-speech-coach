@@ -19,12 +19,14 @@ export function withToneMark(pinyin: string): string {
 
 /** The written syllable in two parts: `qì` → `q`, `ì`. The first is empty for `ān` or `wǒ`. */
 export function parts(syllable: SpokenSyllable): [string, string] {
-  const text = withToneMark(syllable.pinyin);
+  const text = withToneMark(syllable.written);
   const length = syllable.pinyin.startsWith(syllable.initial) ? syllable.initial.length : 0;
   return [text.slice(0, length), text.slice(length)];
 }
 
 export const usualTone = (syllable: SpokenSyllable): Tone => syllable.spoken[0]!;
+
+export const writtenTone = (syllable: SpokenSyllable): Tone => Number(syllable.written.at(-1)) as Tone;
 
 export const toneName = (tone: Tone): string => (tone === 5 ? "neutral tone" : `tone ${tone}`);
 

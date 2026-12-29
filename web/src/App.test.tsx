@@ -50,7 +50,7 @@ it("marks only the consonant when only that is wrong", async () => {
 it("marks sound and tone apart when both are wrong", async () => {
   const both = stored("wrong-sound");
   both.pairs[3]!.wrong = ["initial", "tone"];
-  Object.assign(both.heard[3]!, { pinyin: "yi1", initial: "", final: "i", tone: 1, spoken: [1] });
+  Object.assign(both.heard[3]!, { pinyin: "yi1", written: "yi1", initial: "", final: "i", tone: 1, spoken: [1] });
   await open(both);
   await speak();
 
@@ -59,15 +59,26 @@ it("marks sound and tone apart when both are wrong", async () => {
   expect(marksIn(screen.getByLabelText("One syllable"))).toEqual(["yi", "(tone 1)"]);
 });
 
+it("writes a neutral syllable as dictionaries do, so there is no change to show", async () => {
+  const neutral = stored("wrong-sound");
+  Object.assign(neutral.target[3]!, { written: "qi5", spoken: [5, 4], reason: "neutral in this word" });
+  await open(neutral);
+  await speak();
+
+  expect(read(columns()[3]!.querySelector(".target .pinyin")!)).toBe("qi");
+  expect(read(columns()[3]!.querySelector(".change")!)).toBe("");
+  expect(read(document.querySelector(".why")!)).toBe("neutral in this word");
+});
+
 it("shows every accepted tone, the neutral one too, and where they come from", async () => {
   const neutral = stored("wrong-sound");
-  Object.assign(neutral.target[3]!, { spoken: [5, 4], reason: "neutral in this word" });
+  Object.assign(neutral.target[3]!, { spoken: [5, 4], reason: "often neutral when repeated" });
   await open(neutral);
   await speak();
 
   expect(read(columns()[3]!.querySelector(".change")!)).toBe("(tone 4)→(neutral tone)");
   expect(row("Tone")[0]).toBe("(neutral tone) or (tone 4)short and light");
-  expect(read(document.querySelector(".why")!)).toBe("Dictionary: (tone 4) · neutral in this word");
+  expect(read(document.querySelector(".why")!)).toBe("Dictionary: (tone 4) · often neutral when repeated");
 });
 
 it("says once in the details that a syllable is missing", async () => {
@@ -92,14 +103,14 @@ it("gives a syllable too many a column of its own", async () => {
 });
 
 it("says once that nothing was heard, and not six times that something is missing", async () => {
-  const { player, recording } = await open("nothing-heard");
+  const { player, yours } = await open("nothing-heard");
   await speak();
 
   expect(screen.getByRole("alert").textContent).toContain("Nothing was heard");
   expect(document.body.textContent).not.toContain("missing");
   expect(attempts()).toEqual(["1nothing heard"]);
   fireEvent.click(button("▶ You"));
-  expect(player.play).toHaveBeenCalledWith([{ recording }], 1);
+  expect(player.play).toHaveBeenCalledWith([yours], 1);
 });
 
 it("puts a long phrase into boxes of equal length on a phone", async () => {
@@ -119,14 +130,14 @@ it("gives the reason for a missing curve", async () => {
 
 it("plays a syllable on a tap, and shows it in a sheet on a phone", async () => {
   setWidth(390);
-  const { player, recording, reference } = await open("two-mistakes");
+  const { player, yours, reference } = await open("two-mistakes");
   await speak();
   expect(screen.queryByRole("dialog")).toBeNull();
 
   fireEvent.click(columns()[5]!);
 
   expect(player.play).toHaveBeenLastCalledWith([
-    { recording, ...times(stored("two-mistakes").target[5]!) },
+    { ...yours, ...times(stored("two-mistakes").target[5]!) },
     { recording: THEIRS, ...times(reference.target[5]!) },
   ], 1);
   expect(screen.getByRole("dialog").textContent).toContain("hǎo");

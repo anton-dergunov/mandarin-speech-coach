@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { createPlayer, cut, joined, levelled } from "./player";
+import { beginning, createPlayer, cut, joined, levelled } from "./player";
 
 const RATE = 48_000;
 const sound = (seconds: number, height: number) =>
@@ -72,7 +72,9 @@ function browser() {
   const made: Blob[] = [];
   vi.stubGlobal("Audio", FakeAudio);
   vi.stubGlobal("OfflineAudioContext", class {
-    decodeAudioData = async () => ({ getChannelData: () => sound(1, 0.1) });
+    async decodeAudioData() {
+      return { getChannelData: () => sound(1, 0.1) };
+    }
   });
   vi.stubGlobal("URL", {
     createObjectURL: (file: Blob) => `blob:${made.push(file)}`, revokeObjectURL: () => {},
@@ -107,4 +109,45 @@ it("plays only the last of two wishes", async () => {
 
   expect(made).toHaveLength(1);
   expect(seconds()).toBeCloseTo(0.26);
+});
+
+it("makes speech equally loud when the pauses hold the noise of the room", () => {
+  const noise = (seconds: number) => sound(seconds, 0.02); // 14 decibels below the speech
+  const noisy = Float32Array.from([...noise(0.5), ...sound(0.5, 0.1), ...noise(2)]);
+
+  expect(peak(levelled(noisy, RATE))).toBeCloseTo(peak(levelled(sound(0.5, 0.1), RATE)), 2);
+});
+
+it("starts a whole recording where the sound begins, also a faint one", () => {
+  const late = Float32Array.from([...new Float32Array(0.2 * RATE), ...sound(0.1, 0.01), ...sound(0.5, 0.5)]);
+
+  expect(beginning(late, RATE)).toBeCloseTo(0.2);
+  expect(beginning(sound(0.5, 0.5), RATE)).toBe(0);
+  expect(beginning(new Float32Array(RATE), RATE)).toBe(0);
+});
+
+it("decodes ahead, and only once", async () => {
+  browser();
+  const decode = vi.spyOn(OfflineAudioContext.prototype, "decodeAudioData");
+  const player = createPlayer();
+  const recording = new Blob(["one"]);
+
+  await player.prepare(recording);
+  await player.play([{ recording }]);
+
+  expect(decode).toHaveBeenCalledTimes(1);
+});
+
+it("plays a part at the volume that it is given", async () => {
+  const { made } = browser();
+  const player = createPlayer();
+  const loudest = async (volume?: number) => {
+    await player.play([{ recording: new Blob(["one"]), volume }]);
+    const file = new FileReader();
+    file.readAsArrayBuffer(made.at(-1)!);
+    await new Promise((done) => (file.onload = done));
+    return new Int16Array(file.result as ArrayBuffer, 44).reduce((most, one) => Math.max(most, Math.abs(one)), 0);
+  };
+
+  expect(await loudest(0.5) / await loudest()).toBeCloseTo(0.5, 2);
 });

@@ -4,7 +4,7 @@
 
 **Decision: the library's rules stay, now with more words to split by.** On 7,982 sentences that no rule was made from, the tone that the speaker used is among the accepted ones for **98.6%** of the syllables (95% interval 98.6 to 98.7). More than one tone is accepted for 3.9% of them. The target was 97% and at most 5%.
 
-**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only. A last change, to [doubled adjectives](#doubled-adjectives), was not scored on them again: it touches 29 of their 129,783 syllables, so it can move no share by more than 0.02 points.
+**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only. A last change, to [doubled adjectives](#doubled-adjectives), was not scored on them again: it touches 29 of their 129,783 syllables, so it can move no share by more than 0.02 points. Neither was [a correction for 不是](#words-that-meet), which occurs about 90 times in all sentences.
 
 **That holds for one professional speaker from the north, reading.** Other voices, southern ones above all, use fewer neutral tones.
 
@@ -43,7 +43,7 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 
 | Case | Cases | The speaker said |
 | --- | ---: | --- |
-| A syllable that the dictionary calls neutral and `pypinyin` does not | 707 | neutral 323, **the full tone 379** |
+| A syllable that the dictionary calls neutral and `pypinyin` does not | 699 | neutral 323, **the full tone 371** |
 | 个 | 136 | neutral 85, fourth 51 |
 | A repeated word, as in 想想 | 81 | the full tone 55, neutral 22 |
 | A doubled word of the dictionary, as 天天 or 常常 | 76 | the full tone 74, neutral 2 |
@@ -58,13 +58,13 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 
 ### What is still wrong
 
-439 of the 32,892 working syllables, sorted by a program:
+437 of the 32,892 working syllables, sorted by a program:
 
 | Kind | Syllables | Example |
 | --- | ---: | --- |
 | Neutral or not | 175 | 父亲 with a neutral 亲; 十 inside a number, 五十七 |
 | Another reading of the character | 132 | 血 as `xiě`, 长 as `cháng` |
-| Second or third | 95 | A third tone kept before a third, probably at a small pause |
+| Second or third | 93 | A third tone kept before a third, probably at a small pause |
 | 一 and 不 | 22 | 一 as a plain number: 一加一 |
 | A tone that no dictionary gives | 15 | Names, slips, or mistakes in the labels |
 
@@ -80,13 +80,15 @@ In 今天天气很好 the library once accepted a neutral tone for the 天 of �
 | All words of CC-CEDICT with two to four characters, always the longest | 460 | 97.1% | 3.7% |
 | Second round | 441 | 97.1% | 3.9% |
 | Third round | 440 | 97.1% | 3.9% |
-| **Now, with doubled adjectives** | **439** | **97.1%** | **3.9%** |
+| With doubled adjectives | 439 | 97.1% | 3.9% |
+| **Now, with 不是 corrected** | **437** | **97.1%** | **3.9%** |
 
 - **More words alone make it worse.** 朋友圈 as one word hides 朋友 with its neutral 友. So the new list, 65,740 words of two or three characters, only says where words end, and readings are still looked up without it.
 - **A verb is repeated before its object too:** 皱皱眉 is 皱 and 皱眉. The rule for 想想 now covers it.
 - **教育局局长 looks the same but is not** (third round). The second round accepted a neutral 局 there, and did so wrongly in three working cases: 局长, 车头, 队服. Now the word must have a meaning in CC-CEDICT that begins with "to", as 皱眉 has and 局长 has not. Doubled adjectives such as 规规矩矩 are exempt.
 - **等等我 may be neutral like 等等** (third round). The rule for third tones had overwritten that answer.
 - **天天, 常常 and 往往 keep their full tone,** as CC-CEDICT writes them: the speaker used a neutral one in 2 of 76 such cases, under the 10% for a second answer. A [description by a linguist](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese) agrees: neutral in repeated verbs, full in doubled nouns and adverbs. 等等, 谈谈 and 抱抱 are in the dictionary too, but are verbs, so they stay out of the list.
+- **不是 has a full 是.** CC-CEDICT lists it twice: `bu4 shi4`, "is not", and `bu4 shi5`, "a fault". The list preferred the neutral one. The speaker said 是 in full in all 91 cases.
 - **Third tones gain most:** the first answer for a third before a third is right for 91.6% instead of 88.8%. Accepted ones lose 0.1 points there.
 
 ### Doubled adjectives

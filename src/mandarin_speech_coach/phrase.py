@@ -4,8 +4,8 @@ import unicodedata
 from dataclasses import asdict, dataclass, replace
 
 from mandarin_speech_coach.errors import PhraseError
-from mandarin_speech_coach.pinyin import is_chinese
-from mandarin_speech_coach.tones import Reason, SpokenSyllable, say, split
+from mandarin_speech_coach.pinyin import NEUTRAL_TONE, is_chinese
+from mandarin_speech_coach.tones import Reason, SpokenSyllable, say, split, with_tone
 
 _BREAKS = frozenset("，。！？；：、…—,.!?;:")
 
@@ -52,7 +52,12 @@ def parse_phrase(text: str, tones: str | None = None) -> list[PhraseSyllable]:
             "each needs a digit from 1 to 5, where 5 is the neutral tone."
         )
     return [
-        replace(one, spoken=(int(tone),), reason=None if int(tone) == one.tone else Reason.GIVEN)
+        replace(
+            one,
+            spoken=(int(tone),),
+            reason=None if int(tone) == one.tone else Reason.GIVEN,
+            written=with_tone(one, NEUTRAL_TONE) if tone == str(NEUTRAL_TONE) else one.pinyin,
+        )
         for one, tone in zip(syllables, tones, strict=True)
     ]
 
