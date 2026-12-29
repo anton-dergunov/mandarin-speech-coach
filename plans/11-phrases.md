@@ -1,25 +1,64 @@
-# Plan 11: Phrases
+# Plan 11: Phrases, and their recordings
 
-**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** look through the phrases.
+**Status:** Next. **Its recordings have a deadline:** the owner's trial credits at Google end about the end of January 2027. **Depends on:** nothing open. **Needs the owner:** look through the phrases, agree to the cost, listen to a sample.
 
 ## Outcome
 
-There is always something sensible to practise: "words with q", "tone 2 before tone 4", "something easy". Today the page offers six examples in one menu.
+There is always something sensible to practise: "words with q", "tone 2 before tone 4", "something easy". Thousands of phrases, each spoken well, clear and slow, and heard at once. Today the page offers six examples in one menu.
 
-## Steps
+## Decided by the owner, 29 December 2026
+
+- **Many phrases, and good ones:** not dozens but thousands, so that every sound, syllable and tone is well represented. Any other phrase can still be typed, and is then spoken by the voice of the settings.
+- **Record them in advance, while the credits last.** They are lost if unused. Later even small spending needs a reason, and recordings that are there play at once.
+- **The best model needs no exclusive place:** other voices stay in the settings.
+
+## A. The phrases
 
 - [ ] **What a phrase practises is computed,** not written by hand: its initials, finals, tones as spoken, tone pairs and length all come from `parse_phrase`. So any phrase can be found by any of them, and [Plan 16](16-progress.md) can ask for "phrases with q".
-- [ ] **The collection,** in one file in the repository. For each group at least five words of two syllables, and three short phrases that contain them:
+- [ ] **First the words that other plans need:** the examples for every sound and tone of [Plan 15](15-sounds-and-tones-explained.md), and the pairs of [Plan 14](14-difficult-sounds.md).
+- [ ] **The collection: 3,000 to 5,000,** in one file in the repository, from single words to sentences of about 15 characters. Written by Claude in portions, each checked by program. A minimum for each group, and the counts in a table:
   - **every initial,** those that are easily confused first: j q x, zh ch sh r, z c s, and the pairs with and without a puff of air, b/p, d/t, g/k;
   - **every final,** ü, e, -n and -ng first;
+  - **every syllable in use,** in at least one common word. Rare ones may stay without: list them;
   - **tones in pairs:** 4 × 5 = 20 combinations, because mistakes depend on the neighbour. Third before third is said like second before third;
-  - **pairs that differ in one sound:** the confusions listed in [Plan 14](14-difficult-sounds.md);
-  - **everyday phrases:** about 50, from 3 to 10 characters.
+  - **pairs that differ in one sound:** the confusions listed in Plan 14;
+  - **everyday phrases,** the largest group: what one really says.
+- [ ] **Good before many.** Natural, useful, everyday words. A doubtful phrase is dropped, not kept for the count. No near copies of each other.
 - [ ] **Easy to hard,** in three steps, by a rule that can be written down: number of syllables, how common the words are (a word list with an open licence), and how many of the confusable sounds are in it.
-- [ ] **Choosing on the page:** the menu becomes a panel. First what to practise (a sound, a tone pair, everyday), then the phrases from easy to hard. "Next" goes to the following phrase without opening it again.
-- [ ] **Own phrases:** type or paste, keep, delete. They appear under the sounds that they contain, like all others.
-- [ ] **Checked:** accepted tones (`parse_phrase`, by hand where the rules are wrong), characters that the present model knows, reference recording once [Plan 06](06-reference-voice.md) is done, and one look by the owner.
+- [ ] **Checked:** accepted tones (`parse_phrase`, by hand where the rules are wrong), characters that the present model knows, and one look by the owner.
 - [ ] **Words from Acervo,** read through its export, as a small test of whether the two belong together.
+
+## B. The recordings, before the credits end
+
+**Only Gemini costs money, and Gemini was preferred.** [Prices](../docs/models-and-data.md#googles-voices): WaveNet and Chirp 3 have a free amount every month, so they can wait.
+
+| Estimate for 5,000 phrases in both Gemini voices | Sound | Cost |
+| --- | ---: | ---: |
+| Clear | 8 hours | $11 |
+| Clear and slow | 21 hours | $28 |
+| The same, with a fifth made again | 25 hours | $34 |
+
+About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
+
+- [ ] **Slow recordings of their own,** not stretched ones, which sound metallic. Find a direction that makes Gemini slow *and* natural: compare a few on ten phrases, by the check and by ear. Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
+- [ ] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
+- [ ] **Keep the uncompressed originals too,** as FLAC, about 2 GB, outside the app. These recordings cannot be made again for nothing. Opus for the app is about 0.6 GB.
+- [ ] **Check every recording** by our model: missing, added or wrong syllables, unusual length. In doubt it is made again, twice at most. What stays in doubt is listed, and a sample goes to Goldset.
+  - Gemini speaks a phrase differently each time, and [one of two](../experiments/reference-voice/README.md#what-was-not-checked) recordings of 你得听我的 was doubtful.
+  - In slow speech our model writes one long vowel twice. Such an added syllable is no mistake.
+  - Acervo heard Gemini read its direction aloud, 3 times in 2,032.
+  - Our check cannot hear another reading of the same character. The method of [`readings.py`](../experiments/reference-voice/readings.py) can, for phrases with such characters.
+- [ ] **Pilot with 100 phrases:** real cost, real share of doubtful ones, time. **Then the owner agrees to the whole amount.**
+- [ ] **All of them.** The run can stop and continue, asks at most 150 times a minute, and uses only the login of the [README](../README.md#reference-voices).
+- [ ] **A backup,** outside this computer.
+- [ ] **Afterwards:** does the owner's free Gemini key, of another account, offer the same voice? How many requests a day, on what terms? Then single phrases could still be made for nothing.
+
+**Open for the owner:** the exact day on which the credits end, and where the recordings live for good. A public dataset, for example on Hugging Face, would also serve other users. Read Google's terms on sharing generated speech first.
+
+## C. On the page
+
+- [ ] **Choosing:** the menu becomes a panel. First what to practise (a sound, a tone pair, everyday), then the phrases from easy to hard. "Next" goes to the following phrase without opening it again.
+- [ ] **Own phrases:** type or paste, keep, delete. They appear under the sounds that they contain, like all others.
 
 ## Left out
 
@@ -27,8 +66,8 @@ Points, streaks, levels to unlock, reminders. A course.
 
 ## Tests
 
-Every shipped phrase passes the program's check of characters, pinyin and tones. Every initial, final and tone pair has its phrases. What a phrase practises is right for examples such as 你好 (2-3, not 3-3).
+Every shipped phrase passes the program's check of characters, pinyin and tones, and there are no doubles. Every initial, final and tone pair has its phrases. What a phrase practises is right for examples such as 你好 (2-3, not 3-3). The run stops at its limit, continues where it stopped, and pays for nothing twice.
 
 ## Done when
 
-The owner can practise one chosen sound for ten minutes without typing a phrase.
+The owner can practise one chosen sound for ten minutes without typing a phrase, and hears every phrase of the collection at once, without a network.

@@ -2,27 +2,20 @@
 
 import base64
 import json
-import os
-import subprocess
 import time
 from collections.abc import Sequence
-from functools import cache
 from itertools import groupby
 from typing import Any
 from xml.sax.saxutils import escape
 
 import httpx
 
+from mandarin_speech_coach.google_login import GoogleLogin
+
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
-@cache
-def _headers() -> dict[str, str]:
-    """The login is that of the gcloud configuration in CLOUDSDK_ACTIVE_CONFIG_NAME."""
-    command = ["gcloud", "auth", "print-access-token"]
-    token = subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip()
-    project = os.environ["SPEECH_COACH_GOOGLE_PROJECT"]
-    return {"Authorization": f"Bearer {token}", "x-goog-user-project": project}
+login = GoogleLogin()
 
 
 def parts(syllables: Sequence[dict[str, Any]]) -> list[list[dict[str, Any]]]:
@@ -85,7 +78,7 @@ def request(
 def speak(body: dict[str, Any]) -> bytes:
     """A WAV file."""
     for attempt in range(6):
-        answer = httpx.post(URL, headers=_headers(), json=body, timeout=60)
+        answer = httpx.post(URL, headers=login.headers(), json=body, timeout=60)
         if answer.is_success:
             return base64.b64decode(answer.json()["audioContent"])
         detail = answer.json().get("error", {}).get("message", "")

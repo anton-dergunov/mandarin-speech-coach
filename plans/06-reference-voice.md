@@ -1,6 +1,6 @@
 # Plan 06: Reference voice
 
-**Status:** In progress. The voices are recorded and checked; the choice waits for the owner's listening in Goldset. **Depends on:** nothing open.
+**Status:** In progress. The voice is chosen, library and server speak. The page (part C) comes after the recordings of [Plan 11](11-phrases.md), which have a deadline. **Depends on:** nothing open.
 
 ## Outcome
 
@@ -11,7 +11,8 @@ This also answers "what should it look like?" better than a drawn shape: like th
 ## Decided by the owner, 29 December 2026
 
 - **The best voice wins, also if it is Google's.** The text of a phrase may then go to Google, recordings never. Without network or login the local voice speaks.
-- **The voice can be chosen in the page's settings,** per device. A phone will have other choices later.
+- **The voice can be chosen in the page's settings,** per device, from all eight, best first. A phone will have other choices later.
+- **Slow and clear comes first.** That is what the owner's marks followed.
 - **Columns:** your curve, the reference as a thin dark line, the pale band behind both.
 - **All listening and labelling is done in Goldset.**
 
@@ -19,28 +20,20 @@ This also answers "what should it look like?" better than a drawn shape: like th
 
 - [x] Record 20 phrases with six systems, check them by program, make mistakes on purpose, compare the two readings of a character. See the [report](../experiments/reference-voice/README.md).
 - [x] Publish the listening in Goldset.
-- [ ] **The owner listens:** 23 screens, about 15 minutes.
-- [ ] `goldset_task.py pull`, then decide by the rules in `config.json`. **Do not run `build` before that:** it replaces the key to the answers.
-- [ ] Measure the median and range of each kept voice over all its phrases with `pitch.measure_voice`. One short phrase alone is off by up to 2.5 semitones.
-- [ ] Finish the report, its line in `experiments/index.md`, and suggest a commit.
+- [x] The owner has listened: **Gemini 2.5 Kore is the default, Kokoro `zm_029` the local voice.**
+- [ ] **A second listening,** 28 screens: is there a local voice that is slow by nature? In Goldset as `reference-voice-slow`.
+- [ ] `goldset_task.py pull --task slow` and `reference_run.py report`, then decide by `slow_voices` in `config.json`. If `zm_080` or `zm_052` wins, it becomes the first local voice in `VOICES`, with its range from `pitch.measure_voice` over the 20 phrases. Finish the report.
 
 ## B. Library and server
 
-- [ ] **`reference.py`:** a short table of the kept voices (id, name, woman or man, `local` or `google`, `pitch.Voice`), and `speak(syllables, voice)`, which turns `PhraseSyllable`s into phonemes or SSML. The experiment's `voices_*.py` show how. Nothing is loaded on import; the packages are an extra, `voice`.
-- [ ] **The store:** `data/references/<digest>.flac` and a small JSON. The digest is of phrase, spoken tones, voice, model and settings, so nothing is made twice. The `Analysis` is **not** stored: it takes 0.1 to 0.2 s and would be outdated by every improvement.
-- [ ] **Fallback only from Google to local, never the other way.** Who picks a local voice sends nothing. The answer names the voice that really spoke. A fallback is stored under the local voice, so Google is tried again next time.
-- [ ] **Routes.** Making a recording has a worker of its own, so it does not hold up an analysis.
+Done: `reference.py`, `google_voices.py`, `google_login.py`, `kokoro_voices.py` and four routes. What they do is in [`docs/design.md`](../docs/design.md#the-reference-voice).
 
-  | Route | Answer |
-  | --- | --- |
-  | `GET /api/voices` | The voices that can speak now, the default first |
-  | `POST /api/references` `{phrase, voice}` | Makes or finds the recording: its id, the voice, whether it is the fallback |
-  | `GET /api/references/{id}/sound` | The sound. Works while the speech model still loads |
-  | `GET /api/references/{id}/analysis` | With the voice's fixed range; never added to the learner's remembered voice |
-
-- [ ] **Google login:** application default credentials, and the project from an environment variable. If they cannot use that project, ask the owner to sign in; do not change the login.
-
-`PhraseSyllable.word`, the number of its word, exists already, for "play the word".
+| Route | Answer |
+| --- | --- |
+| `GET /api/voices` | All voices, the default first, and whether each can say *new* phrases now |
+| `POST /api/references` `{phrase, voice}` | Makes or finds the recording: its id, the voice that spoke, whether it is the fallback |
+| `GET /api/references/{id}/sound` | The sound. Works while the speech model still loads |
+| `GET /api/references/{id}/analysis` | Like that of an attempt, with the voice's own range |
 
 ## C. The page
 
@@ -48,13 +41,12 @@ This also answers "what should it look like?" better than a drawn shape: like th
 - [ ] **When a recording is made:** on ▶, on a tap on a column, on record, or on choosing an example. Not while typing, or half-typed phrases would go to Google.
 - [ ] **Overlay:** both curves have 20 points over the voiced part, in semitones around each speaker's own median, so they need no more stretching. A missing syllable shows the reference alone, an added one none. Where the reference took another accepted tone than the learner, the details say so.
 - [ ] **Compare by ear:** a tap on a column plays yours, then theirs. Keys: `P` and `R` for the phrase, with `Shift` for the syllable. In the details "▶ You" and "▶ Reference" stand side by side, with a switch "syllable / word", because one syllable cut from speech sounds strange.
-- [ ] **Slower:** 1×, 0.75×, 0.5×, key `S`, for both voices, without changing the pitch (`preservesPitch`).
-- [ ] **Settings:** a small panel with the voice: automatic, or one by name, marked "on this computer" or "Google: the text of the phrase is sent". Kept in the browser. If the fallback spoke, the page says so once.
+- [ ] **Slower:** 1×, 0.75×, 0.5×, key `S`, for both voices, without changing the pitch (`preservesPitch`). Stretched speech can sound metallic, so take the slow recording of Plan 11 where there is one.
+- [ ] **Settings:** a small panel with the voices in the order of `/api/voices`: automatic, or one by name, marked "on this computer" or "Google: the text of the phrase is sent". Kept in the browser. If the fallback spoke, the page says so once.
 
 ## Tests
 
-- **Python:** pinyin and SSML for 一, 不, chains of third tones, ü and neutral tones; the store (same phrase once, other voice or tones anew, no network → local, then Google again); a local choice never calls Google; routes and bad ids; references do not change the learner's voice. Models and network are faked, sound is artificial.
-- **Web:** columns before an attempt; yours then theirs with the right times at different speeds, with a missing and an added syllable; keys; slow playback; remembered settings; an unfinished phrase is never sent; practising works when the reference fails.
+Of the web app: columns before an attempt; yours then theirs with the right times at different speeds, with a missing and an added syllable; keys; slow playback; remembered settings; an unfinished phrase is never sent; practising works when the reference fails.
 
 ## Risks
 
@@ -63,7 +55,6 @@ This also answers "what should it look like?" better than a drawn shape: like th
 
 ## Done when
 
-- The voice is chosen, with the comparison in `experiments/reference-voice/`.
 - The overlay of ten phrases has been looked at at phone and laptop width, and the owner has heard them in the app.
 - With the network off the local voice speaks, and the page says so.
-- `README.md` (what goes to Google, setup, picture; "nothing is written to disk" no longer holds for phrases), `docs/design.md`, `docs/models-and-data.md` and `samples/README.md` say what is true then, and this plan is deleted.
+- `README.md` (with a new picture) and `docs/design.md` say what is true then, and this plan is deleted.

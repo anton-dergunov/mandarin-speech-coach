@@ -3,20 +3,20 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Next come a reference voice, and models of our own.
+**Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Eight [reference voices](../experiments/reference-voice/README.md) can say any phrase, chosen by the owner's ear. Next come phrases with recordings, and models of our own.
 
-**Next:** the reference voice (06): its voices are recorded and checked, and the owner compares them by ear. Meanwhile 07 can begin. After the first use of the practice page the owner's first wish is to hear how a phrase should sound.
+**Next:** the phrases and their recordings (11, parts A and B), because Google's credits end about the end of January 2027. Then the page plays them (06, part C). 07 can begin meanwhile. After the first use of the practice page the owner's first wish is to hear how a phrase should sound.
 
 ## Open plans
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [06 · Reference voice](06-reference-voice.md) | **In progress**, waiting for the listening | – | Claude | Choose the voice, by ear |
+| [06 · Reference voice](06-reference-voice.md) | **In progress**: voice chosen, server speaks; the page after 11 B | – | Claude | A second listening |
 | [07 · Test sets for judging](07-test-sets.md) | Planned | – | Claude | Record about 60 phrases |
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | 07 | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 07, 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 06, 08; better with 09 | Claude | A week of use |
-| [11 · Phrases](11-phrases.md) | Planned | – | Claude | Look through the phrases |
+| [11 · Phrases, and their recordings](11-phrases.md) | **Next**, until the end of January 2027 | – | Claude | Look through the phrases, agree to the cost |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | –; better after 07 | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
 | [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | 06; better with 09 | Claude | Try the exercises |

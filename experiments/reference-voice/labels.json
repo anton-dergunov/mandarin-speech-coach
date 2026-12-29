@@ -1,0 +1,277 @@
+[
+ {
+  "screen": "35df593b6f3f",
+  "group": "women",
+  "phrase": 17,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zf_078/spoken/17-1.wav": 4,
+   "gemini-2.5/Kore/free/17-1.wav": 5,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/17-1.wav": 1,
+   "wavenet/cmn-CN-Wavenet-A/spoken/17-1.wav": 2
+  },
+  "wrong": []
+ },
+ {
+  "screen": "6b5174001c98",
+  "group": "men",
+  "phrase": 1,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/01-1.wav": 4,
+   "kokoro-1.1/zm_029/spoken/01-1.wav": 3,
+   "gemini-3.1/Charon/free/01-1.wav": 2,
+   "wavenet/cmn-CN-Wavenet-C/spoken/01-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "fd593b518889",
+  "group": "men",
+  "phrase": 2,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "kokoro-1.1/zm_029/spoken/02-1.wav": 4,
+   "wavenet/cmn-CN-Wavenet-C/spoken/02-1.wav": 5,
+   "gemini-3.1/Charon/free/02-1.wav": 5,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/02-1.wav": 3
+  },
+  "wrong": []
+ },
+ {
+  "screen": "ff1a70d54fc3",
+  "group": "women",
+  "phrase": 0,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-2.5/Kore/free/00-1.wav": 5,
+   "kokoro-1.1/zf_078/spoken/00-1.wav": 4,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/00-1.wav": 2,
+   "wavenet/cmn-CN-Wavenet-A/spoken/00-1.wav": 3
+  },
+  "wrong": []
+ },
+ {
+  "screen": "8689ec4cb034",
+  "group": "women",
+  "phrase": 3,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-2.5/Kore/free/03-1.wav": 5,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/03-1.wav": 2,
+   "wavenet/cmn-CN-Wavenet-A/spoken/03-1.wav": 3,
+   "kokoro-1.1/zf_078/spoken/03-1.wav": 3
+  },
+  "wrong": []
+ },
+ {
+  "screen": "17764d196e7a",
+  "group": "men",
+  "phrase": 12,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-3.1/Charon/free/12-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/12-1.wav": 4,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/12-1.wav": 3,
+   "wavenet/cmn-CN-Wavenet-C/spoken/12-1.wav": 3
+  },
+  "wrong": []
+ },
+ {
+  "screen": "b65e9dc0b3ec",
+  "group": "women",
+  "phrase": 13,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/13-1.wav": 1,
+   "kokoro-1.1/zf_078/spoken/13-1.wav": 3,
+   "gemini-2.5/Kore/free/13-1.wav": 5,
+   "wavenet/cmn-CN-Wavenet-A/spoken/13-1.wav": 2
+  },
+  "wrong": [
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/13-1.wav"
+  ]
+ },
+ {
+  "screen": "09c246d070e5",
+  "group": "women",
+  "phrase": 17,
+  "repeat": true,
+  "note": null,
+  "marks": {
+   "gemini-2.5/Kore/free/17-1.wav": 5,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/17-1.wav": 1,
+   "wavenet/cmn-CN-Wavenet-A/spoken/17-1.wav": 2,
+   "kokoro-1.1/zf_078/spoken/17-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "39e791c0d1ba",
+  "group": "women",
+  "phrase": 19,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-2.5/Kore/free/19-1.wav": 5,
+   "kokoro-1.1/zf_078/spoken/19-1.wav": 1,
+   "wavenet/cmn-CN-Wavenet-A/spoken/19-1.wav": 1,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/19-1.wav": 2
+  },
+  "wrong": [
+   "kokoro-1.1/zf_078/spoken/19-1.wav",
+   "wavenet/cmn-CN-Wavenet-A/spoken/19-1.wav"
+  ]
+ },
+ {
+  "screen": "1e44c8f2f171",
+  "group": "men",
+  "phrase": 14,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "wavenet/cmn-CN-Wavenet-C/spoken/14-1.wav": 4,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/14-1.wav": 3,
+   "kokoro-1.1/zm_029/spoken/14-1.wav": 5,
+   "gemini-3.1/Charon/free/14-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "b147d07d34f7",
+  "group": "men",
+  "phrase": 5,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/05-1.wav": 1,
+   "wavenet/cmn-CN-Wavenet-C/spoken/05-1.wav": 2,
+   "gemini-3.1/Charon/free/05-1.wav": 4,
+   "kokoro-1.1/zm_029/spoken/05-1.wav": 5
+  },
+  "wrong": [
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/05-1.wav"
+  ]
+ },
+ {
+  "screen": "6fa6c8d6373b",
+  "group": "men",
+  "phrase": 18,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/18-1.wav": 3,
+   "kokoro-1.1/zm_029/spoken/18-1.wav": 5,
+   "wavenet/cmn-CN-Wavenet-C/spoken/18-1.wav": 5,
+   "gemini-3.1/Charon/free/18-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "84f345469168",
+  "group": "women",
+  "phrase": 4,
+  "repeat": false,
+  "note": null,
+  "marks": {
+   "gemini-2.5/Kore/free/04-1.wav": 5,
+   "kokoro-1.1/zf_078/spoken/04-1.wav": 3,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/04-1.wav": 1,
+   "wavenet/cmn-CN-Wavenet-A/spoken/04-1.wav": 2
+  },
+  "wrong": [
+   "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/04-1.wav"
+  ]
+ },
+ {
+  "screen": "898d96c49998",
+  "group": "men",
+  "phrase": 1,
+  "repeat": true,
+  "note": null,
+  "marks": {
+   "wavenet/cmn-CN-Wavenet-C/spoken/01-1.wav": 5,
+   "gemini-3.1/Charon/free/01-1.wav": 4,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/01-1.wav": 5,
+   "kokoro-1.1/zm_029/spoken/01-1.wav": 4
+  },
+  "wrong": []
+ },
+ {
+  "screen": "fc59c35da831",
+  "group": "men",
+  "phrase": 2,
+  "repeat": true,
+  "note": null,
+  "marks": {
+   "wavenet/cmn-CN-Wavenet-C/spoken/02-1.wav": 4,
+   "gemini-3.1/Charon/free/02-1.wav": 5,
+   "chirp3-hd/cmn-CN-Chirp3-HD-Charon/spoken/02-1.wav": 3,
+   "kokoro-1.1/zm_029/spoken/02-1.wav": 5
+  },
+  "wrong": []
+ },
+ {
+  "screen": "d3fedc0ac0a1",
+  "check": "gemini-3.1/Charon/free/13-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "998c71d49925",
+  "check": "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/13-1.wav",
+  "syllable": 5,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "e31711b57403",
+  "check": "kokoro-1.1/zm_029/spoken/05-1.wav",
+  "syllable": 3,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "505ad4b9945e",
+  "check": "wavenet/cmn-CN-Wavenet-A/spoken/04-1.wav",
+  "syllable": 2,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "1e881b0e9e3a",
+  "check": "wavenet/cmn-CN-Wavenet-A/spoken/08-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "54820452587a",
+  "check": "kokoro-1.1/zm_029/spoken/04-1.wav",
+  "syllable": 4,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "33fcefa378eb",
+  "check": "gemini-3.1/Charon/free/09-1.wav",
+  "syllable": 1,
+  "note": null,
+  "answer": "yes"
+ },
+ {
+  "screen": "3769cb09da48",
+  "check": "wavenet/cmn-CN-Wavenet-A/spoken/10-1.wav",
+  "syllable": 2,
+  "note": null,
+  "answer": "yes"
+ }
+]

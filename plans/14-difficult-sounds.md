@@ -14,7 +14,7 @@ Teachers mark few of these as wrong in [OMPAL](../docs/models-and-data.md#speech
 
 **Exercises**
 
-- [ ] **Listening first:** ▶ one of two words that differ in one sound (七 qī, 鸡 jī), which was it? Who cannot hear a difference can hardly make it. Reference voice of Plan 06, more than one voice if possible.
+- [ ] **Listening first:** ▶ one of two words that differ in one sound (七 qī, 鸡 jī), which was it? Who cannot hear a difference can hardly make it. The recordings of [Plan 11](11-phrases.md), in two voices. **Its list of words has to hold these pairs before the recording begins.**
 - [ ] **Then saying it:** the same pairs on the practice page. The pairs that learners confuse: zh/j, ch/q, sh/x, z/zh, c/ch, s/sh, j/q and the other pairs with and without a puff of air, r/l, ü/u, -n/-ng.
 
 **Checking what was said**

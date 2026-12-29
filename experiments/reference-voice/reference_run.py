@@ -1,6 +1,7 @@
 """Which voice should say the phrases? Stages:
 
     speak   --system wavenet --way spoken [--phrases 2,3] [--voices 1] [--take 2]
+    pace    the chosen Kokoro voices once more, slower
     check   what our own model and the pitch say about every recording that is new
     report  the numbers of results.json
 
@@ -12,8 +13,10 @@ Sound stays in data/experiments/reference-voice/, what was heard in it goes to c
 
 import argparse
 import json
+import statistics
 import subprocess
 import sys
+import wave
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +31,7 @@ sys.path.insert(0, str(HERE))
 
 import voices_google  # noqa: E402
 
-from mandarin_speech_coach import audio, pitch, shapes  # noqa: E402
+from mandarin_speech_coach import audio, kokoro_voices, pitch, shapes  # noqa: E402
 from mandarin_speech_coach.acoustic import baseline  # noqa: E402
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase  # noqa: E402
 from mandarin_speech_coach.pinyin import NEUTRAL_TONE  # noqa: E402
@@ -37,9 +40,13 @@ from mandarin_speech_coach.pipeline import analyze  # noqa: E402
 OUTPUT = ROOT / "data" / "experiments" / "reference-voice"
 SOUND = OUTPUT / "sound"
 CHECKS = HERE / "checks.jsonl"
+LABELS, LABELS_SLOW = HERE / "labels.json", HERE / "labels-slow.json"
 CONFIG: dict[str, Any] = json.loads((HERE / "config.json").read_text("utf-8"))
 PHRASES = [text for text, _ in CONFIG["phrases"]]
+WAYS = CONFIG["ways"]
 TONES = (1, 2, 3, 4, NEUTRAL_TONE)
+PACED = {"women": "zf_078", "men": "zm_029"}
+"""The local voices that the first listening kept."""
 
 Row = dict[str, Any]
 
@@ -127,6 +134,31 @@ def speak(options: argparse.Namespace) -> None:
     listed.write_text(json.dumps(todo, ensure_ascii=False), "utf-8")
     script = "voices_qwen.py" if system.startswith("qwen") else "voices_kokoro.py"
     subprocess.run(["nice", "-n", "15", "uv", "run", str(HERE / script), str(listed)], check=True)
+
+
+def pace(_: argparse.Namespace) -> None:
+    """Through the library, so that the app will say exactly what was listened to."""
+    for group, voice in PACED.items():
+        for number, phrase in enumerate(PHRASES):
+            syllables = parse_phrase(phrase)
+            said = pinyin(syllables, "spoken")
+            assert said is not None
+            for one in CONFIG["pace"]["paces"]:
+                path = SOUND / pace_path(voice, one, number)
+                if path.exists():
+                    continue
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with wave.open(str(path), "wb") as file:
+                    file.setnchannels(1)
+                    file.setsampwidth(2)
+                    file.setframerate(kokoro_voices.RATE)
+                    file.writeframes(kokoro_voices.speak(syllables, said, voice, one).tobytes())
+        print(f"{group}: {voice} is recorded", flush=True)
+
+
+def pace_path(voice: str, one: float, number: int) -> str:
+    way = "spoken" if one == 1 else f"spoken-{one}"
+    return f"kokoro-1.1/{voice}/{way}/{number:02}-1.wav"
 
 
 # ---------- what is heard ---------------------------------------------------------------------
@@ -282,12 +314,15 @@ def finalists(group: str) -> list[dict[int, str]]:
     ]
 
 
-def left_over() -> list[tuple[str, int]]:
-    """The syllables of the chosen voices that stay suspicious, for the owner's ear."""
+def listened_to() -> list[tuple[str, str]]:
+    return [one for group in ("women", "men") for one in chosen(group)]
+
+
+def left_over(voices: Iterable[tuple[str, str]]) -> list[tuple[str, int]]:
+    """Their syllables that stay suspicious, for the owner's ear."""
     return [
         (final_rows(1)[system, voice, number]["sound"], at)
-        for group in ("women", "men")
-        for system, voice in chosen(group)
+        for system, voice in voices
         for number, at in stays(system, voice)
     ]
 
@@ -309,7 +344,7 @@ def tones_by_way() -> dict[str, dict[str, list[int]]]:
     """Thirds, 一 and 不 that change: how often the nearest shape is that of an accepted tone."""
     found: dict[str, dict[str, list[int]]] = defaultdict(dict)
     for one in rows():
-        if one["phrase"] not in CONFIG["tones_test"] or one["take"] != 1 or one["way"] == "mistake":
+        if one["phrase"] not in CONFIG["tones_test"] or one["take"] != 1 or one["way"] not in WAYS:
             continue
         count = found[one["system"]].setdefault(one["way"], [0, 0])
         for target, (_, tone, _) in zip(
@@ -342,11 +377,170 @@ def report(_: argparse.Namespace) -> None:
             for system in CONFIG["systems"]
         },
         "chosen_for_listening": {group: chosen(group) for group in ("women", "men")},
-        "left_over": left_over(),
+        "left_over": left_over(listened_to()),
+        "listening": listened(),
+        "recordings_with_added_syllables": with_added(),
+        "ranges_in_hertz": ranges(),
+        "pace": paced(),
+        "slow_voices": slow_voices(),
     }
     text = json.dumps(results, ensure_ascii=False, indent=1) + "\n"
     (HERE / "results.json").write_text(text, "utf-8")
     print(text)
+
+
+# ---------- what the owner said ----------------------------------------------------------------
+
+
+def places(marks: Row) -> dict[str, float]:
+    """1 is the best of a screen. Equal marks share their places: 5, 4, 4, 2 is 1, 2.5, 2.5, 4.
+
+    They compare the voices of one screen only, so it does not matter that a 4 may mean less on
+    the next one.
+    """
+    return {
+        sound: 1
+        + sum(other > mark for other in marks.values())
+        + (sum(other == mark for other in marks.values()) - 1) / 2
+        for sound, mark in marks.items()
+    }
+
+
+def variation(first: Sequence[Row], again: Sequence[Row]) -> float:
+    """The average difference between two answers to the same screen."""
+    before = {(one["group"], one["phrase"]): one["values"] for one in first}
+    apart = [
+        abs(value - before[one["group"], one["phrase"]][sound])
+        for one in again
+        for sound, value in one["values"].items()
+    ]
+    return round(statistics.mean(apart), 2)
+
+
+def answered(labels: Path, by_place: bool) -> tuple[list[Row], list[Row]]:
+    """The screens with marks, those shown for the first time and the repeated ones."""
+    screens = [
+        {**one, "values": places(one["marks"]) if by_place else one["marks"]}
+        for one in json.loads(labels.read_text("utf-8"))
+        if "marks" in one
+    ]
+    return [one for one in screens if not one["repeat"]], [one for one in screens if one["repeat"]]
+
+
+def listened() -> Row:
+    """Each voice's average mark and place, from the first showings only."""
+    if not LABELS.exists():
+        return {}
+    marked, marked_again = answered(LABELS, by_place=False)
+    placed, placed_again = answered(LABELS, by_place=True)
+    table = []
+    for group in ("women", "men"):
+        for system, voice in chosen(group):
+            name = f"{system}/{voice}/"
+            said = [final_rows(1)[system, voice, number] for number in range(len(PHRASES))]
+            table.append(
+                {
+                    "voice": f"{system} {voice}",
+                    "group": group,
+                    "screens": len([one for one in marked if one["group"] == group]),
+                    "mark": average(marked, name),
+                    "place": average(placed, name),
+                    "something_wrong": [
+                        PHRASES[one["phrase"]]
+                        for one in marked
+                        if any(name in sound for sound in one["wrong"])
+                    ],
+                    "seconds_per_syllable": per_syllable(said),
+                }
+            )
+    checks = [one for one in json.loads(LABELS.read_text("utf-8")) if "check" in one]
+    return {
+        "voices": sorted(table, key=lambda one: -one["mark"]),
+        "variation_of_marks": variation(marked, marked_again),
+        "variation_of_places": variation(placed, placed_again),
+        "syllables_asked": [
+            [one["check"], one["syllable"], one["answer"]]
+            for one in sorted(checks, key=lambda one: (one["check"], one["syllable"]))
+        ],
+    }
+
+
+def with_added() -> dict[str, dict[str, list[int]]]:
+    """In how many first recordings of a system our model hears syllables that nobody asked for."""
+    found: dict[str, dict[str, list[int]]] = defaultdict(dict)
+    for one in rows():
+        if one["way"] in WAYS and one["take"] == 1:
+            count = found[one["system"]].setdefault(one["way"], [0, 0])
+            count[0] += one["added"] > 0
+            count[1] += 1
+    return dict(found)
+
+
+def ranges() -> dict[str, Row]:
+    """The pitch of the chosen voices, over all their phrases, for the library's table."""
+    found = {}
+    for group in ("women", "men"):
+        for system, voice in chosen(group):
+            # Chirp 3 will read freely: told the pinyin, it says more than it should.
+            way = "free" if system == "chirp3-hd" else final_way(system)
+            paths = sorted((SOUND / system / voice / way).glob("*-1.wav"))
+            if not paths:
+                continue
+            speaker = pitch.measure_voice([pitch.extract(audio.load(one).samples) for one in paths])
+            assert speaker is not None
+            found[f"{system} {voice}"] = {
+                part: round(value, 1) for part, value in asdict(speaker).items()
+            }
+    return found
+
+
+def paced() -> dict[str, dict[str, Row]]:
+    """For each local voice and pace: the doubts of our check, and the length."""
+    found: dict[str, dict[str, Row]] = {}
+    for voice in PACED.values():
+        found[voice] = {}
+        for one in CONFIG["pace"]["paces"]:
+            sounds = {pace_path(voice, one, number) for number in range(len(PHRASES))}
+            mine = [row for row in rows() if row["sound"] in sounds]
+            if mine:
+                found[voice][str(one)] = {
+                    "flagged": sum(len(row["flags"]) for row in mine),
+                    "with_added": sum(row["added"] > 0 for row in mine),
+                    "seconds_per_syllable": per_syllable(mine),
+                }
+    return found
+
+
+def slow_voices() -> list[Row]:
+    """The men of the second listening: length, doubts, and the owner's marks and places."""
+    found = []
+    screens = {
+        name: answered(LABELS_SLOW, by_place=name == "place") if LABELS_SLOW.exists() else None
+        for name in ("mark", "place")
+    }
+    for system, voice in CONFIG["slow_voices"]["voices"]:
+        said = [final_rows(1)[system, voice, number] for number in range(len(PHRASES))]
+        row = {
+            "voice": f"{system} {voice}",
+            "seconds_per_syllable": per_syllable(said),
+            "suspicious": len(suspicious(system, voice)),
+            "stays": len(stays(system, voice)),
+        }
+        for name, both in screens.items():
+            if both:
+                row[name] = average(both[0], f"{system}/{voice}/")
+                row[f"variation_of_{name}s"] = variation(*both)
+        found.append(row)
+    return found
+
+
+def average(screens: Sequence[Row], name: str) -> float:
+    values = [value for one in screens for sound, value in one["values"].items() if name in sound]
+    return round(statistics.mean(values), 2)
+
+
+def per_syllable(said: Sequence[Row]) -> float:
+    return round(sum(one["seconds"] for one in said) / sum(len(one["heard"]) for one in said), 2)
 
 
 def nearest(points: Sequence[float | None] | None, sides: tuple[int | None, int | None]) -> Any:
@@ -366,6 +560,7 @@ def main() -> None:
     command.add_argument("--voices", help="names, with commas between them")
     command.add_argument("--take", type=int, default=1)
     command.set_defaults(run=speak)
+    commands.add_parser("pace").set_defaults(run=pace)
     commands.add_parser("check").set_defaults(run=check)
     commands.add_parser("report").set_defaults(run=report)
     options = parser.parse_args()

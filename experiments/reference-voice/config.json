@@ -109,5 +109,21 @@
     "phrases_for_women": [0, 3, 4, 13, 17, 19],
     "phrases_for_men": [1, 2, 5, 12, 14, 18],
     "repeated_screens": 3
+  },
+  "pace": {
+    "written": "29 December 2026, after the first listening and before any slower recording was made",
+    "why": "the owner prefers slow and clear voices, and Kokoro can be asked to speak slower",
+    "paces": [1.0, 0.9, 0.8, 0.65],
+    "added_later": "0.9, after our check had left out 0.8 and 0.65 for both voices",
+    "left_out": "a pace at which our check flags more syllables of this voice than at 1.0, in the 20 phrases. Added syllables do not count: in slow speech the model writes one vowel twice"
+  },
+  "slow_voices": {
+    "written": "29 December 2026, after every slower pace was left out, and before this listening",
+    "why": "a voice that is slow by nature may be what a slowed one is not. Among the women the slowest allowed voice was listened to already",
+    "asked": "the two slowest men of Kokoro 1.1 with at most 5 suspicious syllables and no recording with added ones, against the man that the first listening kept, beside the best Google man",
+    "voices": [["kokoro-1.1", "zm_029"], ["kokoro-1.1", "zm_080"], ["kokoro-1.1", "zm_052"], ["gemini-3.1", "Charon"]],
+    "phrases": [0, 3, 4, 6, 7, 8, 9, 10, 13, 16],
+    "repeated_screens": 2,
+    "chosen": "the local voice with the best average place. If it leads zm_029 by less than the average difference of the places on repeated screens, or if the owner hears a wrong syllable in it, zm_029 stays"
   }
 }

@@ -15,6 +15,8 @@ A reference inside the app, opened by a tap on a sound or a tone in the details 
 
 ## Steps
 
+**The example words come from [Plan 11](11-phrases.md),** spoken by the reference voices, clear and slow. They are written down there first, because the recordings have a deadline. The sounds alone still come from Acervo's guide: a voice that reads characters cannot say a bare `q`.
+
 **Sounds**
 
 - [ ] **Take over Acervo's sound guide** (`web/src/ipa/`: `symbols.json`, `pinyinParts.ts`, the recordings): 21 initials and 40 rows for finals, each with its IPA, how it is made, the nearest English sound and a recording. The recordings come from many people under open licences; keep the credits with them and show them in the app. Check each by ear.

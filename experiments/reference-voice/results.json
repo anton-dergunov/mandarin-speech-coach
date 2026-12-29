@@ -1,5 +1,5 @@
 {
- "recordings": 1394,
+ "recordings": 1520,
  "tones_by_way": {
   "chirp3-hd": {
    "dictionary": [
@@ -458,5 +458,324 @@
    "kokoro-1.1/zm_029/spoken/04-1.wav",
    4
   ]
+ ],
+ "listening": {
+  "voices": [
+   {
+    "voice": "gemini-2.5 Kore",
+    "group": "women",
+    "screens": 6,
+    "mark": 5,
+    "place": 1.0,
+    "something_wrong": [],
+    "seconds_per_syllable": 0.36
+   },
+   {
+    "voice": "kokoro-1.1 zm_029",
+    "group": "men",
+    "screens": 6,
+    "mark": 4.33,
+    "place": 1.92,
+    "something_wrong": [],
+    "seconds_per_syllable": 0.26
+   },
+   {
+    "voice": "wavenet cmn-CN-Wavenet-C",
+    "group": "men",
+    "screens": 6,
+    "mark": 4,
+    "place": 2.17,
+    "something_wrong": [],
+    "seconds_per_syllable": 0.22
+   },
+   {
+    "voice": "gemini-3.1 Charon",
+    "group": "men",
+    "screens": 6,
+    "mark": 4,
+    "place": 2.33,
+    "something_wrong": [],
+    "seconds_per_syllable": 0.31
+   },
+   {
+    "voice": "kokoro-1.1 zf_078",
+    "group": "women",
+    "screens": 6,
+    "mark": 3,
+    "place": 2.33,
+    "something_wrong": [
+     "好"
+    ],
+    "seconds_per_syllable": 0.29
+   },
+   {
+    "voice": "chirp3-hd cmn-CN-Chirp3-HD-Charon",
+    "group": "men",
+    "screens": 6,
+    "mark": 2.83,
+    "place": 3.58,
+    "something_wrong": [
+     "明天我想跟老师一起去北京看电影"
+    ],
+    "seconds_per_syllable": 0.24
+   },
+   {
+    "voice": "wavenet cmn-CN-Wavenet-A",
+    "group": "women",
+    "screens": 6,
+    "mark": 2.17,
+    "place": 3.0,
+    "something_wrong": [
+     "好"
+    ],
+    "seconds_per_syllable": 0.22
+   },
+   {
+    "voice": "chirp3-hd cmn-CN-Chirp3-HD-Kore",
+    "group": "women",
+    "screens": 6,
+    "mark": 1.5,
+    "place": 3.67,
+    "something_wrong": [
+     "我觉得他在睡觉",
+     "我喜欢机器学习"
+    ],
+    "seconds_per_syllable": 0.24
+   }
+  ],
+  "variation_of_marks": 0.5,
+  "variation_of_places": 0.42,
+  "syllables_asked": [
+   [
+    "chirp3-hd/cmn-CN-Chirp3-HD-Kore/spoken/13-1.wav",
+    5,
+    "yes"
+   ],
+   [
+    "gemini-3.1/Charon/free/09-1.wav",
+    1,
+    "yes"
+   ],
+   [
+    "gemini-3.1/Charon/free/13-1.wav",
+    1,
+    "yes"
+   ],
+   [
+    "kokoro-1.1/zm_029/spoken/04-1.wav",
+    4,
+    "yes"
+   ],
+   [
+    "kokoro-1.1/zm_029/spoken/05-1.wav",
+    3,
+    "yes"
+   ],
+   [
+    "wavenet/cmn-CN-Wavenet-A/spoken/04-1.wav",
+    2,
+    "yes"
+   ],
+   [
+    "wavenet/cmn-CN-Wavenet-A/spoken/08-1.wav",
+    1,
+    "yes"
+   ],
+   [
+    "wavenet/cmn-CN-Wavenet-A/spoken/10-1.wav",
+    2,
+    "yes"
+   ]
+  ]
+ },
+ "recordings_with_added_syllables": {
+  "chirp3-hd": {
+   "dictionary": [
+    16,
+    80
+   ],
+   "free": [
+    0,
+    80
+   ],
+   "spoken": [
+    17,
+    80
+   ]
+  },
+  "kokoro-1.0": {
+   "dictionary": [
+    0,
+    10
+   ],
+   "spoken": [
+    3,
+    160
+   ],
+   "free": [
+    0,
+    40
+   ]
+  },
+  "kokoro-1.1": {
+   "dictionary": [
+    0,
+    10
+   ],
+   "spoken": [
+    11,
+    400
+   ],
+   "free": [
+    1,
+    40
+   ]
+  },
+  "wavenet": {
+   "dictionary": [
+    1,
+    80
+   ],
+   "free": [
+    2,
+    80
+   ],
+   "spoken": [
+    1,
+    80
+   ]
+  },
+  "gemini-2.5": {
+   "free": [
+    3,
+    40
+   ]
+  },
+  "gemini-3.1": {
+   "free": [
+    1,
+    40
+   ]
+  },
+  "qwen3-tts": {
+   "free": [
+    7,
+    60
+   ]
+  }
+ },
+ "ranges_in_hertz": {
+  "kokoro-1.1 zf_078": {
+   "median": 210.6,
+   "lowest": 98.9,
+   "highest": 377.1
+  },
+  "wavenet cmn-CN-Wavenet-A": {
+   "median": 198.5,
+   "lowest": 90.6,
+   "highest": 366.4
+  },
+  "chirp3-hd cmn-CN-Chirp3-HD-Kore": {
+   "median": 224.0,
+   "lowest": 99.3,
+   "highest": 408.9
+  },
+  "gemini-2.5 Kore": {
+   "median": 184.8,
+   "lowest": 84.5,
+   "highest": 379.3
+  },
+  "kokoro-1.1 zm_029": {
+   "median": 104.9,
+   "lowest": 51.7,
+   "highest": 173.4
+  },
+  "wavenet cmn-CN-Wavenet-C": {
+   "median": 118.6,
+   "lowest": 50.0,
+   "highest": 249.9
+  },
+  "chirp3-hd cmn-CN-Chirp3-HD-Charon": {
+   "median": 114.6,
+   "lowest": 50.9,
+   "highest": 212.2
+  },
+  "gemini-3.1 Charon": {
+   "median": 119.8,
+   "lowest": 51.5,
+   "highest": 280.0
+  }
+ },
+ "pace": {
+  "zf_078": {
+   "1.0": {
+    "flagged": 2,
+    "with_added": 0,
+    "seconds_per_syllable": 0.29
+   },
+   "0.9": {
+    "flagged": 4,
+    "with_added": 2,
+    "seconds_per_syllable": 0.32
+   },
+   "0.8": {
+    "flagged": 8,
+    "with_added": 5,
+    "seconds_per_syllable": 0.38
+   },
+   "0.65": {
+    "flagged": 6,
+    "with_added": 6,
+    "seconds_per_syllable": 0.46
+   }
+  },
+  "zm_029": {
+   "1.0": {
+    "flagged": 1,
+    "with_added": 0,
+    "seconds_per_syllable": 0.26
+   },
+   "0.9": {
+    "flagged": 2,
+    "with_added": 3,
+    "seconds_per_syllable": 0.3
+   },
+   "0.8": {
+    "flagged": 6,
+    "with_added": 11,
+    "seconds_per_syllable": 0.36
+   },
+   "0.65": {
+    "flagged": 8,
+    "with_added": 20,
+    "seconds_per_syllable": 0.46
+   }
+  }
+ },
+ "slow_voices": [
+  {
+   "voice": "kokoro-1.1 zm_029",
+   "seconds_per_syllable": 0.26,
+   "suspicious": 1,
+   "stays": 1
+  },
+  {
+   "voice": "kokoro-1.1 zm_080",
+   "seconds_per_syllable": 0.36,
+   "suspicious": 4,
+   "stays": 4
+  },
+  {
+   "voice": "kokoro-1.1 zm_052",
+   "seconds_per_syllable": 0.29,
+   "suspicious": 4,
+   "stays": 4
+  },
+  {
+   "voice": "gemini-3.1 Charon",
+   "seconds_per_syllable": 0.31,
+   "suspicious": 0,
+   "stays": 0
+  }
  ]
 }
