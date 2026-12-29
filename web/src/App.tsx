@@ -23,8 +23,8 @@ const EXAMPLES = [
 const WIDE = 980;
 const TYPING_MILLISECONDS = 350;
 const SPEEDS = [1, 0.75, 0.5];
-/** Two decibels below the reference: at the same level one's own voice seemed the louder one. */
-export const OWN_VOLUME = 0.8;
+/** Four decibels below the reference. Chosen by ear: at the same level one's own voice seemed louder. */
+export const OWN_VOLUME = 0.6;
 
 type Phase = "idle" | "starting" | "recording" | "waiting";
 interface Problem {
