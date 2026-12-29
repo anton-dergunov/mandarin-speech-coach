@@ -15,3 +15,7 @@ class PhraseError(SpeechCoachError):
 
 class AlignmentError(SpeechCoachError):
     """The recording and the phrase cannot be lined up."""
+
+
+class VoiceError(SpeechCoachError):
+    """A reference voice cannot speak."""

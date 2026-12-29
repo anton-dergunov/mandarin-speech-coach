@@ -49,9 +49,17 @@ server = [
     "python-multipart>=0.0.20",
     "uvicorn>=0.35,<1",
 ]
+# Kokoro, for the voice on this computer, does not run on Python 3.13 yet.
+voice = [
+    "google-auth>=2.40,<3",
+    "httpx>=0.28,<1",
+    "kokoro>=0.9.4,<0.10; python_version < '3.13'",
+    "misaki[zh]>=0.9.4,<0.10; python_version < '3.13'",
+    "requests>=2.32,<3",
+]
 
 [dependency-groups]
-dev = ["httpx>=0.28,<1", "mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
+dev = ["google-auth>=2.40,<3", "httpx>=0.28,<1", "requests>=2.32,<3", "mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
 experiments = [
     "jieba>=0.42,<0.43",
     "matplotlib>=3.10,<4",

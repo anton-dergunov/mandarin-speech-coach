@@ -18,6 +18,6 @@ Ten recordings for trying the command and for the slow tests. **No person was re
 - **Origin:** made on 28 December 2026 with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache 2.0), package `kokoro` 0.9.4, by [`make_samples.py`](make_samples.py).
 - **Three hold mistakes on purpose:** the synthesizer got other characters, with a wrong tone or a wrong consonant.
 - **`times.json`** says when each syllable was spoken. The synthesizer decides how long every sound lasts, so these times do not depend on any aligner. They are exact to about 25 ms, its unit of time. The last syllable includes the silence after it.
-- They are good test material, not a model for a learner's ear. The reference voice is chosen in [Plan 06](../plans/06-reference-voice.md).
+- They are good test material, not a model for a learner's ear. The [reference voices](../experiments/reference-voice/README.md) are others.
 
 To make them again, run `uv run make_samples.py` in this folder.

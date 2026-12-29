@@ -12,18 +12,28 @@ from typing import Annotated, Any
 
 import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from mandarin_speech_coach import acoustic, pitch
 from mandarin_speech_coach.acoustic import AcousticModel
 from mandarin_speech_coach.analysis import Analysis
 from mandarin_speech_coach.audio import SAMPLE_RATE
-from mandarin_speech_coach.errors import SpeechCoachError
+from mandarin_speech_coach.errors import SpeechCoachError, VoiceError
 from mandarin_speech_coach.pipeline import analyze, describe
+from mandarin_speech_coach.reference import (
+    VOICES,
+    Reference,
+    References,
+    speaks_new_phrases,
+    voice_named,
+)
 
 WEB = Path("web/dist")
 """The built page, seen from the folder of the project."""
+REFERENCES = Path("data/references")
+"""The phrases spoken by a reference voice, seen from the same folder."""
 MAX_BYTES = 10_000_000
 """Half a minute of uncompressed sound takes 6 MB."""
 ATTEMPTS_FOR_VOICE = 4
@@ -32,6 +42,8 @@ ATTEMPTS_FOR_VOICE = 4
 A guess: the median of a single short phrase is off by 2.5 semitones for one in ten.
 """
 ATTEMPTS_REMEMBERED = 200
+_FOR_EVER = {"Cache-Control": "max-age=31536000, immutable"}
+"""Another sound gets another id."""
 
 _NOT_BUILT = """<!doctype html><title>Mandarin Speech Coach</title>
 <p>The page is not built yet, or the server was started in another folder. In the project's folder:
@@ -40,7 +52,7 @@ npm --prefix web run build</pre>"""
 
 
 class Coach:
-    """One model, one speaker, one analysis at a time. Nothing is stored on disk."""
+    """One model, one learner, one analysis at a time. No recording of theirs is stored on disk."""
 
     def __init__(self, load: Callable[[], AcousticModel]) -> None:
         # With a single worker everything waits its turn, and the model is loaded first.
@@ -57,6 +69,14 @@ class Coach:
 
     def analyze(self, recording: bytes, phrase: str) -> "Future[Analysis]":
         return self._worker.submit(self._analyze, recording, phrase)
+
+    def analyze_reference(
+        self, recording: bytes, phrase: str, voice: pitch.Voice
+    ) -> "Future[Analysis]":
+        """It says nothing about the learner's voice."""
+        return self._worker.submit(
+            lambda: analyze(recording, phrase, self._model.result(), voice=voice)
+        )
 
     def wake(self) -> None:
         """After some idle seconds a pass takes up to a second longer: let that pass be this one."""
@@ -97,22 +117,44 @@ def _report(model: Future[AcousticModel]) -> None:
         traceback.print_exception(error)
 
 
+class WantedReference(BaseModel):
+    phrase: str
+    voice: str = VOICES[0].id
+
+
+async def _finished(coach: Coach, analysis: "Future[Analysis]") -> dict[str, Any]:
+    try:
+        return asdict(await asyncio.wrap_future(analysis))
+    except Exception as error:
+        if coach.state != "failed":
+            raise
+        raise HTTPException(
+            503, "The speech model could not be loaded. The server's window says why."
+        ) from error
+
+
 def create_app(
     load: Callable[[], AcousticModel] = acoustic.baseline,
     vocabulary: Callable[[], Mapping[str, int]] = acoustic.vocabulary,
     web: Path = WEB,
+    references: References | None = None,
 ) -> FastAPI:
+    kept = references or References(REFERENCES)
+
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.coach = Coach(load)
+        # Its own worker: a voice may take seconds, and an analysis should not wait for it.
+        app.state.speaking = ThreadPoolExecutor(1)
         yield
+        app.state.speaking.shutdown(cancel_futures=True)
         app.state.coach.close()
 
     app = FastAPI(title="Mandarin Speech Coach", lifespan=lifespan)
 
     @app.exception_handler(SpeechCoachError)
     async def explain(_: Request, error: SpeechCoachError) -> JSONResponse:
-        return JSONResponse({"detail": str(error)}, 422)
+        return JSONResponse({"detail": str(error)}, 503 if isinstance(error, VoiceError) else 422)
 
     @app.get("/api/health")
     async def health(request: Request) -> dict[str, str]:
@@ -136,14 +178,44 @@ def create_app(
         if len(data) > MAX_BYTES:
             raise HTTPException(413, "The recording is too large.")
         coach: Coach = request.app.state.coach
-        try:
-            return asdict(await asyncio.wrap_future(coach.analyze(data, phrase)))
-        except Exception as error:
-            if coach.state != "failed":
-                raise
-            raise HTTPException(
-                503, "The speech model could not be loaded. The server's window says why."
-            ) from error
+        return await _finished(coach, coach.analyze(data, phrase))
+
+    @app.get("/api/voices")
+    def voices() -> list[dict[str, Any]]:
+        return [
+            {
+                "id": one.id,
+                "name": one.name,
+                "speaker": one.speaker,
+                "runs": one.runs,
+                "speaks_new_phrases": speaks_new_phrases(one),
+            }
+            for one in VOICES
+        ]
+
+    @app.post("/api/references")
+    async def make_reference(request: Request, wanted: WantedReference) -> dict[str, Any]:
+        voice = voice_named(wanted.voice)
+        making = request.app.state.speaking.submit(kept.get, wanted.phrase, voice)
+        found = await asyncio.wrap_future(making)
+        return {"id": found.id, "voice": found.voice, "fallback": found.voice != voice.id}
+
+    def stored(id: str) -> Reference:
+        if found := kept.find(id):
+            return found
+        raise HTTPException(404, "There is no such recording.")
+
+    @app.get("/api/references/{id}/sound")
+    def reference_sound(id: str) -> FileResponse:
+        return FileResponse(kept.sound(stored(id)), media_type="audio/ogg", headers=_FOR_EVER)
+
+    @app.get("/api/references/{id}/analysis")
+    async def reference_analysis(request: Request, id: str) -> dict[str, Any]:
+        found = stored(id)
+        coach: Coach = request.app.state.coach
+        sound = kept.sound(found).read_bytes()
+        voice = voice_named(found.voice).pitch
+        return await _finished(coach, coach.analyze_reference(sound, found.phrase, voice))
 
     if (web / "index.html").is_file():
         app.mount("/", StaticFiles(directory=web, html=True))

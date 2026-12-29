@@ -3,7 +3,7 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) holds the measured evidence.
 
-**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. Verdict, reference voice and our own models are still to come.
+**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. The library and the server can also say a phrase well, in eight voices; the page does not play them yet. Verdict and our own models are still to come.
 
 ## The problem
 
@@ -22,7 +22,7 @@ syllable, and how to make the sound that went wrong.
 2. **"Unsure" is an answer.** Experts agree only moderately on learners' tones ([numbers](models-and-data.md#how-well-experts-agree)). Calling correct speech wrong does
    more harm than missing a mistake.
 3. **Measured in public.** How often the app is wrong is published, on speech of real learners judged by experts.
-4. **Your voice stays with you.** Everything runs on the learner's own computer.
+4. **Your voice stays with you.** Recordings never leave the learner's own computer. Only the text of a phrase goes to Google, and only if a Google voice is set up to say it.
 
 ## What is distinctive
 
@@ -49,7 +49,7 @@ It is also a project for learning to build such models, and that is reason enoug
 | Layer | Does | Must not |
 | --- | --- | --- |
 | **Library** `mandarin_speech_coach` | Takes audio and a phrase, returns one typed result. Usable from Python and the command line | Know about HTTP, a browser or any interface; load a model on import |
-| **Server** | Accepts recordings, calls the library, serves the web app. Holds the model | Hold analysis logic |
+| **Server** | Accepts recordings, calls the library, serves the web app. Holds the model, and keeps the phrases that a reference voice has said | Hold analysis logic |
 | **Web app** | Records, draws, plays | Compute verdicts |
 | **Experiments, training** | Import the library and measure it | Be imported by it |
 
@@ -77,6 +77,18 @@ gets it as JSON.
 - **An earlier attempt** is drawn on the pitch scale of the shown one, because each is measured around the median of its own voice.
 - **The voice:** the server remembers the pitch of the attempts while it runs, and uses it from the fifth on. It takes them all for one speaker, so start it again when another person practises.
 - **Speed:** 0.16 to 0.23 seconds from the end of the recording to the result, for a recording of 3.7 seconds on an M1 (29 December 2026). After some idle seconds the model's next pass can take a second, so pressing the button wakes it. Loading takes 6 seconds, and more on a busy machine; a recording made meanwhile waits.
+
+## The reference voice
+
+`reference.py` has the table of voices, best first, and the store. [How they were chosen](../experiments/reference-voice/README.md).
+
+- **A recording is made once** and kept in `data/references/`: Ogg Opus and a small JSON. It is found by what was sent to the voice, so another phrase, voice, pace or model is another recording. For a voice that is told our pinyin the tones count too. For one that reads the characters itself they do not, so a better tone rule does not throw away recordings that cost money.
+- **The store is asked before the network.** What Google has said once still plays when there is no access to Google any more.
+- **From Google to this computer, never the other way.** If Google cannot speak, the best local voice does, and the answer names it. It is stored under its own name, so Google is asked again next time. Who picks a local voice sends nothing.
+- **One Google login, named by hand.** Google's own libraries take whichever login they find. Here account, project and login file are named in the environment and have to fit each other, before anything is sent.
+- **Its pitch is measured around the voice's own fixed range,** known from 20 phrases, and never counted as the learner's.
+- **The analysis of a recording is not stored.** It takes 0.1 to 0.2 seconds and would be outdated by every improvement.
+- **Making one takes** 0.4 to 3 seconds with Google and 0.6 on an M1 here, after some seconds for loading. It has a worker of its own, so an attempt does not wait for it. Kokoro runs on the processor, because the graphics chip should not be used from two threads at once.
 
 ## Decisions
 

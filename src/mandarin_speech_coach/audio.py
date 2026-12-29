@@ -23,6 +23,9 @@ KEPT_SECONDS = 0.1
 MIN_PAUSE_SECONDS = 0.15
 """Shorter silence belongs to speech: the closure before b, d, g, p, t, k."""
 
+_OPUS_BITS = 64_000
+"""In a second. To the ear 32,000 are enough, but the pitch needs more: at 51,000 one curve in ten
+moved by over half a semitone. See "How they are stored" in experiments/reference-voice."""
 _STEP = SAMPLE_RATE // 100
 # Only plain containers. Others, such as playlists, could make the decoder open further files.
 _FORMATS = "matroska,webm,mov,mp4,m4a,3gp,3g2,mj2,wav,mp3,ogg,flac,aac"
@@ -75,6 +78,21 @@ def decode(data: bytes) -> np.ndarray:
     if not length:
         raise AudioError("The recording is empty.")
     return np.concatenate(blocks).astype(np.float32)
+
+
+def encode(samples: np.ndarray, rate: int) -> bytes:
+    """Mono sound of 16 bits as Ogg Opus, small enough to keep thousands of phrases."""
+    target = io.BytesIO()
+    with av.open(target, "w", format="ogg") as container:
+        stream = container.add_stream("libopus", rate=rate, layout="mono")
+        stream.cctx.bit_rate = _OPUS_BITS
+        frame = av.AudioFrame.from_ndarray(
+            samples.astype(np.int16)[None], format="s16", layout="mono"
+        )
+        frame.sample_rate = rate
+        container.mux(stream.encode(frame))
+        container.mux(stream.encode(None))
+    return target.getvalue()
 
 
 def trim(samples: np.ndarray, min_pause: float = MIN_PAUSE_SECONDS) -> Recording:

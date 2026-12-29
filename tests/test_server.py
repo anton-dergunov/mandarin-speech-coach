@@ -11,6 +11,9 @@ pytest.importorskip("fastapi")
 
 from fastapi.testclient import TestClient
 
+from mandarin_speech_coach import audio
+from mandarin_speech_coach.errors import VoiceError
+from mandarin_speech_coach.reference import FALLBACK, VOICES, References
 from mandarin_speech_coach.server import MAX_BYTES, create_app
 
 PHRASE = "今天天气很好"
@@ -166,3 +169,95 @@ def test_the_page_is_served_or_says_how_to_build_it(client, model, tmp_path):
     with TestClient(create_app(lambda: model, lambda: model.vocabulary, tmp_path)) as built:
         assert built.get("/").text == "the page"
         assert built.get("/api/health").status_code == 200
+
+
+# ---------- reference voices ------------------------------------------------------------------
+
+
+def weather(phrase, syllables, voice) -> np.ndarray:
+    """The stored sample, for which the stored model knows the answer. Without Google."""
+    if voice.runs == "google":
+        raise VoiceError("Google does not answer.")
+    samples = audio.decode(recording("as-expected").read_bytes())
+    return (np.repeat(samples, 3)[::2] * 32_767).astype(np.int16)  # 16 to 24 kHz
+
+
+@pytest.fixture
+def speaking(model, tmp_path):
+    kept = References(tmp_path / "references", weather)
+    app = create_app(lambda: model, lambda: model.vocabulary, tmp_path, kept)
+    with TestClient(app) as client:
+        yield client
+
+
+def test_a_reference_is_made_and_played(speaking):
+    made = speaking.post("/api/references", json={"phrase": PHRASE, "voice": FALLBACK.id})
+
+    assert made.json() == {"id": made.json()["id"], "voice": FALLBACK.id, "fallback": False}
+    sound = speaking.get(f"/api/references/{made.json()['id']}/sound")
+    assert sound.headers["content-type"] == "audio/ogg"
+    assert sound.content[:4] == b"OggS"
+
+
+def test_the_answer_says_that_another_voice_spoke(speaking):
+    made = speaking.post("/api/references", json={"phrase": PHRASE}).json()
+
+    assert (made["voice"], made["fallback"]) == (FALLBACK.id, True)
+
+
+def test_a_reference_is_analysed_with_its_own_voice_and_not_taken_for_the_learner(speaking):
+    id = speaking.post("/api/references", json={"phrase": PHRASE}).json()["id"]
+
+    for _ in range(5):
+        analysis = speaking.get(f"/api/references/{id}/analysis").json()
+
+    assert analysis["phrase"] == PHRASE
+    assert analysis["pitch"]["voice"]["median"] == FALLBACK.pitch.median
+    assert not send(speaking).json()["pitch"]["voice_known_before"]
+
+
+def test_a_reference_plays_while_the_model_loads(model, tmp_path):
+    go = threading.Event()
+
+    def load() -> StoredModel:
+        go.wait(10)
+        return model
+
+    kept = References(tmp_path / "references", weather)
+    app = create_app(load, lambda: model.vocabulary, tmp_path, kept)
+    with TestClient(app) as client:
+        id = client.post("/api/references", json={"phrase": PHRASE}).json()["id"]
+        assert client.get(f"/api/references/{id}/sound").status_code == 200
+        assert client.get("/api/health").json() == {"model": "loading"}
+        go.set()
+
+
+@pytest.mark.parametrize("id", ["0" * 24, "x", "..%2F..%2Fsecret", "%2e%2e"])
+@pytest.mark.parametrize("part", ["sound", "analysis"])
+def test_an_unknown_recording_is_not_found(speaking, tmp_path, id, part):
+    (tmp_path / "secret.json").write_text("{}")
+
+    assert speaking.get(f"/api/references/{id}/{part}").status_code == 404
+
+
+def test_what_cannot_be_spoken_is_explained(speaking, model, tmp_path):
+    def broken(phrase, syllables, voice):
+        raise VoiceError("The voices are not installed.")
+
+    for wanted in ({"phrase": "hello"}, {"phrase": PHRASE, "voice": "nobody"}):
+        assert speaking.post("/api/references", json=wanted).status_code == 422
+    app = create_app(
+        lambda: model, lambda: model.vocabulary, tmp_path, References(tmp_path / "none", broken)
+    )
+    with TestClient(app) as client:
+        answer = client.post("/api/references", json={"phrase": PHRASE})
+    assert (answer.status_code, answer.json()["detail"]) == (503, "The voices are not installed.")
+
+
+def test_the_voices_are_listed_best_first(speaking, monkeypatch):
+    monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
+
+    listed = speaking.get("/api/voices").json()
+
+    assert [one["id"] for one in listed] == [one.id for one in VOICES]
+    assert not any(one["speaks_new_phrases"] for one in listed if one["runs"] == "google")

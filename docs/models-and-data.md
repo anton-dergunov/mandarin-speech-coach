@@ -58,7 +58,18 @@ The last two columns take the cases in which the two others agree. *False alarms
 | [Charsiu](https://github.com/lingjzhu/charsiu) | – | MIT (code) | Older neural aligner with Mandarin models, last news in 2022. A fallback |
 | [SwiftF0](https://github.com/lars76/swift-f0) 0.3.0 | 14,386 parameters | MIT | **Extracts the pitch**, used by the library |
 | [Praat](https://www.fon.hum.uva.nl/praat/) through [Parselmouth](https://github.com/YannickJadoul/Parselmouth) | – | GPL 3 | Extractor to compare with, in experiments only |
-| [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | 82 M | Apache 2.0 | Speech for test recordings; one candidate for the reference voice |
+| [Kokoro 1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | 82 M | Apache 2.0; its Python package installs `phonemizer`, GPL 3 | **The reference voices on this computer**, `zm_029` and `zf_078`. Version 1.0 made the test recordings |
+
+### Google's voices
+
+[Chosen by ear](../experiments/reference-voice/README.md) on 29 December 2026. [Prices](https://cloud.google.com/text-to-speech/pricing) of the same day:
+
+| Voices | Told our pinyin | Price |
+| --- | --- | --- |
+| **Gemini 2.5 Flash, "Kore", the default** | no | no free use; $10 for a million tokens of sound, which is about $0.015 a minute |
+| Gemini 3.1 Flash (preview), "Charon" | no | no free use; twice that |
+| WaveNet A and C | yes | 4 million characters a month free, then $4 for a million |
+| Chirp 3 HD, "Kore" and "Charon" | no: told, it [adds syllables](../experiments/reference-voice/README.md#chirp-3-must-not-be-told-the-pinyin) | 1 million characters a month free, then $30 for a million |
 
 We found no ready model that writes pinyin with tones and can be used as it is. The nearest research: [phonological features with wav2vec2](https://arxiv.org/abs/2606.22022) (2026, [code](https://github.com/Evanchan1923/MDD_SpeechAttribute)) and
 [HuBERT with pitch](https://arxiv.org/abs/2406.04595) (2024). Both train on native speech only and test on LATIC. Both reject about a quarter of the sounds that were right, far too many for a learner.
