@@ -79,7 +79,7 @@ function Heard({ column: { target, heard, wrong } }: { column: Column }) {
 }
 
 /** Initial and final, with the one marked that differs. */
-export function Letters({ parts: [initial, final], wrong }: { parts: [string, string]; wrong: Part[] }) {
+function Letters({ parts: [initial, final], wrong }: { parts: [string, string]; wrong: Part[] }) {
   const [first, second] = [wrong.includes("initial"), wrong.includes("final")];
   // `yi` for `ni`: without an initial there is no letter to mark, so mark the whole syllable.
   if (first && (second || !initial)) return <mark>{initial + final}</mark>;

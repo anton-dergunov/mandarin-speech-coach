@@ -8,6 +8,8 @@ import {
   type Unit, wordAround,
 } from "./comparison";
 import { Detail } from "./Detail";
+import { Guide } from "./guide/Guide";
+import type { Page } from "./guide/content";
 import { Menu } from "./Menu";
 import type { Part, Player } from "./player";
 import type { Record as StartRecording, Take } from "./recorder";
@@ -43,6 +45,11 @@ export function App({ coach, record, player }: Props) {
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [sheet, setSheet] = useState(false);
+  /** The pages of the guide, the open one last. They stay when it is closed. */
+  const [pages, setPages] = useState<Page[]>([{ at: "start" }]);
+  const [guide, setGuide] = useState(false);
+  /** The phrase that was left to try a word of the guide. */
+  const [left, setLeft] = useState<string>();
   const [phase, setPhase] = useState<Phase>("idle");
   const [problem, setProblem] = useState<Problem>();
   const [speed, setSpeed] = useState(1);
@@ -219,6 +226,7 @@ export function App({ coach, record, player }: Props) {
   /** Yours, then theirs. */
   const select = (index: number) => {
     setSelected(index);
+    setGuide(false);
     if (phase !== "idle" || !columns[index]?.target) return;
     const yours = attempt && saidAt(columns, index, unit);
     if (!yours) return void playReference(index);
@@ -240,6 +248,32 @@ export function App({ coach, record, player }: Props) {
     rememberVoice(id);
   };
 
+  const explain = (page: Page) => {
+    setPages([page]);
+    setGuide(true);
+  };
+  const hear = async (sounds: Promise<Blob>[]) => {
+    const wanted = begin();
+    try {
+      const recordings = await Promise.all(sounds);
+      if (wanted()) await player.play(recordings.map((recording) => ({ recording })), speed);
+    } catch (error) {
+      if (wanted()) throw error;
+    }
+  };
+  const tryWord = (word: string) => {
+    const phraseLeft = left ?? text.trim();
+    setLeft(phraseLeft && phraseLeft !== word ? phraseLeft : undefined);
+    setText(word);
+    ask(word, voice);
+    if (!wide) setGuide(false);
+  };
+  /** Another phrase, by hand or from the examples: there is nothing to go back to. */
+  const choose = (wanted: string) => {
+    setLeft(undefined);
+    setText(wanted);
+  };
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target === field.current || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -256,7 +290,7 @@ export function App({ coach, record, player }: Props) {
       else if (key === "s") nextSpeed();
       else if (event.key === "ArrowRight" && columns.length) step(1);
       else if (event.key === "ArrowLeft" && columns.length) step(-1);
-      else if (event.key === "Escape") setSheet(false);
+      else if (event.key === "Escape") guide ? setGuide(false) : setSheet(false);
     };
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.key === " " && event.target !== field.current) event.preventDefault();
@@ -278,7 +312,15 @@ export function App({ coach, record, player }: Props) {
       unit={wordAround(columns, column).length > 1 ? unit : null} onUnit={setUnit}
       onPlay={saidAt(columns, selected, unit) ? () => playYourPart(selected) : undefined}
       onPlayReference={column.target ? () => void playReference(selected) : undefined}
-      onClose={wide ? undefined : () => setSheet(false)} />
+      onExplain={explain} onClose={wide ? undefined : () => setSheet(false)} />
+  );
+  const explained = guide && (
+    <Guide page={pages.at(-1)!} busy={phase !== "idle"} describe={coach.describe}
+      onGo={(page) => setPages((all) => [...all, page])}
+      onBack={() => pages.length > 1 ? setPages(pages.slice(0, -1)) : setGuide(false)}
+      onClose={() => setGuide(false)} onTry={tryWord} hear={hear}
+      say={async (word) => (await ask(word, voice).spoken).sound}
+      known={(word) => reference.known(word, voice)?.analysis} />
   );
   const list = <Attempts attempts={tries} current={current} onChoose={(index) => {
     setCurrent(index);
@@ -290,7 +332,7 @@ export function App({ coach, record, player }: Props) {
       <header>
         <textarea ref={field} lang="zh-Hans" rows={1} value={text} aria-label="Phrase"
           placeholder="A phrase in Chinese characters" disabled={phase !== "idle"}
-          onChange={(event) => setText(event.target.value.replaceAll("\n", ""))}
+          onChange={(event) => choose(event.target.value.replaceAll("\n", ""))}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.nativeEvent.isComposing) {
               event.preventDefault();
@@ -300,12 +342,14 @@ export function App({ coach, record, player }: Props) {
         <Menu sign="Examples" disabled={phase !== "idle"}>
           {(close) => EXAMPLES.map((one) => (
             <button key={one} lang="zh-Hans" onClick={() => {
-              setText(one);
+              choose(one);
               ask(one, voice);
               close();
             }}>{one}</button>
           ))}
         </Menu>
+        <button className="button round book" aria-label="Sounds and tones" aria-pressed={guide}
+          disabled={phase !== "idle"} onClick={() => setGuide(!guide)}><Book /></button>
         <Settings voices={voices} chosen={voice} disabled={phase !== "idle"} onChoose={chooseVoice} />
       </header>
       <main>
@@ -320,6 +364,11 @@ export function App({ coach, record, player }: Props) {
           )}
           {attempt && !heardSomething && phase === "idle" && (
             <Notice message="Nothing was heard. Play the recording: is your voice in it?" />
+          )}
+          {left && (
+            <button className="link back" disabled={phase !== "idle"} onClick={() => choose(left)}>
+              ‹ Back to <span lang="zh-Hans">{left}</span>
+            </button>
           )}
           {outline && !(unusable && phrase !== text.trim()) && (
             <Columns columns={columns} scale={scale} width={rowsWidth}
@@ -344,11 +393,14 @@ export function App({ coach, record, player }: Props) {
         </button>
         <p className="hint" role="status">{hint(phase, status, attempt !== undefined, fetching)}</p>
       </footer>
-      {wide && <aside>{detail}{list}</aside>}
-      {!wide && sheet && detail && (
+      {wide && <aside>{explained || detail}{list}</aside>}
+      {!wide && (explained || (sheet && detail)) && (
         <>
-          <button className="shade" aria-label="Close" tabIndex={-1} onClick={() => setSheet(false)} />
-          <div className="sheet" role="dialog" aria-label="One syllable">{detail}</div>
+          <button className="shade" aria-label="Close" tabIndex={-1}
+            onClick={() => guide ? setGuide(false) : setSheet(false)} />
+          <div className="sheet" role="dialog" aria-label={guide ? "Sounds and tones" : "One syllable"}>
+            {explained || detail}
+          </div>
         </>
       )}
     </div>
@@ -423,6 +475,9 @@ const loudness = (level: number): number =>
 
 const Microphone = () => (
   <svg viewBox="0 0 24 24" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+);
+const Book = () => (
+  <svg viewBox="0 0 24 24" aria-hidden><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zm0 0v13" /></svg>
 );
 const StopSign = () => (
   <svg viewBox="0 0 24 24" aria-hidden><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" /></svg>

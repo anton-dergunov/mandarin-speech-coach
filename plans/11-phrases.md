@@ -15,7 +15,7 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 ## A. The phrases
 
 - [ ] **What a phrase practises is computed,** not written by hand: its initials, finals, tones as spoken, tone pairs and length all come from `parse_phrase`. So any phrase can be found by any of them, and [Plan 16](16-progress.md) can ask for "phrases with q".
-- [ ] **First the words that other plans need:** the examples for every sound and tone of [Plan 15](15-sounds-and-tones-explained.md), and the pairs of [Plan 14](14-difficult-sounds.md).
+- [ ] **First the words that other plans need:** the examples and pairs of the guide, `words` in `web/src/guide/guide.json` ([Plan 15](15-sounds-and-tones-explained.md) still adds to them), and the pairs of [Plan 14](14-difficult-sounds.md).
 - [ ] **The collection: 3,000 to 5,000,** in one file in the repository, from single words to sentences of about 15 characters. Written by Claude in portions, each checked by program. A minimum for each group, and the counts in a table:
   - **every initial,** those that are easily confused first: j q x, zh ch sh r, z c s, and the pairs with and without a puff of air, b/p, d/t, g/k;
   - **every final,** ü, e, -n and -ng first;

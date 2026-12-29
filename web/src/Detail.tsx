@@ -1,9 +1,10 @@
-import { Fragment } from "react";
-import type { Points, SpokenSyllable } from "./analysis";
-import { Character, Letters, Marked, Pinyin } from "./Columns";
+import { Fragment, type ReactNode } from "react";
+import type { Part, Points, SpokenSyllable } from "./analysis";
+import { Character, Marked, Pinyin } from "./Columns";
 import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import type { Column, Unit } from "./comparison";
+import { type Page, pageAbout, pageOf } from "./guide/content";
 import { HOW_IT_SOUNDS, usualTone } from "./pinyin";
 
 interface Props {
@@ -17,12 +18,14 @@ interface Props {
   onPlay?: () => void;
   onPlayReference?: () => void;
   onStep(by: 1 | -1): void;
+  /** Opens a page of the guide. */
+  onExplain(page: Page): void;
   onClose?(): void;
 }
 
 /** One syllable: its sound, its tone, its curve. */
 export function Detail(props: Props) {
-  const { column, before, scale, unit, onUnit, onPlay, onPlayReference, onStep, onClose } = props;
+  const { column, before, scale, unit, onUnit, onPlay, onPlayReference, onStep, onExplain, onClose } = props;
   const { target, heard, said, reference, tone, expected } = column;
   const shown = target ?? heard;
   if (!shown) return null;
@@ -31,11 +34,11 @@ export function Detail(props: Props) {
   return (
     <section className="detail" aria-label="One syllable">
       <h2><Pinyin syllable={shown} /> <Character of={shown} /></h2>
-      {target ? <Comparison column={column} target={target} /> : <p>Heard in addition to the phrase.</p>}
+      {target ? <Comparison column={column} target={target} onExplain={onExplain} /> : <p>Heard in addition to the phrase.</p>}
       {target?.reason && (
         <p className="why">
           {usualTone(target) !== target.tone && <>Dictionary: <Contour tone={target.tone} /> · </>}
-          {target.reason}
+          <Explained by={pageAbout(target.reason)} onExplain={onExplain}>{target.reason}</Explained>
         </p>
       )}
       {reference && reference.melody.tone !== tone && (
@@ -80,7 +83,9 @@ export function Detail(props: Props) {
 }
 
 /** What to say beside what was heard: the sound, then the tone. */
-function Comparison({ column: { heard, wrong }, target }: { column: Column; target: SpokenSyllable }) {
+function Comparison({ column: { heard, wrong }, target, onExplain }: {
+  column: Column; target: SpokenSyllable; onExplain: Props["onExplain"];
+}) {
   const wrongTone = wrong.includes("tone");
   const wrongSound = wrong.some((part) => part !== "tone");
   return (
@@ -91,10 +96,10 @@ function Comparison({ column: { heard, wrong }, target }: { column: Column; targ
       <tbody>
         <tr>
           <th scope="row">Sound</th>
-          <td><span className="letters"><Letters parts={spelled(target)} wrong={[]} /></span></td>
+          <td><span className="letters"><Spelled syllable={target} other={heard} wrong={[]} onExplain={onExplain} /></span></td>
           {heard ? (
             <td>
-              <span className="letters"><Letters parts={spelled(heard)} wrong={wrong} /></span>
+              <span className="letters"><Spelled syllable={heard} other={target} wrong={wrong} onExplain={onExplain} /></span>
               {!wrongSound && <Tick />}
             </td>
           ) : heard === null && <td rowSpan={2}><mark>not heard</mark></td>}
@@ -103,13 +108,20 @@ function Comparison({ column: { heard, wrong }, target }: { column: Column; targ
           <th scope="row">Tone</th>
           <td>
             {target.spoken.map((tone, at) => (
-              <Fragment key={tone}>{at > 0 && " or "}<Contour tone={tone} /></Fragment>
+              <Fragment key={tone}>
+                {at > 0 && " or "}
+                <Explained by={pageOf("tone", { ...target, spoken: [tone] }, wrongTone ? heard : null)} onExplain={onExplain}>
+                  <Contour tone={tone} />
+                </Explained>
+              </Fragment>
             ))}
             <span className="how">{HOW_IT_SOUNDS[usualTone(target)]}</span>
           </td>
           {heard && (
             <td>
-              <Marked when={wrongTone}><Contour tone={usualTone(heard)} /></Marked>
+              <Explained by={pageOf("tone", heard, wrongTone ? target : null)} onExplain={onExplain}>
+                <Marked when={wrongTone}><Contour tone={usualTone(heard)} /></Marked>
+              </Explained>
               {!wrongTone && <Tick />}
               <span className="how">{HOW_IT_SOUNDS[usualTone(heard)]}</span>
             </td>
@@ -121,6 +133,34 @@ function Comparison({ column: { heard, wrong }, target }: { column: Column; targ
 }
 
 const Tick = () => <span className="tick" role="img" aria-label="as expected">✓</span>;
+
+/** The letters, each leading to its page. `other` is what they are compared with. */
+function Spelled({ syllable, other, wrong, onExplain }: {
+  syllable: SpokenSyllable; other?: SpokenSyllable | null; wrong: Part[]; onExplain: Props["onExplain"];
+}) {
+  const [initial, final] = spelled(syllable);
+  // `yi` for `ni`: without an initial there is no letter to mark, so mark the whole syllable.
+  const whole = !initial && wrong.includes("initial");
+  return (
+    <>
+      {initial && (
+        <Explained by={pageOf("initial", syllable, other)} onExplain={onExplain}>
+          <Marked when={wrong.includes("initial")}>{initial}</Marked>
+        </Explained>
+      )}
+      <Explained by={pageOf("final", syllable, other)} onExplain={onExplain}>
+        <Marked when={whole || wrong.includes("final")}>{final}</Marked>
+      </Explained>
+    </>
+  );
+}
+
+function Explained({ by, onExplain, children }: {
+  by: Page | undefined; onExplain: Props["onExplain"]; children: ReactNode;
+}) {
+  if (!by) return children;
+  return <button className="link" onClick={() => onExplain(by)}>{children}</button>;
+}
 
 /** Without the tone, cut before the final: `q`, `i`. */
 function spelled({ pinyin, initial }: SpokenSyllable): [string, string] {

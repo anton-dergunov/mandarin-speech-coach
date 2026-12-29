@@ -1,0 +1,1200 @@
+{
+ "about": "What the guide says about sounds, tones and rules, and its example words. The words are also the first ones of plan 11. tests/test_guide.py holds them to the library.",
+ "words": {
+  "鸡": {
+   "pinyin": "ji1",
+   "meaning": "chicken"
+  },
+  "家": {
+   "pinyin": "jia1",
+   "meaning": "home"
+  },
+  "今天": {
+   "pinyin": "jin1 tian1",
+   "meaning": "today"
+  },
+  "再见": {
+   "pinyin": "zai4 jian4",
+   "meaning": "goodbye"
+  },
+  "七": {
+   "pinyin": "qi1",
+   "meaning": "seven"
+  },
+  "去": {
+   "pinyin": "qu4",
+   "meaning": "to go"
+  },
+  "钱": {
+   "pinyin": "qian2",
+   "meaning": "money"
+  },
+  "天气": {
+   "pinyin": "tian1 qi4",
+   "meaning": "weather"
+  },
+  "西": {
+   "pinyin": "xi1",
+   "meaning": "west"
+  },
+  "小": {
+   "pinyin": "xiao3",
+   "meaning": "small"
+  },
+  "想": {
+   "pinyin": "xiang3",
+   "meaning": "to want"
+  },
+  "学习": {
+   "pinyin": "xue2 xi2",
+   "meaning": "to study"
+  },
+  "吃": {
+   "pinyin": "chi1",
+   "meaning": "to eat"
+  },
+  "茶": {
+   "pinyin": "cha2",
+   "meaning": "tea"
+  },
+  "车": {
+   "pinyin": "che1",
+   "meaning": "car"
+  },
+  "中国": {
+   "pinyin": "zhong1 guo2",
+   "meaning": "China"
+  },
+  "诗": {
+   "pinyin": "shi1",
+   "meaning": "poem"
+  },
+  "书": {
+   "pinyin": "shu1",
+   "meaning": "book"
+  },
+  "水": {
+   "pinyin": "shui3",
+   "meaning": "water"
+  },
+  "是": {
+   "pinyin": "shi4",
+   "meaning": "to be"
+  },
+  "只": {
+   "pinyin": "zhi3",
+   "meaning": "only"
+  },
+  "纸": {
+   "pinyin": "zhi3",
+   "meaning": "paper"
+  },
+  "找": {
+   "pinyin": "zhao3",
+   "meaning": "to look for"
+  },
+  "桌子": {
+   "pinyin": "zhuo1 zi5",
+   "meaning": "table"
+  },
+  "几": {
+   "pinyin": "ji3",
+   "meaning": "how many"
+  },
+  "三": {
+   "pinyin": "san1",
+   "meaning": "three"
+  },
+  "山": {
+   "pinyin": "shan1",
+   "meaning": "mountain"
+  },
+  "早": {
+   "pinyin": "zao3",
+   "meaning": "early"
+  },
+  "擦": {
+   "pinyin": "ca1",
+   "meaning": "to wipe"
+  },
+  "插": {
+   "pinyin": "cha1",
+   "meaning": "to stick in"
+  },
+  "丝": {
+   "pinyin": "si1",
+   "meaning": "silk"
+  },
+  "国家": {
+   "pinyin": "guo2 jia1",
+   "meaning": "country"
+  },
+  "没有": {
+   "pinyin": "mei2 you3",
+   "meaning": "not have"
+  },
+  "老师": {
+   "pinyin": "lao3 shi1",
+   "meaning": "teacher"
+  },
+  "很忙": {
+   "pinyin": "hen3 mang2",
+   "meaning": "very busy"
+  },
+  "好": {
+   "pinyin": "hao3",
+   "meaning": "good"
+  },
+  "看书": {
+   "pinyin": "kan4 shu1",
+   "meaning": "to read"
+  },
+  "妈妈": {
+   "pinyin": "ma1 ma5",
+   "meaning": "mum"
+  },
+  "爷爷": {
+   "pinyin": "ye2 ye5",
+   "meaning": "grandfather"
+  },
+  "奶奶": {
+   "pinyin": "nai3 nai5",
+   "meaning": "grandmother"
+  },
+  "爸爸": {
+   "pinyin": "ba4 ba5",
+   "meaning": "dad"
+  },
+  "妈": {
+   "pinyin": "ma1",
+   "meaning": "mum"
+  },
+  "麻": {
+   "pinyin": "ma2",
+   "meaning": "hemp"
+  },
+  "马": {
+   "pinyin": "ma3",
+   "meaning": "horse"
+  },
+  "骂": {
+   "pinyin": "ma4",
+   "meaning": "to scold"
+  },
+  "买": {
+   "pinyin": "mai3",
+   "meaning": "to buy"
+  },
+  "卖": {
+   "pinyin": "mai4",
+   "meaning": "to sell"
+  },
+  "你好": {
+   "pinyin": "ni3 hao3",
+   "spoken": "ni2 hao3",
+   "meaning": "hello"
+  },
+  "很好": {
+   "pinyin": "hen3 hao3",
+   "spoken": "hen2 hao3",
+   "meaning": "very good"
+  },
+  "水果": {
+   "pinyin": "shui3 guo3",
+   "spoken": "shui2 guo3",
+   "meaning": "fruit"
+  },
+  "不去": {
+   "pinyin": "bu4 qu4",
+   "spoken": "bu2 qu4",
+   "meaning": "not go"
+  },
+  "不对": {
+   "pinyin": "bu4 dui4",
+   "spoken": "bu2 dui4",
+   "meaning": "not right"
+  },
+  "不好": {
+   "pinyin": "bu4 hao3",
+   "meaning": "not good"
+  },
+  "好不好": {
+   "pinyin": "hao3 bu4 hao3",
+   "spoken": "hao3 bu5 hao3",
+   "meaning": "is it good?"
+  },
+  "一定": {
+   "pinyin": "yi1 ding4",
+   "spoken": "yi2 ding4",
+   "meaning": "certainly"
+  },
+  "一天": {
+   "pinyin": "yi1 tian1",
+   "spoken": "yi4 tian1",
+   "meaning": "one day"
+  },
+  "一起": {
+   "pinyin": "yi1 qi3",
+   "spoken": "yi4 qi3",
+   "meaning": "together"
+  },
+  "第一": {
+   "pinyin": "di4 yi1",
+   "meaning": "first"
+  },
+  "看一看": {
+   "pinyin": "kan4 yi1 kan4",
+   "spoken": "kan4 yi5 kan4",
+   "meaning": "to have a look"
+  },
+  "炒": {
+   "pinyin": "chao3",
+   "meaning": "to stir-fry"
+  },
+  "唱": {
+   "pinyin": "chang4",
+   "meaning": "to sing"
+  }
+ },
+ "initials": {
+  "j": {
+   "ipa": "tɕ",
+   "name": "voiceless alveolo-palatal affricate",
+   "recording": "jia1",
+   "mouth": "down",
+   "closes": true,
+   "do": [
+    "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Say something like the “j” in “jeep”, softly, with no puff of air."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With q you feel a clear puff.",
+   "spelling": "After j, q and x the letter u is always ü: qu is q + ü.",
+   "words": [
+    "鸡",
+    "家",
+    "今天",
+    "再见"
+   ],
+   "more": [
+    "The voice begins only with the vowel, so it is not quite an English “j”.",
+    "Close to it: Polish ć, Japanese ち (chi)."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  },
+  "q": {
+   "ipa": "tɕʰ",
+   "name": "aspirated voiceless alveolo-palatal affricate",
+   "recording": "qi1",
+   "mouth": "down",
+   "closes": true,
+   "do": [
+    "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Say something like the “ch” in “cheap”, with a strong puff of air. It is never “kw”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is j.",
+   "spelling": "After j, q and x the letter u is always ü: qu is q + ü.",
+   "words": [
+    "七",
+    "去",
+    "钱",
+    "天气"
+   ],
+   "more": [
+    "The puff is the whole difference between q and j. Neither has any voice."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  },
+  "x": {
+   "ipa": "ɕ",
+   "name": "voiceless alveolo-palatal fricative",
+   "recording": "xie4",
+   "mouth": "down",
+   "do": [
+    "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Let the air hiss through. It lies between “s” in “see” and “sh” in “she”. It is never “ks”."
+   ],
+   "check": "Say a long “sh”, then let the tip of the tongue drop behind the lower teeth and spread the lips. The hiss gets brighter.",
+   "spelling": "After j, q and x the letter u is always ü: qu is q + ü.",
+   "words": [
+    "西",
+    "小",
+    "想",
+    "学习"
+   ],
+   "more": [
+    "Some speakers say it closer to “s”. That is common, but not the standard.",
+    "Close to it: Japanese し (shi), Russian щ."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  },
+  "zh": {
+   "ipa": "ʈʂ",
+   "name": "voiceless retroflex (apical post-alveolar) affricate",
+   "recording": "zhong1",
+   "mouth": "up",
+   "closes": true,
+   "do": [
+    "Point the tip of the tongue up, to just behind the gum ridge. Do not curl it over.",
+    "Say something like the “j” in “judge”, softly, with no puff of air."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With ch you feel a clear puff.",
+   "spelling": "The i after zh, ch, sh and r is not “ee”. Hold the tongue where it is and let the voice go on: zhī, chī, shī, rì.",
+   "words": [
+    "纸",
+    "找",
+    "桌子",
+    "中国"
+   ],
+   "more": [
+    "Books call it “retroflex”, curled back. In Mandarin the tip is raised, not really curled."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  },
+  "ch": {
+   "ipa": "ʈʂʰ",
+   "name": "aspirated voiceless retroflex (apical post-alveolar) affricate",
+   "recording": "chi1",
+   "mouth": "up",
+   "closes": true,
+   "do": [
+    "Point the tip of the tongue up, to just behind the gum ridge. Do not curl it over.",
+    "Say something like the “ch” in “church”, with a strong puff of air."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is zh.",
+   "spelling": "The i after zh, ch, sh and r is not “ee”. Hold the tongue where it is and let the voice go on: zhī, chī, shī, rì.",
+   "words": [
+    "吃",
+    "茶",
+    "车",
+    "唱"
+   ],
+   "more": [
+    "Books call it “retroflex”, curled back. In Mandarin the tip is raised, not really curled."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  },
+  "sh": {
+   "ipa": "ʂ",
+   "name": "voiceless retroflex (apical post-alveolar) fricative",
+   "recording": "shu1",
+   "mouth": "up",
+   "do": [
+    "Point the tip of the tongue up, to just behind the gum ridge. Do not curl it over.",
+    "Let the air hiss through. It sounds darker than the “sh” in “she”."
+   ],
+   "check": "Say a long “s” and slowly pull the tip of the tongue back. Where the hiss turns dark, you have sh.",
+   "spelling": "The i after zh, ch, sh and r is not “ee”. Hold the tongue where it is and let the voice go on: zhī, chī, shī, rì.",
+   "words": [
+    "书",
+    "水",
+    "是",
+    "山"
+   ],
+   "more": [
+    "Books call it “retroflex”, curled back. In Mandarin the tip is raised, not really curled.",
+    "Close to it: Russian ш."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice",
+    "tianjin"
+   ]
+  }
+ },
+ "finals": {},
+ "tones": {
+  "1": {
+   "name": "High and level",
+   "recording": "ba1",
+   "do": "Start near the top of your voice and hold it there, as if you sang one long note.",
+   "trap": "Do not let it sink before the syllable is over.",
+   "words": [
+    "今天",
+    "中国"
+   ],
+   "more": [
+    "At the end of a phrase the whole voice comes down, and the first tone with it: 天 in 今天 lies lower than 今, but it is still level.",
+    "In numbers: 55, on a scale from 1 (lowest) to 5 (highest)."
+   ],
+   "sources": [
+    "phonology",
+    "measured"
+   ]
+  },
+  "2": {
+   "name": "Rising",
+   "recording": "ma2",
+   "do": "Start in the middle and go up to the top, as in a surprised “What?”",
+   "trap": "Go all the way up. It ends as high as a first tone.",
+   "words": [
+    "学习",
+    "国家",
+    "没有"
+   ],
+   "more": [
+    "Native speakers often dip a little before they rise. That is right too.",
+    "In numbers: 35."
+   ],
+   "sources": [
+    "phonology",
+    "measured"
+   ]
+  },
+  "3": {
+   "name": "Low",
+   "recording": "ma3",
+   "do": "Go down to the bottom of your voice and stay there. It may creak.",
+   "trap": "Many books draw a dip and a rise. The rise comes only alone or before a pause, and often not even there. Inside a phrase it is simply low.",
+   "words": [
+    "老师",
+    "很忙",
+    "好"
+   ],
+   "more": [
+    "Low without the rise is called the half third tone. In numbers: 21, and 214 with the rise.",
+    "Of the native speakers’ third tones before a pause that we measured, only 8% clearly rose at the end.",
+    "Before another third tone it becomes a second tone."
+   ],
+   "leads": "third",
+   "sources": [
+    "phonology",
+    "measured"
+   ]
+  },
+  "4": {
+   "name": "Falling",
+   "recording": "ma4",
+   "do": "Start at the top and fall fast to the bottom, as in a firm “No!”",
+   "trap": "Start high enough, or there is no room to fall.",
+   "words": [
+    "再见",
+    "看书"
+   ],
+   "more": [
+    "Before another fourth tone it falls less far: 再 in 再见.",
+    "In numbers: 51."
+   ],
+   "sources": [
+    "phonology",
+    "measured"
+   ]
+  },
+  "5": {
+   "name": "Neutral",
+   "recording": "ma5",
+   "do": "Short and light, with no tone of its own. The tone before it decides its height.",
+   "trap": "After tones 1, 2 and 4 the voice falls through it. After a third tone it stays level.",
+   "words": [
+    "妈妈",
+    "爷爷",
+    "奶奶",
+    "爸爸"
+   ],
+   "more": [
+    "Which syllables are neutral belongs to the word: 妈妈, 喜欢, 桌子. In many words the full tone is right too, and this page then accepts both.",
+    "A verb said twice is often neutral the second time: 看看.",
+    "Textbooks put it highest after a third tone (2, 3, 4 and 1 after the tones 1 to 4). In our averages it is level there, but low."
+   ],
+   "reasons": [
+    "neutral in this word",
+    "often neutral when repeated"
+   ],
+   "sources": [
+    "phonology",
+    "measured"
+   ]
+  }
+ },
+ "rules": {
+  "third": {
+   "title": "Third before third",
+   "text": [
+    "Of two third tones in a row, the first is said as a second tone. It is still written with the mark of the third.",
+    "In a longer chain it depends on which words belong together, and more than one way is right."
+   ],
+   "words": [
+    "你好",
+    "很好",
+    "水果"
+   ],
+   "reasons": [
+    "third before third",
+    "before a third that may be neutral",
+    "third before third, or neutral when repeated"
+   ],
+   "sources": [
+    "polyu-sandhi",
+    "phonology"
+   ]
+  },
+  "bu": {
+   "title": "不 bù",
+   "text": [
+    "Before a fourth tone 不 is said bú, rising. Before all others it stays bù.",
+    "Between two equal words it is light: 好不好."
+   ],
+   "words": [
+    "不去",
+    "不对",
+    "不好",
+    "好不好"
+   ],
+   "reasons": [
+    "不 before a fourth tone",
+    "不 between two equal words"
+   ],
+   "sources": [
+    "polyu-sandhi",
+    "phonology"
+   ]
+  },
+  "yi": {
+   "title": "一 yī",
+   "text": [
+    "Before a fourth tone 一 is said yí, rising. Before the others it is yì, falling.",
+    "Alone, in numbers and in dates it keeps its first tone: 第一.",
+    "Between two equal words it is light: 看一看."
+   ],
+   "words": [
+    "一定",
+    "一天",
+    "一起",
+    "第一",
+    "看一看"
+   ],
+   "reasons": [
+    "一 before a fourth tone",
+    "一 before another tone than the fourth",
+    "一 between two equal words"
+   ],
+   "sources": [
+    "polyu-sandhi",
+    "study-cli",
+    "phonology"
+   ]
+  },
+  "others": {
+   "title": "There are more",
+   "text": [
+    "These three rules cover most of what changes. The rest concerns single words: 个 is often neutral, and 为 has two readings."
+   ],
+   "words": [],
+   "reasons": [
+    "个 is often neutral",
+    "two readings"
+   ],
+   "sources": [
+    "measured"
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "part": "initial",
+   "between": [
+    "q",
+    "j"
+   ],
+   "words": [
+    "七",
+    "鸡"
+   ],
+   "tell": "The tongue is the same. q has a puff of air, j has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "q",
+    "ch"
+   ],
+   "words": [
+    "七",
+    "吃"
+   ],
+   "tell": "For q the tip of the tongue is down, for ch it is up. The i sounds different too: “ee” only after q."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "q",
+    "x"
+   ],
+   "words": [
+    "七",
+    "西"
+   ],
+   "tell": "q begins with a stop, like “ch”. x is only a hiss, as long as you like."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "j",
+    "zh"
+   ],
+   "words": [
+    "几",
+    "只"
+   ],
+   "tell": "For j the tip of the tongue is down, for zh it is up. The i sounds different too: “ee” only after j."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "x",
+    "sh"
+   ],
+   "words": [
+    "西",
+    "诗"
+   ],
+   "tell": "For x the tip of the tongue is down and the hiss is bright. For sh it is up and the hiss is dark."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "x",
+    "s"
+   ],
+   "words": [
+    "西",
+    "丝"
+   ],
+   "tell": "For s the tip of the tongue works at the teeth. For x it rests, and the front of the tongue does the work. The i sounds different too: “ee” only after x."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "ch",
+    "zh"
+   ],
+   "words": [
+    "炒",
+    "找"
+   ],
+   "tell": "The tongue is the same. ch has a puff of air, zh has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "sh",
+    "s"
+   ],
+   "words": [
+    "山",
+    "三"
+   ],
+   "tell": "For s the tip of the tongue is at the teeth, for sh it is further back."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "ch",
+    "c"
+   ],
+   "words": [
+    "插",
+    "擦"
+   ],
+   "tell": "For c the tip of the tongue is at the teeth, for ch it is further back."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "zh",
+    "z"
+   ],
+   "words": [
+    "找",
+    "早"
+   ],
+   "tell": "For z the tip of the tongue is at the teeth, for zh it is further back."
+  },
+  {
+   "part": "tone",
+   "between": [
+    "1",
+    "2"
+   ],
+   "words": [
+    "妈",
+    "麻"
+   ],
+   "tell": "1 stays high. 2 starts lower and climbs."
+  },
+  {
+   "part": "tone",
+   "between": [
+    "2",
+    "3"
+   ],
+   "words": [
+    "麻",
+    "马"
+   ],
+   "tell": "2 ends high, 3 stays low. Listen to the end."
+  },
+  {
+   "part": "tone",
+   "between": [
+    "3",
+    "4"
+   ],
+   "words": [
+    "买",
+    "卖"
+   ],
+   "tell": "4 starts high and falls. 3 is low from the start."
+  },
+  {
+   "part": "tone",
+   "between": [
+    "1",
+    "4"
+   ],
+   "words": [
+    "妈",
+    "骂"
+   ],
+   "tell": "Both start high. 1 stays there, 4 falls."
+  }
+ ],
+ "sources": {
+  "phonology": {
+   "title": "Wikipedia: Standard Chinese phonology, after Duanmu, Lin, Lee & Zee",
+   "url": "https://en.wikipedia.org/wiki/Standard_Chinese_phonology"
+  },
+  "polyu-initials": {
+   "title": "The Hong Kong Polytechnic University: initials",
+   "url": "https://www.polyu.edu.hk/bepth/introduction-to-phonetics/initials/initial-groups/"
+  },
+  "polyu-sandhi": {
+   "title": "The Hong Kong Polytechnic University: tone sandhi",
+   "url": "https://www.polyu.edu.hk/bepth/introduction-to-phonetics/tones/tone-sandhi/"
+  },
+  "sinosplice": {
+   "title": "John Pasden, Sinosplice: j q x and zh ch sh",
+   "url": "https://www.sinosplice.com/learn-chinese/pronunciation-of-mandarin-chinese/4"
+  },
+  "tianjin": {
+   "title": "Li, Chen & Xiong: Tianjin Mandarin, 2017, after Lee & Zee and Ladefoged & Wu",
+   "url": "https://doi.org/10.1017/S0025100317000287"
+  },
+  "study-cli": {
+   "title": "Chinese Language Institute: tone changes",
+   "url": "https://studycli.org/learn-chinese/tone-changes-in-mandarin/"
+  },
+  "measured": {
+   "title": "Our own averages of 40 native speakers",
+   "url": "https://github.com/anton-dergunov/mandarin-speech-coach/blob/main/docs/tones-and-pitch.md"
+  }
+ },
+ "recordings": {
+  "ai4": {
+   "file": "ai4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-%C3%A0i.ogg"
+  },
+  "ba1": {
+   "file": "ba1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-b%C4%81.ogg"
+  },
+  "bo1": {
+   "file": "bo1.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-b%C5%8D.oga"
+  },
+  "bu4": {
+   "file": "bu4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-b%C3%B9.ogg"
+  },
+  "cai4": {
+   "file": "cai4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-c%C3%A0i.ogg"
+  },
+  "chi1": {
+   "file": "chi1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg"
+  },
+  "chun1": {
+   "file": "chun1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ch%C5%ABn.ogg"
+  },
+  "da4": {
+   "file": "da4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-d%C3%A0.ogg"
+  },
+  "dou4": {
+   "file": "dou4.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-d%C3%B2u.ogg"
+  },
+  "duan3": {
+   "file": "duan3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-du%C7%8En.ogg"
+  },
+  "dui4": {
+   "file": "dui4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-du%C3%AC.ogg"
+  },
+  "duo1": {
+   "file": "duo1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-du%C5%8D.ogg"
+  },
+  "e4": {
+   "file": "e4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-%C3%A8.ogg"
+  },
+  "er4": {
+   "file": "er4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-%C3%A8r.ogg"
+  },
+  "fei1": {
+   "file": "fei1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-f%C4%93i.ogg"
+  },
+  "ge1": {
+   "file": "ge1.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-g%C4%93.oga"
+  },
+  "hao3": {
+   "file": "hao3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eo.ogg"
+  },
+  "hua1": {
+   "file": "hua1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-hu%C4%81.ogg"
+  },
+  "huang2": {
+   "file": "huang2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-hu%C3%A1ng.ogg"
+  },
+  "jia1": {
+   "file": "jia1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ji%C4%81.ogg"
+  },
+  "kan4": {
+   "file": "kan4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-k%C3%A0n.ogg"
+  },
+  "kuai4": {
+   "file": "kuai4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ku%C3%A0i.ogg"
+  },
+  "lai2": {
+   "file": "lai2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-l%C3%A1i.ogg"
+  },
+  "leng3": {
+   "file": "leng3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-l%C4%9Bng.ogg"
+  },
+  "liang3": {
+   "file": "liang3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-li%C7%8Eng.ogg"
+  },
+  "liu4": {
+   "file": "liu4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-li%C3%B9.ogg"
+  },
+  "lü4": {
+   "file": "lv4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-l%C7%9C.ogg"
+  },
+  "ma2": {
+   "file": "ma2.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%A1.ogg"
+  },
+  "ma3": {
+   "file": "ma3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-m%C7%8E.ogg"
+  },
+  "ma4": {
+   "file": "ma4.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%A0.ogg"
+  },
+  "ma5": {
+   "file": "ma5.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ma.ogg"
+  },
+  "mang2": {
+   "file": "mang2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%A1ng.ogg"
+  },
+  "nar3": {
+   "file": "nar3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-n%C7%8Er.ogg"
+  },
+  "ni3": {
+   "file": "ni3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-n%C7%90.ogg"
+  },
+  "pa4": {
+   "file": "pa4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-p%C3%A0.ogg"
+  },
+  "qi1": {
+   "file": "qi1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-q%C4%AB.ogg"
+  },
+  "re4": {
+   "file": "re4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A8.ogg"
+  },
+  "ren2": {
+   "file": "ren2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A9n.ogg"
+  },
+  "san1": {
+   "file": "san1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-s%C4%81n.ogg"
+  },
+  "shi4": {
+   "file": "shi4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-sh%C3%AC.ogg"
+  },
+  "shu1": {
+   "file": "shu1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-sh%C5%AB.ogg"
+  },
+  "si4": {
+   "file": "si4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-s%C3%AC.ogg"
+  },
+  "ta1": {
+   "file": "ta1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-t%C4%81.ogg"
+  },
+  "tian1": {
+   "file": "tian1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-ti%C4%81n.ogg"
+  },
+  "ting1": {
+   "file": "ting1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-t%C4%ABng.ogg"
+  },
+  "xiao3": {
+   "file": "xiao3.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-xi%C7%8Eo.ogg"
+  },
+  "xie4": {
+   "file": "xie4.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A8.ogg"
+  },
+  "xin1": {
+   "file": "xin1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-x%C4%ABn.ogg"
+  },
+  "xiong2": {
+   "file": "xiong2.ogg",
+   "author": "Yue Tan",
+   "licence": "CC BY-SA 3.0 us",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%B3ng.ogg"
+  },
+  "xue2": {
+   "file": "xue2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9.ogg"
+  },
+  "yuan2": {
+   "file": "yuan2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-yu%C3%A1n.ogg"
+  },
+  "yun2": {
+   "file": "yun2.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-y%C3%BAn.ogg"
+  },
+  "zai4": {
+   "file": "zai4.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-z%C3%A0i.ogg"
+  },
+  "zhong1": {
+   "file": "zhong1.ogg",
+   "author": "Wei Gao, Vion Nicolas",
+   "licence": "CC BY 2.0 fr",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Zh-zh%C5%8Dng.ogg"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Plan 15: Sounds and tones explained
 
-**Status:** Planned. **Depends on:** nothing open. **Needs the owner:** read the texts, listen to the recordings.
+**Status:** In progress. **Depends on:** nothing open. **Needs the owner:** read the texts, listen to the recordings.
 
 ## Why
 
@@ -13,29 +13,43 @@ A reference inside the app, opened by a tap on a sound or a tone in the details 
 > **qì** = **q** + **i**, falling tone
 > **q** Say "ch" as in "cheap" with the tongue tip down behind the lower teeth, lips spread, and a puff of air. Without the puff it is **j**. ▶ qī ▶ jī
 
-## Steps
+## State, 29 December 2026
 
-**The example words come from [Plan 11](11-phrases.md),** spoken by the reference voices, clear and slow. They are written down there first, because the recordings have a deadline. The sounds alone still come from Acervo's guide: a voice that reads characters cannot say a bare `q`.
+The form is there, with the first pages: j q x, zh ch sh, the five tones, the rules. **The owner looks at them before the other texts are written.**
+
+- **All texts and example words are in `web/src/guide/guide.json`,** and `tests/test_guide.py` holds them to the library. `content.ts` reads them, `Guide.tsx` shows them, `Mouth.tsx` draws. A letter without a text is simply no link yet.
+- **Acervo's texts are a start, not a finished text.** For zh ch sh r they say "curled back". In Mandarin the tip is raised, not curled ([Li, Chen & Xiong](https://doi.org/10.1017/S0025100317000287) after Lee & Zee). The drawing of Wikimedia's series for "retroflex" has the same fault, so that tongue is our own.
+- **Acervo's recordings are whole syllables too,** said by people. There is no bare `q` anywhere. All 54 are taken over; `yo` and `weng` have none.
+- **Example words are said by the reference voice,** made when somebody listens. [Plan 11](11-phrases.md) takes them from the guide.
+- **The neutral tone:** textbooks put it highest after a third tone. In our averages it is low there, and level. The page says "level", and names the difference under "More".
+- **The present speech model does not limit the words,** because Plan 09 replaces it.
+
+## Steps
 
 **Sounds**
 
-- [ ] **Take over Acervo's sound guide** (`web/src/ipa/`: `symbols.json`, `pinyinParts.ts`, the recordings): 21 initials and 40 rows for finals, each with its IPA, how it is made, the nearest English sound and a recording. The recordings come from many people under open licences; keep the credits with them and show them in the app. Check each by ear.
-- [ ] **One page for a sound:** how to make it, what it is close to and how it differs, a recording, the sounds it is confused with side by side, words to try at once. All initials first, those that are easily confused before the others: j q x, zh ch sh r, z c s, and b/p, d/t, g/k. Then the finals: ü and u, e, -n and -ng, and the two sounds written `i` in `zi` and `zhi`.
-- [ ] **One page for a syllable:** any of the 411, put together from initial, final and tone, each leading to its own page, with what changes when they meet. The library cuts syllables already; `tests/data/pinyin_parts.json` lists them all.
-- [ ] **The table of all syllables,** initials against finals, to look around in. A tap opens the syllable.
+- [x] **One page for a sound:** what to do, a check, a drawing, what it is confused with, words to try, and "More" for those who want to know it exactly.
+- [x] j q x, zh ch sh.
+- [ ] **The other initials:** r, z c s, b/p, d/t, g/k, h, then m f n l.
+- [ ] **The finals,** under the full spelling of the library (`iou`, `uei`, `uen`), with three pages for the letter `i` (`i`, `i-zh`, `i-z`): ü and u, e, -n and -ng first. Find a source that teaches -n and -ng before writing about them. Also 儿 at the end of a syllable.
+- [ ] **One page for a syllable:** any of the 411, put together from initial, final and tone, with what changes when they meet. `tests/data/pinyin_parts.json` lists them all; move it to the guide when the page needs it.
+- [ ] **The table of all syllables,** initials against finals. A tap opens the syllable.
 - [ ] **Spelling traps** at the place where they matter: `u` after j, q, x, y is ü; `iu` is iou; `ui` is uei; `un` is uen.
-- [ ] **A picture of the mouth** where words are not enough, above all for j q x against zh ch sh. Look for drawings under an open licence before drawing any.
+- [x] **A picture of the mouth** for j q x against zh ch sh.
+- [ ] **Pictures** for z c s and h, from the same series.
 
 **Tones**
 
-- [ ] **One page for the tones:** the five with the contours that the practice page draws, the measured shape of native speakers, how each one feels ("as in a firm *No!*"), a recording.
-- [ ] **The few rules that a learner needs,** each with an example to hear: third before third; the third tone is mostly just low; 不 and 一; the neutral tone, whose height depends on the tone before it. The rest of the rules in `tones.py` are for rare cases: one sentence says that there are more, and links to [tones and pitch](../docs/tones-and-pitch.md).
-- [ ] **From a changed tone to its rule:** "third before third" in the details leads to that paragraph.
+- [x] **One page for each tone,** with the measured band of native speakers and the curve of the reference voice.
+- [x] **The few rules that a learner needs:** third before third, 不, 一. Every reason of `tones.py` leads to a page.
 
 **Both**
 
-- [ ] **Placement:** at the side on a laptop, a sheet on a phone. The attempt stays visible or is one tap away, and the page can be used without having recorded anything.
-- [ ] **Sources.** Every description names one, and no rule is stated without one. A native speaker or teacher reads the texts when there is one.
+- [x] **Placement:** in the side column on a laptop, a sheet on a phone. A word can be tried, and one tap leads back to the phrase and its attempts.
+- [ ] **Listening:** every example word once in the voice of the settings, slowly because of Google's limit (well under $1). The owner hears in Goldset the 54 recordings, the pairs, and whatever our model doubts. It is only a sieve.
+- [ ] **A task for Acervo,** in its `docs/plans/`: the texts for zh ch sh r, as they are here once they are all checked. "Curled back" stays for the phonetic letters in general.
+- [ ] **Documents:** `docs/design.md`, `README.md`.
+- [ ] A native speaker or teacher reads the texts when there is one.
 
 ## Tests
 

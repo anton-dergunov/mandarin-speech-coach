@@ -1,0 +1,146 @@
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { CoachError } from "./coach";
+import { attempts, columns, open, press, read, setWidth, speak, THEIRS } from "./page";
+import { outlineOf, stored } from "./stored";
+
+const guide = () => screen.queryByLabelText("Guide");
+const inGuide = () => within(guide()!);
+const inDetail = () => within(screen.getByLabelText("One syllable", { selector: "section" }));
+const title = () => read(guide()!.querySelector("h2")!);
+const pairs = () => [...guide()!.querySelectorAll(".pair h4")].map(read);
+const openGuide = () => fireEvent.click(screen.getByRole("button", { name: "Sounds and tones" }));
+
+it("leads from the letter to how it is made, and puts first what was heard instead", async () => {
+  await open("wrong-sound");
+  await speak();
+
+  fireEvent.click(inDetail().getByRole("button", { name: "q" }));
+
+  expect(title()).toMatch(/^q/);
+  expect(pairs()[0]).toBe("q or jmixed up here");
+  expect(pairs().length).toBeGreaterThan(1);
+  fireEvent.click(inGuide().getByRole("button", { name: "j" }));
+  expect(title()).toMatch(/^j/);
+  expect(pairs()[0]).toContain("j or q");
+});
+
+it("does not say that a sound was heard instead when it was heard as expected", async () => {
+  await open("as-expected");
+  await speak();
+  fireEvent.click(columns()[3]!);
+
+  fireEvent.click(inDetail().getAllByRole("button", { name: "q" })[0]!);
+
+  expect(guide()!.textContent).not.toContain("mixed up here");
+});
+
+it("leads from a tone, and from the reason for a changed one, to what explains them", async () => {
+  await open("two-mistakes");
+  await speak();
+  fireEvent.click(inDetail().getByRole("button", { name: "tone 4" }));
+  expect(title()).toContain("Falling");
+
+  fireEvent.click(columns()[4]!);
+  expect(guide()).toBeNull();
+  fireEvent.click(inDetail().getByText("third before third"));
+  expect(title()).toBe("Third before third");
+});
+
+it("goes back page by page, and then to the syllable it came from", async () => {
+  setWidth(390);
+  await open("wrong-sound");
+  await speak();
+  fireEvent.click(columns()[3]!);
+  fireEvent.click(inDetail().getByRole("button", { name: "q" }));
+  fireEvent.click(inGuide().getByRole("button", { name: "ch" }));
+
+  fireEvent.click(inGuide().getByLabelText("Back"));
+  expect(title()).toMatch(/^q/);
+  fireEvent.click(inGuide().getByLabelText("Back"));
+  expect(guide()).toBeNull();
+  expect(inDetail().getByText("Say")).toBeTruthy();
+
+  fireEvent.click(inDetail().getByRole("button", { name: "q" }));
+  press("Escape");
+  expect(guide()).toBeNull();
+  expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
+it("can be read before anything was recorded", async () => {
+  await open("as-expected");
+  openGuide();
+
+  fireEvent.click(inGuide().getByRole("button", { name: /tone 3/ }));
+
+  expect(title()).toContain("Low");
+  await waitFor(() => expect(guide()!.querySelectorAll(".curve .band").length).toBeGreaterThan(0));
+});
+
+it("plays both words of a pair as one sound, the one of this page first", async () => {
+  const { coach, player } = await open("wrong-sound");
+  const said: Record<string, Blob> = { 鸡: new Blob(["ji"]), 七: new Blob(["qi"]) };
+  coach.say.mockImplementation(async (word) =>
+    ({ id: word, voice: "cloud", fallback: false, sound: said[word] ?? THEIRS }));
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "j" }));
+
+  fireEvent.click(inGuide().getAllByText("▶ Both")[0]!);
+
+  await waitFor(() => expect(player.play).toHaveBeenLastCalledWith(
+    [{ recording: said["鸡"] }, { recording: said["七"] }], 1));
+});
+
+it("plays the person also when no voice can speak, and says why the voice is silent", async () => {
+  const { coach, player } = await open("as-expected");
+  coach.say.mockRejectedValue(new CoachError("The voices are not installed."));
+  const person = new Blob(["person"]);
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, blob: async () => person })));
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "q" }));
+
+  fireEvent.click(inGuide().getByLabelText("Hear 天气"));
+  await waitFor(() => expect(inGuide().getByRole("status").textContent).toBe("The voices are not installed."));
+  fireEvent.click(inGuide().getByText(/qī/, { selector: ".person" }));
+
+  await waitFor(() => expect(player.play).toHaveBeenLastCalledWith([{ recording: person }], 1));
+  expect(inGuide().getByRole("status").textContent).toBe("");
+});
+
+it("tries a word, and comes back to the phrase and its attempts", async () => {
+  const { coach } = await open("wrong-sound");
+  await speak();
+  const phrase = stored("wrong-sound").phrase;
+  coach.describe.mockImplementation(async (text) =>
+    outlineOf(stored("wrong-sound")).slice(...(text === phrase ? [0] : [2, 4])));
+  fireEvent.click(inDetail().getByRole("button", { name: "q" }));
+
+  fireEvent.click(inGuide().getByLabelText("Say 天气"));
+
+  await waitFor(() => expect(columns()).toHaveLength(2));
+  expect(attempts()).toEqual([]);
+  expect(title()).toMatch(/^q/);
+  fireEvent.click(inGuide().getByLabelText("Say 去"));
+  await userEvent.click(screen.getByText(/Back to/));
+  await waitFor(() => expect(attempts()).toHaveLength(1));
+  expect(screen.getByLabelText("Phrase")).toHaveProperty("value", phrase);
+  expect(screen.queryByText(/Back to/)).toBeNull();
+});
+
+it("shows the word instead of the guide on a phone, and forgets the old phrase with a new one", async () => {
+  setWidth(390);
+  await open("as-expected");
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "x" }));
+
+  fireEvent.click(inGuide().getByLabelText("Say 西"));
+
+  expect(guide()).toBeNull();
+  expect(screen.getByText(/Back to/)).toBeTruthy();
+  openGuide();
+  expect(title()).toMatch(/^x/);
+  await act(async () =>
+    void fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: "谢谢" } }));
+  expect(screen.queryByText(/Back to/)).toBeNull();
+});

@@ -5,6 +5,7 @@ Where the rules come from, and how often they are right: ``docs/tones-and-pitch.
 
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
+from enum import StrEnum
 from functools import cache
 from importlib.resources import files
 
@@ -24,11 +25,29 @@ _DEGREES = frozenset("很太真最更不挺好多么")
 _FINAL_PARTICLES = {"哦": "o5", "哟": "yo5", "喽": "lou5", "咧": "lie5", "哩": "li5", "耶": "ye5"}
 
 
+class Reason(StrEnum):
+    """Why a syllable is not simply said with the tone of the dictionary. The page explains each."""
+
+    THIRD_BEFORE_THIRD = "third before third"
+    BEFORE_A_NEUTRAL_THIRD = "before a third that may be neutral"
+    THIRD_OR_REPEATED = "third before third, or neutral when repeated"
+    YI_BETWEEN_EQUALS = "一 between two equal words"
+    YI_BEFORE_FOURTH = "一 before a fourth tone"
+    YI_BEFORE_OTHERS = "一 before another tone than the fourth"
+    BU_BETWEEN_EQUALS = "不 between two equal words"
+    BU_BEFORE_FOURTH = "不 before a fourth tone"
+    NEUTRAL_IN_WORD = "neutral in this word"
+    REPEATED = "often neutral when repeated"
+    GE = "个 is often neutral"
+    TWO_READINGS = "two readings"
+    GIVEN = "given by hand"
+
+
 @dataclass(frozen=True)
 class SpokenSyllable(Syllable):
     spoken: tuple[int, ...]
     """The accepted tones, the usual one first. ``tone`` is the one of the dictionary."""
-    reason: str | None
+    reason: Reason | None
     """Why ``spoken`` is not simply the dictionary's tone."""
 
 
@@ -58,10 +77,10 @@ def say(characters: str) -> list[SpokenSyllable]:
         syllables.append(one)
 
     spoken: list[tuple[int, ...]] = [(one.tone,) for one in syllables]
-    reasons: list[str | None] = [None] * len(syllables)
+    reasons: list[Reason | None] = [None] * len(syllables)
     last = len(syllables) - 1
 
-    def set_tones(position: int, reason: str, *tones: int) -> None:
+    def set_tones(position: int, reason: Reason, *tones: int) -> None:
         spoken[position], reasons[position] = tuple(dict.fromkeys(tones)), reason
 
     for position, one in enumerate(syllables):
@@ -83,24 +102,24 @@ def say(characters: str) -> list[SpokenSyllable]:
         number = word == "初一" or _is_number(characters, position)
         if one.character == "一" and position < last and not number:
             if between_equals:
-                set_tones(position, "一 between two equal words", NEUTRAL_TONE, changed)
+                set_tones(position, Reason.YI_BETWEEN_EQUALS, NEUTRAL_TONE, changed)
             elif before_fourth:
-                set_tones(position, "一 before a fourth tone", 2)
+                set_tones(position, Reason.YI_BEFORE_FOURTH, 2)
             else:
-                set_tones(position, "一 before another tone than the fourth", 4)
+                set_tones(position, Reason.YI_BEFORE_OTHERS, 4)
         elif one.character == "不" and between_equals:
-            set_tones(position, "不 between two equal words", NEUTRAL_TONE, changed)
+            set_tones(position, Reason.BU_BETWEEN_EQUALS, NEUTRAL_TONE, changed)
         elif one.character == "不" and before_fourth:
-            set_tones(position, "不 before a fourth tone", 2)
+            set_tones(position, Reason.BU_BEFORE_FOURTH, 2)
         elif one.character == "个" and (word == "个" or not word.startswith("个")):
-            set_tones(position, "个 is often neutral", NEUTRAL_TONE, 4)
+            set_tones(position, Reason.GE, NEUTRAL_TONE, 4)
         elif word == "为":
-            set_tones(position, "two readings", 2, 4)
+            set_tones(position, Reason.TWO_READINGS, 2, 4)
         elif position in neutral:
-            set_tones(position, "neutral in this word", NEUTRAL_TONE, one.tone)
+            set_tones(position, Reason.NEUTRAL_IN_WORD, NEUTRAL_TONE, one.tone)
         elif repeated and one.character not in _DIGITS:
             if one.tone != NEUTRAL_TONE:
-                set_tones(position, "often neutral when repeated", one.tone, NEUTRAL_TONE)
+                set_tones(position, Reason.REPEATED, one.tone, NEUTRAL_TONE)
 
     for position in range(last):
         if spoken[position][0] != 3 or syllables[position + 1].tone != 3:
@@ -109,17 +128,17 @@ def say(characters: str) -> list[SpokenSyllable]:
         if NEUTRAL_TONE in spoken[position + 1]:
             # 小姐 is 2-3 or 2-5, but 耳朵 is 3-5, and so is 姐姐 always. 想想 is 2-3 or 2-5.
             if not in_a_word or position in adjectives:
-                set_tones(position, "third before third", 2)
+                set_tones(position, Reason.THIRD_BEFORE_THIRD, 2)
             elif characters[position] != characters[position + 1]:
-                set_tones(position, "before a third that may be neutral", 2, 3)
+                set_tones(position, Reason.BEFORE_A_NEUTRAL_THIRD, 2, 3)
         elif NEUTRAL_TONE in spoken[position]:  # 等等我
-            set_tones(position, "third before third, or neutral when repeated", 2, NEUTRAL_TONE)
+            set_tones(position, Reason.THIRD_OR_REPEATED, 2, NEUTRAL_TONE)
         elif position + 2 > last or spoken[position + 2][0] != 3:
-            set_tones(position, "third before third", 2)
+            set_tones(position, Reason.THIRD_BEFORE_THIRD, 2)
         elif in_a_word or len(words[word_of[position]]) == len(words[word_of[position + 1]]) == 1:
-            set_tones(position, "third before third", 2, 3)
+            set_tones(position, Reason.THIRD_BEFORE_THIRD, 2, 3)
         else:
-            set_tones(position, "third before third", 3, 2)
+            set_tones(position, Reason.THIRD_BEFORE_THIRD, 3, 2)
 
     return [
         SpokenSyllable(**asdict(one), spoken=tones, reason=reason)

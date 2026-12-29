@@ -1,0 +1,11 @@
+The rest of this project is under the MIT License. These parts of the guide are not:
+
+recordings/   Syllables from Wikimedia Commons, by Wei Gao and Vion Nicolas (CC BY 2.0 FR) and by Yue Tan
+              (CC BY-SA 3.0 US). guide.json names the author, the licence and the page of each file.
+              Changes: trimmed, cleaned of noise, made equally loud, renamed. The changed files of
+              Yue Tan stay under CC BY-SA 3.0 US.
+Mouth.tsx     The drawings are made after "Voiceless alveolo-palatal fricative articulation" by Tavin
+              and Nardog, Wikimedia Commons, CC BY-SA 4.0, and stay under this licence:
+              https://creativecommons.org/licenses/by-sa/4.0/
+              Changes: cut, labels added, the tongue for zh, ch and sh drawn anew.
+ipa.woff2     A part of Noto Sans, SIL Open Font License 1.1, see ipa-OFL.txt.

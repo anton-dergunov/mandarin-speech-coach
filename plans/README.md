@@ -18,7 +18,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | – | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
 | [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | –; better with 09 | Claude | Try the exercises |
-| [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | Planned | – | Claude | Read and listen |
+| [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | In progress | – | Claude | Read and listen |
 | [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
 
