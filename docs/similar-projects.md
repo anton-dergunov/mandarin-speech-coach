@@ -94,7 +94,7 @@ All small, most from 2026 and with no users yet. "No licence" means: read, do no
 
 | Model | Writes | Verdict |
 | --- | --- | --- |
-| [snu-nia-12 phone-pinyin](https://huggingface.co/snu-nia-12/wav2vec2-large-xlsr-53_nia12_phone-pinyin_chinese) | Initials and finals **with tones**, the units of our Plan 09 | No licence and no model card. Good for a local comparison, not for the app |
+| [snu-nia-12 phone-pinyin](https://huggingface.co/snu-nia-12/wav2vec2-large-xlsr-53_nia12_phone-pinyin_chinese) | Initials and finals **with tones**, the units of our Plan 09 | No licence and no model card. [Compared](../experiments/test-sets/README.md) on OMPAL: it finds 45% of the wrong tones where one teacher finds 57% and our baseline 42%. Not for the app |
 | [ZIPA](https://github.com/lingjzhu/zipa) | IPA, many languages; 64 M or 300 M | Weights CC BY 4.0 (the `ns` ones non-commercial). Not checked for Mandarin tones. A second opinion on sounds |
 | [PinyinASR](https://huggingface.co/NewComer00/PinyinASR-quant) | Pinyin without tones, 98 MB | Apache 2.0. A baseline for syllables |
 | [see-my-voice](https://huggingface.co/sturka/see-my-voice-mandarin-phone-ctc) | Initials, finals and tones apart | Trained on 300 examples, 70% errors in its own test of two recordings. Not usable |
@@ -103,10 +103,10 @@ All small, most from 2026 and with no users yet. "No licence" means: read, do no
 
 Numbers 1, 2, 4 and 9 are steps in the plans named. The rest are proposals.
 
-1. **Test on native speakers at normal speed** (Plans 07, 09, 10). The commonest complaint about others. Publish false alarms on fluent speech beside those on learners.
-2. **Compare with ready models before training** (Plans 07, 09). Run the snu model on OMPAL. If ours does not beat it, that is worth knowing early.
-3. **Expect to find few mistakes** (Plan 10). At 2% false alarms, Mira finds 16 to 30% of wrong tones. A similar result would be a success, not a failure.
-4. **Several accepted readings, and a low third tone** (Plans 03, 07, 08, 09). Make sure that a half third is not heard as a second tone; ChineseTutor had to work around it.
+1. **Test on native speakers at normal speed** ([done](../experiments/test-sets/README.md) for the baselines; Plans 09, 10). The commonest complaint about others. Publish false alarms on fluent speech beside those on learners.
+2. **Compare with ready models before training** ([done](../experiments/test-sets/README.md) for the snu model on OMPAL; Plan 09). If ours does not beat it, that is worth knowing early.
+3. **Expect to find few mistakes** (Plan 10). At 2% false alarms, Mira finds 16 to 30% of wrong tones. Our baseline finds 25% of the clear ones on OMPAL. A similar result is a success, not a failure.
+4. **Several accepted readings, and a low third tone** (Plans 08, 09). Make sure that a half third is not heard as a second tone; ChineseTutor had to work around it.
 5. **Ignore blank frames when scoring a sound** (Plans 01, 09), with a test that puts a second of silence first.
 6. **Check for learned words** (Plan 09): replace one syllable in a common word (中国 with another second syllable) and see whether the model still writes the word.
 7. **Creaky voice is evidence for a third tone** (Plan 08), not only a gap in the pitch.
@@ -118,5 +118,5 @@ Numbers 1, 2, 4 and 9 are steps in the plans named. The rest are proposals.
 
 ## Still open
 
-- **Nobody has compared these apps on the same recordings.** Ten phrases, some said wrong on purpose, in Mira's trial, TonePerfect, MandarinTone and Ear would tell more than this page ([Plan 07](../plans/07-test-sets.md)).
+- **Nobody has compared these apps on the same recordings.** Ten recordings with known mistakes, played to Mira's trial, TonePerfect, MandarinTone and Ear, would tell more than this page ([Plan 17](../plans/17-the-owners-voice.md)).
 - We found no discussion on Reddit through search, so users' views come from two Hacker News threads and a few store reviews.

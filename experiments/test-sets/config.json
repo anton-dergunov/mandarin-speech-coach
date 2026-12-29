@@ -1,0 +1,67 @@
+{
+  "written_before_any_result": "29 December 2026",
+  "seen_before": "how many mistakes the teachers of OMPAL marked, per learner; how fast the YouTube channels speak; which speakers are in which part of AISHELL-3; the regions of RAMC's speakers",
+  "seed": 20261229,
+  "ompal": {
+    "revision": "98df343ab6e0b1523c45720f8bcec512e689e35b",
+    "split": "learners sorted by the number of tones that all three teachers called wrong, neighbours as pairs, one of each pair drawn for development; the other half is the test",
+    "traditional_to_simplified": "tw2s"
+  },
+  "aishell3": {
+    "repository": "shenyunhang/AISHELL-3",
+    "revision": "e1af0fa23933585f1844b3c07b71006f86589bab",
+    "speakers": "only those that do not occur in the training part, which is used for the pitch shapes and by Plan 08",
+    "men": 6,
+    "women": 19,
+    "sentences_each": 20,
+    "sentence": "4 to 25 syllables, one label for each character, all characters known to the baseline"
+  },
+  "csmsc": {"from": "the 500 reporting sentences of the alignment experiment"},
+  "youtube": {
+    "from": "the 87 passages of experiments/chinese-word-timing in spoken-usage-retrieval; nothing new is downloaded",
+    "left_out_channels": {"shuoshuochinese": "speaks slowly on purpose, for learners"},
+    "taiwan": ["zhiki77", "taiwan-bar", "dodo-men-podcast"],
+    "phrase": {"shortest": 3, "longest": 20, "cut_at_pause_seconds": 0.15},
+    "background": "a phrase is dropped if its quietest tenth is less than this many dB below its loudest tenth",
+    "background_db": 15
+  },
+  "ramc": {
+    "archive": "https://openslr.elda.org/resources/123/MagicData-RAMC.tar.gz",
+    "bytes": 15470673657,
+    "conversations": 60,
+    "of": 351,
+    "phrases": 200,
+    "phrases_per_speaker": 2,
+    "syllables": [4, 20],
+    "alone": "nobody else speaks within 0.2 seconds of it, and the transcript marks no noise, laughter or unclear word"
+  },
+  "captions": {
+    "recognizers": ["mlx-community/whisper-large-v3-turbo", "a second one that is unrelated to it"],
+    "compared_as": "pinyin without tones",
+    "kept": "both recognizers equal the caption",
+    "corrected": "both recognizers agree with each other, and differ from the caption by other or additional syllables, not only by missing ones",
+    "unclear": "everything else; reported as a group of its own, never dropped"
+  },
+  "scores": {
+    "meaning": "for each syllable and part (initial, final, tone) a number, higher when it is more likely wrong",
+    "no_answer": "counts as not called wrong, and is counted apart",
+    "compared_on": "the syllables of the sentences that every compared system can do"
+  },
+  "marks": {
+    "clear": "all three teachers say right, or all three say wrong; the headline uses these",
+    "two_agree": "for each teacher the cases in which the two others agree; the only fair comparison with one teacher",
+    "false_alarms": {"tone": 0.05, "initial": 0.01, "final": 0.01}
+  },
+  "thresholds": "for native speech: the one that gives the stated share of false alarms on the clear marks of the development half",
+  "intervals": {"level": 0.95, "draws": 2000, "drawn": "speakers; videos for YouTube"},
+  "leaps": {
+    "leap": "two neighbouring voiced frames of one syllable that are 9 to 15 semitones apart",
+    "a_rule_is_needed_above": 0.005
+  },
+  "third_as_second": "third tones for which the rules accept no second tone; inside a phrase and before a break apart",
+  "best_baseline": "the one that finds the most clear tone mistakes at 5% false alarms on the development half; only then the test half is looked at, once",
+  "snu": {
+    "name": "snu-nia-12/wav2vec2-large-xlsr-53_nia12_phone-pinyin_chinese",
+    "revision": "a1ddf90c2e5fad38525917ad1700c4b85971c3b9"
+  }
+}

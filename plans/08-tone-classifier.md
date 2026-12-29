@@ -1,6 +1,6 @@
 # Plan 08: Tone classifier
 
-**Status:** Planned. **Depends on:** [07](07-test-sets.md). **Who writes:** the owner writes the PyTorch ([how](README.md#pytorch-parts)). Runs on the Mac.
+**Status:** Planned. **Depends on:** nothing open. **Who writes:** the owner writes the PyTorch ([how](README.md#pytorch-parts)). Runs on the Mac.
 
 ## Outcome
 
@@ -10,7 +10,7 @@ A small model hears which tone was said, for every syllable, and how sure it is.
 
 ## Data (Claude)
 
-- AISHELL-3: a part of its 218 speakers, about 60 to begin with, aligned with our own aligner, which [won](../experiments/alignment/README.md). Speakers of the test sets stay out. Single files can be fetched, and 40 speakers are there already: [the pitch experiment](../experiments/pitch/README.md) has the code and the names. Its training part has only 29 men with more than a few sentences.
+- AISHELL-3: a part of its 218 speakers, about 60 to begin with, aligned with our own aligner, which [won](../experiments/alignment/README.md). The 25 speakers in [`reserved.json`](../experiments/test-sets/reserved.json) stay out: they are for tests. Single files can be fetched, and 40 speakers are there already: [the pitch experiment](../experiments/pitch/README.md) has the code and the names. Its training part has only 29 men with more than a few sentences.
 - **Its pinyin gives the tones as spoken** (checked 28 December 2026): 可以 is `ke2 yi3` 643 times and `ke3 yi3` 4 times, and 不 before a fourth tone is `bu2` in 2,304 of 2,339 cases. No rules are needed. 1,880 pairs of two third tones remain, of 737,816 syllables; some may be at pauses.
 - **Mark the half third:** a third tone before a first, second, fourth or neutral one is mostly just low. It keeps the label 3, and a mark for its position, so that its errors can be counted apart.
 - Per syllable: the pitch curve at 20 points with a mark for unvoiced ones, loudness, length, and the same for the syllable before and after. A few MB in one file, so that a run does not touch audio.
@@ -33,11 +33,22 @@ Each has a task card and a small test.
 
 ## Report
 
-`experiments/tone-classifier/`: confusion matrix on native test speakers (second against third tone is the interesting cell, apart for third tones inside a phrase and at its end), the exercise-7 table with three random seeds each, and the numbers of Plan 07 on learners.
+`experiments/tone-classifier/`: confusion matrix on native test speakers (second against third tone is the interesting cell, apart for third tones inside a phrase and at its end), the exercise-7 table with three random seeds each, and the numbers of the [test sets](../experiments/test-sets/README.md): learners, and native speech read and at normal speed. For that, write a file of scores; the format is at the top of [`sets_run.py`](../experiments/test-sets/sets_run.py).
 
 ## The rule
 
-It goes into the app if on OMPAL's test half it finds clearly more wrong tones than the best baseline at 5% false alarms (interval of the difference above zero). **Goal:** one teacher, 57%. High accuracy on native speakers alone decides nothing: learners' mistakes lie *between* the tones.
+*Changed on 29 December 2026, after the baselines on the development half and before anyone looked at the test half.*
+
+It goes into the app if, on OMPAL's test half, it finds more wrong tones than [`goodness`](../experiments/test-sets/README.md), our best baseline that may be used in an app: the interval of the difference must lie above zero. Both are measured **on the cases in which two teachers agree, at the false alarms of the third.** The first version of this rule had two flaws:
+
+- It took the cases in which all three teachers agree. They hold so few mistakes that only a gain of about 10 points would show. The others show 5 to 10.
+- Its goal of 57% was measured on other cases than the classifier would have been.
+
+**To beat:** `goodness` finds 42% on the test half and 34% on the development half. **Goal:** one teacher, on the same cases: 57% and 59%. **Beside it:** `snu-nia-12`, which has no licence and cannot be used, but shows what is possible: 45% and 43%. High accuracy on native speakers alone decides nothing: learners' mistakes lie *between* the tones.
+
+All choices are made on the development half. The command records every look at the test half, so one look per finished model.
+
+**Fluent speech must not pay for it.** At normal speed 22% (RAMC) and 30% (YouTube) of the syllables have no pitch curve. Report false alarms there beside those of `goodness`, 5%, and count "no answer" apart.
 
 **Watch the low third tone.** [ChineseTutor](../docs/similar-projects.md#closest-to-our-goal) found that its model hears a third tone inside a phrase as a second, even from a synthesizer, and had to accept both. That hides a real mistake. Ours should not need this: if native third tones inside a phrase are called second more often than 5 in 100, find the cause before the model goes into the app.
 

@@ -99,7 +99,7 @@ Two examples from OMPAL (CC BY 4.0). In the first, the speaker begins low and ge
 | 001002 | 94 Hz | 94 of 345 | 54% | 87 |
 | 001003 | 244 Hz | 44 of 330 | 19% | 29 |
 
-Praat does not solve it. It may be the same with OMPAL's learners, so Plan 07 has to count syllables without a curve. A missing curve in a third tone is no sign of a mistake.
+Praat does not solve it. OMPAL's learners [lose 8%](../test-sets/README.md#syllables-without-a-pitch-curve) of the curves. A missing curve in a third tone is no sign of a mistake.
 
 ## Limitations
 

@@ -19,7 +19,7 @@ The app remembers how practice went, shows which sounds and tones are still hard
 - [ ] **Leave attempts out:** those with nothing heard, those where most syllables are missing, and any that the learner removes, for example because somebody else spoke.
 - [ ] **The table of misheard sounds:** initials, finals and tones apart, how often said, how often heard differently, and **heard as what**. A tap shows the attempts behind a number, and leads to the explanation ([Plan 15](15-sounds-and-tones-explained.md)). Tones also in pairs, as a map of the 20 combinations.
 - [ ] **Better or not?** The last 20 times against the 20 before. Under 20 there is no answer, and the page says so.
-- [ ] **The model's own mistakes** are in these numbers too. Show beside each sound how often it is heard differently from *native* speakers, as soon as [Plan 07](07-test-sets.md) has counted that. A sound that the model often mishears must not look like the learner's weakness.
+- [ ] **The model's own mistakes** are in these numbers too. Show beside each sound how often it is heard differently from *native* speakers, which the [test sets](../experiments/test-sets/README.md#correct-tones-of-native-speakers-called-wrong) can count: over 20% of the tones at normal speed, sound by sound not counted yet. A sound that the model often mishears must not look like the learner's weakness.
 - [ ] **History of a phrase:** the last attempts with small curves, first and latest side by side; playable if recordings are kept.
 - [ ] **What next?** Phrases from [Plan 11](11-phrases.md) for the hardest sounds and tone pairs, mixed with some that went well, and returning after a few days. A simple count first, no learning algorithm.
 

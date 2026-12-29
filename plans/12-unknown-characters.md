@@ -1,6 +1,6 @@
 # Plan 12: Characters that the baseline does not know
 
-**Status:** Optional. **Depends on:** nothing open; step 2 is better after [07](07-test-sets.md). **Needs the owner:** no.
+**Status:** Optional. **Depends on:** nothing open. **Needs the owner:** no.
 
 **Do this only if refused phrases get in the way before the [pinyin model](09-pinyin-model.md) is there.** That model replaces the baseline and ends the problem. If Plan 09 comes first, delete this plan.
 
@@ -29,9 +29,9 @@ Looked up on 28 December 2026.
 
 - [ ] **1. Align unknown characters as `<unk>`,** with the present model. Small, and it only says *where* a character is, not whether it was said well: the verdict for it must be "unsure", and it must not count as a mistake in the comparison.
   *Preliminary, script not kept:* on the 98 choosing sentences that the library refuses, 93% of the 286 borders of unknown characters were within 50 ms, and 97% of the others. The model wrote `<unk>` for at most 19 of the 143.
-- [ ] **2. Try `wbbbbb` as the baseline.** It may cure both placing and hearing, so try it first if Plan 07 is done.
+- [ ] **2. Try `wbbbbb` as the baseline.** It may cure both placing and hearing, so try it first.
   - Borders: `experiments/alignment`, with settings chosen anew on the choosing sentences.
-  - **Is it as literal?** A better recognizer may also repair learners' mistakes more often, which is the wrong direction for us. Compare both on OMPAL with the measures of Plan 07.
+  - **Is it as literal?** A better recognizer may also repair learners' mistakes more often, which is the wrong direction for us. Compare both on OMPAL with the [test sets](../experiments/test-sets/README.md).
 
 ## The rule
 

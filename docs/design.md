@@ -3,7 +3,7 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) holds the measured evidence.
 
-**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. The library and the server can also say a phrase well, in eight voices; the page does not play them yet. Verdict and our own models are still to come.
+**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. The library and the server can also say a phrase well, in eight voices; the page does not play them yet. How good a verdict is can be [measured](../experiments/test-sets/README.md), but the page gives none yet: verdict and our own models are still to come.
 
 ## The problem
 
