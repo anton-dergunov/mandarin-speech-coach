@@ -46,7 +46,7 @@ All pages are written. **The owner has seen and likes the first ones** (j q x, z
 **Both**
 
 - [x] **Placement:** in the side column on a laptop, a sheet on a phone. A word can be tried, and one tap leads back to the phrase and its attempts.
-- [ ] **Listening:** every example word once in the voice of the settings, slowly because of Google's limit (well under $1). The owner hears in Goldset the pairs, and whatever our model doubts. It is only a sieve.
+- [ ] **Listening:** every example word is recorded, and doubtful ones were said again ([report](../experiments/guide-words/README.md)). Open: the owner hears the ten that stay doubtful, some others and the pairs in Goldset. Then `words_task.py pull`, and another word for each one that is bad.
 - [x] **A task for Acervo,** in its `docs/plans/`: the texts for zh ch sh r, as they are here once they are all checked. "Curled back" stays for the phonetic letters in general.
 - [x] **`docs/design.md`** has a section on the guide. Keep its list of pages up to date.
 - [x] **`README.md`:** a line on the guide.

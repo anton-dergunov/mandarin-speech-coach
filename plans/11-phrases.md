@@ -75,12 +75,13 @@ The example words of the guide, each said once by Gemini Kore on 29 December 202
 
 - **`References.get` hides a failure:** when Google refuses, or its recording is rejected, it stores the local voice and returns that. Right for the page, wrong here. Give `References` a `speak` of your own that waits, and raises something other than `VoiceError` when it gives up. Then check that `voice` of the result is the one you asked for.
 - It finds what is already there, so a run that stopped can simply be started again.
-- It keeps one recording for a phrase. Make second takes in another folder, compare, then copy the better one: the `.ogg` first, the `.json` last.
+- It keeps one recording for a phrase. Make second takes in another folder, compare, then copy the better one: the `.ogg` first, the `.json` last. A browser that has played the old one keeps it for a year, so choose the take before the page can play it.
 
 **Poor recordings**
 
 - **Two were plainly broken:** for 老师 Gemini made up a whole sentence of 4.6 seconds, and 下 was cut off after 0.25. The store now refuses such lengths. The bounds are wide, so a single wrong or added syllable still passes.
 - **Qwen3-ASR is the better check, our model is no use for single syllables:** ours doubted 90 of 181, Qwen 32. `recognize.py qwen` runs it; all 181 took a minute and a half.
+- **Another take often helps:** of 33 poor or doubted recordings, 19 were heard as written in the second take and 4 more in the third ([report](../experiments/guide-words/README.md)).
 - **Prefer words to single characters:** Qwen doubted 29 of 139 single characters, but only 3 of 42 longer words. Part of that is the recognizer, which has no context to go by.
 - **Nothing has checked the tones yet.** Qwen writes characters, and `melody.tone` is the closest of the *accepted* tones, so it never disagrees. To check a tone, compare the curve with the shapes of all tones.
 

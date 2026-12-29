@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  #question { margin: 0 0 14px; font-size: 17px; }
+  #tell { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  #tell:empty { display: none; }
+  #words { display: grid; gap: 10px; margin: 0 0 16px; }
+  .word { display: flex; gap: 16px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .word > div { display: flex; gap: 10px; }
+  .word span { display: grid; justify-items: center; font-size: 30px; line-height: 1.25; }
+  .word small { font-size: 17px; color: var(--muted); }
+  .play { min-width: 74px; font-weight: 600; }
+  .play.playing { background: var(--accent-soft); border-color: var(--accent); }
+  #note { min-height: 48px; margin-top: 12px; }
+  .nav { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p id="question"></p>
+    <p id="tell"></p>
+    <div id="words"></div>
+    <div id="answers" class="seg"></div>
+    <p id="hint" class="muted"></p>
+    <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <span class="spacer"></span>
+    <button id="next">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+const ANSWERS = [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]];
+
+const t = await goldset.open();
+t.header();
+
+let value = {}, shown = null, noteTimer = null, playing = null;
+const item = () => t.items[shown];       // not t.current: a late note still belongs to the item we leave
+
+// One element for all recordings: after the first tap, iPad and iPhone let it play again.
+const audio = new Audio();
+audio.preload = "auto";
+for (const name of ["ended", "pause"]) audio.addEventListener(name, () => { playing = null; paint(); });
+audio.addEventListener("error", () => { $("hint").textContent = "This recording could not be loaded."; });
+function play(index) {
+  if (index >= item().clips.length) return;
+  audio.src = t.url(item().clips[index]);
+  audio.play().then(() => { playing = index; paint(); }).catch(() => paint());
+}
+function paint() {
+  document.querySelectorAll(".play").forEach((button, index) => {
+    button.classList.toggle("playing", playing === index);
+    button.firstChild.textContent = playing === index ? "◼" : "▶";
+  });
+}
+
+function save() {
+  clearTimeout(noteTimer);
+  noteTimer = null;
+  if (value.answer) t.save(shown, value);
+  else if (value.note) t.flag(shown, value);
+  else t.clear(shown);
+}
+function answer(key) {
+  value.answer = value.answer === key ? undefined : key;
+  save();
+  render();
+}
+
+function render() {
+  const { kind, words, between, tell, meaning } = item();
+  const pair = kind === "pair";
+  $("question").textContent = pair ? `${between.join(" – ")}: do you hear the difference?`
+    : "Is this word said as it is written, whole and clear?";
+  $("tell").textContent = pair ? tell : meaning;
+  $("words").replaceChildren(...words.map((word, index) => el("div", { class: "word" },
+    el("button", { class: "play", type: "button", onclick: () => play(index) }, "▶",
+      pair ? el("kbd", {}, "ab"[index]) : el("kbd", {}, "Space")),
+    el("div", { lang: "zh-Hans" }, word.map(([character, pinyin]) => el("span", {}, el("small", {}, pinyin), character))))));
+  $("answers").replaceChildren(...ANSWERS.map(([key, label], index) => el("button", { type: "button",
+    "aria-pressed": String(value.answer === key), onclick: () => answer(key) }, label, el("kbd", {}, String(index + 1)))));
+  paint();
+}
+
+t.onItem((id, _, label) => {
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  audio.pause();
+  shown = id;
+  value = JSON.parse(JSON.stringify((label && label.value) || {}));
+  $("hint").textContent = "";
+  $("note").value = value.note || "";
+  render();
+  goldset.prefetch([...item().clips, ...t.upcoming(2).flatMap((next) => t.items[next].clips)].map((one) => t.url(one)));
+});
+
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+t.navKeys({
+  a: () => play(0),
+  b: () => play(1),
+  " ": () => play(0),
+  ...Object.fromEntries(ANSWERS.map(([key], index) => [String(index + 1), () => answer(key)])),
+});
+</script>
+</body>
+</html>

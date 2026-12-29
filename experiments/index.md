@@ -9,6 +9,7 @@ Small, reproducible investigations that decide something. One directory each, wi
 | [Pitch](pitch/README.md) | 28 December 2026 | Complete | SwiftF0 extracts the pitch better than Praat. The nearest average shape names the labelled tone for 61.9% of a studio speaker's syllables: the baseline for the classifier |
 | [Reference voice](reference-voice/README.md) | 29 December 2026 | Voices chosen | In a blind listening Google's Gemini Kore wins; the best local voice is Kokoro `zm_052`. Told our pinyin, voices say it: 198 of 200 readings right, but Chirp 3 then adds syllables. Our check cannot hear another reading of the same character |
 | [Test sets](test-sets/README.md) | 29 December 2026 | Complete | One command scores any verdict. Without training we find 42% of learners' wrong tones where one teacher finds 57%. What the page shows now blames over 20% of native tones at normal speed |
+| [Words of the guide](guide-words/README.md) | 29 December 2026 | Listening open | Gemini says one word in 90 plainly wrong. A recognizer doubts 32 of 181; another take or two settles 22 of them |
 
 ## A report says
 
