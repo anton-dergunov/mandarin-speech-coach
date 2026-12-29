@@ -3,7 +3,7 @@
 What this project is, how it is built, and why. The [roadmap](../plans/README.md) says what happens next; the
 [experiment index](../experiments/index.md) holds the measured evidence.
 
-**State on 28 December 2026:** the library exists: alignment, the tones as spoken, the comparison of heard and expected syllables, and the pitch of every syllable beside the usual one, with the command `speech-coach analyze`. Verdict, server and web app are the target, not yet there.
+**State on 29 December 2026:** the library says what was heard, how it differs from the expected syllables, when each one was said, and shows its pitch beside the usual one. The practice page records and shows all this in the browser. Verdict, reference voice and our own models are still to come.
 
 ## The problem
 
@@ -63,6 +63,19 @@ gets it as JSON.
 **Tones are compared as spoken,** on both sides. A heard syllable has the wrong tone only if none of its tones is accepted for the target ([rules](tones-and-pitch.md#how-to-know-which-tones-are-expected)).
 
 **One pass through one model.** The acoustic model runs once per recording. Its output gives what was heard, where each syllable is, and how sure the model is.
+
+## The practice page
+
+`speech-coach serve` starts the server on `localhost` only. The page is in `web/` (React, TypeScript, Vite).
+
+- **One column per syllable:** how to say it, the curve over the usual shape, what was heard. Each row of a long phrase is a box, so that one sees what belongs together.
+- **Sound and tone are two answers,** side by side in the details of a syllable. It says "heard", never "wrong".
+- **Colours belong to the tones.** Yellow is the only other one: heard differently. Tone marks and curves say the same as the colours, for eyes that mix up red and green.
+- **Echo cancelling, noise suppression and automatic gain are off.** They are made for calls, and can bend the pitch and cut quiet beginnings.
+- **The recording ends** by hand, after two seconds of silence, or at 29 seconds. Silence is the lower half between the quietest and the loudest moment. Where speech stands out from the room by less than 12 decibels, only the hand stops it.
+- **An earlier attempt** is drawn on the pitch scale of the shown one, because each is measured around the median of its own voice.
+- **The voice:** the server remembers the pitch of the attempts while it runs, and uses it from the fifth on. It takes them all for one speaker, so start it again when another person practises.
+- **Speed:** 0.16 to 0.23 seconds from the end of the recording to the result, for a recording of 3.7 seconds on an M1 (29 December 2026). After some idle seconds the model's next pass can take a second, so pressing the button wakes it. Loading takes 6 seconds, and more on a busy machine; a recording made meanwhile waits.
 
 ## Decisions
 

@@ -40,13 +40,11 @@ class Wav2Vec2:
 
     def __init__(self, name: str, revision: str) -> None:
         import torch
-        from huggingface_hub import hf_hub_download
         from transformers import Wav2Vec2ForCTC
 
         self.name = name
         self.revision = revision
-        vocabulary = Path(hf_hub_download(name, "vocab.json", revision=revision))
-        self.vocabulary: dict[str, int] = json.loads(vocabulary.read_text(encoding="utf-8"))
+        self.vocabulary = vocabulary(name, revision)
         self._device = _device()
         network: Any = Wav2Vec2ForCTC.from_pretrained(
             name, revision=revision, use_safetensors=False, dtype=torch.float32
@@ -64,6 +62,16 @@ class Wav2Vec2:
             batch = torch.from_numpy(scaled.astype(np.float32))[None].to(self._device)
             logits = self._network(batch).logits[0].float().cpu()
         return torch.log_softmax(logits, dim=-1).numpy()
+
+
+@cache
+def vocabulary(name: str = BASELINE, revision: str = BASELINE_REVISION) -> Mapping[str, int]:
+    """The characters that a model from Hugging Face can write, without loading the model."""
+    from huggingface_hub import hf_hub_download
+
+    path = Path(hf_hub_download(name, "vocab.json", revision=revision))
+    found: dict[str, int] = json.loads(path.read_text(encoding="utf-8"))
+    return found
 
 
 @cache

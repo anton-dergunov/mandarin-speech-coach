@@ -52,13 +52,13 @@ A static page, for example on GitHub Pages, that loads the models once and keeps
   Never `reset`: other apps are served from there too. Turning on Tailscale's certificates makes the machine's name public in certificate logs.
 - [ ] **Android** makes a real installed app only from the standard port; apps that differ only by port get in each other's way ([Acervo's notes](https://github.com/anton-dergunov/acervo-llm-dictionary/blob/main/docs/operations/deployment.md)). A name of its own would solve it, but then the laptop must be tagged, which replaces the owner's identity on it. The owner chose the port.
 - [ ] **Closed to other websites:** accept only the hosts `localhost`, `127.0.0.1` and `*.ts.net`, and refuse requests that the browser marks as coming from another site. No access log, because phrases would be in it.
-- [ ] **The model** loads when record is pressed (`POST /api/model`), so that most of the seven seconds pass while one speaks. It is freed after 10 minutes without use.
+- [ ] **The model** is freed after 10 minutes without use, and loads when record is pressed, so that most of the seven seconds pass while one speaks. `POST /api/wake` exists already, for a model that is loaded but idle.
 - [ ] **The laptop is asleep:** the page asks `/api/health` while it waits, says so, and keeps the recording to send again.
 - [ ] **Start** by one command; starting at login is an option.
 
 ## Both ways
 
-- [ ] **Installable:** manifest, icon, and a service worker that stores the app, never the answers of the server.
+- [ ] **Installable:** manifest, icons made from `web/public/icon.svg`, and a service worker that stores the app, never the answers of the server.
 - [ ] **Keep recordings,** with phrase and result, where the analysis runs; on the laptop in the ignored `data/recordings/`. A switch in the page, for each device, off at first (the owner's decision of 28 December 2026), so that another person's attempt does not change the owner's voice. Deleting one is one tap. Ids are checked against a pattern, because they become file names.
 - [ ] **Remember the voice** from them. The stored results hold the pitch track, so `measure_voice` needs no sound again.
 - [ ] **By hand, with a list:** Safari on iPhone and iPad, Chrome on Android; in the browser and installed. Safari's microphone in installed apps has broken before.

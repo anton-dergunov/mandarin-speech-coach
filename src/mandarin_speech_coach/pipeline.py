@@ -1,6 +1,6 @@
 """From a recording and a phrase to an ``Analysis``."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -9,7 +9,14 @@ import numpy as np
 from mandarin_speech_coach import audio, pitch, shapes
 from mandarin_speech_coach.acoustic import AcousticModel, baseline
 from mandarin_speech_coach.alignment import align, best_path, widen
-from mandarin_speech_coach.analysis import Analysis, Melody, Model, Pitch, TargetSyllable
+from mandarin_speech_coach.analysis import (
+    Analysis,
+    ExpectedSyllable,
+    Melody,
+    Model,
+    Pitch,
+    TargetSyllable,
+)
 from mandarin_speech_coach.difference import compare
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase, require_known
 from mandarin_speech_coach.pinyin import is_chinese
@@ -63,6 +70,19 @@ def analyze(
     )
 
 
+def describe(phrase: str, vocabulary: Collection[str]) -> list[ExpectedSyllable]:
+    """How a phrase should be said, before anybody has said it.
+
+    ``vocabulary`` holds the characters that the acoustic model can write.
+    """
+    expected = parse_phrase(phrase)
+    require_known(expected, frozenset(vocabulary))
+    return [
+        ExpectedSyllable(**asdict(one), expected=shapes.expected(one.spoken[0], before, after))
+        for one, (before, after) in zip(expected, _neighbours(expected), strict=True)
+    ]
+
+
 def syllable_times(
     log_probabilities: np.ndarray,
     characters: Sequence[str],
@@ -97,11 +117,8 @@ def measure_pitch(
         np.full(track.times.size, np.nan) if speaker is None else pitch.clean(track, speaker)
     )
     said = pitch.curves(track.times, semitones, times, [one.initial for one in expected])
-    around = shapes.neighbours(
-        [one.spoken[0] for one in expected], [one.break_after for one in expected]
-    )
     melodies = []
-    for one, curve, (before, after) in zip(expected, said, around, strict=True):
+    for one, curve, (before, after) in zip(expected, said, _neighbours(expected), strict=True):
         # Any accepted tone is right: 欢 in 喜欢 may be neutral or have its first tone.
         candidates = []
         for tone in one.spoken:
@@ -121,3 +138,9 @@ def measure_pitch(
         voice_known_before=voice is not None,
     )
     return whole, melodies
+
+
+def _neighbours(expected: Sequence[PhraseSyllable]) -> list[tuple[int | None, int | None]]:
+    return shapes.neighbours(
+        [one.spoken[0] for one in expected], [one.break_after for one in expected]
+    )

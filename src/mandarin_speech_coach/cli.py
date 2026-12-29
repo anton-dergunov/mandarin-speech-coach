@@ -28,17 +28,35 @@ def main(arguments: Sequence[str] | None = None) -> int:
     command.add_argument(
         "--plot", metavar="FILE", help="also draw the pitch of every syllable, as PNG, SVG or PDF"
     )
+    server = commands.add_parser("serve", help="open the practice page on this computer")
+    server.add_argument("--port", type=int, default=8530)
+    server.set_defaults(run=_serve)
+    command.set_defaults(run=_analyze)
     options = parser.parse_args(arguments)
 
     try:
-        analysis = analyze(options.recording, options.phrase, tones=options.tones)
-        if options.plot:
-            save_picture(analysis, options.plot)
+        options.run(options)
     except SpeechCoachError as error:
         print(error, file=sys.stderr)
         return 1
-    print(analysis.to_json(indent=2) if options.json else table(analysis))
     return 0
+
+
+def _analyze(options: argparse.Namespace) -> None:
+    analysis = analyze(options.recording, options.phrase, tones=options.tones)
+    if options.plot:
+        save_picture(analysis, options.plot)
+    print(analysis.to_json(indent=2) if options.json else table(analysis))
+
+
+def _serve(options: argparse.Namespace) -> None:
+    try:
+        from mandarin_speech_coach.server import serve
+    except ImportError as error:
+        raise SpeechCoachError(
+            "The practice page needs FastAPI. Install it with: uv sync --extra server"
+        ) from error
+    serve(options.port)
 
 
 def table(analysis: Analysis) -> str:

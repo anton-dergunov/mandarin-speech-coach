@@ -22,6 +22,7 @@ def test_the_stored_cases_show_what_their_names_say():
         [],
         ["tone"],
     ]
+    assert differences("wrong-sound")[3] == (3, ["initial"])
     assert [one["target"] for one in result("one-too-many")["pairs"]].count(None) == 1
     assert [heard for heard, _ in differences("nothing-heard")] == [None] * 6
     assert len(result("long")["target"]) == 15

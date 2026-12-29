@@ -6,7 +6,7 @@ Say a Mandarin phrase and see how close it was, syllable by syllable. Everything
 
 A speech recognizer guesses the phrase from its context and so repairs your mistakes. This project listens more literally: it writes down the sounds, compares them in pinyin with what you wanted to say, tells when each syllable was said, and draws its pitch beside that of native speakers.
 
-**State:** a Python library and one command. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. Next come a phone app, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
+**State:** a practice page for the browser, a command, and the Python library behind both. It uses a ready-made speech model that writes characters, so it hears wrong sounds roughly and wrong tones unreliably. Next come a reference voice to compare with, and models trained for this task with published error rates: see the [roadmap](plans/README.md).
 
 ## Install
 
@@ -20,7 +20,29 @@ uv sync
 
 The first analysis downloads the speech model (1.2 GB).
 
-## Example
+## The practice page
+
+It also needs [Node.js](https://nodejs.org/) 22 or newer, to build the page once.
+
+```bash
+uv sync --extra server
+npm --prefix web ci
+npm --prefix web run build
+uv run speech-coach serve
+```
+
+Then open <http://localhost:8530>, press the button or the space bar, and say the phrase. The recording stops by itself when you do.
+
+![The practice page after an attempt at 今天天气很好](docs/assets/practice-page.png)
+
+- **Above:** how to say it, with the tones that speakers really use. `3→2` means that the dictionary has another tone.
+- **In the middle:** your pitch over the shape that is usual for native speakers.
+- **Below:** what was heard. Yellow marks what differs: a consonant, a vowel, or the tone.
+- **A tap on a syllable** plays it, and tells more about its sound and its tone.
+
+Here a synthetic voice said `hào` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Recordings stay in the open page and in the memory of the server; nothing is written to disk.
+
+## The command
 
 ```bash
 uv run speech-coach analyze samples/exhibition-hall.wav 展览馆
@@ -66,8 +88,9 @@ Recordings may be WAV, MP3, WebM, MP4, Ogg or FLAC, up to 30 seconds. Phrases mu
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
 uv run pytest -m slow   # with the real model, on the sample recordings
+npm --prefix web test   # the page; `npm --prefix web run dev` shows changes at once, beside `speech-coach serve`
 ```
 
 ## License
 
-[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0. The word lists in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and are under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0.
+[MIT](LICENSE). The speech model and the [samples](samples/README.md) are under Apache 2.0. The word lists in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and are under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0. The page uses [IBM Plex Sans](https://github.com/IBM/plex) under the SIL Open Font License.

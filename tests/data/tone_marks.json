@@ -1,0 +1,17 @@
+{
+"about": "Syllables with the tone as a digit, and as they are written. Read by tests/test_pinyin.py and web/src/pinyin.test.ts.",
+"marks": [
+["han4", "hàn"],
+["hao3", "hǎo"],
+["gou3", "gǒu"],
+["hui4", "huì"],
+["jiu3", "jiǔ"],
+["xie4", "xiè"],
+["zhuang1", "zhuāng"],
+["xiu1", "xiū"],
+["nü3", "nǚ"],
+["lüe4", "lüè"],
+["ma5", "ma"],
+["n2", "n"]
+]
+}

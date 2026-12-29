@@ -5,7 +5,9 @@ import pytest
 
 from mandarin_speech_coach.pinyin import initial_and_final, read, with_tone_mark
 
-PARTS = json.loads((Path(__file__).parent / "data" / "pinyin_parts.json").read_text("utf-8"))
+DATA = Path(__file__).parent / "data"
+PARTS = json.loads((DATA / "pinyin_parts.json").read_text("utf-8"))
+MARKS = json.loads((DATA / "tone_marks.json").read_text("utf-8"))["marks"]
 
 
 def test_every_syllable_is_cut_into_initial_and_final():
@@ -13,23 +15,7 @@ def test_every_syllable_is_cut_into_initial_and_final():
         assert initial_and_final(bare) == (initial, final), bare
 
 
-@pytest.mark.parametrize(
-    ("numbered", "marked"),
-    [
-        ("han4", "hàn"),
-        ("hao3", "hǎo"),
-        ("gou3", "gǒu"),
-        ("hui4", "huì"),
-        ("jiu3", "jiǔ"),
-        ("xie4", "xiè"),
-        ("zhuang1", "zhuāng"),
-        ("xiu1", "xiū"),
-        ("nü3", "nǚ"),
-        ("lüe4", "lüè"),
-        ("ma5", "ma"),
-        ("n2", "n"),
-    ],
-)
+@pytest.mark.parametrize(("numbered", "marked"), MARKS)
 def test_the_tone_mark_goes_on_the_right_vowel(numbered, marked):
     assert with_tone_mark(numbered) == marked
 

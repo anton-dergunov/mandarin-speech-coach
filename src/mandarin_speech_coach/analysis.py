@@ -40,6 +40,14 @@ class Pitch:
 
 
 @dataclass(frozen=True)
+class ExpectedSyllable(PhraseSyllable):
+    """A syllable of a phrase that nobody has said yet."""
+
+    expected: Shape
+    """What native speakers do with its usual tone between its neighbours."""
+
+
+@dataclass(frozen=True)
 class TargetSyllable(PhraseSyllable):
     """A syllable of the phrase, and where it is in the original recording, in seconds."""
 

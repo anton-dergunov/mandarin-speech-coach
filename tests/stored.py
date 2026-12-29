@@ -30,6 +30,7 @@ CASES = {
     "as-expected": Case("weather", "今天天气很好"),
     "one-mistake": Case("weather-one-mistake", "今天天气很好"),
     "two-mistakes": Case("weather-two-mistakes", "今天天气很好"),
+    "wrong-sound": Case("weather-wrong-sound", "今天天气很好"),
     "one-too-many": Case("weather", "今天天气好"),
     "nothing-heard": Case("weather", "今天天气很好", silent=True),
     "long": Case("cinema", "明天我想跟老师一起去北京看电影"),

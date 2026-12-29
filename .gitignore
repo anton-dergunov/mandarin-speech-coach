@@ -60,3 +60,6 @@ temp/
 /ANALYSIS.md
 /data/
 /private/
+
+# Node
+node_modules/

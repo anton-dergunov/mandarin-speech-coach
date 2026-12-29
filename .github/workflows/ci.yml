@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Install locked dependencies
-        run: uv sync --locked --extra plot
+        run: uv sync --locked --extra plot --extra server
 
       - name: Check
         run: |
@@ -36,3 +36,17 @@ jobs:
           uv run mypy
           uv run pytest
           uv run speech-coach --help
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Check and build the web app
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build

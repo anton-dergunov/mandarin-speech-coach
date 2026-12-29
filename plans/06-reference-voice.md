@@ -15,8 +15,9 @@ This also answers "what should it look like?" better than a drawn shape: like th
 - [ ] **The voice must be right more often than our check is wrong.** Look at every phrase where they disagree. A synthesizer that says 了 as `liǎo` teaches a mistake.
 - [ ] **Store** a recording once per phrase and voice, with its `Analysis`, model and settings. A phrase typed by the user gets one on first use. Without a network or a key, the local voice speaks.
 - [ ] **Overlay:** both curves on the learner's time, each reference syllable stretched to the learner's syllable, in semitones around each speaker's own median.
+- [ ] **Compare by ear:** yours, then theirs, for the whole phrase and for one syllable, each with one tap and one key. The owner asked for both.
 - [ ] **Playback** of single syllables: 30 ms more on each side, soft edges. One syllable cut from speech sounds strange, so offer the word as well.
-- [ ] **Slower speech** (0.75×) without changing the pitch, by the browser.
+- [ ] **Slower speech** (0.75× and 0.5×) without changing the pitch, by the browser, for the reference voice and for one's own recording.
 
 ## Tests
 

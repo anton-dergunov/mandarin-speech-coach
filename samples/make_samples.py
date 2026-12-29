@@ -37,9 +37,14 @@ PHRASES = {
     "cinema": ("zm_yunxi", "明天我想跟老师一起去北京看电影"),
     "weather-two-mistakes": ("zf_xiaoxiao", "今天天气很好"),
     "weather-one-mistake": ("zf_xiaoxiao", "今天天气很好"),
+    "weather-wrong-sound": ("zf_xiaoxiao", "今天天气很好"),
 }
-SAID_INSTEAD = {"weather-two-mistakes": "今天天骑很号", "weather-one-mistake": "今天天气很号"}
-"""Mistakes on purpose: other characters, whose tones are wrong for the phrase."""
+SAID_INSTEAD = {
+    "weather-two-mistakes": "今天天骑很号",
+    "weather-one-mistake": "今天天气很号",
+    "weather-wrong-sound": "今天天记很好",
+}
+"""Mistakes on purpose: other characters, with a wrong tone or a wrong consonant for the phrase."""
 
 # A syllable: its sounds, the arrow of its tone, and an `n` or `ŋ` that closes it.
 SYLLABLE = re.compile(r"[^→↗↓↘\s,]+[→↗↓↘](?:[nŋ](?![aeiouyəɤɛʊɨɥjw]))?")
