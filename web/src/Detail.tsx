@@ -4,7 +4,7 @@ import { Character, Marked, Pinyin } from "./Columns";
 import { Contour } from "./Contour";
 import { Curve } from "./Curve";
 import type { Column, Unit } from "./comparison";
-import { type Page, pageAbout, pageOf } from "./guide/content";
+import { type Page, pageAbout, pageOf, SYLLABLES } from "./guide/content";
 import { HOW_IT_SOUNDS, usualTone, writtenTone } from "./pinyin";
 
 interface Props {
@@ -29,11 +29,17 @@ export function Detail(props: Props) {
   const { target, heard, said, reference, tone, expected } = column;
   const shown = target ?? heard;
   if (!shown) return null;
+  const letters = shown.pinyin.slice(0, -1);
   const curve = said?.melody.said;
   const model = reference?.melody.said.points;
   return (
     <section className="detail" aria-label="One syllable">
-      <h2><Pinyin syllable={shown} /> <Character of={shown} /></h2>
+      <h2>
+        <Explained by={SYLLABLES.has(letters) ? { at: "syllable", id: letters } : undefined} onExplain={onExplain}>
+          <Pinyin syllable={shown} />
+        </Explained>{" "}
+        <Character of={shown} />
+      </h2>
       {target ? <Comparison column={column} target={target} onExplain={onExplain} /> : <p>Heard in addition to the phrase.</p>}
       {target?.reason && (
         <p className="why">

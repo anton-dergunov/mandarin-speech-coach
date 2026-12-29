@@ -18,7 +18,7 @@ from pypinyin import Style, lazy_pinyin
 from mandarin_speech_coach.pinyin import is_chinese
 
 HERE = Path(__file__).parent
-SYLLABLES = HERE.parents[1] / "tests" / "data" / "pinyin_parts.json"
+SYLLABLES = HERE.parents[1] / "web" / "src" / "guide" / "syllables.json"
 
 TONES = {1: ["˥"], 2: ["˧˥"], 3: ["˨˩˦"], 4: ["˥˩"], 5: ["˩", "˧", ""]}
 """The neutral tone has three forms in the acoustic model. The aligner takes the best."""

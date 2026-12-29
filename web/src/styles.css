@@ -156,6 +156,7 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 .guide .waiting { position: absolute; top: 58px; right: 18px; z-index: 1; margin: 0; background: var(--paper); }
 .guide h2 { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 14px 0 0; font-size: 24px; line-height: 1.2; }
 .guide h2 .letters { font-size: 44px; line-height: 1; }
+.guide h2 .long { font-size: 28px; }
 .guide h2 .contour { font-size: 34px; }
 .guide h3 { margin: 22px 0 6px; font-size: 14px; color: var(--ink-2); }
 .guide h4 { display: flex; gap: 6px; align-items: center; margin: 0 0 2px; font-size: 18px; font-weight: 600; }
@@ -174,6 +175,18 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 .tiles .contour { font-size: 22px; }
 .tiles small { font-size: 12px; color: var(--ink-2); }
 .credits { margin-top: 26px; font-size: 14px; color: var(--ink-2); }
+.tiles .letters { font-size: 19px; }
+.guide .caption + .tiles { margin-bottom: 12px; }
+.see { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 600; }
+.table { max-height: 70vh; margin-top: 12px; overflow: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
+.table table { width: auto; table-layout: auto; border-collapse: separate; border-spacing: 0; }
+.table th { position: sticky; z-index: 1; padding: 0 10px; background: var(--box); white-space: nowrap; }
+.table thead th { top: 0; height: 40px; }
+.table thead td { position: sticky; top: 0; left: 0; z-index: 2; background: var(--box); }
+.table tbody th { left: 0; text-align: left; vertical-align: middle; }
+.table tbody td { padding: 0; border-top: 1px solid var(--rule); }
+.table tbody button:not(.link) { width: 100%; min-width: 48px; min-height: 40px; padding: 0 8px; }
+.table tbody button:not(.link):hover { background: var(--ink); color: var(--paper); }
 .pair { padding: 12px 0 14px; border-top: 1px solid var(--rule); }
 .heard-instead { margin-top: 14px; padding: 12px 14px 14px; border: 1.5px solid var(--ink); border-radius: 12px; }
 .pair .actions { flex-wrap: wrap; margin-top: 10px; }

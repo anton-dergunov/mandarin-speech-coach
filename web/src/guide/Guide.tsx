@@ -4,7 +4,8 @@ import { Contour } from "../Contour";
 import { Curve } from "../Curve";
 import { withToneMark } from "../pinyin";
 import {
-  comparisons, GUIDE, hasPage, type Page, type Pair, recordingOf, syllablesOf,
+  comparisons, GUIDE, hasPage, lettersOf, type Page, type Pair, recordingOf, recordingsWith, type Sound,
+  SYLLABLES, syllablesOf, wordsWith,
 } from "./content";
 import { Mouth } from "./Mouth";
 
@@ -79,6 +80,9 @@ export function Guide(props: Props) {
       </p>
       {page.at === "start" ? <Start {...tools} />
         : page.at === "credits" ? <Credits />
+        : page.at === "table" ? <SyllableTable {...tools} />
+        : page.at === "spelling" ? <SpellingPage {...tools} />
+        : page.at === "syllable" ? <SyllablePage id={page.id} {...tools} />
         : page.at === "rule" ? <RulePage id={page.id} {...tools} />
         : page.at === "tone" ? <TonePage id={page.id} beside={page.beside} {...tools} />
         : <SoundPage part={page.at} id={page.id} beside={page.beside} {...tools} />}
@@ -109,13 +113,125 @@ function Start({ onGo }: Tools) {
           <button key={id} onClick={() => onGo({ at: "rule", id })}>{one.title}</button>
         ))}
       </div>
-      <h3>First sounds of a syllable</h3>
+      <h3>Syllables</h3>
       <div className="tiles">
-        {Object.keys(GUIDE.initials).map((id) => (
-          <button key={id} className="letters" onClick={() => onGo({ at: "initial", id })}>{id}</button>
+        <button onClick={() => onGo({ at: "table" })}>All {SYLLABLES.size} syllables</button>
+        <button onClick={() => onGo({ at: "spelling" })}>Where the letters mislead</button>
+      </div>
+      <Sounds title="First sounds of a syllable" part="initial" of={GUIDE.initials} onGo={onGo} />
+      <Sounds title="The rest of a syllable" part="final" of={GUIDE.finals} onGo={onGo} />
+      <button className="link credits" onClick={() => onGo({ at: "credits" })}>Who made the recordings and drawings</button>
+    </>
+  );
+}
+
+/** Those that English lacks come first: they need the guide most. */
+function Sounds({ title, part, of, onGo }: {
+  title: string; part: "initial" | "final"; of: Record<string, Sound>; onGo: Tools["onGo"];
+}) {
+  const tiles = (hard: boolean) => (
+    <div className="tiles">
+      {Object.keys(of).filter((id) => Boolean(of[id]!.hard) === hard).map((id) => (
+        <button key={id} className="letters" onClick={() => onGo({ at: part, id })}>{lettersOf(part, id)}</button>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      <h3>{title}</h3>
+      <p className="caption">Unlike English</p>
+      {tiles(true)}
+      <p className="caption">Closer to English</p>
+      {tiles(false)}
+    </>
+  );
+}
+
+/** A link to the page of a sound. */
+const Letters = ({ part, id, short, onGo }: {
+  part: "initial" | "final"; id: string; short?: boolean; onGo: Tools["onGo"];
+}) => (
+  <button className="link" aria-label={lettersOf(part, id)} onClick={() => onGo({ at: part, id })}>
+    {short ? lettersOf(part, id).split(" ")[0] : lettersOf(part, id)}
+  </button>
+);
+
+function SpellingPage({ onGo }: Tools) {
+  return (
+    <>
+      <h2>Where the letters mislead</h2>
+      {GUIDE.spelling.map(({ title, text, about }) => (
+        <Fragment key={title}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p className="see">{about.map(([part, id]) => <Letters key={id} part={part} id={id} onGo={onGo} />)}</p>
+        </Fragment>
+      ))}
+      <More sources={["polyu-spelling", "phonology"]} />
+    </>
+  );
+}
+
+/** Initials against finals. */
+function SyllableTable({ onGo }: Tools) {
+  const initials = ["", ...Object.keys(GUIDE.initials)];
+  const at = new Map([...SYLLABLES.values()].map((one) => [`${one.initial} ${one.final}`, one.written]));
+  return (
+    <>
+      <h2>All {SYLLABLES.size} syllables</h2>
+      <p>Only a few exclamations are missing. Each has up to four tones.</p>
+      <div className="table" tabIndex={0} role="region" aria-label="Table of syllables">
+        <table>
+          <thead>
+            <tr><td />{initials.map((id) => <th key={id} scope="col">{id && <Letters part="initial" id={id} onGo={onGo} />}</th>)}</tr>
+          </thead>
+          <tbody>
+            {Object.keys(GUIDE.finals).map((final) => (
+              <tr key={final}>
+                <th scope="row"><Letters part="final" id={final} short onGo={onGo} /></th>
+                {initials.map((initial) => {
+                  const id = at.get(`${initial} ${final}`);
+                  return <td key={initial}>{id && <button onClick={() => onGo({ at: "syllable", id })}>{id}</button>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+/** Put together from the pages of its two sounds. */
+function SyllablePage({ id, ...tools }: Tools & { id: string }) {
+  const { initial, final } = SYLLABLES.get(id)!;
+  const sounds = ([["initial", initial], ["final", final]] as const).filter(([, one]) => one);
+  const { spelling } = GUIDE.finals[final]!;
+  const words = wordsWith(id);
+  return (
+    <>
+      <h2>
+        <span className="letters">{id}</span>
+        {recordingsWith(id).map((key) => <Person key={key} of={key} {...tools} />)}
+      </h2>
+      {sounds.map(([part, one]) => (
+        <Fragment key={part}>
+          <h3><Letters part={part} id={one} onGo={tools.onGo} /></h3>
+          <ol>{(part === "initial" ? GUIDE.initials : GUIDE.finals)[one]!.do.map((step) => <li key={step}>{step}</li>)}</ol>
+        </Fragment>
+      ))}
+      {/* Not where the letters of the two simply stand side by side. */}
+      {spelling && (initial + final !== id || final === "i") && <><h3>Spelling</h3><p>{spelling}</p></>}
+      <h3>Tones</h3>
+      <div className="tiles">
+        {([1, 2, 3, 4] as const).map((tone) => (
+          <button key={tone} className={`letters tone-${tone}`} onClick={() => tools.onGo({ at: "tone", id: String(tone) })}>
+            <span className="said-as">{withToneMark(id + tone)}</span>
+          </button>
         ))}
       </div>
-      <button className="link credits" onClick={() => onGo({ at: "credits" })}>Who made the recordings and drawings</button>
+      <p className="caption">Not every syllable has words in all four.</p>
+      {words.length > 0 && <Words words={words} {...tools} />}
     </>
   );
 }
@@ -124,7 +240,10 @@ function SoundPage({ part, id, beside, ...tools }: Tools & { part: "initial" | "
   const sound = (part === "initial" ? GUIDE.initials : GUIDE.finals)[id]!;
   return (
     <>
-      <h2><span className="letters">{id}</span> <Person of={sound.recording} {...tools} /></h2>
+      <h2>
+        <span className={sound.letters && sound.letters.length > 3 ? "letters long" : "letters"}>{lettersOf(part, id)}</span>{" "}
+        {sound.recording && <Person of={sound.recording} {...tools} />}
+      </h2>
       <Confused part={part} id={id} beside={beside} {...tools} />
       <h3>Do this</h3>
       <ol>{sound.do.map((one) => <li key={one}>{one}</li>)}</ol>
@@ -166,7 +285,7 @@ function RulePage({ id, ...tools }: Tools & { id: string }) {
   const rule = GUIDE.rules[id]!;
   return (
     <>
-      <h2>{rule.title}</h2>
+      <h2>{rule.title}{rule.recording && <Person of={rule.recording} {...tools} />}</h2>
       {rule.text.map((one) => <p key={one}>{one}</p>)}
       {rule.words.length > 0 && <Examples words={rule.words} {...tools} />}
       <More sources={rule.sources} />
@@ -192,7 +311,7 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
 }) {
   const all = comparisons(part, id).filter(({ other }) => (other === beside) !== Boolean(others));
   if (!all.length) return null;
-  const name = (one: string) => part === "tone" ? <Contour tone={Number(one) as Tone} /> : one;
+  const name = (one: string) => part === "tone" ? <Contour tone={Number(one) as Tone} /> : lettersOf(part, one);
   return (
     <>
       {others && <h3>Easily confused</h3>}
@@ -322,8 +441,8 @@ function Credits() {
         ))}
       </ul>
       <p>
-        The mouth is drawn after <Outside to="https://commons.wikimedia.org/wiki/File:Voiceless_alveolo-palatal_fricative_articulation.svg">a drawing by Tavin and Nardog</Outside>,{" "}
-        <Outside to="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Outside>. We cut it, added labels, and drew the tongue for zh, ch and sh anew. Ours has the same licence.
+        The mouth is drawn after <Outside to="https://commons.wikimedia.org/wiki/File:Voiceless_alveolo-palatal_fricative_articulation.svg">drawings by Tavin and Nardog</Outside>,{" "}
+        <Outside to="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Outside>. We cut it, added labels, and drew the tongue for zh, ch, sh and r anew. No phonetician has checked it. Ours has the same licence.
       </p>
     </>
   );

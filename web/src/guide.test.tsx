@@ -2,6 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { CoachError } from "./coach";
+import { hasPage, lettersOf, SYLLABLES } from "./guide/content";
 import { attempts, columns, open, press, read, setWidth, speak, THEIRS } from "./page";
 import { outlineOf, stored } from "./stored";
 
@@ -66,6 +67,33 @@ it("goes back page by page, and then to the syllable it came from", async () => 
   press("Escape");
   expect(guide()).toBeNull();
   expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
+it("puts a syllable together from its two sounds, and says why it is written as it is", async () => {
+  await open("wrong-sound");
+  await speak();
+  fireEvent.click(columns()[3]!);
+  fireEvent.click(inDetail().getByRole("button", { name: "qì" }));
+  expect(title()).toMatch(/^qi/);
+  expect(inGuide().getByLabelText("Hear 天气")).toBeTruthy();
+
+  fireEvent.click(inGuide().getByText("All sounds and tones"));
+  fireEvent.click(inGuide().getByText("All 411 syllables"));
+  fireEvent.click(inGuide().getByRole("button", { name: "qu" }));
+
+  expect(title()).toBe("qu");
+  expect(guide()!.textContent).toContain("After j, q and x it is u");
+  fireEvent.click(inGuide().getByRole("button", { name: "ü" }));
+  expect(title()).toMatch(/^ü/);
+});
+
+it("has a page for every sound of every syllable, under the letters that learners know", async () => {
+  for (const { initial, final } of SYLLABLES.values()) {
+    if (initial) expect(hasPage("initial", initial)).toBe(true);
+    expect(hasPage("final", final)).toBe(true);
+  }
+  expect([SYLLABLES.get("liu")!.final, lettersOf("final", "iou")]).toEqual(["iou", "iu"]);
+  expect([SYLLABLES.get("shi")!.final, SYLLABLES.get("si")!.final]).toEqual(["i-zh", "i-z"]);
 });
 
 it("can be read before anything was recorded", async () => {

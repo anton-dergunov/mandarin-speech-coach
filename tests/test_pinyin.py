@@ -6,7 +6,8 @@ import pytest
 from mandarin_speech_coach.pinyin import initial_and_final, read, with_tone_mark
 
 DATA = Path(__file__).parent / "data"
-PARTS = json.loads((DATA / "pinyin_parts.json").read_text("utf-8"))
+GUIDE = Path(__file__).parents[1] / "web" / "src" / "guide"
+PARTS = json.loads((GUIDE / "syllables.json").read_text("utf-8"))
 MARKS = json.loads((DATA / "tone_marks.json").read_text("utf-8"))["marks"]
 
 

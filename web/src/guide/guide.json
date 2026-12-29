@@ -254,9 +254,739 @@
   "唱": {
    "pinyin": "chang4",
    "meaning": "to sing"
+  },
+  "八": {
+   "pinyin": "ba1",
+   "meaning": "eight"
+  },
+  "杯子": {
+   "pinyin": "bei1 zi5",
+   "meaning": "cup"
+  },
+  "北京": {
+   "pinyin": "bei3 jing1",
+   "meaning": "Beijing"
+  },
+  "怕": {
+   "pinyin": "pa4",
+   "meaning": "to fear"
+  },
+  "跑": {
+   "pinyin": "pao3",
+   "meaning": "to run"
+  },
+  "朋友": {
+   "pinyin": "peng2 you5",
+   "meaning": "friend"
+  },
+  "苹果": {
+   "pinyin": "ping2 guo3",
+   "meaning": "apple"
+  },
+  "慢": {
+   "pinyin": "man4",
+   "meaning": "slow"
+  },
+  "忙": {
+   "pinyin": "mang2",
+   "meaning": "busy"
+  },
+  "明天": {
+   "pinyin": "ming2 tian1",
+   "meaning": "tomorrow"
+  },
+  "飞": {
+   "pinyin": "fei1",
+   "meaning": "to fly"
+  },
+  "饭": {
+   "pinyin": "fan4",
+   "meaning": "meal, rice"
+  },
+  "风": {
+   "pinyin": "feng1",
+   "meaning": "wind"
+  },
+  "房子": {
+   "pinyin": "fang2 zi5",
+   "meaning": "house"
+  },
+  "大": {
+   "pinyin": "da4",
+   "meaning": "big"
+  },
+  "对": {
+   "pinyin": "dui4",
+   "meaning": "right"
+  },
+  "读": {
+   "pinyin": "du2",
+   "meaning": "to read"
+  },
+  "东西": {
+   "pinyin": "dong1 xi5",
+   "meaning": "thing"
+  },
+  "他": {
+   "pinyin": "ta1",
+   "meaning": "he"
+  },
+  "图": {
+   "pinyin": "tu2",
+   "meaning": "picture"
+  },
+  "听": {
+   "pinyin": "ting1",
+   "meaning": "to listen"
+  },
+  "你": {
+   "pinyin": "ni3",
+   "meaning": "you"
+  },
+  "男": {
+   "pinyin": "nan2",
+   "meaning": "male"
+  },
+  "女": {
+   "pinyin": "nü3",
+   "meaning": "female"
+  },
+  "蓝": {
+   "pinyin": "lan2",
+   "meaning": "blue"
+  },
+  "路": {
+   "pinyin": "lu4",
+   "meaning": "road"
+  },
+  "绿": {
+   "pinyin": "lü4",
+   "meaning": "green"
+  },
+  "狗": {
+   "pinyin": "gou3",
+   "meaning": "dog"
+  },
+  "高": {
+   "pinyin": "gao1",
+   "meaning": "tall"
+  },
+  "贵": {
+   "pinyin": "gui4",
+   "meaning": "expensive"
+  },
+  "哥哥": {
+   "pinyin": "ge1 ge5",
+   "meaning": "older brother"
+  },
+  "口": {
+   "pinyin": "kou3",
+   "meaning": "mouth"
+  },
+  "看": {
+   "pinyin": "kan4",
+   "meaning": "to look"
+  },
+  "快": {
+   "pinyin": "kuai4",
+   "meaning": "fast"
+  },
+  "咖啡": {
+   "pinyin": "ka1 fei1",
+   "meaning": "coffee"
+  },
+  "喝": {
+   "pinyin": "he1",
+   "meaning": "to drink"
+  },
+  "黑": {
+   "pinyin": "hei1",
+   "meaning": "black"
+  },
+  "花": {
+   "pinyin": "hua1",
+   "meaning": "flower"
+  },
+  "人": {
+   "pinyin": "ren2",
+   "meaning": "person"
+  },
+  "热": {
+   "pinyin": "re4",
+   "meaning": "hot"
+  },
+  "肉": {
+   "pinyin": "rou4",
+   "meaning": "meat"
+  },
+  "日本": {
+   "pinyin": "ri4 ben3",
+   "meaning": "Japan"
+  },
+  "走": {
+   "pinyin": "zou3",
+   "meaning": "to walk"
+  },
+  "在": {
+   "pinyin": "zai4",
+   "meaning": "to be at"
+  },
+  "菜": {
+   "pinyin": "cai4",
+   "meaning": "dish, vegetables"
+  },
+  "从": {
+   "pinyin": "cong2",
+   "meaning": "from"
+  },
+  "错": {
+   "pinyin": "cuo4",
+   "meaning": "wrong"
+  },
+  "村": {
+   "pinyin": "cun1",
+   "meaning": "village"
+  },
+  "四": {
+   "pinyin": "si4",
+   "meaning": "four"
+  },
+  "岁": {
+   "pinyin": "sui4",
+   "meaning": "year of age"
+  },
+  "送": {
+   "pinyin": "song4",
+   "meaning": "to give, to see off"
+  },
+  "哦": {
+   "pinyin": "o2",
+   "meaning": "oh"
+  },
+  "饿": {
+   "pinyin": "e4",
+   "meaning": "hungry"
+  },
+  "来": {
+   "pinyin": "lai2",
+   "meaning": "to come"
+  },
+  "放": {
+   "pinyin": "fang4",
+   "meaning": "to put"
+  },
+  "分": {
+   "pinyin": "fen1",
+   "meaning": "minute"
+  },
+  "冷": {
+   "pinyin": "leng3",
+   "meaning": "cold"
+  },
+  "东": {
+   "pinyin": "dong1",
+   "meaning": "east"
+  },
+  "红": {
+   "pinyin": "hong2",
+   "meaning": "red"
+  },
+  "二": {
+   "pinyin": "er4",
+   "meaning": "two"
+  },
+  "儿子": {
+   "pinyin": "er2 zi5",
+   "meaning": "son"
+  },
+  "字": {
+   "pinyin": "zi4",
+   "meaning": "character"
+  },
+  "次": {
+   "pinyin": "ci4",
+   "meaning": "time (once, twice)"
+  },
+  "下": {
+   "pinyin": "xia4",
+   "meaning": "below"
+  },
+  "牙": {
+   "pinyin": "ya2",
+   "meaning": "tooth"
+  },
+  "鞋": {
+   "pinyin": "xie2",
+   "meaning": "shoe"
+  },
+  "写": {
+   "pinyin": "xie3",
+   "meaning": "to write"
+  },
+  "谢谢": {
+   "pinyin": "xie4 xie5",
+   "meaning": "thank you"
+  },
+  "叫": {
+   "pinyin": "jiao4",
+   "meaning": "to be called"
+  },
+  "票": {
+   "pinyin": "piao4",
+   "meaning": "ticket"
+  },
+  "六": {
+   "pinyin": "liu4",
+   "meaning": "six"
+  },
+  "有": {
+   "pinyin": "you3",
+   "meaning": "to have"
+  },
+  "酒": {
+   "pinyin": "jiu3",
+   "meaning": "alcohol"
+  },
+  "面": {
+   "pinyin": "mian4",
+   "meaning": "noodles"
+  },
+  "心": {
+   "pinyin": "xin1",
+   "meaning": "heart"
+  },
+  "音乐": {
+   "pinyin": "yin1 yue4",
+   "meaning": "music"
+  },
+  "两": {
+   "pinyin": "liang3",
+   "meaning": "two (of something)"
+  },
+  "墙": {
+   "pinyin": "qiang2",
+   "meaning": "wall"
+  },
+  "星": {
+   "pinyin": "xing1",
+   "meaning": "star"
+  },
+  "用": {
+   "pinyin": "yong4",
+   "meaning": "to use"
+  },
+  "熊": {
+   "pinyin": "xiong2",
+   "meaning": "bear"
+  },
+  "哟": {
+   "pinyin": "yo1",
+   "meaning": "oh!"
+  },
+  "五": {
+   "pinyin": "wu3",
+   "meaning": "five"
+  },
+  "画": {
+   "pinyin": "hua4",
+   "meaning": "to draw"
+  },
+  "我": {
+   "pinyin": "wo3",
+   "meaning": "I"
+  },
+  "左": {
+   "pinyin": "zuo3",
+   "meaning": "left"
+  },
+  "外": {
+   "pinyin": "wai4",
+   "meaning": "outside"
+  },
+  "坏": {
+   "pinyin": "huai4",
+   "meaning": "bad"
+  },
+  "关": {
+   "pinyin": "guan1",
+   "meaning": "to close"
+  },
+  "晚": {
+   "pinyin": "wan3",
+   "meaning": "late"
+  },
+  "玩": {
+   "pinyin": "wan2",
+   "meaning": "to play"
+  },
+  "春": {
+   "pinyin": "chun1",
+   "meaning": "spring"
+  },
+  "问": {
+   "pinyin": "wen4",
+   "meaning": "to ask"
+  },
+  "光": {
+   "pinyin": "guang1",
+   "meaning": "light"
+  },
+  "黄": {
+   "pinyin": "huang2",
+   "meaning": "yellow"
+  },
+  "忘": {
+   "pinyin": "wang4",
+   "meaning": "to forget"
+  },
+  "嗡": {
+   "pinyin": "weng1",
+   "meaning": "buzz"
+  },
+  "鱼": {
+   "pinyin": "yu2",
+   "meaning": "fish"
+  },
+  "月": {
+   "pinyin": "yue4",
+   "meaning": "moon, month"
+  },
+  "雪": {
+   "pinyin": "xue3",
+   "meaning": "snow"
+  },
+  "全": {
+   "pinyin": "quan2",
+   "meaning": "whole"
+  },
+  "远": {
+   "pinyin": "yuan3",
+   "meaning": "far"
+  },
+  "选": {
+   "pinyin": "xuan3",
+   "meaning": "to choose"
+  },
+  "云": {
+   "pinyin": "yun2",
+   "meaning": "cloud"
+  },
+  "裙子": {
+   "pinyin": "qun2 zi5",
+   "meaning": "skirt"
+  },
+  "爸": {
+   "pinyin": "ba4",
+   "meaning": "dad"
+  },
+  "赛": {
+   "pinyin": "sai4",
+   "meaning": "match"
+  },
+  "扫": {
+   "pinyin": "sao3",
+   "meaning": "to sweep"
+  },
+  "入": {
+   "pinyin": "ru4",
+   "meaning": "to enter"
+  },
+  "神": {
+   "pinyin": "shen2",
+   "meaning": "god"
+  },
+  "考": {
+   "pinyin": "kao3",
+   "meaning": "to take an exam"
+  },
+  "学": {
+   "pinyin": "xue2",
+   "meaning": "to learn"
+  },
+  "裙": {
+   "pinyin": "qun2",
+   "meaning": "skirt"
+  },
+  "琴": {
+   "pinyin": "qin2",
+   "meaning": "musical instrument"
+  },
+  "哥": {
+   "pinyin": "ge1",
+   "meaning": "older brother"
+  },
+  "锅": {
+   "pinyin": "guo1",
+   "meaning": "pot"
+  },
+  "葱": {
+   "pinyin": "cong1",
+   "meaning": "spring onion"
+  },
+  "灯": {
+   "pinyin": "deng1",
+   "meaning": "lamp"
+  },
+  "妹": {
+   "pinyin": "mei4",
+   "meaning": "younger sister"
+  },
+  "十二": {
+   "pinyin": "shi2 er4",
+   "meaning": "twelve"
   }
  },
  "initials": {
+  "b": {
+   "ipa": "p",
+   "name": "voiceless bilabial stop",
+   "recording": "ba1",
+   "do": [
+    "Close the lips and open them with no puff of air, like the “p” in “spin”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With p you feel a clear puff.",
+   "spelling": "After b, p, m and f, uo is written o: bo is b + uo.",
+   "words": [
+    "八",
+    "杯子",
+    "北京",
+    "爸爸"
+   ],
+   "more": [
+    "The voice begins only with the vowel, so it is not quite an English “b”. In a light syllable it may begin earlier."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "p": {
+   "ipa": "pʰ",
+   "name": "aspirated voiceless bilabial stop",
+   "recording": "pa4",
+   "do": [
+    "Close the lips and open them with a strong puff of air, like the “p” in “pin”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is b.",
+   "spelling": "After b, p, m and f, uo is written o: po is p + uo.",
+   "words": [
+    "怕",
+    "跑",
+    "朋友",
+    "苹果"
+   ],
+   "more": [
+    "The puff is the whole difference between p and b. Neither has any voice."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "m": {
+   "ipa": "m",
+   "name": "bilabial nasal",
+   "recording": "ma3",
+   "do": [
+    "Say the “m” in “man”."
+   ],
+   "check": "The lips are closed, and the voice hums through the nose.",
+   "spelling": "After b, p, m and f, uo is written o: mo is m + uo.",
+   "words": [
+    "买",
+    "慢",
+    "忙",
+    "明天"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "f": {
+   "ipa": "f",
+   "name": "voiceless labiodental fricative",
+   "recording": "fei1",
+   "do": [
+    "Say the “f” in “fan”."
+   ],
+   "check": "The lower lip touches the upper teeth. If the lips stay out of it, it is h.",
+   "spelling": "After b, p, m and f, uo is written o: fo is f + uo.",
+   "words": [
+    "飞",
+    "饭",
+    "风",
+    "房子"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "d": {
+   "ipa": "t",
+   "name": "voiceless alveolar stop",
+   "recording": "da4",
+   "do": [
+    "Touch behind the upper front teeth with the tip of the tongue.",
+    "Let go with no puff of air, like the “t” in “study”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With t you feel a clear puff.",
+   "words": [
+    "大",
+    "对",
+    "读",
+    "东西"
+   ],
+   "more": [
+    "The voice begins only with the vowel, so it is not quite an English “d”. In a light syllable it may begin earlier."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "t": {
+   "ipa": "tʰ",
+   "name": "aspirated voiceless alveolar stop",
+   "recording": "ta1",
+   "do": [
+    "Touch behind the upper front teeth with the tip of the tongue.",
+    "Let go with a strong puff of air, like the “t” in “tie”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is d.",
+   "words": [
+    "他",
+    "图",
+    "听",
+    "天气"
+   ],
+   "more": [
+    "The puff is the whole difference between t and d. Neither has any voice."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "n": {
+   "ipa": "n",
+   "name": "alveolar nasal",
+   "recording": "ni3",
+   "do": [
+    "Say the “n” in “no”."
+   ],
+   "check": "Pinch your nose: n stops at once. With l it goes on.",
+   "words": [
+    "你",
+    "男",
+    "女",
+    "奶奶"
+   ],
+   "more": [
+    "Many Cantonese speakers say l for n in their own language. In Mandarin the two must stay apart."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "l": {
+   "ipa": "l",
+   "name": "alveolar lateral approximant",
+   "recording": "lai2",
+   "do": [
+    "Say the “l” in “let”."
+   ],
+   "check": "Pinch your nose: l goes on. With n it stops.",
+   "words": [
+    "蓝",
+    "路",
+    "绿",
+    "老师"
+   ],
+   "more": [
+    "Many Cantonese speakers say l for n in their own language. In Mandarin the two must stay apart."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "g": {
+   "ipa": "k",
+   "name": "voiceless velar stop",
+   "recording": "ge1",
+   "do": [
+    "Close the back of the mouth with the back of the tongue.",
+    "Let go with no puff of air, like the “k” in “skirt”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With k you feel a clear puff.",
+   "words": [
+    "狗",
+    "高",
+    "贵",
+    "哥哥"
+   ],
+   "more": [
+    "The voice begins only with the vowel, so it is not quite an English “g”. In a light syllable it may begin earlier."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "k": {
+   "ipa": "kʰ",
+   "name": "aspirated voiceless velar stop",
+   "recording": "kan4",
+   "do": [
+    "Close the back of the mouth with the back of the tongue.",
+    "Let go with a strong puff of air, like the “k” in “kin”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is g.",
+   "words": [
+    "口",
+    "看",
+    "快",
+    "咖啡"
+   ],
+   "more": [
+    "The puff is the whole difference between k and g. Neither has any voice."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "h": {
+   "ipa": "x",
+   "name": "voiceless velar fricative",
+   "recording": "hao3",
+   "hard": true,
+   "mouth": "back",
+   "do": [
+    "Raise the back of the tongue towards the soft palate, as for k, but leave a gap.",
+    "Let the air rub through it, like a soft “ch” in Scottish “loch”."
+   ],
+   "check": "Say a long k that never closes. You feel the air at the back of the mouth, not in the throat.",
+   "words": [
+    "好",
+    "喝",
+    "黑",
+    "花"
+   ],
+   "more": [
+    "It varies from this sound to nearly an English “h”, and an English “h” is understood.",
+    "Close to it: German “ach”, Russian х, only softer."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
   "j": {
    "ipa": "tɕ",
    "name": "voiceless alveolo-palatal affricate",
@@ -265,7 +995,7 @@
    "closes": true,
    "do": [
     "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
-    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little, but round them before ü.",
     "Say something like the “j” in “jeep”, softly, with no puff of air."
    ],
    "check": "Hold your palm in front of your mouth. You feel almost nothing. With q you feel a clear puff.",
@@ -285,7 +1015,8 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
-   ]
+   ],
+   "hard": true
   },
   "q": {
    "ipa": "tɕʰ",
@@ -295,7 +1026,7 @@
    "closes": true,
    "do": [
     "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
-    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little, but round them before ü.",
     "Say something like the “ch” in “cheap”, with a strong puff of air. It is never “kw”."
    ],
    "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is j.",
@@ -314,7 +1045,8 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
-   ]
+   ],
+   "hard": true
   },
   "x": {
    "ipa": "ɕ",
@@ -323,7 +1055,7 @@
    "mouth": "down",
    "do": [
     "Rest the tip of the tongue behind the lower front teeth, and keep it there.",
-    "Raise the front of the tongue, not the tip. Spread the lips a little.",
+    "Raise the front of the tongue, not the tip. Spread the lips a little, but round them before ü.",
     "Let the air hiss through. It lies between “s” in “see” and “sh” in “she”. It is never “ks”."
    ],
    "check": "Say a long “sh”, then let the tip of the tongue drop behind the lower teeth and spread the lips. The hiss gets brighter.",
@@ -343,7 +1075,8 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
-   ]
+   ],
+   "hard": true
   },
   "zh": {
    "ipa": "ʈʂ",
@@ -371,7 +1104,8 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
-   ]
+   ],
+   "hard": true
   },
   "ch": {
    "ipa": "ʈʂʰ",
@@ -399,7 +1133,8 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
-   ]
+   ],
+   "hard": true
   },
   "sh": {
    "ipa": "ʂ",
@@ -427,10 +1162,1022 @@
     "polyu-initials",
     "sinosplice",
     "tianjin"
+   ],
+   "hard": true
+  },
+  "r": {
+   "ipa": "ɻ",
+   "name": "voiced retroflex (apical post-alveolar) approximant",
+   "recording": "re4",
+   "hard": true,
+   "mouth": "up",
+   "do": [
+    "Point the tip of the tongue up, to just behind the gum ridge, as for sh. It touches nothing.",
+    "Turn the voice on. Keep the lips flat: do not round them as for an English “r”."
+   ],
+   "check": "Hold a long “sh”, then add your voice without moving the tongue. That is r. An American “r” bunches the tongue in the middle of the mouth, with an idle tip.",
+   "spelling": "The i after zh, ch, sh and r is not “ee”. Hold the tongue where it is and let the voice go on: zhī, chī, shī, rì.",
+   "words": [
+    "人",
+    "热",
+    "肉",
+    "日本"
+   ],
+   "more": [
+    "Some speakers let it buzz, close to the “s” in “measure”. Others do not. Both are right."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials",
+    "sinosplice-how"
+   ]
+  },
+  "z": {
+   "ipa": "ts",
+   "name": "voiceless alveolar affricate",
+   "recording": "zai4",
+   "hard": true,
+   "mouth": "teeth",
+   "closes": true,
+   "do": [
+    "Put the tip of the tongue behind the upper front teeth.",
+    "Say something like the “ds” in “beds”, without voice and with no puff of air. It is never the “z” in “zoo”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel almost nothing. With c you feel a clear puff.",
+   "spelling": "The i after z, c and s is not “ee”. Hold the tongue where it is and let the voice go on: zì, cì, sì.",
+   "words": [
+    "早",
+    "走",
+    "在",
+    "再见"
+   ],
+   "more": [
+    "Many books call z, c and s dental. The tip may also rest at the lower teeth."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "c": {
+   "ipa": "tsʰ",
+   "name": "aspirated voiceless alveolar affricate",
+   "recording": "cai4",
+   "hard": true,
+   "mouth": "teeth",
+   "closes": true,
+   "do": [
+    "Put the tip of the tongue behind the upper front teeth.",
+    "Say the “ts” in “cats”, with a strong puff of air. It is never a “k”."
+   ],
+   "check": "Hold your palm in front of your mouth. You feel a clear puff. If you do not, it is z.",
+   "spelling": "The i after z, c and s is not “ee”. Hold the tongue where it is and let the voice go on: zì, cì, sì.",
+   "words": [
+    "菜",
+    "从",
+    "错",
+    "村"
+   ],
+   "more": [
+    "Many books call z, c and s dental. The tip may also rest at the lower teeth."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
+   ]
+  },
+  "s": {
+   "ipa": "s",
+   "name": "voiceless alveolar fricative",
+   "recording": "san1",
+   "mouth": "teeth",
+   "do": [
+    "Bring the tip of the tongue close behind the upper front teeth.",
+    "Let the air hiss through, as in “see”."
+   ],
+   "check": "The hiss is bright and sharp. If it is dark, the tongue is too far back, and it is sh.",
+   "spelling": "The i after z, c and s is not “ee”. Hold the tongue where it is and let the voice go on: zì, cì, sì.",
+   "words": [
+    "三",
+    "四",
+    "岁",
+    "送"
+   ],
+   "more": [
+    "Many books call z, c and s dental. The tip may also rest at the lower teeth."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-initials"
    ]
   }
  },
- "finals": {},
+ "finals": {
+  "a": {
+   "ipa": "a",
+   "name": "open central vowel",
+   "recording": "ta1",
+   "do": [
+    "Open the mouth wide and say “ah”, as in “father”."
+   ],
+   "check": "The mouth is as open as for any sound of Mandarin.",
+   "words": [
+    "他",
+    "大",
+    "爸爸"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-finals"
+   ]
+  },
+  "o": {
+   "ipa": "o",
+   "name": "mid back rounded vowel",
+   "do": [
+    "Round the lips and say a short “aw”, without a glide to “oo”."
+   ],
+   "check": "The lips are round from the beginning to the end.",
+   "words": [
+    "哦"
+   ],
+   "more": [
+    "Only in exclamations. In bo, po, mo and fo the letter o stands for uo."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-finals"
+   ]
+  },
+  "e": {
+   "ipa": "ɤ",
+   "name": "mid back unrounded vowel",
+   "recording": "e4",
+   "hard": true,
+   "do": [
+    "Say a long “oh”, and hold the tongue still.",
+    "Now spread the lips. What you hear is e."
+   ],
+   "check": "Smile while you say it. If the lips are round, it is o. If it sounds like the “e” in “bed”, the tongue is too far forward.",
+   "words": [
+    "哥哥",
+    "饿",
+    "喝",
+    "热"
+   ],
+   "more": [
+    "The tongue starts a little higher and opens slightly.",
+    "After i and ü, and before i, the letter e is another sound: see ie, üe and ei."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-finals",
+    "sinosplice-letters"
+   ]
+  },
+  "ai": {
+   "ipa": "ai̯",
+   "name": "diphthong",
+   "recording": "ai4",
+   "do": [
+    "Say “eye”: a clear “ah” that glides up to a short “ee”."
+   ],
+   "check": "The mouth begins open and nearly closes.",
+   "words": [
+    "买",
+    "来",
+    "在"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters"
+   ]
+  },
+  "ei": {
+   "ipa": "ei̯",
+   "name": "diphthong",
+   "recording": "fei1",
+   "do": [
+    "Say the “ay” in “say”."
+   ],
+   "check": "The mouth is half open from the beginning, not wide as for ai.",
+   "words": [
+    "飞",
+    "黑",
+    "没有"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters"
+   ]
+  },
+  "ao": {
+   "ipa": "au̯",
+   "name": "diphthong",
+   "recording": "hao3",
+   "do": [
+    "Say the “ow” in “cow”: a clear “ah” that glides to a short “oo”."
+   ],
+   "check": "The mouth begins wide open. The lips end only a little rounded.",
+   "words": [
+    "好",
+    "高",
+    "早"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters"
+   ]
+  },
+  "ou": {
+   "ipa": "ou̯",
+   "name": "diphthong",
+   "recording": "dou4",
+   "do": [
+    "Say the “o” in “go”: an “oh” that glides to a short “oo”."
+   ],
+   "check": "The lips are round from the beginning. It is not the “ou” in “out”.",
+   "words": [
+    "走",
+    "口",
+    "狗"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters"
+   ]
+  },
+  "an": {
+   "ipa": "an",
+   "name": "open vowel with a dental nasal",
+   "recording": "san1",
+   "do": [
+    "Say a short, bright “ah”, with the tongue forward.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "words": [
+    "饭",
+    "山",
+    "慢"
+   ],
+   "more": [
+    "The ending changes the vowel before it: the a of an lies further forward than the a of ang. Listen for that too.",
+    "In quick speech the tongue may not quite touch, and only the vowel sounds through the nose."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters"
+   ]
+  },
+  "ang": {
+   "ipa": "aŋ",
+   "name": "open vowel with a velar nasal",
+   "recording": "mang2",
+   "do": [
+    "Say a dark “ah”, far back in the mouth.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "words": [
+    "放",
+    "忙",
+    "唱"
+   ],
+   "more": [
+    "The ending changes the vowel before it: the a of ang lies further back than the a of an. Listen for that too."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters"
+   ]
+  },
+  "en": {
+   "ipa": "ən",
+   "name": "mid vowel with a dental nasal",
+   "recording": "ren2",
+   "do": [
+    "Say the light “e” in “taken”.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "words": [
+    "分",
+    "人",
+    "很好"
+   ],
+   "more": [
+    "Many speakers in Taiwan make en and eng alike. The standard keeps them apart."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters",
+    "nasal-mergers"
+   ]
+  },
+  "eng": {
+   "ipa": "əŋ",
+   "name": "mid vowel with a velar nasal",
+   "recording": "leng3",
+   "do": [
+    "Say the “ung” in “hung”, with a relaxed mouth.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "words": [
+    "风",
+    "冷",
+    "朋友"
+   ],
+   "more": [
+    "Many speakers in Taiwan make en and eng alike. The standard keeps them apart."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters",
+    "nasal-mergers"
+   ]
+  },
+  "ong": {
+   "ipa": "ʊŋ",
+   "name": "near-close rounded vowel with a velar nasal",
+   "recording": "zhong1",
+   "do": [
+    "Round the lips and say the “oo” in “took”.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "The lips are round. If they are not, it is eng.",
+   "words": [
+    "东",
+    "红",
+    "中国"
+   ],
+   "more": [
+    "How open the vowel is differs from speaker to speaker."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters"
+   ]
+  },
+  "er": {
+   "ipa": "ɚ",
+   "name": "r-coloured vowel",
+   "recording": "er4",
+   "hard": true,
+   "do": [
+    "Say the “er” in American “butter”, with the tip of the tongue drawn up and back."
+   ],
+   "check": "It is a syllable of its own, with nothing before it.",
+   "spelling": "At the end of another syllable 儿 is only an r: 哪儿 is nǎr.",
+   "words": [
+    "二",
+    "十二",
+    "儿子"
+   ],
+   "more": [
+    "Many speakers open it more, close to “are”, above all in 二."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "erhua"
+   ]
+  },
+  "i": {
+   "ipa": "i",
+   "name": "close front unrounded vowel",
+   "recording": "ni3",
+   "do": [
+    "Say the “ee” in “see”, with spread lips."
+   ],
+   "check": "The lips are spread, and the tongue is high in front.",
+   "spelling": "By itself it is written yi.",
+   "words": [
+    "你",
+    "鸡",
+    "七"
+   ],
+   "more": [
+    "The same letter is another sound after zh, ch, sh, r and after z, c, s."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-finals",
+    "polyu-spelling"
+   ]
+  },
+  "i-zh": {
+   "ipa": "ɻ̩",
+   "name": "syllabic retroflex approximant",
+   "recording": "shi4",
+   "letters": "-i after zh ch sh r",
+   "hard": true,
+   "mouth": "up",
+   "do": [
+    "Say zh, ch, sh or r, and leave the tongue where it is.",
+    "Let the voice go on through the same gap."
+   ],
+   "check": "The tongue does not move from beginning to end. If you hear “ee”, it moved forward.",
+   "spelling": "The letter i also stands for the “ee” in nǐ, and for a third sound after z, c and s.",
+   "words": [
+    "吃",
+    "是",
+    "纸",
+    "日本"
+   ],
+   "more": [
+    "Some books write it as a vowel, [ɨ]."
+   ],
+   "sources": [
+    "phonology",
+    "sinosplice-letters"
+   ]
+  },
+  "i-z": {
+   "ipa": "ɹ̩",
+   "name": "syllabic alveolar approximant",
+   "recording": "si4",
+   "letters": "-i after z c s",
+   "hard": true,
+   "mouth": "teeth",
+   "do": [
+    "Say z, c or s, and leave the tongue where it is.",
+    "Let the voice go on through the same gap. It has a trace of “zzz”."
+   ],
+   "check": "The tongue does not move from beginning to end. If you hear “ee”, it moved.",
+   "spelling": "The letter i also stands for the “ee” in nǐ, and for a third sound after zh, ch, sh and r.",
+   "words": [
+    "四",
+    "字",
+    "次",
+    "丝"
+   ],
+   "more": [
+    "Some books write it as a vowel, [ɨ]."
+   ],
+   "sources": [
+    "phonology",
+    "sinosplice-letters"
+   ]
+  },
+  "ia": {
+   "ipa": "ja",
+   "name": "vowel with a glide",
+   "recording": "jia1",
+   "do": [
+    "Begin with a very short “ee” and open at once to “ah”: the “ya” in “yard”."
+   ],
+   "check": "One syllable, not two.",
+   "spelling": "By itself it is written ya.",
+   "words": [
+    "家",
+    "下",
+    "牙"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ie": {
+   "ipa": "je",
+   "name": "vowel with a glide",
+   "recording": "xie4",
+   "do": [
+    "Begin with a very short “ee”, then the “e” in “yes”."
+   ],
+   "check": "The e here is not the one in gē. The tongue is in front.",
+   "spelling": "By itself it is written ye.",
+   "words": [
+    "鞋",
+    "写",
+    "谢谢"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "iao": {
+   "ipa": "jau̯",
+   "name": "diphthong with a glide",
+   "recording": "xiao3",
+   "do": [
+    "Begin with a very short “ee”, then “ow” as in “cow”, all in one go."
+   ],
+   "check": "The mouth opens wide in the middle.",
+   "spelling": "By itself it is written yao.",
+   "words": [
+    "小",
+    "叫",
+    "票"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "iou": {
+   "ipa": "jou̯",
+   "name": "diphthong with a glide",
+   "recording": "liu4",
+   "letters": "iu",
+   "hard": true,
+   "do": [
+    "Begin with a very short “ee”, then the “o” in “go”: close to “yo” in “yo-yo”."
+   ],
+   "check": "There is an o in it, though iu does not show it. It is clearest in tones 3 and 4.",
+   "spelling": "The full form is iou. After a first sound it is written iu: liù. By itself it is written you.",
+   "words": [
+    "六",
+    "有",
+    "酒"
+   ],
+   "more": [
+    "In tones 1 and 2 some speakers say it nearly as it is written, without the o."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ian": {
+   "ipa": "jɛn",
+   "name": "vowel with a glide and a dental nasal",
+   "recording": "tian1",
+   "hard": true,
+   "do": [
+    "Say “yen”: a very short “ee”, then the “e” in “then”.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "It rhymes with “ten”. If it sounds like “yahn”, the mouth is too open.",
+   "spelling": "By itself it is written yan. The a is only in the spelling.",
+   "words": [
+    "钱",
+    "面",
+    "天气"
+   ],
+   "more": [
+    "The vowel lies between “e” and “a”, depending on the speaker."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "in": {
+   "ipa": "in",
+   "name": "close front vowel with a dental nasal",
+   "recording": "xin1",
+   "do": [
+    "Say the “ee” in “see”, but short.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "spelling": "By itself it is written yin.",
+   "words": [
+    "心",
+    "今天",
+    "音乐"
+   ],
+   "more": [
+    "Many speakers in Taiwan make in and ing alike. The standard keeps them apart."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters",
+    "nasal-mergers",
+    "polyu-spelling"
+   ]
+  },
+  "iang": {
+   "ipa": "jaŋ",
+   "name": "vowel with a glide and a velar nasal",
+   "recording": "liang3",
+   "do": [
+    "Begin with a very short “ee”, then a dark “ah”.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "The a is a real “ah” here, unlike in ian.",
+   "spelling": "By itself it is written yang.",
+   "words": [
+    "想",
+    "两",
+    "墙"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ing": {
+   "ipa": "iŋ",
+   "name": "close front vowel with a velar nasal",
+   "recording": "ting1",
+   "do": [
+    "Say the “ee” in “see”.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "spelling": "By itself it is written ying.",
+   "words": [
+    "星",
+    "听",
+    "明天"
+   ],
+   "more": [
+    "Many speakers in Taiwan make in and ing alike. The standard keeps them apart."
+   ],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters",
+    "nasal-mergers",
+    "polyu-spelling"
+   ]
+  },
+  "iong": {
+   "ipa": "jʊŋ",
+   "name": "rounded vowel with a glide and a velar nasal",
+   "recording": "xiong2",
+   "do": [
+    "Begin with a very short “ee”, with the lips already round, then go on as in ong.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "The lips are round from the beginning.",
+   "spelling": "By itself it is written yong.",
+   "words": [
+    "用",
+    "熊"
+   ],
+   "more": [
+    "It is rare: only jiong, qiong, xiong and yong."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "io": {
+   "ipa": "jo",
+   "name": "vowel with a glide",
+   "do": [
+    "Begin with a very short “ee”, then a short “aw”."
+   ],
+   "check": "One syllable, not two.",
+   "spelling": "It is written yo.",
+   "words": [
+    "哟"
+   ],
+   "more": [
+    "Only in the exclamation 哟."
+   ],
+   "sources": [
+    "phonology"
+   ]
+  },
+  "u": {
+   "ipa": "u",
+   "name": "close back rounded vowel",
+   "recording": "bu4",
+   "do": [
+    "Round the lips to a small opening and say the “oo” in “boot”."
+   ],
+   "check": "The tongue is far back. If it comes forward, you get ü.",
+   "spelling": "By itself it is written wu. After j, q, x and y the letter u is not this sound but ü.",
+   "words": [
+    "五",
+    "路",
+    "书"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-finals",
+    "polyu-spelling"
+   ]
+  },
+  "ua": {
+   "ipa": "wa",
+   "name": "vowel with a glide",
+   "recording": "hua1",
+   "do": [
+    "Begin with a very short “oo” and open at once to “ah”: “wah”."
+   ],
+   "check": "One syllable, not two.",
+   "spelling": "By itself it is written wa.",
+   "words": [
+    "花",
+    "画"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "uo": {
+   "ipa": "wo",
+   "name": "vowel with a glide",
+   "recording": "duo1",
+   "do": [
+    "Begin with a very short “oo”, then a short “aw”."
+   ],
+   "check": "The lips are round to the end, and open a little on the way.",
+   "spelling": "By itself it is written wo. After b, p, m and f it is written o: bo is b + uo.",
+   "words": [
+    "我",
+    "左",
+    "错"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-finals",
+    "polyu-spelling"
+   ]
+  },
+  "uai": {
+   "ipa": "wai̯",
+   "name": "diphthong with a glide",
+   "recording": "kuai4",
+   "do": [
+    "Begin with a very short “oo”, then “eye”: “why”, without an “h”."
+   ],
+   "check": "The mouth opens wide in the middle.",
+   "spelling": "By itself it is written wai.",
+   "words": [
+    "快",
+    "外",
+    "坏"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "uei": {
+   "ipa": "wei̯",
+   "name": "diphthong with a glide",
+   "recording": "dui4",
+   "letters": "ui",
+   "hard": true,
+   "do": [
+    "Begin with a very short “oo”, then “ay”: like “way”, never like “we”."
+   ],
+   "check": "There is an e in it, though ui does not show it. It is clearest in tones 3 and 4.",
+   "spelling": "The full form is uei. After a first sound it is written ui: duì. By itself it is written wei.",
+   "words": [
+    "对",
+    "水",
+    "贵"
+   ],
+   "more": [
+    "In tones 1 and 2 some speakers say it nearly as it is written, without the e."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "uan": {
+   "ipa": "wan",
+   "name": "vowel with a glide and a dental nasal",
+   "recording": "duan3",
+   "do": [
+    "Begin with a very short “oo”, then a bright “ah”.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "spelling": "By itself it is written wan. After j, q, x and y the letters uan stand for üan.",
+   "words": [
+    "关",
+    "晚",
+    "玩"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "uen": {
+   "ipa": "wən",
+   "name": "mid vowel with a glide and a dental nasal",
+   "recording": "chun1",
+   "letters": "un",
+   "hard": true,
+   "do": [
+    "Begin with a very short “oo”, then the light “e” in “taken”.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "There is a light e in it, though un does not show it.",
+   "spelling": "The full form is uen. After a first sound it is written un: chūn. By itself it is written wen. After j, q, x and y the letters un stand for ün.",
+   "words": [
+    "村",
+    "春",
+    "问"
+   ],
+   "more": [
+    "In tones 1 and 2 some speakers say it nearly as it is written, without the e."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "uang": {
+   "ipa": "waŋ",
+   "name": "vowel with a glide and a velar nasal",
+   "recording": "huang2",
+   "do": [
+    "Begin with a very short “oo”, then a dark “ah”.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "spelling": "By itself it is written wang.",
+   "words": [
+    "光",
+    "黄",
+    "忘"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ueng": {
+   "ipa": "wəŋ",
+   "name": "mid vowel with a glide and a velar nasal",
+   "do": [
+    "Begin with a very short “oo”, then go on as in eng.",
+    "End with the back of the tongue raised, as in “sing”. The tip stays down, and no hard “g” follows."
+   ],
+   "check": "At the end, feel the tip of the tongue. For -n it is up, for -ng it is down.",
+   "spelling": "It is always written weng.",
+   "words": [
+    "嗡"
+   ],
+   "more": [
+    "It never follows a first sound, and is very rare."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ü": {
+   "ipa": "y",
+   "name": "close front rounded vowel",
+   "recording": "lü4",
+   "hard": true,
+   "do": [
+    "Say a long “ee”, and hold the tongue still.",
+    "Now round the lips, as if to whistle. What you hear is ü."
+   ],
+   "check": "Go back and forth between i and ü: only the lips move. If it sounds like “oo”, the tongue has slipped back.",
+   "spelling": "The dots are written only after n and l. After j, q and x it is u: qu. By itself it is yu.",
+   "words": [
+    "女",
+    "绿",
+    "鱼",
+    "去"
+   ],
+   "more": [
+    "Close to it: French u, German ü."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-finals",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "üe": {
+   "ipa": "ɥe",
+   "name": "vowel with a glide",
+   "recording": "xue2",
+   "hard": true,
+   "do": [
+    "Begin with a very short ü, then the “e” in “yes”."
+   ],
+   "check": "The lips are round at the beginning and open on the way.",
+   "spelling": "After j, q and x it is written ue: xué. By itself it is yue.",
+   "words": [
+    "月",
+    "雪",
+    "学习"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "üan": {
+   "ipa": "ɥɛn",
+   "name": "vowel with a glide and a dental nasal",
+   "recording": "yuan2",
+   "hard": true,
+   "do": [
+    "Begin with a very short ü, then the “e” in “then”.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "It ends like ian, only the beginning has round lips.",
+   "spelling": "After j, q and x it is written uan: quán. By itself it is yuan.",
+   "words": [
+    "全",
+    "远",
+    "选"
+   ],
+   "more": [
+    "Some speakers open the vowel more, towards “a”."
+   ],
+   "sources": [
+    "phonology",
+    "polyu-compound",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  },
+  "ün": {
+   "ipa": "yn",
+   "name": "close front rounded vowel with a dental nasal",
+   "recording": "yun2",
+   "hard": true,
+   "do": [
+    "Say ü, but short.",
+    "End with the tip of the tongue up, behind the upper front teeth, as in “n”."
+   ],
+   "check": "The lips are round, the tongue is in front. If it sounds like “oon”, the tongue has slipped back.",
+   "spelling": "After j, q and x it is written un: qún. By itself it is yun.",
+   "words": [
+    "云",
+    "裙子"
+   ],
+   "more": [],
+   "sources": [
+    "phonology",
+    "iowa-nasals",
+    "sinosplice-letters",
+    "polyu-spelling"
+   ]
+  }
+ },
  "tones": {
   "1": {
    "name": "High and level",
@@ -615,8 +2362,147 @@
    "sources": [
     "measured"
    ]
+  },
+  "er": {
+   "title": "儿 at the end",
+   "recording": "nar3",
+   "text": [
+    "In the north many words end in 儿. It is no syllable of its own there: the tongue only curls up at the end of the one before. 哪儿 is one syllable, nǎr.",
+    "An n or i before it disappears: 一点儿 ends in “-iar”, not “-ianr”.",
+    "Many southern speakers avoid it, and say 哪里 instead of 哪儿. This app still counts 儿 as a syllable, so it may call it missing when you say it right."
+   ],
+   "words": [],
+   "reasons": [],
+   "sources": [
+    "erhua",
+    "phonology"
+   ]
   }
  },
+ "spelling": [
+  {
+   "title": "u is sometimes ü",
+   "text": "After j, q, x and y the letter u stands for ü: qù, xué, yuán, yún. The dots are written only in nü and lü, where nu and lu exist too.",
+   "about": [
+    [
+     "final",
+     "ü"
+    ],
+    [
+     "final",
+     "üe"
+    ],
+    [
+     "final",
+     "üan"
+    ],
+    [
+     "final",
+     "ün"
+    ]
+   ]
+  },
+  {
+   "title": "Three sounds for i",
+   "text": "It is “ee” in nǐ and qī. After zh, ch, sh, r and after z, c, s it only carries on the sound before it.",
+   "about": [
+    [
+     "final",
+     "i"
+    ],
+    [
+     "final",
+     "i-zh"
+    ],
+    [
+     "final",
+     "i-z"
+    ]
+   ]
+  },
+  {
+   "title": "iu, ui and un hide a vowel",
+   "text": "They are short for iou, uei and uen: liù, duì, chūn. By themselves they are written you, wei and wen, and show it.",
+   "about": [
+    [
+     "final",
+     "iou"
+    ],
+    [
+     "final",
+     "uei"
+    ],
+    [
+     "final",
+     "uen"
+    ]
+   ]
+  },
+  {
+   "title": "The a in ian is an e",
+   "text": "tiān sounds like “tyen”. In iang and in an the a is a real “ah”. üan is close to “en” too.",
+   "about": [
+    [
+     "final",
+     "ian"
+    ],
+    [
+     "final",
+     "üan"
+    ]
+   ]
+  },
+  {
+   "title": "e is not one sound",
+   "text": "In gē it is a sound that English lacks. In ie, üe and ei it is close to the “e” in “yes”, and in en and eng it is light, as in “taken”.",
+   "about": [
+    [
+     "final",
+     "e"
+    ],
+    [
+     "final",
+     "ie"
+    ],
+    [
+     "final",
+     "ei"
+    ],
+    [
+     "final",
+     "en"
+    ]
+   ]
+  },
+  {
+   "title": "bo is b + uo",
+   "text": "After b, p, m and f the u of uo is not written.",
+   "about": [
+    [
+     "final",
+     "uo"
+    ]
+   ]
+  },
+  {
+   "title": "y and w are no first sounds",
+   "text": "They only show where a syllable begins: yi is i, wu is u, yu is ü, yao is iao, wo is uo.",
+   "about": [
+    [
+     "final",
+     "i"
+    ],
+    [
+     "final",
+     "u"
+    ],
+    [
+     "final",
+     "ü"
+    ]
+   ]
+  }
+ ],
  "pairs": [
   {
    "part": "initial",
@@ -785,6 +2671,330 @@
     "骂"
    ],
    "tell": "Both start high. 1 stays there, 4 falls."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "p",
+    "b"
+   ],
+   "words": [
+    "怕",
+    "爸"
+   ],
+   "tell": "The lips do the same. p has a puff of air, b has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "t",
+    "d"
+   ],
+   "words": [
+    "图",
+    "读"
+   ],
+   "tell": "The tongue is the same. t has a puff of air, d has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "k",
+    "g"
+   ],
+   "words": [
+    "口",
+    "狗"
+   ],
+   "tell": "The tongue is the same. k has a puff of air, g has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "c",
+    "z"
+   ],
+   "words": [
+    "菜",
+    "在"
+   ],
+   "tell": "The tongue is the same. c has a puff of air, z has none."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "c",
+    "s"
+   ],
+   "words": [
+    "菜",
+    "赛"
+   ],
+   "tell": "c begins with a stop, like “ts”. s is only a hiss, as long as you like."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "z",
+    "s"
+   ],
+   "words": [
+    "早",
+    "扫"
+   ],
+   "tell": "z begins with a stop, like “ds”. s is only a hiss, as long as you like."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "r",
+    "l"
+   ],
+   "words": [
+    "入",
+    "路"
+   ],
+   "tell": "For l the tip of the tongue touches behind the teeth. For r it touches nothing."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "r",
+    "sh"
+   ],
+   "words": [
+    "人",
+    "神"
+   ],
+   "tell": "The tongue is nearly the same. r has voice, sh is only a hiss."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "n",
+    "l"
+   ],
+   "words": [
+    "男",
+    "蓝"
+   ],
+   "tell": "For n the air goes through the nose. For l it goes past the sides of the tongue."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "h",
+    "f"
+   ],
+   "words": [
+    "黑",
+    "飞"
+   ],
+   "tell": "For f the lower lip touches the teeth. For h the lips do nothing, and the air rubs at the back."
+  },
+  {
+   "part": "initial",
+   "between": [
+    "h",
+    "k"
+   ],
+   "words": [
+    "好",
+    "考"
+   ],
+   "tell": "k closes the back of the mouth and opens with a puff. For h it never closes."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ü",
+    "u"
+   ],
+   "words": [
+    "绿",
+    "路"
+   ],
+   "tell": "Both have round lips. For ü the tongue is in front, for u it is far back."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ü",
+    "i"
+   ],
+   "words": [
+    "女",
+    "你"
+   ],
+   "tell": "The tongue is the same. For ü the lips are round, for i they are spread."
+  },
+  {
+   "part": "final",
+   "between": [
+    "üe",
+    "ie"
+   ],
+   "words": [
+    "学",
+    "鞋"
+   ],
+   "tell": "Only the lips differ: round at the beginning of üe, spread for ie."
+  },
+  {
+   "part": "final",
+   "between": [
+    "üan",
+    "ian"
+   ],
+   "words": [
+    "全",
+    "钱"
+   ],
+   "tell": "Only the lips differ: round at the beginning of üan, spread for ian."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ün",
+    "in"
+   ],
+   "words": [
+    "裙",
+    "琴"
+   ],
+   "tell": "Only the lips differ: round for ün, spread for in."
+  },
+  {
+   "part": "final",
+   "between": [
+    "e",
+    "uo"
+   ],
+   "words": [
+    "哥",
+    "锅"
+   ],
+   "tell": "For e the lips are spread, for uo they are round."
+  },
+  {
+   "part": "final",
+   "between": [
+    "an",
+    "ang"
+   ],
+   "words": [
+    "饭",
+    "放"
+   ],
+   "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The a of an is brighter, the a of ang darker."
+  },
+  {
+   "part": "final",
+   "between": [
+    "en",
+    "eng"
+   ],
+   "words": [
+    "分",
+    "风"
+   ],
+   "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The vowel of eng lies a little further back."
+  },
+  {
+   "part": "final",
+   "between": [
+    "in",
+    "ing"
+   ],
+   "words": [
+    "心",
+    "星"
+   ],
+   "tell": "-n ends with the tip of the tongue up, -ng with the back of it. This is the hardest of these pairs, also for many speakers in Taiwan."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ian",
+    "iang"
+   ],
+   "words": [
+    "钱",
+    "墙"
+   ],
+   "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The vowels differ clearly: “yen” against a dark “yahng”."
+  },
+  {
+   "part": "final",
+   "between": [
+    "uan",
+    "uang"
+   ],
+   "words": [
+    "关",
+    "光"
+   ],
+   "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The a of uan is brighter, the a of uang darker."
+  },
+  {
+   "part": "final",
+   "between": [
+    "uen",
+    "ong"
+   ],
+   "words": [
+    "村",
+    "葱"
+   ],
+   "tell": "un begins with a glide and ends with the tip of the tongue up. ong has one vowel and ends at the back."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ong",
+    "eng"
+   ],
+   "words": [
+    "东",
+    "灯"
+   ],
+   "tell": "For ong the lips are round, for eng they are not."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ou",
+    "uo"
+   ],
+   "words": [
+    "走",
+    "左"
+   ],
+   "tell": "ou begins open and closes to “oo”. uo begins with “oo” and opens."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ei",
+    "ai"
+   ],
+   "words": [
+    "妹",
+    "卖"
+   ],
+   "tell": "ai begins with a wide open mouth, ei with a half open one."
+  },
+  {
+   "part": "final",
+   "between": [
+    "ao",
+    "ou"
+   ],
+   "words": [
+    "早",
+    "走"
+   ],
+   "tell": "ao begins with a wide open “ah”, ou with round lips."
   }
  ],
  "sources": {
@@ -815,6 +3025,38 @@
   "measured": {
    "title": "Our own averages of 40 native speakers",
    "url": "https://github.com/anton-dergunov/mandarin-speech-coach/blob/main/docs/tones-and-pitch.md"
+  },
+  "polyu-finals": {
+   "title": "The Hong Kong Polytechnic University: simple finals",
+   "url": "https://www.polyu.edu.hk/bepth/introduction-to-phonetics/simple-finals/"
+  },
+  "polyu-compound": {
+   "title": "The Hong Kong Polytechnic University: compound finals",
+   "url": "https://www.polyu.edu.hk/bepth/introduction-to-phonetics/compound-finals/compound-final-groups/"
+  },
+  "polyu-spelling": {
+   "title": "The Hong Kong Polytechnic University: spelling rules",
+   "url": "https://www.polyu.edu.hk/bepth/introduction-to-phonetics/spelling-rules-in-pinyin/"
+  },
+  "sinosplice-letters": {
+   "title": "John Pasden, Sinosplice: the letters of pinyin",
+   "url": "https://www.sinosplice.com/learn-chinese/pronunciation-of-mandarin-chinese/2"
+  },
+  "sinosplice-how": {
+   "title": "John Pasden, Sinosplice: how to make j q x, zh ch sh and r",
+   "url": "https://www.sinosplice.com/learn-chinese/pronunciation-of-mandarin-chinese/5"
+  },
+  "iowa-nasals": {
+   "title": "Huiqiang Zheng, University of Iowa: finals with -n and -ng",
+   "url": "https://pressbooks.uiowa.edu/zheng/chapter/ie-ue-er-an%e3%80%81en%e3%80%81in%e3%80%81un%e3%80%81un/"
+  },
+  "nasal-mergers": {
+   "title": "Lee-Kim, Chen, Wade & Tamminga: nasal mergers in Taiwan Mandarin",
+   "url": "https://labphon.org/sites/default/files/labphon19/Papers/LabPhon19_paper_142.pdf"
+  },
+  "erhua": {
+   "title": "Wikipedia: Erhua",
+   "url": "https://en.wikipedia.org/wiki/Erhua"
   }
  },
  "recordings": {

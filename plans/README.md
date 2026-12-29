@@ -21,6 +21,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | In progress | – | Claude | Read and listen |
 | [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
+| [18 · Own voice and reference equally loud](18-equal-loudness.md) | Planned | – | Claude | 15 minutes of listening |
 
 **Order.** The app (11, 14, 15, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. 15 explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
 

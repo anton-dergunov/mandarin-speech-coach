@@ -39,6 +39,7 @@ Then open <http://localhost:8530>, press the button or the space bar, and say th
 - **In the middle:** your pitch over the shape that is usual for native speakers. The thin dark line is the reference voice.
 - **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
 - **A tap on a syllable** plays yours and then the reference, and compares its sound and its tone with what was heard. Before the first attempt it plays the reference alone.
+- **How to make it:** a tap on a letter, a tone or a reason in the details explains that sound: what tongue, lips and air do, how to check it, what it is easily confused with, and words to try. The book at the top opens the whole guide, with all 411 syllables. No teacher has checked its texts yet; they name their sources.
 - **Slower:** 1×, 0.75× or 0.5×, without changing the pitch.
 - **Keys:** `Space` records, `P` plays you, `R` the reference, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
 
@@ -117,4 +118,4 @@ npm --prefix web test   # the page; `npm --prefix web run dev` shows changes at 
 
 ## License
 
-[MIT](LICENSE). The speech model, the Kokoro voices and the [samples](samples/README.md) are under Apache 2.0. The optional extra `voice` also installs `phonemizer`, which Kokoro's package asks for and which is under GPL 3. The word lists in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and are under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0. The page uses [IBM Plex Sans](https://github.com/IBM/plex) under the SIL Open Font License.
+[MIT](LICENSE). The speech model, the Kokoro voices and the [samples](samples/README.md) are under Apache 2.0. The optional extra `voice` also installs `phonemizer`, which Kokoro's package asks for and which is under GPL 3. The word lists in [`data/`](src/mandarin_speech_coach/data/LICENSE.txt) come from [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) and are under CC BY-SA 4.0. The pitch shapes there are averages of [AISHELL-3](https://www.openslr.org/93), under Apache 2.0. The recordings and drawings of the guide come from Wikimedia Commons under [their own licences](web/src/guide/LICENSE.txt). The page uses [IBM Plex Sans](https://github.com/IBM/plex) under the SIL Open Font License.

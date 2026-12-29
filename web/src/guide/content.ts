@@ -2,6 +2,7 @@
 
 import type { SpokenSyllable, Tone } from "../analysis";
 import data from "./guide.json";
+import { parts } from "./syllables.json";
 
 export interface Word {
   /** The syllables of the dictionary: `ni3 hao3`. */
@@ -11,12 +12,19 @@ export interface Word {
   meaning: string;
 }
 
+/** Where the drawing puts the tongue. */
+export type Tongue = "down" | "up" | "teeth" | "back";
+
 export interface Sound {
   ipa: string;
   name: string;
   /** Said by a person. A key of `recordings`. */
-  recording: string;
-  mouth?: "down" | "up";
+  recording?: string;
+  /** How learners know it, if that is not the full spelling: `iu` for `iou`. */
+  letters?: string;
+  /** Unlike anything in English. */
+  hard?: boolean;
+  mouth?: Tongue;
   /** The drawing shows the hiss, but the sound begins with a stop. */
   closes?: boolean;
   do: string[];
@@ -44,6 +52,7 @@ export interface Rule {
   title: string;
   text: string[];
   words: string[];
+  recording?: string;
   /** Those of the library that this rule explains. */
   reasons: string[];
   sources: string[];
@@ -55,6 +64,13 @@ export interface Pair {
   between: [string, string];
   words: [string, string];
   tell: string;
+}
+
+/** Where the letters mislead, and the pages that say more. */
+export interface Trap {
+  title: string;
+  text: string;
+  about: ["initial" | "final", string][];
 }
 
 export interface Recording {
@@ -71,6 +87,7 @@ interface Content {
   finals: Record<string, Sound>;
   tones: Record<string, ToneText>;
   rules: Record<string, Rule>;
+  spelling: Trap[];
   pairs: Pair[];
   sources: Record<string, { title: string; url: string }>;
   recordings: Record<string, Recording>;
@@ -81,6 +98,10 @@ export const GUIDE = data as unknown as Content;
 export type Page =
   | { at: "start" }
   | { at: "credits" }
+  | { at: "table" }
+  | { at: "spelling" }
+  /** Without its tone: `qu`. */
+  | { at: "syllable"; id: string }
   | { at: "rule"; id: string }
   /** `beside`: the other sound of a mistake, said or heard. The comparison with it comes first. */
   | { at: "initial" | "final" | "tone"; id: string; beside?: string };
@@ -99,10 +120,14 @@ export function pageOf(
 function idOf(part: Pair["part"], syllable: SpokenSyllable): string {
   if (part === "tone") return String(syllable.spoken[0]);
   if (part === "initial") return syllable.initial;
-  if (syllable.final !== "i") return syllable.final;
-  // One letter for three sounds.
-  if (["zh", "ch", "sh", "r"].includes(syllable.initial)) return "i-zh";
-  return ["z", "c", "s"].includes(syllable.initial) ? "i-z" : "i";
+  return idOfFinal(syllable.initial, syllable.final);
+}
+
+/** One letter i for three sounds. */
+function idOfFinal(initial: string, final: string): string {
+  if (final !== "i") return final;
+  if (["zh", "ch", "sh", "r"].includes(initial)) return "i-zh";
+  return ["z", "c", "s"].includes(initial) ? "i-z" : "i";
 }
 
 /** Where a reason of the library is explained. */
@@ -129,6 +154,24 @@ export function comparisons(part: Pair["part"], id: string): Comparison[] {
       ? { other: between[1], words, tell }
       : { other: between[0], words: [words[1], words[0]], tell });
 }
+
+/** Every syllable of Mandarin without its tone: how it is written, its initial and its final. */
+export const SYLLABLES = new Map(parts.map(([written, initial, final]) =>
+  [written!, { written: written!, initial: initial!, final: idOfFinal(initial!, final!) }]));
+
+/** The guide's words that contain it, short ones first. */
+export const wordsWith = (syllable: string): string[] =>
+  Object.keys(GUIDE.words)
+    .filter((word) => syllablesOf(word).some((one) => one.pinyin.slice(0, -1) === syllable))
+    .sort((one, other) => one.length - other.length);
+
+/** Of this syllable in any tone. */
+export const recordingsWith = (syllable: string): string[] =>
+  Object.keys(GUIDE.recordings).filter((key) => key.slice(0, -1) === syllable);
+
+/** How learners know a sound: `iu` for `iou`. */
+export const lettersOf = (part: Pair["part"], id: string): string =>
+  part === "tone" ? id : TEXTS[part][id]?.letters ?? id;
 
 /** Every syllable of a word, with the tone that is said. */
 export function syllablesOf(text: string): { character: string; pinyin: string; tone: Tone }[] {

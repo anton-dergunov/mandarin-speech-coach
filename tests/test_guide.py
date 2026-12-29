@@ -12,17 +12,31 @@ from mandarin_speech_coach.tones import Reason
 FOLDER = Path(__file__).parents[1] / "web" / "src" / "guide"
 GUIDE = json.loads((FOLDER / "guide.json").read_text("utf-8"))
 SOUNDS = [(part, id, one) for part in ("initial", "final") for id, one in GUIDE[f"{part}s"].items()]
+SYLLABLES = json.loads((FOLDER / "syllables.json").read_text("utf-8"))["parts"]
 TEXTS = [one for _, _, one in SOUNDS] + [*GUIDE["tones"].values(), *GUIDE["rules"].values()]
+
+
+def page_of(initial: str, final: str) -> str:
+    """One letter i for three sounds."""
+    if final == "i" and initial in ("zh", "ch", "sh", "r"):
+        return "i-zh"
+    return "i-z" if final == "i" and initial in ("z", "c", "s") else final
 
 
 def parts(syllable: PhraseSyllable) -> dict[str, str]:
     """Named as the page names them."""
-    final = syllable.final
-    if final == "i" and syllable.initial in ("zh", "ch", "sh", "r"):
-        final = "i-zh"
-    elif final == "i" and syllable.initial in ("z", "c", "s"):
-        final = "i-z"
+    final = page_of(syllable.initial, syllable.final)
     return {"initial": syllable.initial, "final": final, "tone": str(syllable.spoken[0])}
+
+
+def test_every_syllable_leads_to_its_sounds_and_no_sound_is_left_over():
+    assert {initial for _, initial, _ in SYLLABLES} - {""} == set(GUIDE["initials"])
+    assert {page_of(*one) for _, *one in SYLLABLES} == set(GUIDE["finals"])
+
+
+def test_a_trap_of_spelling_leads_to_pages_that_exist():
+    for trap in GUIDE["spelling"]:
+        assert all(id in GUIDE[f"{part}s"] for part, id in trap["about"]), trap
 
 
 def test_every_word_is_read_as_the_library_reads_it():
@@ -74,10 +88,12 @@ def test_every_recording_is_there_and_has_an_author_and_a_licence():
     assert files == {one.name for one in (FOLDER / "recordings").glob("*.ogg")}
     for one in GUIDE["recordings"].values():
         assert one["author"] and one["licence"].startswith("CC BY") and one["licenceUrl"]
+    found = {written: (initial, page_of(initial, final)) for written, initial, final in SYLLABLES}
     for part, id, one in SOUNDS:
-        pinyin = one["recording"]
-        assert pinyin in GUIDE["recordings"]
-        if part == "initial":
-            assert pinyin.startswith(id)
+        if "recording" not in one:
+            assert id in ("o", "io", "ueng")  # there is none of these rare ones
+            continue
+        assert one["recording"] in GUIDE["recordings"]
+        assert found[one["recording"][:-1]][part == "final"] == id, one["recording"]
     for tone, one in GUIDE["tones"].items():
         assert one["recording"] in GUIDE["recordings"] and one["recording"].endswith(tone)

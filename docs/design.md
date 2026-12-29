@@ -85,12 +85,12 @@ gets it as JSON.
 
 ## The guide to sounds and tones
 
-A tap on a letter, a tone or a reason in the details opens the page that explains it. If `j` was heard for `q`, that page begins with the two compared. The book button opens the list of all pages. So far there are pages for j q x, zh ch sh, the five tones and the changes of tones; [Plan 15](../plans/15-sounds-and-tones-explained.md) adds the rest.
+A tap on a letter, a tone or a reason in the details opens the page that explains it. If `j` was heard for `q`, that page begins with the two compared. The book button opens the list of all pages. There is a page for each of the 21 first sounds, 39 endings (three of them written i), the five tones, the changes of tones, and each of the 411 syllables, which is put together from the pages of its two sounds. A table shows all syllables, and one page collects where the letters mislead.
 
 - **For beginners first:** what to do, how to check it, what it is confused with, words to try. Phonetic letters, differences between speakers and sources are folded away under "More".
-- **All texts and example words are in one file,** `web/src/guide/guide.json`. Tests hold its pinyin and tones to those of the library, and every text needs a source.
+- **All texts and example words are in one file,** `web/src/guide/guide.json`. Tests hold its pinyin and tones to those of the library, every text needs a source, and every syllable must lead to its two sounds.
 - **No phonetician and no teacher has checked the texts or the drawing.** They follow the sources that each page names.
-- **The tongue for zh ch sh is our own drawing.** The open drawing of such a sound shows the tip curled back, as in some other languages. In Mandarin it is only raised, to just behind the gum ridge ([Li, Chen & Xiong](https://doi.org/10.1017/S0025100317000287), after Lee & Zee). We drew it from such descriptions, not from an X-ray or a scan. The rest of the mouth, and the tongue for j q x, are from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Voiceless_alveolo-palatal_fricative_articulation.svg).
+- **The tongue for zh ch sh r is our own drawing.** The open drawing of such a sound shows the tip curled back, as in some other languages. In Mandarin it is only raised, to just behind the gum ridge ([Li, Chen & Xiong](https://doi.org/10.1017/S0025100317000287), after Lee & Zee). We drew it from such descriptions, not from an X-ray or a scan. The rest of the mouth, and the tongues for j q x, z c s and h, are from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Voiceless_alveolo-palatal_fricative_articulation.svg).
 - **Single syllables are said by people,** in 54 recordings from Wikimedia Commons that the owner has listened to. 47 are from one collection and 7 from another with a higher voice, so we choose the voice only by choosing the file. The pages use the first collection where it has a fitting syllable. The page of credits names every author.
 - **Example words are said by the reference voice,** when somebody listens.
 

@@ -9,6 +9,7 @@ from mfa import as_words, has_initial, read_textgrid
 from mandarin_speech_coach.pinyin import initial_and_final
 
 DATA = Path(__file__).parent / "data"
+GUIDE = Path(__file__).parents[1] / "web" / "src" / "guide"
 DICTIONARY = Path(__file__).parents[1] / "tools" / "mfa" / "syllables.dict"
 
 # MFA's sounds for each initial. Some have a form of their own before i, u and ü.
@@ -55,7 +56,7 @@ def test_the_sounds_of_every_syllable_begin_with_its_initial():
 
 def test_every_syllable_is_in_the_dictionary_in_every_tone():
     known = {word for word, _ in entries()}
-    parts = json.loads((DATA / "pinyin_parts.json").read_text("utf-8"))["parts"]
+    parts = json.loads((GUIDE / "syllables.json").read_text("utf-8"))["parts"]
     wanted = {f"{bare.replace('ü', 'v')}{tone}" for bare, *_ in parts for tone in range(1, 6)}
     assert wanted <= known
 
