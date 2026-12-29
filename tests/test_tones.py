@@ -118,7 +118,7 @@ def test_the_second_syllable_of_a_doubled_adjective_may_be_neutral(phrase):
 
 
 @pytest.mark.parametrize(
-    "phrase", ["第一", "二十一", "一九八一", "星期一", "一月一日", "一点钟", "一"]
+    "phrase", ["第一", "二十一", "一九八一", "星期一", "一月一日", "一点钟", "正月初一人们", "一"]
 )
 def test_a_number_or_an_order_keeps_the_first_tone_of_yi(phrase):
     assert {one.spoken for one in parse_phrase(phrase) if one.character == "一"} == {(1,)}
@@ -136,7 +136,9 @@ def test_a_number_or_an_order_keeps_the_first_tone_of_yi(phrase):
         ("你得听我的", "得", "dei3"),
         ("他冷得发抖", "得", "de5"),
         ("慢慢地走", "地", "de5"),
+        ("亲亲热热地吃", "地", "de5"),
         ("土地", "地", "di4"),
+        ("有名的大夫", "大", "dai4"),
         ("这条路很长", "长", "chang2"),
         ("时间不长吗", "长", "chang2"),
         ("他长大了", "长", "zhang3"),

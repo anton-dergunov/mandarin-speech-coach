@@ -101,6 +101,27 @@ def test_a_jump_by_an_octave_is_dropped():
     assert found.points == (0.0,) * 20
 
 
+@pytest.mark.parametrize("wrong", [100.0, 380.0])
+def test_a_scrap_an_octave_away_is_cut_off_the_edge(wrong):
+    # A creaky beginning, inside the range of the speaker. The first use had it in 今.
+    hertz = [wrong] * 3 + [200.0] * 12 + [wrong] * 4
+
+    found = pitch.curve(np.arange(19) * STEP, pitch.clean(track_of(hertz), SPEAKER), 0, 1)
+
+    assert found.points == (0.0,) * 20
+    assert (found.start, found.end) == pytest.approx((3 * STEP, 14 * STEP))
+
+
+def test_a_steep_fall_is_no_leap():
+    hertz = 200 * 2 ** (np.linspace(9, -9, 12) / 12)
+
+    found = pitch.curve(np.arange(12) * STEP, pitch.clean(track_of(list(hertz)), SPEAKER), 0, 1)
+
+    assert found.points is not None and None not in found.points
+    assert found.points[0] == pytest.approx(9, abs=0.1)
+    assert found.points[-1] == pytest.approx(-9, abs=0.1)
+
+
 def test_a_single_wrong_frame_is_smoothed_away():
     hertz = [200.0] * 10 + [390.0] + [200.0] * 10
 

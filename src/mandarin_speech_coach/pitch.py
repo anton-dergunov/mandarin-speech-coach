@@ -24,6 +24,11 @@ Below a half, errors by an octave come in. Compared in experiments/pitch.
 """
 LONGEST_BRIDGE = 0.05
 """Seconds without voice that are bridged inside a syllable."""
+LEAP = 9.0
+"""Semitones between two neighbouring frames that no voice can do. Then the extractor took a creaky
+voice for one an octave lower or higher. One learner's syllable in 50 has it, see
+experiments/test-sets.
+"""
 SHORTEST_VOICE = 0.06
 """Seconds of voice that a curve needs."""
 SHORTEST_SYLLABLE = 0.06
@@ -171,6 +176,7 @@ def curve(times: np.ndarray, semitones: np.ndarray, start: float, end: float) ->
     if not voiced.size:
         return Curve(start, end, None, "no voice")
     step = float(times[1] - times[0])
+    voiced = _longest_without_leap(voiced, semitones, round(LONGEST_BRIDGE / step))
     if voiced.size * step < SHORTEST_VOICE:
         return Curve(start, end, None, "too little voice")
     known = times[voiced]
@@ -187,6 +193,12 @@ def curve(times: np.ndarray, semitones: np.ndarray, start: float, end: float) ->
             for one, gap in zip(points, broken & ~on_frame, strict=True)
         ),
     )
+
+
+def _longest_without_leap(voiced: np.ndarray, semitones: np.ndarray, bridge: int) -> np.ndarray:
+    """Mostly a scrap of two frames goes, at an edge. Beyond a long gap the voice may be anywhere."""
+    leaps = (np.abs(np.diff(semitones[voiced])) >= LEAP) & (np.diff(voiced) <= bridge)
+    return max(np.split(voiced, np.flatnonzero(leaps) + 1), key=len)
 
 
 def distance(

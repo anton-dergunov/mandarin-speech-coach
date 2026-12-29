@@ -48,6 +48,8 @@ def say(characters: str) -> list[SpokenSyllable]:
     for position, (one, correction) in enumerate(zip(read(characters), listed, strict=True)):
         alone = single[position] and len(words[word_of[position]]) == 1
         reading = correction or (_reading_alone(characters, position) if alone else None)
+        if one.character == "地" and position - 4 in adjectives:
+            reading = "de5"  # 亲亲热热地吃, where 热地 looks like a word
         if reading and reading != one.pinyin:
             if reading == f"{one.pinyin[:-1]}{NEUTRAL_TONE}" and correction:
                 neutral.add(position)  # it keeps its full tone as a second answer
@@ -77,7 +79,9 @@ def say(characters: str) -> list[SpokenSyllable]:
             repeated = False  # the last 亮 keeps its full tone
         before_fourth = position < last and syllables[position + 1].tone == 4
         changed = 2 if before_fourth else 4
-        if one.character == "一" and position < last and not _is_number(characters, position):
+        # 初一 is a date, but 一 in 当初一直 is not.
+        number = word == "初一" or _is_number(characters, position)
+        if one.character == "一" and position < last and not number:
             if between_equals:
                 set_tones(position, "一 between two equal words", NEUTRAL_TONE, changed)
             elif before_fourth:

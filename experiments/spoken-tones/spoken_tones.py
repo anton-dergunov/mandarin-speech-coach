@@ -234,7 +234,9 @@ def dictionary() -> None:
             if reading[0][0].islower() and len(reading) == len(word)
         ]
         close = [one for one in common if all(map(only_neutral, one, own))]
-        if close:
+        if word in TODAY:
+            best, wrong = TODAY[word], True
+        elif close:
             # Prefer the neutral reading: the library accepts the full one beside it.
             best = max(close, key=lambda one: digits(one).count(NEUTRAL_TONE))
             wrong = best != own and not (own in close and NEUTRAL_TONE in digits(own))
@@ -269,6 +271,9 @@ LONGEST_SPLIT = 3
 """星期天 is needed. Words of four characters changed nothing in the working sentences."""
 REPEATED_VERBS = frozenset({"等等", "谈谈", "抱抱"})
 """As one word they would lose the neutral tone that a repeated verb may have."""
+
+TODAY = {"大夫": ["dai4", "fu5"]}
+"""A doctor. CC-CEDICT also has `da4 fu1`, an official in imperial China."""
 
 CORRECTED = (
     "Words that pypinyin reads otherwise than CC-CEDICT, with the reading of the latter. 5 is neutral.",

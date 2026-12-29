@@ -39,7 +39,7 @@ The speech and the measurement were right, and the expectation was wrong. A tool
 
 The library works them out from the text, without a model, in `tones.py`. Each syllable gets its accepted tones, the usual one first, and the reason if they are not simply the dictionary's.
 
-1. **Read** each character with `pypinyin`, corrected by a list of 4,581 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子. A doubled adjective is read like the simple one: 漂漂亮亮 like 漂亮.
+1. **Read** each character with `pypinyin`, corrected by a list of 4,582 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子. A doubled adjective is read like the simple one: 漂漂亮亮 like 漂亮.
 2. **Split** into words, always the longest known one. A second list, 65,740 words from CC-CEDICT such as 今天 and 天气, serves only this step. Nothing reaches across punctuation.
 3. **Apply the rules:**
 
@@ -73,13 +73,14 @@ More than one tone is accepted for 3.9% of the syllables.
 
 ## Measuring pitch
 
-`pitch.py` does it in five steps. [Measured](../experiments/pitch/README.md) on 28 December 2026.
+`pitch.py` does it in six steps. [Measured](../experiments/pitch/README.md) on 28 December 2026.
 
 | Step | How | Why |
 | --- | --- | --- |
 | **Extract** | SwiftF0, a small neural network | Better than Praat on both of our tests, with far fewer leaps, and an MIT licence. 8 ms for a short phrase |
 | **Clean** | Drop unsure frames, and those outside the speaker's range: from 0.55 × the first quartile to 1.5 × the third. Then a median over 3 frames of 16 ms | The usual limit of 0.75 cuts off real third tones |
 | **Cut** | Only the final. It begins with the voice after a voiceless initial, and after the usual length of a voiced one | Consonants bend the pitch. 99.4% of these starts are within 50 ms of the hand-checked ones |
+| **Leaps** | Where the pitch jumps by 9 semitones or more from one frame to the next, only the longest piece stays | No voice does that. The extractor took a creaky edge for a voice an octave away. [2% of learners' syllables](../experiments/test-sets/README.md#syllables-without-a-pitch-curve) had such a leap |
 | **Scale** | Semitones around the speaker's median | Comparable between voices |
 | **Stretch** | 20 points. Gaps under 50 ms are bridged, longer ones stay | Slow and fast syllables become comparable |
 

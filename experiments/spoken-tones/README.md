@@ -53,7 +53,7 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 | 为 as a word of its own | 56 | second 31, fourth 25 |
 
 - **"Neutral in this word" is a habit, not a rule.** This speaker said 欢 in 喜欢 with its full tone 11 times out of 12 in the first look. Whoever corrects that corrects a professional.
-- **`pypinyin` reads some common words wrongly,** 照片 as `piān` for one. It also takes 子 in 男子 for neutral. The word list from CC-CEDICT corrects both kinds, and adds the neutral tones that `pypinyin` lacks: 4,581 words.
+- **`pypinyin` reads some common words wrongly,** 照片 as `piān` for one. It also takes 子 in 男子 for neutral. The word list from CC-CEDICT corrects both kinds, and adds the neutral tones that `pypinyin` lacks: 4,582 words.
 - **A library for splitting words does not help.** With the words of `jieba` the first answer is right equally often (97.1%), and the accepted ones a little less (98.6 against 98.7%).
 
 ### What is still wrong
