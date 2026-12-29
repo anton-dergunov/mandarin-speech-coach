@@ -178,8 +178,15 @@ def test_a_local_choice_never_asks_google(references, speaker):
     assert {voice for voice, _ in speaker.asked} == {FALLBACK.id}
 
 
-@pytest.mark.parametrize("sound", [np.zeros(RATE, np.int16), SOUND[:100]])
-def test_silence_is_not_kept(references, speaker, sound):
+@pytest.mark.parametrize(
+    "sound",
+    [
+        pytest.param(np.zeros(RATE, np.int16), id="silence"),
+        pytest.param(SOUND[: RATE // 4], id="cut off, as Gemini once did with 下"),
+        pytest.param(np.tile(SOUND, 5), id="a whole sentence, as Gemini once made of 老师"),
+    ],
+)
+def test_what_cannot_be_the_phrase_is_not_kept(references, speaker, sound):
     speaker.sound = sound
 
     with pytest.raises(VoiceError):

@@ -24,7 +24,11 @@ RATE = 24_000
 MOST_SYLLABLES = 60
 """At the pace of the slowest voice this is about 20 seconds; an analysis takes up to 30."""
 _QUIETEST = 0.01
-_SHORTEST = 0.1
+_SHORTEST = 0.3
+"""Seconds. One syllable takes 0.4 at least, with the silence around it."""
+_LONGEST = (1.0, 1.5)
+"""Seconds for a phrase and for each syllable, twice what the slowest take. Gemini once made a whole
+sentence of 老师."""
 _ID = re.compile(r"[0-9a-f]{24}")
 _NOT_INSTALLED = "The voices are not installed. Install them with: uv sync --extra voice"
 
@@ -174,8 +178,11 @@ class References:
         if found := self.find(id):
             return found
         samples = self._speak(phrase, syllables, voice)
-        if samples.size < _SHORTEST * RATE or np.abs(samples / 32_768).max() < _QUIETEST:
+        seconds = samples.size / RATE
+        if seconds < _SHORTEST or np.abs(samples / 32_768).max() < _QUIETEST:
             raise VoiceError(f"{voice.name} said nothing.")
+        if seconds > _LONGEST[0] + _LONGEST[1] * len(syllables):
+            raise VoiceError(f"{voice.name} said more than the phrase.")
         made = Reference(id, phrase, voice.id)
         about = {part: value for part, value in asdict(made).items() if part != "id"}
         self._folder.mkdir(parents=True, exist_ok=True)

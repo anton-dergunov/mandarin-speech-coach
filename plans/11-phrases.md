@@ -58,9 +58,31 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
   - Our check cannot hear another reading of the same character. The method of [`readings.py`](../experiments/reference-voice/readings.py) can, for phrases with such characters.
 - [ ] **Pilot with 100 phrases:** real cost, real share of doubtful ones, time. **Then the owner agrees to the whole amount.**
 - [ ] **All of them.** The run can stop and continue, keeps to Google's limit, and uses only the login of the [README](../README.md#reference-voices).
-  - **The limit is low:** on 29 December 2026 the eighth request within half a minute to `gemini-2.5-flash-tts` was refused (429, `global_generate_content_requests_per_minute_per_project_per_base_model`). Look up the real number first, and ask for more early: at 10 a minute, 10,000 recordings take 17 hours.
+  - **The limit is low:** about 8 recordings a minute, so 10,000 take about 21 hours. Look up the real quota first (`global_generate_content_requests_per_minute_per_project_per_base_model`), and ask for more early.
 - [ ] **A backup,** outside this computer.
 - [ ] **Afterwards:** does the owner's free Gemini key, of another account, offer the same voice? How many requests a day, on what terms? Then single phrases could still be made for nothing.
+
+### Learned from the first 181 recordings
+
+The example words of the guide, each said once by Gemini Kore on 29 December 2026.
+
+**The limit (429)**
+
+- One request every 5 seconds: 16 of 180 were refused, and every one went through after a wait of 30 seconds. So wait about 7 seconds between requests, and 30 after a refusal.
+- `google_voices.speak` tries again after one second. That helps with a passing error, not with a limit per minute: the script needs its own wait around it.
+
+**The store**
+
+- **`References.get` hides a failure:** when Google refuses, or its recording is rejected, it stores the local voice and returns that. Right for the page, wrong here. Give `References` a `speak` of your own that waits, and raises something other than `VoiceError` when it gives up. Then check that `voice` of the result is the one you asked for.
+- It finds what is already there, so a run that stopped can simply be started again.
+- It keeps one recording for a phrase. Make second takes in another folder, compare, then copy the better one: the `.ogg` first, the `.json` last.
+
+**Poor recordings**
+
+- **Two were plainly broken:** for 老师 Gemini made up a whole sentence of 4.6 seconds, and 下 was cut off after 0.25. The store now refuses such lengths. The bounds are wide, so a single wrong or added syllable still passes.
+- **Qwen3-ASR is the better check, our model is no use for single syllables:** ours doubted 90 of 181, Qwen 32. `recognize.py qwen` runs it; all 181 took a minute and a half.
+- **Prefer words to single characters:** Qwen doubted 29 of 139 single characters, but only 3 of 42 longer words. Part of that is the recognizer, which has no context to go by.
+- **Nothing has checked the tones yet.** Qwen writes characters, and `melody.tone` is the closest of the *accepted* tones, so it never disagrees. To check a tone, compare the curve with the shapes of all tones.
 
 **Open for the owner:** the exact day on which the credits end, and where the recordings live for good. A public dataset, for example on Hugging Face, would also serve other users. Read Google's terms on sharing generated speech first.
 
