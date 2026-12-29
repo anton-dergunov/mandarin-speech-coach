@@ -40,10 +40,18 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
-- [ ] **Slow recordings of their own,** if they are worth it: the page can stretch any recording to 0.75× and 0.5×, and to the owner that does not sound metallic (29 December 2026). Compare both on a few phrases first. Then find a direction that makes Gemini slow *and* natural: compare a few on ten phrases, by the check and by ear. Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
+- [ ] **Slow recordings of their own,** if they are worth it. The page can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
+  - Find a direction that makes Gemini slow *and* natural. The owner has used this API: asked to, it does speak slower, but the character of the voice or the pronunciation may change.
+  - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
+  - If the voice changes, its range for the pitch curves has to be measured again.
+  - Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
 - [ ] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
 - [ ] **Keep the uncompressed originals too,** as FLAC, about 2 GB, outside the app. These recordings cannot be made again for nothing. Opus for the app is about 0.6 GB.
-- [ ] **Check every recording** by our model: missing, added or wrong syllables, unusual length. In doubt it is made again, twice at most. What stays in doubt is listed, and a sample goes to Goldset.
+- [ ] **Check every recording** by program, in two ways: by our model (missing, added or wrong syllables, unusual length), and by Whisper, as [`recognize.py`](../experiments/test-sets/recognize.py) runs it already. What either one rejects is made again, twice at most.
+- [ ] **The owner listens to what is still rejected,** in Goldset: the clip, the phrase with its pinyin, and, only after the answer, what the program heard. If there are too many, the check is too strict: look at that first. A few accepted clips are mixed in, to see what the check misses.
+- **Known limits of the check:**
+  - Compare Whisper's text as pinyin without tones: another character with the same sound is no mistake.
+  - Whisper writes what makes sense, so it can find missing, added or replaced words, but a wrong tone may pass. Tones need our pitch curves and the owner's ear.
   - Gemini speaks a phrase differently each time, and [one of two](../experiments/reference-voice/README.md#what-was-not-checked) recordings of 你得听我的 was doubtful.
   - In slow speech our model writes one long vowel twice. Such an added syllable is no mistake.
   - Acervo heard Gemini read its direction aloud, 3 times in 2,032.
