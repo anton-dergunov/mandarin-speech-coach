@@ -39,7 +39,7 @@ Then open <http://localhost:8530>, press the button or the space bar, and say th
 - **In the middle:** your pitch over the shape that is usual for native speakers. The thin dark line is the reference voice.
 - **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
 - **A tap on a syllable** plays yours and then the reference, and compares its sound and its tone with what was heard. Before the first attempt it plays the reference alone.
-- **How to make it:** a tap on a letter, a tone or a reason in the details explains that sound: what tongue, lips and air do, how to check it, what it is easily confused with, and words to try. The book at the top opens the whole guide, with all 411 syllables. No teacher has checked its texts yet; they name their sources.
+- **How to make it:** a tap on a letter, a tone or a reason in the details explains that sound: what tongue, lips and air do, how to check it, what it is easily confused with, and words to try. The book at the top opens the whole guide, with all 411 syllables; a button there gives it the whole page. No teacher has checked its texts yet; they name their sources.
 - **Slower:** 1×, 0.75× or 0.5×, without changing the pitch.
 - **Keys:** `Space` records, `P` plays you, `R` the reference, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
 

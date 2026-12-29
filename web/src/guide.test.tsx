@@ -191,3 +191,28 @@ it("says that the voice is awaited only when it takes a while", async () => {
   await act(async () => speak());
   await waitFor(() => expect(status()).toBe(""));
 });
+
+it("takes the whole page on a wish, and gives it back to try a word", async () => {
+  const { coach, record } = await open("as-expected");
+  openGuide();
+  const main = document.querySelector("main")!;
+  expect(main.hasAttribute("inert")).toBe(false);
+
+  fireEvent.click(inGuide().getByLabelText("Make the guide large"));
+  expect(main.hasAttribute("inert")).toBe(true);
+  // What is covered cannot be used by a key either.
+  press(" ");
+  press("r");
+  expect(record).not.toHaveBeenCalled();
+  expect(coach.say).not.toHaveBeenCalled();
+
+  press("Escape");
+  expect(main.hasAttribute("inert")).toBe(false);
+  expect(guide()).not.toBeNull();
+
+  fireEvent.click(inGuide().getByLabelText("Make the guide large"));
+  fireEvent.click(inGuide().getByRole("button", { name: "x" }));
+  fireEvent.click(inGuide().getByLabelText("Say 西"));
+  expect(main.hasAttribute("inert")).toBe(false);
+  expect(guide()).not.toBeNull();
+});

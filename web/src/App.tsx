@@ -10,10 +10,12 @@ import {
 import { Detail } from "./Detail";
 import { Guide } from "./guide/Guide";
 import type { Page } from "./guide/content";
+import { remember, remembered } from "./memory";
 import { Menu } from "./Menu";
 import type { Part, Player } from "./player";
 import type { Record as StartRecording, Take } from "./recorder";
-import { rememberedVoice, rememberVoice, Settings } from "./Settings";
+import { Settings } from "./Settings";
+import { Splitter, useSide } from "./Splitter";
 import { useReference } from "./useReference";
 import { useWidth } from "./useWidth";
 
@@ -21,6 +23,8 @@ const EXAMPLES = [
   "今天天气很好", "谢谢", "你好，我很好", "他不是老师", "我喜欢机器学习", "明天我想跟老师一起去北京看电影",
 ];
 const WIDE = 980;
+/** All the buttons beside each other. */
+const ROOM_FOR_BUTTONS = 700;
 const TYPING_MILLISECONDS = 350;
 const SPEEDS = [1, 0.75, 0.5];
 /** Four decibels below the reference. Chosen by ear: at the same level one's own voice seemed louder. */
@@ -50,6 +54,8 @@ export function App({ coach, record, player }: Props) {
   /** The pages of the guide, the open one last. They stay when it is closed. */
   const [pages, setPages] = useState<Page[]>([{ at: "start" }]);
   const [guide, setGuide] = useState(false);
+  /** The guide takes the whole page. Stays so until it is made small again, or a word is tried. */
+  const [large, setLarge] = useState(false);
   /** The phrase that was left to try a word of the guide. */
   const [left, setLeft] = useState<string>();
   const [phase, setPhase] = useState<Phase>("idle");
@@ -57,7 +63,7 @@ export function App({ coach, record, player }: Props) {
   const [speed, setSpeed] = useState(1);
   const [unit, setUnit] = useState<Unit>("syllable");
   const voices = useVoices(coach);
-  const [chosen, setChosen] = useState(rememberedVoice);
+  const [chosen, setChosen] = useState(() => remembered("voice"));
   // One that is gone since then counts as none.
   const voice = voices.length && !voices.some((one) => one.id === chosen) ? null : chosen;
   const reference = useReference(coach);
@@ -75,6 +81,8 @@ export function App({ coach, record, player }: Props) {
   const [app, appWidth] = useWidth<HTMLDivElement>();
   const [rows, rowsWidth] = useWidth<HTMLDivElement>();
   const wide = appWidth >= WIDE;
+  const side = useSide(appWidth);
+  const covered = guide && large;
 
   const phrase = outline?.phrase ?? "";
   const tries = useMemo(() => attempts[phrase] ?? [], [attempts, phrase]);
@@ -247,7 +255,7 @@ export function App({ coach, record, player }: Props) {
   const chooseVoice = (id: string | null) => {
     if (reference.wanted(phrase, voice)) ask(phrase, id);
     setChosen(id);
-    rememberVoice(id);
+    remember("voice", id);
   };
 
   const explain = (page: Page) => {
@@ -268,6 +276,7 @@ export function App({ coach, record, player }: Props) {
     setLeft(phraseLeft && phraseLeft !== word ? phraseLeft : undefined);
     setText(word);
     ask(word, voice);
+    setLarge(false);
     if (!wide) setGuide(false);
   };
   /** Another phrase, by hand or from the examples: there is nothing to go back to. */
@@ -280,7 +289,12 @@ export function App({ coach, record, player }: Props) {
     const onKey = (event: KeyboardEvent) => {
       if (event.target === field.current || event.metaKey || event.ctrlKey || event.altKey) return;
       const key = event.key.toLowerCase();
-      if (event.key === " ") {
+      if (event.key === "Escape") {
+        if (covered) setLarge(false);
+        else if (guide) setGuide(false);
+        else setSheet(false);
+      } else if (covered) return; // the keys are for what cannot be seen now
+      else if (event.key === " ") {
         // Also when a button has the focus: after a tap on a syllable, space means "again".
         event.preventDefault();
         if (!event.repeat) void recordOrStop();
@@ -292,10 +306,9 @@ export function App({ coach, record, player }: Props) {
       else if (key === "s") nextSpeed();
       else if (event.key === "ArrowRight" && columns.length) step(1);
       else if (event.key === "ArrowLeft" && columns.length) step(-1);
-      else if (event.key === "Escape") guide ? setGuide(false) : setSheet(false);
     };
     const onKeyUp = (event: KeyboardEvent) => {
-      if (event.key === " " && event.target !== field.current) event.preventDefault();
+      if (event.key === " " && !covered && event.target !== field.current) event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKeyUp);
@@ -317,7 +330,7 @@ export function App({ coach, record, player }: Props) {
       onExplain={explain} onClose={wide ? undefined : () => setSheet(false)} />
   );
   const explained = guide && (
-    <Guide page={pages.at(-1)!} busy={phase !== "idle"} describe={coach.describe}
+    <Guide page={pages.at(-1)!} busy={phase !== "idle"} large={large} onLarge={setLarge} describe={coach.describe}
       onGo={(page) => setPages((all) => [...all, page])}
       onBack={() => pages.length > 1 ? setPages(pages.slice(0, -1)) : setGuide(false)}
       onClose={() => setGuide(false)} onTry={tryWord} hear={hear} prepare={player.prepare}
@@ -330,7 +343,7 @@ export function App({ coach, record, player }: Props) {
   }} />;
 
   return (
-    <div className={`app ${phase}`} ref={app}>
+    <div className={`app ${phase}${wide && appWidth - side.width < ROOM_FOR_BUTTONS ? " narrow" : ""}`} ref={app} style={{ "--side": `${side.width}px` }}>
       <header>
         <textarea ref={field} lang="zh-Hans" rows={1} value={text} aria-label="Phrase"
           placeholder="A phrase in Chinese characters" disabled={phase !== "idle"}
@@ -354,7 +367,7 @@ export function App({ coach, record, player }: Props) {
           disabled={phase !== "idle"} onClick={() => setGuide(!guide)}><Book /></button>
         <Settings voices={voices} chosen={voice} disabled={phase !== "idle"} onChoose={chooseVoice} />
       </header>
-      <main>
+      <main inert={covered}>
         <div className="content" ref={rows}>
           {status === "failed" && <Notice message="The speech model could not be loaded. The server's window says why." />}
           {text.trim() && unusable && <Notice {...unusable} />}
@@ -383,7 +396,7 @@ export function App({ coach, record, player }: Props) {
           {!wide && tries.length > 0 && <div className="below">{list}</div>}
         </div>
       </main>
-      <footer>
+      <footer inert={covered}>
         <div className="listen">
           {attempt && <button className="button" disabled={phase !== "idle"} onClick={playYours}>▶ You</button>}
           <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference</button>
@@ -395,12 +408,15 @@ export function App({ coach, record, player }: Props) {
         </button>
         <p className="hint" role="status">{hint(phase, status, attempt !== undefined, fetching)}</p>
       </footer>
-      {wide && <aside>{explained || detail}{list}</aside>}
+      {wide && (
+        <aside className={covered ? "large" : ""}>{explained || detail}{!covered && list}</aside>
+      )}
+      {wide && !covered && <Splitter {...side} />}
       {!wide && (explained || (sheet && detail)) && (
         <>
           <button className="shade" aria-label="Close" tabIndex={-1}
             onClick={() => guide ? setGuide(false) : setSheet(false)} />
-          <div className="sheet" role="dialog" aria-label={guide ? "Sounds and tones" : "One syllable"}>
+          <div className={covered ? "sheet large" : "sheet"} role="dialog" aria-label={guide ? "Sounds and tones" : "One syllable"}>
             {explained || detail}
           </div>
         </>

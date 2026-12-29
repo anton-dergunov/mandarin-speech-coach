@@ -71,6 +71,7 @@ gets it as JSON.
 - **One column per syllable:** how to say it, the curve over the usual shape, what was heard. Each row of a long phrase is a box, so that one sees what belongs together.
 - **Every tone has its contour,** a small line that moves as the voice does, with its number. Colours alone have to be learned first, and some eyes mix up red and green.
 - **Sound and tone are two answers.** Yellow on the letters means that another sound was heard, yellow on the contour another tone. It is the only colour that does not belong to a tone.
+- **The side column** can be dragged wider or narrower on a laptop, also with the arrow keys. A double click gives the usual width. The browser remembers it.
 - **Pinyin is written as dictionaries write it:** 妈妈 is `māma`, 你好 is `nǐ hǎo`. The contour shows the tone that is spoken, and an arrow leads to it only where it differs from the written one. The full tone of a neutral syllable is still accepted.
 - **The details of a syllable are a table,** not sentences: sound and tone below each other, "say" and "heard" beside each other. It says "heard", never "wrong".
 - **Echo cancelling, noise suppression and automatic gain are off.** They are made for calls, and can bend the pitch and cut quiet beginnings.
@@ -87,6 +88,7 @@ gets it as JSON.
 
 A tap on a letter, a tone or a reason in the details opens the page that explains it. If `j` was heard for `q`, that page begins with the two compared. The book button opens the list of all pages. There is a page for each of the 21 first sounds, 39 endings (three of them written i), the five tones, the changes of tones, and each of the 411 syllables, which is put together from the pages of its two sounds. A table shows all syllables, and one page collects where the letters mislead.
 
+- **As large as wanted:** beside the phrase, or over the whole page, where the text stands in two columns and the table of syllables fits. Then the keys of the practice page rest, because what they do could not be seen. Trying a word makes the guide small again.
 - **For beginners first:** what to do, how to check it, what it is confused with, words to try. Phonetic letters, differences between speakers and sources are folded away under "More".
 - **All texts and example words are in one file,** `web/src/guide/guide.json`. Tests hold its pinyin and tones to those of the library, every text needs a source, and every syllable must lead to its two sounds.
 - **No phonetician and no teacher has checked the texts or the drawing.** They follow the sources that each page names.

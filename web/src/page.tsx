@@ -13,6 +13,8 @@ let width = 1200;
 export const setWidth = (pixels: number) => void (width = pixels);
 beforeEach(() => {
   width = 1200;
+  // As in a new Chromium, which answers with a promise.
+  HTMLElement.prototype.scrollIntoView = vi.fn(async () => {});
   vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(() => width);
 });

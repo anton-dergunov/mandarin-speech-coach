@@ -13,6 +13,9 @@ interface Props {
   page: Page;
   /** Somebody speaks, so nothing can be played or chosen. */
   busy: boolean;
+  /** Takes the whole page. */
+  large: boolean;
+  onLarge(large: boolean): void;
   onGo(page: Page): void;
   onBack(): void;
   onClose(): void;
@@ -34,7 +37,7 @@ const PATIENCE_MILLISECONDS = 400;
 
 /** How to make every sound and every tone, and what changes when they meet. */
 export function Guide(props: Props) {
-  const { page, busy, onGo, onBack, onClose } = props;
+  const { page, busy, large, onLarge, onGo, onBack, onClose } = props;
   const [problem, setProblem] = useState<string>();
   const [waiting, setWaiting] = useState(false);
   const top = useRef<HTMLElement>(null);
@@ -44,8 +47,10 @@ export function Guide(props: Props) {
     setProblem(undefined);
     setWaiting(false);
     top.current?.focus({ preventScroll: true });
-    top.current?.scrollIntoView?.({ block: "start" });
   }, [page]);
+  useEffect(() => {
+    top.current?.scrollIntoView({ block: "start" });
+  }, [page, large]);
 
   const play = async (...sounds: Promise<Blob>[]) => {
     const mine = ++turn.current;
@@ -73,7 +78,13 @@ export function Guide(props: Props) {
         {page.at !== "start" && (
           <button className="button plain" onClick={() => onGo({ at: "start" })}>All sounds and tones</button>
         )}
-        <button className="button round push" aria-label="Close the guide" onClick={onClose}>✕</button>
+        <button className="button round push resize" aria-label={large ? "Make the guide small" : "Make the guide large"}
+          title={large ? "Small" : "Large"} disabled={busy} onClick={() => onLarge(!large)}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d={large ? "M10 4v6H4M14 20v-6h6M10 10 4 4M14 14l6 6" : "M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"} />
+          </svg>
+        </button>
+        <button className="button round" aria-label="Close the guide" onClick={onClose}>✕</button>
       </nav>
       <p className={problem ? "status" : "status waiting"} role="status">
         {problem ?? (waiting && !busy ? "Fetching the voice…" : "")}

@@ -37,26 +37,6 @@ export function Settings({ voices, chosen, disabled, onChoose }: Props) {
   );
 }
 
-const KEY = "voice";
-
-/** Kept in this browser. Without storage, as in some private windows, only until the page closes. */
-export const rememberedVoice = (): string | null => {
-  try {
-    return localStorage.getItem(KEY);
-  } catch {
-    return null;
-  }
-};
-
-export const rememberVoice = (voice: string | null): void => {
-  try {
-    if (voice) localStorage.setItem(KEY, voice);
-    else localStorage.removeItem(KEY);
-  } catch {
-    // It still holds for this visit.
-  }
-};
-
 const Speaker = () => (
   <svg viewBox="0 0 24 24" aria-hidden><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
 );
