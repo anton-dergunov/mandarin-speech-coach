@@ -73,8 +73,8 @@ it("offers yours before theirs, for the phrase as for a syllable", async () => {
 
   const offered = (place: Element) =>
     [...place.querySelectorAll("button")].map((one) => one.textContent).filter((one) => one!.startsWith("▶"));
-  expect(offered(document.querySelector("footer")!)).toEqual(["▶ You", "▶ Reference"]);
-  expect(offered(screen.getByLabelText("One syllable"))).toEqual(["▶ You", "▶ Reference"]);
+  expect(offered(document.querySelector("footer")!)).toEqual(["▶ You", "▶ Reference AI"]);
+  expect(offered(screen.getByLabelText("One syllable"))).toEqual(["▶ You", "▶ Reference AI"]);
 });
 
 it("plays the whole word when asked to", async () => {
@@ -123,7 +123,7 @@ it("asks for the reference on a wish, but never while somebody types", async () 
   expect(coach.say).not.toHaveBeenCalled();
 
   await userEvent.click(screen.getByText("谢谢"));
-  expect(coach.say.mock.calls).toEqual([["谢谢", null]]);
+  expect(coach.say.mock.calls).toEqual([["谢谢", null, false]]);
 });
 
 it("does not play a phrase that came too late", async () => {
@@ -133,7 +133,7 @@ it("does not play a phrase that came too late", async () => {
 
   fireEvent.click(button("▶ Reference"));
   fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: "谢谢" } });
-  await act(async () => answer({ id: "1", voice: "cloud", fallback: false, sound: THEIRS }));
+  await act(async () => answer({ id: "1", voice: "cloud", fallback: false, doubted: false, sound: THEIRS }));
 
   expect(player.play).not.toHaveBeenCalled();
   // Once the other phrase is there, it does not get the curves of the first one.
@@ -155,9 +155,36 @@ it("lets one practise without a reference voice, and says why only to who asks",
   expect((await screen.findByRole("alert")).textContent).toBe("The voices are not installed.");
 });
 
+it("marks a doubted recording with a word, once it is there", async () => {
+  const { coach } = await open("as-expected");
+  coach.say.mockResolvedValue({ id: "2", voice: "cloud", fallback: false, doubted: true, sound: THEIRS });
+  expect(button("▶ Reference").textContent).toBe("▶ Reference AI");
+
+  fireEvent.click(button("▶ Reference"));
+
+  await waitFor(() => expect(button("▶ Reference").textContent).toBe("▶ Reference AI, not sure"));
+  expect(screen.getByText(/a check doubted this recording/)).toBeTruthy();
+  fireEvent.click(columns()[2]!);
+  expect(inDetails("▶ Reference").textContent).toBe("▶ Reference AI, not sure");
+});
+
+it("names the voice that speaks in place of the chosen one, but not in place of none", async () => {
+  const { coach } = await open("as-expected");
+  coach.say.mockResolvedValue({ id: "2", voice: "near", fallback: false, doubted: false, sound: THEIRS });
+  press("r");
+  await waitFor(() => expect(document.querySelectorAll(".column .reference")).toHaveLength(6));
+  expect(screen.queryByText(/speaks here/)).toBeNull();
+
+  await userEvent.click(screen.getByText("Cloud, woman"));
+
+  expect((await screen.findByText(/speaks here/)).textContent)
+    .toBe("Near speaks here, because Cloud does not say this phrase well.");
+  expect(screen.queryByRole("alert")).toBeNull(); // Google did not fail
+});
+
 it("says once that another voice speaks in place of Google's", async () => {
   const { coach, player } = await open("as-expected");
-  coach.say.mockResolvedValue({ id: "2", voice: "near", fallback: true, sound: THEIRS });
+  coach.say.mockResolvedValue({ id: "2", voice: "near", fallback: true, doubted: false, sound: THEIRS });
 
   fireEvent.click(button("▶ Reference"));
   expect((await screen.findByRole("alert")).textContent).toContain("Near, on this computer");
@@ -172,7 +199,7 @@ it("says once that another voice speaks in place of Google's", async () => {
 
 it("asks Google again a while after another voice spoke", async () => {
   const { coach } = await open("as-expected");
-  coach.say.mockResolvedValueOnce({ id: "2", voice: "near", fallback: true, sound: THEIRS });
+  coach.say.mockResolvedValueOnce({ id: "2", voice: "near", fallback: true, doubted: false, sound: THEIRS });
   const later = vi.spyOn(globalThis, "setTimeout");
   press("r");
   await waitFor(() => expect(later.mock.calls.some(([, wait]) => wait === 60_000)).toBe(true));
@@ -191,15 +218,15 @@ it("remembers the chosen voice, and asks it for the phrase that was heard alread
   await userEvent.click(await screen.findByText("Near, man"));
   expect(coach.say).not.toHaveBeenCalled(); // nobody has asked for this phrase yet
   press("r");
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith(phrase, "near"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith(phrase, "near", false));
   await userEvent.click(screen.getByText("Cloud, woman"));
-  expect(coach.say).toHaveBeenLastCalledWith(phrase, "cloud");
+  expect(coach.say).toHaveBeenLastCalledWith(phrase, "cloud", false);
 
   view.unmount();
   render(<App coach={coach} record={record} player={player} />);
   await screen.findByText("Cloud, woman");
   await userEvent.click(screen.getByText("谢谢"));
-  expect(coach.say).toHaveBeenLastCalledWith("谢谢", "cloud");
+  expect(coach.say).toHaveBeenLastCalledWith("谢谢", "cloud", false);
 });
 
 it("falls back to the best voice when the chosen one is gone", async () => {
@@ -209,7 +236,7 @@ it("falls back to the best voice when the chosen one is gone", async () => {
 
   fireEvent.click(button("▶ Reference"));
 
-  await waitFor(() => expect(coach.say).toHaveBeenCalledWith(expect.anything(), null));
+  await waitFor(() => expect(coach.say).toHaveBeenCalledWith(expect.anything(), null, false));
 });
 
 it("says where the reference took another tone that is right too", async () => {

@@ -12,8 +12,11 @@ export interface Coach {
   analyze(recording: Blob, phrase: string): Promise<Analysis>;
   /** The voices that can say a phrase, the best first. */
   voices(): Promise<Voice[]>;
-  /** Without a voice the best one speaks. Google's voices get the text of the phrase. */
-  say(phrase: string, voice: string | null): Promise<Spoken>;
+  /**
+   * Without a voice the best one speaks. Google's voices get the text of the phrase. Another one speaks
+   * where the recording of the wanted voice was rejected, but not if it has to be `exact`.
+   */
+  say(phrase: string, voice: string | null, exact: boolean): Promise<Spoken>;
   /** Of what a voice has said. Waits for the speech model, which `say` does not. */
   analyzeSpoken(id: string): Promise<Analysis>;
 }
@@ -34,6 +37,8 @@ export interface Spoken {
   voice: string;
   /** Google could not, so a voice on this computer did. */
   fallback: boolean;
+  /** A check did not hear the phrase in it. Without a doubt it is still not proven to be right. */
+  doubted: boolean;
   sound: Blob;
 }
 
@@ -66,11 +71,11 @@ export const serverCoach: Coach = {
   voices() {
     return ask("/api/voices");
   },
-  async say(phrase, voice) {
+  async say(phrase, voice, exact) {
     const made = await ask<Omit<Spoken, "sound">>("/api/references", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(voice ? { phrase, voice } : { phrase }),
+      body: JSON.stringify({ phrase, exact, ...(voice && { voice }) }),
     });
     const answer = await reach(`/api/references/${made.id}/sound`);
     if (!answer.ok) throw await problemIn(answer);

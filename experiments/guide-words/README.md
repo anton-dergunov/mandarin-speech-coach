@@ -2,7 +2,9 @@
 
 **30 December 2026. Status: complete.**
 
-**Gemini Kore, the best voice for phrases, is not good enough for every single word.** The guide now names another voice, or a recording of a person, for 8 words and 10 pairs.
+**Gemini Kore, the best voice for phrases, is not good enough for every single word.** The guide named another voice, or a recording of a person, for 8 words and 10 pairs.
+
+**Since later that day Gemini 3.1 Charon is the default,** and Kore the second voice. So the guide now names Kore for the six words and three pairs in which Charon failed the check, and no longer offers Kore where the owner rejected her. Most pairs were approved in Kore's voice. In Charon's, only the recognizer has heard their words.
 
 Are the example words of the [guide](../../web/src/guide/guide.json) said well enough to learn from? Each of the 181 words was said once by Gemini Kore (`gemini-2.5-flash-tts`, the prompt of the app), and Qwen3-ASR 1.7B (8 bit) wrote down what it heard. A word counts as doubted if its pinyin differs, or its tone cannot be the written one.
 

@@ -124,6 +124,8 @@ figcaption .key-before::before { border-top: 2px dashed var(--ink-2); }
 figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; background: var(--tone); opacity: .28; }
 .caption { font-size: 13px; color: var(--ink-2); }
 .detail .caption { margin-top: 10px; }
+.voice-note { margin: 10px 10px 0; }
+.voice-note b { color: var(--ink); }
 .actions { display: flex; gap: 8px; margin-top: 14px; }
 .actions + .actions { margin-top: 10px; }
 .units { display: flex; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; }
@@ -173,6 +175,7 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 .guide .button { background: var(--paper); border-color: var(--rule); }
 .guide .button:not(:disabled):hover { background: var(--ink); }
 .person { gap: 6px; font-size: 17px; }
+.button:has(> .by) { gap: 6px; }
 .by { padding: 1px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
 .guide .by.real { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .guide .button:not(:disabled):hover .by.real { border-color: var(--paper); }
@@ -238,7 +241,10 @@ h3 { margin: 0 0 6px 10px; font-size: 15px; font-weight: 600; }
 
 /* Recording */
 footer { grid-area: 3 / 1; display: grid; grid-template: "listen listen listen" ". record hint" / 1fr auto 1fr; gap: 12px; align-items: center; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
-.listen { grid-area: listen; display: flex; justify-content: center; gap: 8px; }
+.listen { grid-area: listen; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+/* All three beside each other on a phone, also with "AI, not sure". */
+.listen .button { flex: none; padding: 0 9px; }
+.listen .speed { min-width: 50px; }
 .speed { justify-content: center; min-width: 74px; border-color: var(--rule); }
 .record { --level: 0; grid-area: record; position: relative; isolation: isolate; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--ink); color: var(--paper); }
 .record:disabled { opacity: .35; }
@@ -260,7 +266,9 @@ kbd { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 5px; font:
 /* Tablet */
 @container (min-width: 620px) {
   footer { grid-template: "listen record hint" / 1fr auto 1fr; }
-  .listen { justify-content: start; }
+  .listen { justify-content: start; gap: 8px; }
+  .listen .button { padding: 0 16px; }
+  .listen .speed { min-width: 74px; }
   header { padding: 14px 24px; }
   main { padding: 24px; }
   .row { padding: 6px; }

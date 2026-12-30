@@ -85,8 +85,8 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 | Voices | Told our pinyin | Price |
 | --- | --- | --- |
-| **Gemini 2.5 Flash, "Kore", the default** | no | no free use; $10 for a million tokens of sound, which is about $0.015 a minute |
-| Gemini 3.1 Flash (preview), "Charon" | no | no free use; twice that |
+| **Gemini 3.1 Flash (preview), "Charon", the default** | no | no free use; $20 for a million tokens of sound, which is about $0.03 a minute |
+| Gemini 2.5 Flash, "Kore" | no | no free use; half of that |
 | WaveNet A and C | yes | 4 million characters a month free, then $4 for a million |
 | Chirp 3 HD, "Kore" and "Charon" | no: told, it [adds syllables](../experiments/reference-voice/README.md#chirp-3-must-not-be-told-the-pinyin) | 1 million characters a month free, then $30 for a million |
 

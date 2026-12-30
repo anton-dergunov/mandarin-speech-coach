@@ -1,0 +1,18 @@
+{
+ "about": "What the owner's notes in labels.json mean, read by hand. `instead`: rejected, and who speaks. `unsure`: a doubt of the owner, not of a program. `settled`: why a note needs nothing.",
+ "instead": {
+  "海内存知己，天涯若比邻": {"gemini-kore": "wavenet-c"},
+  "我很担心你": {"gemini-kore": "kokoro-052"},
+  "好玩儿吗？": {"gemini-kore": "kokoro-052"},
+  "可爱": {"gemini-charon": "gemini-kore"},
+  "宝贝，该起床了": {"gemini-charon": "gemini-kore"}
+ },
+ "unsure": {
+  "kokoro-052": ["好玩儿吗？"]
+ },
+ "settled": {
+  "翅": "Kore is accepted, and Charon is better. Charon is the default since.",
+  "杯": "Kore is accepted, and Charon is better. Charon is the default since.",
+  "宝贝，该起床了": "Kore is accepted. The note is about Charon's recording, see `instead`."
+ }
+}

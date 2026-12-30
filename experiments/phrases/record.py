@@ -5,7 +5,8 @@ the app. It can be stopped at any time, and goes on where it was.
     uv run python experiments/phrases/record.py report
 
 Under `data/phrases/`, which is ignored: `takes.jsonl` (every request that was paid for), `flac/`
-(every take, uncompressed) and `check-qwen.jsonl` (what the recognizer heard).
+(every take, uncompressed), `check-qwen.jsonl` (what the recognizer heard) and `published.jsonl` (the
+takes that the app has although they were never heard as written).
 """
 
 import argparse
@@ -76,9 +77,12 @@ class Takes:
         (folder / "flac").mkdir(parents=True, exist_ok=True)
         self._ledger = folder / "takes.jsonl"
         self._heard = folder / "check-qwen.jsonl"
+        self._published = folder / "published.jsonl"
         self._lock = threading.RLock()
         self.rows: list[dict[str, Any]] = _lines(self._ledger)
         self.heard = {one["id"]: one["text"] for one in _lines(self._heard)}
+        self._doubted = {one["id"] for one in _lines(self._published)}
+        """Given to the app all the same."""
         self._good: dict[str, bool] = {}
         self._of: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         for row in self.rows:
@@ -168,6 +172,27 @@ class Takes:
                 if best and self._give(phrase, voice, self.folder / "flac" / f"{best['id']}.flac"):
                     with self._lock:
                         self._stored.add((phrase, voice.id))
+
+    def in_app(self, phrase: str, voice: ReferenceVoice) -> dict[str, Any] | None:
+        """The take that the app has, if it was made here."""
+        rows = self.of(phrase, voice)
+        first = next((row for row in rows if self.good(row)), None)
+        return first or next((row for row in rows if row["id"] in self._doubted), None)
+
+    def publish_doubted(self, phrase: str, voice: ReferenceVoice, take: dict[str, Any]) -> bool:
+        """For the few that were never heard as written. Never replaces what the app has: a browser
+        keeps a recording for a year."""
+        if self.stored(phrase, voice):
+            return False
+        # Noted first: a note without a recording harms nothing, but not the other way round.
+        with self._lock, self._published.open("a", encoding="utf-8") as file:
+            file.write(json.dumps({"id": take["id"], "phrase": phrase}, ensure_ascii=False) + "\n")
+            self._doubted.add(take["id"])
+        if not self._give(phrase, voice, self.folder / "flac" / f"{take['id']}.flac"):
+            return False
+        with self._lock:
+            self._stored.add((phrase, voice.id))
+        return True
 
     def _give(self, phrase: str, voice: ReferenceVoice, file: Path | None) -> bool:
         """To the store of the app. Without a file it only says whether something is there."""

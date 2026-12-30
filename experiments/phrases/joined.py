@@ -185,9 +185,8 @@ def _results(folder: Path, of: dict[str, Clip]) -> dict[str, tuple[bool, str]]:
     return found
 
 
-def results(name: str) -> dict[str, tuple[bool, str]]:
+def results(name: str, takes: Takes) -> dict[str, tuple[bool, str]]:
     """What an earlier `check` of the takes found, without hearing anything again."""
-    takes = Takes(OUTPUT, STORE, [one.text for one in collection()])
     of = {one.id: one for one in published(takes)}
     return _results(FOLDER / name, of)
 
@@ -211,7 +210,7 @@ def published(takes: Takes) -> list[Clip]:
     found = []
     for phrase in takes.phrases:
         for voice in VOICES:
-            row = next((one for one in takes.of(phrase, voice) if takes.good(one)), None)
+            row = takes.in_app(phrase, voice)
             if row:
                 file = OUTPUT / "flac" / f"{row['id']}.flac"
                 found.append(Clip(row["id"], phrase, file, voice.id))

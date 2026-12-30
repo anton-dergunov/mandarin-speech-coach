@@ -4,7 +4,7 @@ from pathlib import Path
 
 from mandarin_speech_coach.phrase import parse_phrase
 from mandarin_speech_coach.phrases import collection, practises
-from mandarin_speech_coach.reference import _tidy
+from mandarin_speech_coach.reference import tidy
 
 
 def test_what_a_phrase_practises_is_what_is_said():
@@ -20,7 +20,7 @@ def test_every_phrase_can_be_read_and_is_there_once():
     texts = [one.text for one in collection()]
 
     assert all(parse_phrase(one) for one in texts)
-    assert texts == [_tidy(one) for one in texts]  # as the store names them
+    assert texts == [tidy(one) for one in texts]  # as the store names them
     assert len({one.rstrip("？！") for one in texts}) == len(texts)
     assert all(one.meaning and one.group for one in collection())
 

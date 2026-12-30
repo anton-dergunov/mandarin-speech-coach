@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
-from mandarin_speech_coach.reference import VOICES, reading
+from mandarin_speech_coach.recordings import instead_of
+from mandarin_speech_coach.reference import VOICES, reading, voice_named
 from mandarin_speech_coach.tones import Reason
 
 FOLDER = Path(__file__).parents[1] / "web" / "src" / "guide"
@@ -70,6 +71,17 @@ def test_a_pair_differs_in_one_part_only():
             if not same
         ]
         assert differ == [pair["part"]], pair
+
+
+def test_the_guide_offers_no_voice_that_was_rejected_for_the_word():
+    first, second = (voice_named(id) for id in ("gemini-charon", "gemini-kore"))
+    assert first is VOICES[0]
+    for text, one in GUIDE["words"].items():
+        speaker = voice_named(one.get("voice", first.id))
+        assert instead_of(text, speaker) is speaker, text
+        other = second if speaker is first else first
+        if instead_of(text, other) is not other:
+            assert one.get("second") is False, text
 
 
 def test_a_better_voice_exists_and_a_person_says_the_very_word():

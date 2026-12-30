@@ -110,7 +110,7 @@ it("plays both words of a pair as one sound, the one of this page first", async 
   const { coach, player } = await open("wrong-sound");
   const said: Record<string, Blob> = { 鸡: new Blob(["ji"]), 七: new Blob(["qi"]) };
   coach.say.mockImplementation(async (word) =>
-    ({ id: word, voice: "cloud", fallback: false, sound: said[word] ?? THEIRS }));
+    ({ id: word, voice: "cloud", fallback: false, doubted: false, sound: said[word] ?? THEIRS }));
   openGuide();
   fireEvent.click(inGuide().getByRole("button", { name: "j" }));
 
@@ -123,23 +123,23 @@ it("plays both words of a pair as one sound, the one of this page first", async 
 it("lets another voice say what it says better, a pair in one voice, and a chosen voice everything", async () => {
   const { coach } = await open("wrong-sound");
   openGuide();
-  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
-  fireEvent.click(inGuide().getByLabelText("Hear 大"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", SECOND_VOICE));
+  fireEvent.click(inGuide().getByRole("button", { name: "e" }));
+  fireEvent.click(inGuide().getByLabelText("Hear 饿"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("饿", SECOND_VOICE, false));
   fireEvent.click(inGuide().getByText("All sounds and tones"));
   fireEvent.click(inGuide().getByRole("button", { name: "q" }));
 
-  // 七 alone has another voice, but 七 and 鸡 have none.
+  // Both by the very same voice, also where another one would say 七 alone.
   fireEvent.click(inGuide().getAllByText("▶ Both")[0]!);
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("鸡", null));
-  expect(coach.say).toHaveBeenCalledWith("七", null);
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("鸡", null, true));
+  expect(coach.say).toHaveBeenCalledWith("七", null, true);
 
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Near/));
   fireEvent.click(inGuide().getByText("All sounds and tones"));
   fireEvent.click(inGuide().getByRole("button", { name: "d" }));
   fireEvent.click(inGuide().getByLabelText("Hear 大"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "near"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "near", false));
 });
 
 it("says a word in a second voice, but never sends one when a voice on this computer was chosen", async () => {
@@ -148,7 +148,7 @@ it("says a word in a second voice, but never sends one when a voice on this comp
   fireEvent.click(inGuide().getByRole("button", { name: "d" }));
 
   fireEvent.click(await inGuide().findByLabelText("Hear 对 in another voice"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE, false));
 
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Near/));
@@ -170,6 +170,25 @@ it("does not offer a second voice that says the word or the pair badly", async (
   expect(seconds).toContainEqual(["zh or ch", true]);
 });
 
+it("marks a doubted word once it was heard, and compares with the voice that does not speak", async () => {
+  const { coach } = await open("wrong-sound");
+  coach.say.mockImplementation(async (id, voice) =>
+    ({ id, voice: voice ?? "cloud", fallback: false, doubted: voice === SECOND_VOICE, sound: THEIRS }));
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
+  const second = await inGuide().findByLabelText("Hear 对 in another voice");
+  expect(second.textContent).toBe("▶ AI 2");
+
+  fireEvent.click(second);
+  await waitFor(() => expect(second.textContent).toBe("▶ AI 2, not sure"));
+  expect(inGuide().getByLabelText("Hear 对").textContent).toBe("▶ AI");
+
+  await userEvent.click(screen.getByLabelText("Voice"));
+  await userEvent.click(screen.getByText(/^Second/));
+  fireEvent.click(inGuide().getByLabelText("Hear 对 in another voice"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", "cloud", false));
+});
+
 it("names what is a person and what is a synthetic voice, on everything that can be heard", async () => {
   await open("wrong-sound");
   openGuide();
@@ -177,7 +196,7 @@ it("names what is a person and what is a synthetic voice, on everything that can
   const tag = (one: HTMLElement) => one.querySelector(".by")?.textContent;
 
   expect(tag(inGuide().getByLabelText("Hear 七, a person"))).toBe("Person");
-  expect(tag(await inGuide().findByLabelText("Hear 七 in another voice"))).toBe("AI");
+  expect(tag(await inGuide().findByLabelText("Hear 七 in an AI voice"))).toBe("AI");
   expect(tag(inGuide().getByLabelText("Hear 去"))).toBe("AI");
   expect(tag(inGuide().getByLabelText("Hear 去 in another voice"))).toBe("AI 2");
   const played = [...guide()!.querySelectorAll("button")].filter((one) => one.textContent!.includes("▶"));
@@ -242,7 +261,7 @@ it("says that the voice is awaited only when it takes a while", async () => {
   const { coach } = await open("as-expected");
   let speak = () => {};
   coach.say.mockImplementation((id) => new Promise((done) => {
-    speak = () => done({ id, voice: "cloud", fallback: false, sound: THEIRS });
+    speak = () => done({ id, voice: "cloud", fallback: false, doubted: false, sound: THEIRS });
   }));
   openGuide();
   fireEvent.click(inGuide().getByRole("button", { name: "x" }));

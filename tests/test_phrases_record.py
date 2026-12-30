@@ -138,6 +138,22 @@ def test_what_stays_doubted_does_not_reach_the_app(studio):
     assert takes.stored("你好", CHARON)
 
 
+def test_a_doubted_take_is_published_only_by_hand_and_replaces_nothing(studio):
+    studio.answers["你好"] = ["你号"] * 9
+    takes, _ = studio.run()
+    first, second, _ = takes.of("你好", KORE)
+    assert takes.in_app("你好", KORE) is None
+
+    assert takes.publish_doubted("你好", KORE, second)
+    assert not takes.publish_doubted("你好", KORE, first)
+
+    later = studio.takes()
+    assert later.stored("你好", KORE)
+    assert later.in_app("你好", KORE)["id"] == second["id"]
+    assert not later.good(second)  # still a failure to whoever asks for the listening
+    assert later.in_app("谢谢", KORE)["take"] == 1
+
+
 def test_a_broken_recording_and_a_refused_phrase_are_tried_again(studio):
     studio.answers["你好"] = [SOUND[: RATE // 10]]
     studio.answers["谢谢"] = [VoiceError("usage guidelines", 400)]

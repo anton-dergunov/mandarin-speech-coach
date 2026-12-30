@@ -2,7 +2,9 @@
 
 **Status:** done, 29 December 2026.
 
-**Google's Gemini 2.5 "Kore" is the default. Without Google the local Kokoro 1.1 `zm_052` speaks.** The owner compared eight voices from four systems without knowing which was which, and then two more local ones. `zm_052` comes from that [second listening](#a-slower-local-voice), where it beat `zm_029`. It and the eight of the first listening stay available:
+**Afterwards, 30 December 2026: the default is now Gemini 3.1 "Charon".** Over [3,267 phrases](../phrases/README.md) it said fewer wrong syllables than Kore, and the owner likes it as much. This report is from before.
+
+**Google's Gemini 2.5 "Kore" wins the listening. Without Google the local Kokoro 1.1 `zm_052` speaks.** The owner compared eight voices from four systems without knowing which was which, and then two more local ones. `zm_052` comes from that [second listening](#a-slower-local-voice), where it beat `zm_029`. It and the eight of the first listening stay available:
 
 | Voice | Runs | Average mark, 1 to 5 | Average place on its screen | Seconds per syllable |
 | --- | --- | ---: | ---: | ---: |

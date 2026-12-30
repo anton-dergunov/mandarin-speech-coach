@@ -6,6 +6,7 @@
     uv run --env-file .env python experiments/phrases/listen_task.py build   # the folder, under data/
     uv run --env-file .env python experiments/phrases/listen_task.py push    # publishes it
     uv run --env-file .env python experiments/phrases/listen_task.py pull    # answers -> labels.json
+    uv run python experiments/phrases/listen_task.py marks                   # what the app does with them
 
 Asked are the phrases that failed all three takes, all short ones that passed Qwen but not Whisper alone
 (`data/phrases/whisper/`), and some that both heard right, to see what the programs miss. To compare
@@ -22,7 +23,7 @@ import shutil
 import subprocess
 import time
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +33,7 @@ import torchaudio
 from hearing import as_written
 from joined import Clip, check, results
 from opencc import OpenCC
-from record import OUTPUT, STORE, VOICES, Takes, recognize, write
+from record import OUTPUT, ROOT, STORE, VOICES, Takes, recognize, write
 
 from mandarin_speech_coach.audio import SAMPLE_RATE, decode
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
@@ -41,6 +42,9 @@ from mandarin_speech_coach.pinyin import with_tone_mark
 from mandarin_speech_coach.reference import RATE, References, ReferenceVoice, speak, voice_named
 
 HERE = Path(__file__).parent
+GUIDE_WORDS = HERE.parent / "guide-words"
+MARKS = ROOT / "src/mandarin_speech_coach/data/recordings.json"
+KORE, CHARON = (one.id for one in VOICES)
 TASK = OUTPUT / "listen" / "phrases-doubted"
 KEY = OUTPUT / "listen" / "key.json"
 COMPARE = OUTPUT / "listen" / "compare"
@@ -71,11 +75,10 @@ def whisper() -> dict[str, str]:
     return {one["id"]: simplified(one["text"]) for one in map(json.loads, lines)}
 
 
-def chosen(takes: Takes) -> list[dict[str, Any]]:
-    """What to ask: phrase, voice, why, and the takes. Those that fewest programs heard right come
-    first, so that the listening can stop at any time. To choose anew, delete `key.json`."""
+def sorted_by_doubt(takes: Takes) -> dict[str, list[dict[str, Any]]]:
+    """For each of `WHY` the recordings: phrase, voice, why, and the takes."""
     second = whisper()
-    heard = results("takes-1-2") | results("takes-3-99")
+    heard = results("takes-1-2", takes) | results("takes-3-99", takes)
     joined = {id: good for id, (good, _) in heard.items()}
     groups: dict[str, list[dict[str, Any]]] = {why: [] for why in WHY}
     for phrase in takes.phrases:
@@ -84,9 +87,9 @@ def chosen(takes: Takes) -> list[dict[str, Any]]:
             rows = [row for row in takes.of(phrase, voice) if row["id"] and not row["wrong"]]
             if not rows:
                 continue
-            if takes.stored(phrase, voice):
-                rows = [next(row for row in rows if takes.good(row))]
-                id = rows[0]["id"]
+            good = next((row for row in rows if takes.good(row)), None)
+            if good:
+                rows, id = [good], good["id"]
                 if id not in second or id not in joined:
                     continue
                 alone = as_written(phrase, second[id])
@@ -100,6 +103,13 @@ def chosen(takes: Takes) -> list[dict[str, Any]]:
                 why = "failed"
             groups[why].append({"phrase": phrase, "voice": voice, "why": why, "rows": rows})
     print({why: len(found) for why, found in groups.items()})
+    return groups
+
+
+def chosen(takes: Takes) -> list[dict[str, Any]]:
+    """What to ask. Those that fewest programs heard right come first, so that the listening can stop
+    at any time. To choose anew, delete `key.json`."""
+    groups = sorted_by_doubt(takes)
     if KEY.exists():
         # Published, and perhaps half answered: the same questions in the same order.
         of = {(one["phrase"], one["voice"].id): one for found in groups.values() for one in found}
@@ -254,9 +264,111 @@ def pull() -> None:
     print(f"{len(answers)} answers")
 
 
+Rejected = dict[str, dict[str, str]]
+
+
+def rejections(answers: Sequence[dict[str, Any]], decisions: dict[str, Any]) -> Rejected:
+    """For each phrase the voices that must not say it, and who speaks instead.
+
+    "Use gemini" means the other Gemini voice. Every other note has to be read by somebody and put into
+    `decisions.json`, so that none is overlooked."""
+    other = {one.id: two.id for one, two in (VOICES, VOICES[::-1])}
+    instead: Rejected = {phrase: dict(voices) for phrase, voices in decisions["instead"].items()}
+    unread = []
+    for one in answers:
+        phrase, voice, note = one["phrase"], one["voice"], one.get("note")
+        if voice in instead.get(phrase, {}):
+            continue
+        if one["status"] == "done" and one.get("take") == 0 and note == "Use gemini":
+            instead.setdefault(phrase, {})[voice] = other[voice]
+        elif one["status"] != "done" or one.get("take") == 0 or note:
+            if phrase not in decisions["settled"]:
+                unread.append(f"{phrase}, {voice}: {note}")
+    if unread:
+        raise ValueError("Decide in decisions.json: " + "; ".join(unread))
+    for phrase, voices in instead.items():
+        if lost := set(voices.values()) & set(voices):
+            raise ValueError(f"{phrase}: {lost} is rejected too, so it cannot speak instead.")
+    return instead
+
+
+def marks() -> None:
+    """From the checks and the answers to what the app plays and says about it."""
+    texts = [one.text for one in collection()]
+    takes = Takes(OUTPUT, STORE, texts)
+    answers = json.loads((HERE / "labels.json").read_text("utf-8"))
+    decisions = json.loads((HERE / "decisions.json").read_text("utf-8"))
+    rejected = rejections(answers, decisions)
+    groups = sorted_by_doubt(takes)
+
+    preferred = {(one["phrase"], one["voice"]): one["take"] for one in answers if one.get("take")}
+    for one in groups["failed"]:
+        phrase, voice = one["phrase"], one["voice"]
+        if voice.id not in rejected.get(phrase, {}):
+            take = one["rows"][preferred.get((phrase, voice.id), 1) - 1]
+            if takes.publish_doubted(phrase, voice, take):
+                print(f"Now in the app: {phrase}, {voice.name}, {take['id'][-1]}")
+    store, compared = References(STORE, _nobody), References(COMPARE, _nobody)
+    for phrase, voices in rejected.items():
+        for voice in map(voice_named, voices.values()):
+            _hand_over(phrase, voice, compared, store)
+
+    doubted: dict[str, set[str]] = {id: set(phrases) for id, phrases in decisions["unsure"].items()}
+    for why in ("failed", "both", "alone", "joined"):
+        for one in groups[why]:
+            doubted.setdefault(one["voice"].id, set()).add(one["phrase"])
+    # The words of the guide were recorded and judged before.
+    for name, id in (("results.json", KORE), ("results-second.json", CHARON)):
+        rows = json.loads((GUIDE_WORDS / name).read_text("utf-8"))
+        doubted[id] |= {one["word"] for one in rows if one["doubted"]}
+    for one in json.loads((GUIDE_WORDS / "labels.json").read_text("utf-8")):
+        if "word" in one and one["answer"] == "no":
+            rejected[one["word"]] = {KORE: CHARON}
+
+    place = {text: at for at, text in enumerate(texts)}
+
+    def in_order(phrases: Iterable[str]) -> list[str]:
+        return sorted(phrases, key=lambda one: (place.get(one, len(place)), one))
+
+    marked = {
+        id: in_order(one for one in doubted[id] if id not in rejected.get(one, {}))
+        for id in sorted(doubted)
+    }
+    known = {
+        "about": "Written by experiments/phrases/listen_task.py marks. For a phrase the voices whose "
+        "recording was rejected, and who speaks instead; for a voice the phrases that were doubted.",
+        "rejected": {phrase: rejected[phrase] for phrase in in_order(rejected)},
+        "doubted": marked,
+    }
+    MARKS.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    print(f"{len(rejected)} rejected;", {id: len(phrases) for id, phrases in marked.items()})
+
+
+class _NotThere(Exception):
+    pass
+
+
+def _nobody(phrase: str, *_: object) -> np.ndarray:
+    raise _NotThere(phrase)
+
+
+def _hand_over(phrase: str, voice: ReferenceVoice, source: References, target: References) -> None:
+    """What the owner heard and chose is what the app plays."""
+    try:
+        target.get(phrase, voice)
+        return
+    except _NotThere:
+        made = source.get(phrase, voice)
+    file = target.sound(made)
+    shutil.copyfile(source.sound(made), file)
+    # The last one: a recording without it does not count.
+    shutil.copyfile(source.sound(made).with_suffix(".json"), file.with_suffix(".json"))
+    print(f"Now in the app: {phrase}, {voice.name}")
+
+
 def main(arguments: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
-    parser.add_argument("stage", choices=("record", "build", "push", "pull"))
+    parser.add_argument("stage", choices=("record", "build", "push", "pull", "marks"))
     parser.add_argument("--voices", nargs="+", default=TOLD, help="for `record`")
     given = parser.parse_args(arguments)
     stage = given.stage
@@ -265,7 +377,7 @@ def main(arguments: Sequence[str] | None = None) -> None:
     elif stage == "record":
         record(given.voices)
     else:
-        {"build": build, "pull": pull}[stage]()
+        {"build": build, "pull": pull, "marks": marks}[stage]()
 
 
 if __name__ == "__main__":

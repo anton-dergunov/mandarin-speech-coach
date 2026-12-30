@@ -43,6 +43,7 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
 - [ ] **Slow recordings of their own,** if they are worth it. The page can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
+  - **The [pilot](../experiments/slow-speech/README.md) is recorded and the blind listening waits for the owner** (24 screens). No direction gives the pace of 0.75×: they are 1.6 times as slow or more, with pauses between the words. `slow_task.py pull` gives the answer by the rule. If it is no, this step is done, and the backup can go on.
   - Find a direction that makes Gemini slow *and* natural. The owner has used this API: asked to, it does speak slower, but the character of the voice or the pronunciation may change.
   - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
   - If the voice changes, its range for the pitch curves has to be measured again.
@@ -52,11 +53,7 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
 - [ ] **Keep the uncompressed originals too,** as FLAC, outside the app: 216 MB in `data/phrases/flac/`. These recordings cannot be made again for nothing.
 - [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.
 - [x] **The owner listens to what is still doubted:** 37 of 354 questions answered on 30 December 2026, 21 recordings rejected ([report](../experiments/phrases/README.md#the-listening)). The rest is [Plan 20](20-check-the-recordings.md).
-- [ ] **Act on the answers.** Decided by the owner on 30 December 2026: do not hold recordings back, but say honestly what they are.
-  - **What the owner rejected is never played again.** The voice that the owner named speaks instead. Deleting the file is not enough: the page would ask Google, and play a new recording that nobody checked. So the app needs a list of rejected recordings, which `listen_task.py` makes from `labels.json`.
-  - **What failed three times and was not rejected comes into the app too,** with a mark: the take that the owner chose, or else the first one.
-  - **A mark, "not sure",** on every recording that a program doubted. It stays when the owner accepted the recording, because a beginner's ear is an impression and not a proof.
-  - **Everything synthetic says "AI",** also on the practice page. The guide does it already. A recording without a mark is not a proven one, and the page should not suggest that.
+- [x] **Act on the answers.** Decided by the owner on 30 December 2026: do not hold recordings back, but say honestly what they are. [How it works](../docs/design.md#the-reference-voice), and [the numbers](../experiments/phrases/README.md#what-the-app-does-with-it).
   - Reporting a bad recording from the page [comes later](20-check-the-recordings.md).
 - **Known limits of the check:**
   - Another character with the same sound is no mistake, so the texts are compared as pinyin, with tones.
@@ -92,7 +89,7 @@ The example words of the guide, each said once by Gemini Kore on 29 December 202
 - **Qwen3-ASR is the better check, our model is no use for single syllables:** ours doubted 90 of 181, Qwen 32. `recognize.py qwen` runs it; all 181 took a minute and a half.
 - **Another take often helps:** of 33 poor or doubted recordings, 19 were heard as written in the second take and 4 more in the third ([report](../experiments/guide-words/README.md)).
 - **Prefer words to single characters:** Qwen doubted 29 of 139 single characters, but only 3 of 42 longer words. Part of that is the recognizer, which has no context to go by.
-- **Kore, our default, is the weakest of Google's voices for single words:** 63 of 83 heard as written in the first take, against 76 for Gemini 3.1 Charon, 73 for WaveNet C and 66 for Chirp 3 Charon. Over all 181 words of the guide it is 149 against 170. Both are recorded. The owner's ear agrees: beside the others, Kore was rejected for 7 of 22 words and 5 of 41 pairs. So for single words record Charon too, and let the check choose. For phrases Kore stays the best.
+- **Kore is the weakest of Google's voices for single words:** 63 of 83 heard as written in the first take, against 76 for Gemini 3.1 Charon, 73 for WaveNet C and 66 for Chirp 3 Charon. Over all 181 words of the guide it is 149 against 170. Both are recorded. The owner's ear agrees: beside the others, Kore was rejected for 7 of 22 words and 5 of 41 pairs. So for single words record Charon too, and let the check choose. Since 30 December 2026 Charon is the default for everything.
 - **What the recognizer passes can still be bad:** the owner rejected 3 of 12 words, and 5 pairs, most of which it had heard right.
 - **Never let Kokoro say a single syllable:** the recognizer heard 20 of 83 as written, against 73 for WaveNet C. In phrases it is as good as Gemini.
 - **Nothing has checked the tones yet.** Qwen writes characters, and `melody.tone` is the closest of the *accepted* tones, so it never disagrees. To check a tone, compare the curve with the shapes of all tones.

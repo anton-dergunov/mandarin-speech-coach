@@ -20,8 +20,8 @@
   "七": {
    "pinyin": "qi1",
    "meaning": "seven",
-   "voice": "gemini-charon",
-   "recording": "qi1"
+   "recording": "qi1",
+   "second": false
   },
   "去": {
    "pinyin": "qu4",
@@ -86,7 +86,6 @@
   "只": {
    "pinyin": "zhi3",
    "meaning": "only",
-   "voice": "gemini-charon",
    "second": false
   },
   "纸": {
@@ -124,7 +123,8 @@
   "插": {
    "pinyin": "cha1",
    "meaning": "to stick in",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "丝": {
    "pinyin": "si1",
@@ -165,7 +165,6 @@
   "奶奶": {
    "pinyin": "nai3 nai5",
    "meaning": "grandmother",
-   "voice": "gemini-charon",
    "second": false
   },
   "爸爸": {
@@ -179,7 +178,8 @@
   "麻": {
    "pinyin": "ma2",
    "meaning": "hemp",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "马": {
    "pinyin": "ma3",
@@ -197,7 +197,8 @@
   "卖": {
    "pinyin": "mai4",
    "meaning": "to sell",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "你好": {
    "pinyin": "ni3 hao3",
@@ -237,7 +238,6 @@
    "pinyin": "yi1 ding4",
    "spoken": "yi2 ding4",
    "meaning": "certainly",
-   "voice": "gemini-charon",
    "second": false
   },
   "一天": {
@@ -310,8 +310,8 @@
   "飞": {
    "pinyin": "fei1",
    "meaning": "to fly",
-   "voice": "gemini-charon",
-   "recording": "fei1"
+   "recording": "fei1",
+   "second": false
   },
   "饭": {
    "pinyin": "fan4",
@@ -328,7 +328,6 @@
   "大": {
    "pinyin": "da4",
    "meaning": "big",
-   "voice": "gemini-charon",
    "second": false
   },
   "对": {
@@ -402,7 +401,6 @@
   "看": {
    "pinyin": "kan4",
    "meaning": "to look",
-   "voice": "gemini-charon",
    "second": false
   },
   "快": {
@@ -484,7 +482,8 @@
   "饿": {
    "pinyin": "e4",
    "meaning": "hungry",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "来": {
    "pinyin": "lai2",
@@ -621,7 +620,8 @@
   "外": {
    "pinyin": "wai4",
    "meaning": "outside",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "坏": {
    "pinyin": "huai4",
@@ -638,7 +638,8 @@
   "玩": {
    "pinyin": "wan2",
    "meaning": "to play",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   "春": {
    "pinyin": "chun1",
@@ -2571,7 +2572,6 @@
     "几",
     "只"
    ],
-   "voice": "gemini-charon",
    "tell": "For j the tip of the tongue is down, for zh it is up. The i sounds different too: “ee” only after j.",
    "second": false
   },
@@ -2634,7 +2634,8 @@
     "擦"
    ],
    "tell": "For c the tip of the tongue is at the teeth, for ch it is further back.",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   {
    "part": "initial",
@@ -2658,7 +2659,6 @@
     "妈",
     "麻"
    ],
-   "voice": "gemini-charon",
    "tell": "1 stays high. 2 starts lower and climbs."
   },
   {
@@ -2672,7 +2672,8 @@
     "马"
    ],
    "tell": "2 ends high, 3 stays low. Listen to the end.",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   {
    "part": "tone",
@@ -2684,7 +2685,6 @@
     "买",
     "卖"
    ],
-   "voice": "gemini-charon",
    "tell": "4 starts high and falls. 3 is low from the start."
   },
   {
@@ -2878,7 +2878,6 @@
     "全",
     "钱"
    ],
-   "voice": "gemini-charon",
    "tell": "Only the lips differ: round at the beginning of üan, spread for ian.",
    "second": false
   },
@@ -3017,7 +3016,8 @@
     "卖"
    ],
    "tell": "ai begins with a wide open mouth, ei with a half open one.",
-   "second": false
+   "second": false,
+   "voice": "gemini-kore"
   },
   {
    "part": "final",

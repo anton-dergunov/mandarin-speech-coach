@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { Part, Points, SpokenSyllable } from "./analysis";
+import { By } from "./By";
 import { Character, Marked, Pinyin } from "./Columns";
 import { Contour } from "./Contour";
 import { Curve } from "./Curve";
@@ -17,6 +18,8 @@ interface Props {
   onUnit(unit: Unit): void;
   onPlay?: () => void;
   onPlayReference?: () => void;
+  /** Whether a check doubted the recording of the reference voice. */
+  doubted?: boolean;
   onStep(by: 1 | -1): void;
   /** Opens a page of the guide. */
   onExplain(page: Page): void;
@@ -25,7 +28,7 @@ interface Props {
 
 /** One syllable: its sound, its tone, its curve. */
 export function Detail(props: Props) {
-  const { column, before, scale, unit, onUnit, onPlay, onPlayReference, onStep, onExplain, onClose } = props;
+  const { column, before, scale, unit, onUnit, onPlay, onPlayReference, doubted, onStep, onExplain, onClose } = props;
   const { target, heard, said, reference, tone, expected } = column;
   const shown = target ?? heard;
   if (!shown) return null;
@@ -70,7 +73,7 @@ export function Detail(props: Props) {
       {heard !== undefined && <p className="caption">The model can mishear. Compare by ear.</p>}
       <div className="actions">
         {onPlay && <button className="button" onClick={onPlay}>▶ You</button>}
-        {onPlayReference && <button className="button" onClick={onPlayReference}>▶ Reference</button>}
+        {onPlayReference && <button className="button" onClick={onPlayReference}>▶ Reference <By who="AI" doubted={doubted} /></button>}
       </div>
       <div className="actions">
         {unit && (

@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from mandarin_speech_coach import audio
 from mandarin_speech_coach.errors import VoiceError
+from mandarin_speech_coach.recordings import _Known
 from mandarin_speech_coach.reference import FALLBACK, VOICES, References
 from mandarin_speech_coach.server import MAX_BYTES, create_app
 
@@ -193,7 +194,8 @@ def speaking(model, tmp_path):
 def test_a_reference_is_made_and_played(speaking):
     made = speaking.post("/api/references", json={"phrase": PHRASE, "voice": FALLBACK.id})
 
-    assert made.json() == {"id": made.json()["id"], "voice": FALLBACK.id, "fallback": False}
+    about = {"voice": FALLBACK.id, "fallback": False, "doubted": False}
+    assert made.json() == {"id": made.json()["id"], **about}
     sound = speaking.get(f"/api/references/{made.json()['id']}/sound")
     assert sound.headers["content-type"] == "audio/ogg"
     assert sound.content[:4] == b"OggS"
@@ -203,6 +205,29 @@ def test_the_answer_says_that_another_voice_spoke(speaking):
     made = speaking.post("/api/references", json={"phrase": PHRASE}).json()
 
     assert (made["voice"], made["fallback"]) == (FALLBACK.id, True)
+
+
+@pytest.fixture
+def rejecting(monkeypatch):
+    """Kokoro's 029 must not say the phrase, and 052, which says it instead, is doubted."""
+    known = _Known({PHRASE: {"kokoro-029": "kokoro-052"}}, {"kokoro-052": frozenset({PHRASE})})
+    monkeypatch.setattr("mandarin_speech_coach.recordings._known", lambda: known)
+
+
+@pytest.mark.parametrize("phrase", [PHRASE, f"{PHRASE}。"])
+def test_a_rejected_recording_is_replaced_and_a_doubted_one_says_so(speaking, rejecting, phrase):
+    wanted = {"phrase": phrase, "voice": "kokoro-029"}
+    made = speaking.post("/api/references", json=wanted).json()
+
+    # Not a fallback: Google has not failed.
+    assert (made["voice"], made["fallback"], made["doubted"]) == ("kokoro-052", False, True)
+
+
+def test_a_comparison_gets_the_very_voice_that_it_asks_for(speaking, rejecting):
+    wanted = {"phrase": PHRASE, "voice": "kokoro-029", "exact": True}
+    made = speaking.post("/api/references", json=wanted).json()
+
+    assert (made["voice"], made["fallback"], made["doubted"]) == ("kokoro-029", False, True)
 
 
 def test_a_reference_is_analysed_with_its_own_voice_and_not_taken_for_the_learner(speaking):

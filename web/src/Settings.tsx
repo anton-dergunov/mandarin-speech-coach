@@ -25,6 +25,7 @@ export function Settings({ voices, chosen, disabled, onChoose }: Props) {
         return (
           <>
             <h3>Reference voice</h3>
+            <p className="caption">All are AI voices. “Not sure” marks a recording that a check doubted. One without the mark can be wrong too.</p>
             {choice(null, "Automatic", best && local && best !== local
               ? `${best.name}. Without Google: ${local.name}` : "the best one")}
             {voices.map((one) => choice(one.id, `${one.name}, ${one.speaker}`,

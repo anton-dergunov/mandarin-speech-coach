@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ExpectedSyllable } from "./analysis";
 import { Attempts } from "./Attempts";
+import { By } from "./By";
 import { type Coach, CoachError, type Spoken, type Status, type Voice } from "./coach";
 import { Columns } from "./Columns";
 import {
@@ -87,12 +88,19 @@ export function App({ coach, record, player }: Props) {
   const phrase = outline?.phrase ?? "";
   /** Some words another voice says better than the best one. Whoever has chosen a voice hears that one. */
   const speakerOf = (wanted: string) => voice ?? voiceOf(wanted);
+  const first = voices[0]?.id ?? null;
+  /** The better of the two Gemini voices that is not speaking anyway. */
+  const otherThan = (speaker: string | null) => (speaker ?? first) === first ? SECOND_VOICE : first;
   /** Google's second voice. Whoever has chosen a voice on this computer sends nothing, so there is none. */
   const comparable = voices.some((one) => one.id === SECOND_VOICE && one.speaks_new_phrases)
     && voices.find((one) => one.id === voice)?.runs !== "local";
   const tries = useMemo(() => attempts[phrase] ?? [], [attempts, phrase]);
   const attempt = tries[current];
-  const model = reference.known(phrase, speakerOf(phrase))?.analysis ?? null;
+  const theirs = reference.known(phrase, speakerOf(phrase));
+  const model = theirs?.analysis ?? null;
+  const spoken = theirs?.spoken;
+  /** The chosen voice says this phrase badly, so another one does it. */
+  const replaced = voice && spoken && spoken.voice !== voice && !spoken.fallback;
   const columns = useMemo(
     () => columnsOf(outline?.syllables ?? [], attempt?.analysis ?? null, model),
     [outline, attempt, model]);
@@ -154,8 +162,8 @@ export function App({ coach, record, player }: Props) {
   };
 
   /** Every request goes through here. Only for a phrase that is complete: Google may get it. */
-  const ask = (wanted: string, by: string | null) => {
-    const asked = reference.ask(wanted, by);
+  const ask = (wanted: string, by: string | null, exact = false) => {
+    const asked = reference.ask(wanted, by, exact);
     asked.spoken.then((one) => {
       if (!one.fallback || substituteNamed.current) return;
       substituteNamed.current = true;
@@ -245,11 +253,10 @@ export function App({ coach, record, player }: Props) {
     if (phase !== "idle" || !columns[index]?.target) return;
     const yours = attempt && saidAt(columns, index, unit);
     if (!yours) return void playReference(index);
-    const spoken = reference.known(phrase, speakerOf(phrase))?.spoken;
-    const theirs = referenceAt(columns, index, unit);
+    const at = referenceAt(columns, index, unit);
     begin();
     const parts: Part[] = [{ recording: attempt.recording, volume: OWN_VOLUME, ...yours }];
-    if (spoken && theirs) parts.push({ recording: spoken.sound, ...theirs });
+    if (spoken && at) parts.push({ recording: spoken.sound, ...at });
     else if (ready) ask(phrase, speakerOf(phrase)); // for the next tap
     void play(parts);
   };
@@ -332,6 +339,7 @@ export function App({ coach, record, player }: Props) {
       unit={wordAround(columns, column).length > 1 ? unit : null} onUnit={setUnit}
       onPlay={saidAt(columns, selected, unit) ? () => playYourPart(selected) : undefined}
       onPlayReference={column.target ? () => void playReference(selected) : undefined}
+      doubted={spoken?.doubted}
       onExplain={explain} onClose={wide ? undefined : () => setSheet(false)} />
   );
   const explained = guide && (
@@ -339,9 +347,11 @@ export function App({ coach, record, player }: Props) {
       onGo={(page) => setPages((all) => [...all, page])}
       onBack={() => pages.length > 1 ? setPages(pages.slice(0, -1)) : setGuide(false)}
       onClose={() => setGuide(false)} onTry={tryWord} hear={hear} prepare={player.prepare}
-      say={async (word, by) => (await ask(word, voice ?? by).spoken).sound}
-      compare={comparable ? async (word, by) =>
-        (await ask(word, (voice ?? by) === SECOND_VOICE ? voices[0]!.id : SECOND_VOICE).spoken).sound : undefined}
+      say={async (word, by, exact) => (await ask(word, voice ?? by, exact).spoken).sound}
+      compare={comparable ? async (word, by, exact) =>
+        (await ask(word, otherThan(voice ?? by), exact).spoken).sound : undefined}
+      doubted={(word, by, exact, second) => reference.known(
+        word, second ? otherThan(voice ?? by) : voice ?? by, exact)?.spoken.doubted ?? false}
       known={(word) => reference.known(word, speakerOf(word))?.analysis} />
   );
   const list = <Attempts attempts={tries} current={current} onChoose={(index) => {
@@ -400,13 +410,19 @@ export function App({ coach, record, player }: Props) {
                 setSheet(true);
               }} />
           )}
+          {replaced && (
+            <p className="caption voice-note">{nameOf(voices, spoken.voice)} speaks here, because {nameOf(voices, voice)} does not say this phrase well.</p>
+          )}
+          {spoken?.doubted && (
+            <p className="caption voice-note"><b>Not sure:</b> a check doubted this recording of the reference voice. It may be wrong.</p>
+          )}
           {!wide && tries.length > 0 && <div className="below">{list}</div>}
         </div>
       </main>
       <footer inert={covered}>
         <div className="listen">
           {attempt && <button className="button" disabled={phase !== "idle"} onClick={playYours}>▶ You</button>}
-          <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference</button>
+          <button className="button" disabled={!ready || phase !== "idle"} onClick={() => void playReference()}>▶ Reference <By who="AI" doubted={spoken?.doubted} /></button>
           <button className="button speed" aria-label={`Speed: ${speed}×`} disabled={phase !== "idle"} onClick={nextSpeed}>{speed}×</button>
         </div>
         <button ref={button} className="record" disabled={!ready || phase === "waiting" || phase === "starting"}

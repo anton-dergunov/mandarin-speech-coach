@@ -31,7 +31,6 @@ from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
 from mandarin_speech_coach.pinyin import with_tone_mark
 from mandarin_speech_coach.reference import (
     FALLBACK,
-    VOICES,
     References,
     ReferenceVoice,
     speak,
@@ -45,6 +44,8 @@ OUTPUT = ROOT / "data/guide-words"
 TASK = OUTPUT / "guide-words"
 KEY = OUTPUT / "key.json"
 PHRASES = HERE / "phrases.json"
+KORE = voice_named("gemini-kore")
+"""The voice that is judged. It was the default then."""
 OTHERS = {
     "Gemini 3.1": voice_named("gemini-charon"),
     "WaveNet": voice_named("wavenet-c"),
@@ -110,7 +111,7 @@ def record() -> None:
         for voice in OTHERS.values():
             store.get(word, voice)
     for one in phrases.values():
-        store.get(one["phrase"], VOICES[0])
+        store.get(one["phrase"], KORE)
         store.get(one["phrase"], FALLBACK)
 
 
@@ -140,7 +141,7 @@ def build() -> None:
         return name
 
     def judged(word: str) -> Path:
-        return store.sound(store.get(word, VOICES[0]))
+        return store.sound(store.get(word, KORE))
 
     def rows(words: list[str]) -> list[dict[str, Any]]:
         """The same words by a person, if the guide has them, and by the other models."""
@@ -174,7 +175,7 @@ def build() -> None:
         name = f"word-{hashlib.sha256((word + file).encode()).hexdigest()[:10]}"
         key[name] = {"word": word, "doubted": doubts[word]}
         phrase, meaning = phrases[word]["phrase"], phrases[word]["meaning"]
-        spoken = [others.sound(others.get(phrase, one)) for one in (VOICES[0], FALLBACK)]
+        spoken = [others.sound(others.get(phrase, one)) for one in (KORE, FALLBACK)]
         first = phrase.index(word)
         items.append({"id": name, "kind": "word", "words": [shown(word)], "clips": [file]})
         items[-1] |= {"meaning": guide["words"][word]["meaning"], "others": rows([word])}

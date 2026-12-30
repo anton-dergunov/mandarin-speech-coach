@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from mandarin_speech_coach import acoustic, pitch
+from mandarin_speech_coach import acoustic, pitch, recordings
 from mandarin_speech_coach.acoustic import AcousticModel
 from mandarin_speech_coach.analysis import Analysis
 from mandarin_speech_coach.audio import SAMPLE_RATE
@@ -120,6 +120,9 @@ def _report(model: Future[AcousticModel]) -> None:
 class WantedReference(BaseModel):
     phrase: str
     voice: str = VOICES[0].id
+    exact: bool = False
+    """This voice and no other, also for a phrase that it says badly. Two words that are compared need
+    one voice."""
 
 
 async def _finished(coach: Coach, analysis: "Future[Analysis]") -> dict[str, Any]:
@@ -196,9 +199,16 @@ def create_app(
     @app.post("/api/references")
     async def make_reference(request: Request, wanted: WantedReference) -> dict[str, Any]:
         voice = voice_named(wanted.voice)
+        if not wanted.exact:
+            voice = recordings.instead_of(wanted.phrase, voice)
         making = request.app.state.speaking.submit(kept.get, wanted.phrase, voice)
         found = await asyncio.wrap_future(making)
-        return {"id": found.id, "voice": found.voice, "fallback": found.voice != voice.id}
+        return {
+            "id": found.id,
+            "voice": found.voice,
+            "fallback": found.voice != voice.id,
+            "doubted": recordings.doubted(found.phrase, found.voice),
+        }
 
     def stored(id: str) -> Reference:
         if found := kept.find(id):

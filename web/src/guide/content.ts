@@ -160,8 +160,8 @@ export interface Comparison {
 /** Who says it best, if that is not the first of the voices. */
 export const voiceOf = (phrase: string): string | null => GUIDE.words[phrase]?.voice ?? null;
 
-/** To compare with, because no voice says every single word well. */
-export const SECOND_VOICE = "gemini-charon";
+/** To compare with the first of the voices, because none says every single word well. */
+export const SECOND_VOICE = "gemini-kore";
 
 export const hasPage = (part: Pair["part"], id: string): boolean => id in TEXTS[part];
 

@@ -28,7 +28,7 @@ afterEach(() => {
 
 export const VOICES: Voice[] = [
   { id: "cloud", name: "Cloud", speaker: "woman", runs: "google", speaks_new_phrases: true },
-  { id: SECOND_VOICE, name: "Second", speaker: "man", runs: "google", speaks_new_phrases: true },
+  { id: SECOND_VOICE, name: "Second", speaker: "woman", runs: "google", speaks_new_phrases: true },
   { id: "near", name: "Near", speaker: "man", runs: "local", speaks_new_phrases: true },
 ];
 /** What the reference voice says comes later in its recording than in the learner's. */
@@ -56,7 +56,7 @@ export async function open(...given: (Name | Analysis)[]) {
     analyze: vi.fn<Coach["analyze"]>(async () => results.shift()!),
     voices: vi.fn<Coach["voices"]>(async () => VOICES),
     say: vi.fn<Coach["say"]>(async (_, voice): Promise<Spoken> =>
-      ({ id: "1", voice: voice ?? "cloud", fallback: false, sound: THEIRS })),
+      ({ id: "1", voice: voice ?? "cloud", fallback: false, doubted: false, sound: THEIRS })),
     analyzeSpoken: vi.fn<Coach["analyzeSpoken"]>(async () => reference),
   };
   const reference = saidByReference(stored(typeof given[0] === "string" ? given[0] : "wrong-sound"));

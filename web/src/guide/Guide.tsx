@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import type { Analysis, ExpectedSyllable, Tone } from "../analysis";
+import { By } from "../By";
 import { Contour } from "../Contour";
 import { Curve } from "../Curve";
 import { withToneMark } from "../pinyin";
@@ -25,10 +26,12 @@ interface Props {
   hear(sounds: Promise<Blob>[]): Promise<void>;
   /** Makes a sound ready, so that it starts at once. */
   prepare(sound: Blob): Promise<void>;
-  /** `by` speaks only if the learner has chosen no voice. */
-  say(word: string, by: string | null): Promise<Blob>;
+  /** `by` speaks only if the learner has chosen no voice. `exact`: also if it says the word badly. */
+  say(word: string, by: string | null, exact: boolean): Promise<Blob>;
   /** By another voice than `say` takes for the same `by`. */
-  compare?(word: string, by: string | null): Promise<Blob>;
+  compare?(word: string, by: string | null, exact: boolean): Promise<Blob>;
+  /** Whether a check doubted what `say` has said, or `compare` if it is the `second`. */
+  doubted(word: string, by: string | null, exact: boolean, second: boolean): boolean;
   /** What was heard of the word alone. */
   known(word: string): Analysis | undefined;
   describe(word: string): Promise<ExpectedSyllable[]>;
@@ -70,10 +73,12 @@ export function Guide(props: Props) {
   const { compare } = props;
   const tools: Tools = {
     ...props,
-    playOther: compare && ((words, by) => void play(...words.map((word) => compare(word, by ?? null)))),
-    playWord: (word) => void play(props.say(word, voiceOf(word))),
+    playWord: (word) => void play(props.say(word, voiceOf(word), false)),
+    playSecond: compare && ((word) => void play(compare(word, voiceOf(word), false))),
     // One voice for both, or they differ in more than the sound.
-    playPair: (words, by) => void play(...words.map((word) => props.say(word, by ?? null))),
+    playPair: (words, by) => void play(...words.map((word) => props.say(word, by ?? null, true))),
+    playPairSecond: compare && ((words, by) =>
+      void play(...words.map((word) => compare(word, by ?? null, true)))),
     playRecording: (key) => void play(recordingOf(key)),
   };
 
@@ -109,8 +114,9 @@ export function Guide(props: Props) {
 
 interface Tools extends Props {
   playWord(word: string): void;
+  playSecond?(word: string): void;
   playPair(words: string[], by?: string): void;
-  playOther?(words: string[], by?: string | null): void;
+  playPairSecond?(words: string[], by?: string): void;
   playRecording(key: string): void;
 }
 
@@ -312,10 +318,6 @@ function RulePage({ id, ...tools }: Tools & { id: string }) {
   );
 }
 
-/** On everything that can be heard here: a recording of somebody real, or a synthetic voice. */
-const By = ({ who }: { who: "Person" | "AI" | "AI 2" }) =>
-  <small className={who === "Person" ? "by real" : "by"}>{who}</small>;
-
 /** A syllable said by a person, not by a synthetic voice. */
 function Person({ of, busy, playRecording, prepare }: Tools & { of: string }) {
   useEffect(() => {
@@ -334,6 +336,8 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
 }) {
   const all = comparisons(part, id).filter(({ other }) => (other === beside) !== Boolean(others));
   if (!all.length) return null;
+  const doubted = (words: string[], voice?: string, second = false) =>
+    words.some((word) => tools.doubted(word, voice ?? null, true, second));
   const name = (one: string) => part === "tone" ? <Contour tone={Number(one) as Tone} /> : lettersOf(part, one);
   return (
     <>
@@ -351,13 +355,13 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
           <div className="actions">
             {words.map((word) => (
               <button key={word} className="button" disabled={tools.busy} onClick={() => tools.playPair([word], voice)}>
-                ▶ <Said word={word} /> <By who="AI" />
+                ▶ <Said word={word} /> <By who="AI" doubted={doubted([word], voice)} />
               </button>
             ))}
-            <button className="button" disabled={tools.busy} onClick={() => tools.playPair(words, voice)}>▶ Both <By who="AI" /></button>
-            {tools.playOther && second !== false && (
+            <button className="button" disabled={tools.busy} onClick={() => tools.playPair(words, voice)}>▶ Both <By who="AI" doubted={doubted(words, voice)} /></button>
+            {tools.playPairSecond && second !== false && (
               <button className="button" disabled={tools.busy} aria-label="Both in another voice"
-                onClick={() => tools.playOther!(words, voice)}>▶ Both <By who="AI 2" /></button>
+                onClick={() => tools.playPairSecond!(words, voice)}>▶ Both <By who="AI 2" doubted={doubted(words, voice, true)} /></button>
             )}
           </div>
         </div>
@@ -366,21 +370,26 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
   );
 }
 
-/** The same word in another voice, or in the only one beside a person. */
-const Second = ({ word, by, only, busy, playOther }: Tools & { word: string; by: string | null; only?: boolean }) => playOther && GUIDE.words[word]!.second !== false && (
-  <button className="button hear" disabled={busy} aria-label={`Hear ${word} in another voice`}
-    onClick={() => playOther([word], by)}>▶ <By who={only ? "AI" : "AI 2"} /></button>
+const First = ({ word, busy, playWord, doubted, beside }: Tools & { word: string; beside?: boolean }) => (
+  <button className="button hear" disabled={busy} aria-label={`Hear ${word}${beside ? " in an AI voice" : ""}`}
+    onClick={() => playWord(word)}>▶ <By who="AI" doubted={doubted(word, voiceOf(word), false, false)} /></button>
 );
 
-const WhoSpeaks = ({ playOther }: Tools) => (
+/** The same word in another voice. */
+const Second = ({ word, busy, playSecond, doubted }: Tools & { word: string }) => playSecond && GUIDE.words[word]!.second !== false && (
+  <button className="button hear" disabled={busy} aria-label={`Hear ${word} in another voice`}
+    onClick={() => playSecond(word)}>▶ <By who="AI 2" doubted={doubted(word, voiceOf(word), false, true)} /></button>
+);
+
+const WhoSpeaks = ({ playSecond }: Tools) => (
   <p className="caption">
     <By who="Person" /> is a recording of a real person. <By who="AI" /> is a synthetic voice
-    {playOther && <>, and <By who="AI 2" /> another one to compare</>}. An AI voice can be wrong, above all in a single word.
+    {playSecond && <>, and <By who="AI 2" /> another one to compare</>}. An AI voice can be wrong, above all in a single word. “Not sure” marks what a check doubted.
   </p>
 );
 
 function Words({ words, ...tools }: Tools & { words: string[] }) {
-  const { busy, playWord, playRecording, onTry } = tools;
+  const { busy, playRecording, onTry } = tools;
   return (
     <>
       <h3>Try it</h3>
@@ -389,9 +398,12 @@ function Words({ words, ...tools }: Tools & { words: string[] }) {
           const { meaning, recording } = GUIDE.words[word]!;
           return (
             <li key={word}>
-              <button className="button hear" disabled={busy} aria-label={`Hear ${word}${recording ? ", a person" : ""}`}
-                onClick={() => recording ? playRecording(recording) : playWord(word)}>▶ <By who={recording ? "Person" : "AI"} /></button>
-              <Second word={word} by={recording ? null : voiceOf(word)} only={Boolean(recording)} {...tools} />
+              {recording && (
+                <button className="button hear" disabled={busy} aria-label={`Hear ${word}, a person`}
+                  onClick={() => playRecording(recording)}>▶ <By who="Person" /></button>
+              )}
+              <First word={word} beside={Boolean(recording)} {...tools} />
+              {!recording && <Second word={word} {...tools} />}
               <span><Said word={word} /> <small>{meaning}</small></span>
               <button className="button" disabled={busy} aria-label={`Say ${word}`} onClick={() => onTry(word)}>Say it</button>
             </li>
@@ -408,7 +420,7 @@ const SCALE: [number, number] = [-9, 8];
 
 /** Words with their curves: the usual shape, and over it the reference voice once it was heard. */
 function Examples({ words, ...tools }: Tools & { words: string[] }) {
-  const { busy, playWord, onTry, describe, known } = tools;
+  const { busy, onTry, describe, known } = tools;
   const [shapes, setShapes] = useState<Record<string, ExpectedSyllable[]>>({});
   useEffect(() => {
     let gone = false;
@@ -444,8 +456,8 @@ function Examples({ words, ...tools }: Tools & { words: string[] }) {
             </div>
             <small>{GUIDE.words[word]!.meaning}</small>
             <div className="actions">
-              <button className="button hear" disabled={busy} aria-label={`Hear ${word}`} onClick={() => playWord(word)}>▶ <By who="AI" /></button>
-              <Second word={word} by={voiceOf(word)} {...tools} />
+              <First word={word} {...tools} />
+              <Second word={word} {...tools} />
               <button className="button" disabled={busy} aria-label={`Say ${word}`} onClick={() => onTry(word)}>Say it</button>
             </div>
           </div>
