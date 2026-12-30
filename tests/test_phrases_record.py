@@ -6,11 +6,11 @@ from typing import Any
 import numpy as np
 import pytest
 import record as recorder
-from hearing import as_written
+from hearing import as_written, repeated
 from sounds import tone
 
 from mandarin_speech_coach.errors import VoiceError
-from mandarin_speech_coach.reference import RATE, References
+from mandarin_speech_coach.reference import RATE, SLOW_VOICES, References
 
 KORE, CHARON = recorder.VOICES
 SOUND = (tone(1, rate=RATE) * 32_767).astype(np.int16)
@@ -50,6 +50,24 @@ def test_the_same_sounds_count_as_heard(phrase, heard):
 )
 def test_other_sounds_or_tones_do_not(phrase, heard):
     assert not as_written(phrase, heard)
+
+
+@pytest.mark.parametrize(
+    ("phrase", "heard", "twice"),
+    [
+        ("水果", "水果，水果。", True),
+        ("鱼", "雨，雨。", False),  # another tone
+        ("鱼", "鱼，鱼，鱼。", True),
+        ("看看", "看看。", False),
+        ("谢谢", "谢谢，谢谢！", True),
+        ("妈妈", "妈妈妈妈", True),
+        ("水果", "水果，好吃。", False),
+        ("水果", "水果，水。", False),
+        ("水果", "", False),
+    ],
+)
+def test_a_phrase_said_twice_is_told_from_other_faults(phrase, heard, twice):
+    assert repeated(phrase, heard) == twice
 
 
 class Studio:
@@ -109,6 +127,30 @@ def test_every_phrase_reaches_the_app_in_both_voices(studio):
     assert store.get("你好", KORE).voice == KORE.id
     assert store.get("你好", CHARON).voice == CHARON.id
     assert len(studio.asked) == 6  # both were there
+
+
+def test_slow_takes_do_not_mix_with_the_clear_ones(studio):
+    clear, _ = studio.run()
+    slow = recorder.Takes(studio.folder / "slow", studio.folder / "store", PHRASES, SLOW_VOICES)
+    assert not any(slow.stored(one, voice) for one in PHRASES for voice in SLOW_VOICES)
+    assert slow.spent == 0
+
+    recorder.record(slow, 1.0, studio.speak, studio.hear, lambda _: None, lambda _: None)
+
+    assert all(slow.stored(one, voice) for one in PHRASES for voice in SLOW_VOICES)
+    assert len(slow.rows) == 6 and len(studio.takes().rows) == len(clear.rows) == 6
+
+
+def test_a_trial_has_short_and_long_phrases_that_nobody_has_said(studio):
+    studio.phrases = ["鱼", "茶", "水果", "再见", "我很好", "你是谁"]
+    first = recorder.trial(studio.takes(), 3)
+    assert [len(one) for one in first] == [1, 2, 3]
+
+    everything, studio.phrases = studio.phrases, first
+    studio.run()
+    studio.phrases = everything
+
+    assert set(recorder.trial(studio.takes(), 3)) == set(everything) - set(first)
 
 
 def test_a_second_run_pays_for_nothing(studio):

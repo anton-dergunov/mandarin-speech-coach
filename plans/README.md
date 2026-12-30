@@ -14,7 +14,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | – | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 08; better with 09 | Claude | A week of use |
-| [11 · Phrases, and their recordings](11-phrases.md) | **In progress**, until the end of January 2027 | – | Claude | Compare slow recordings, blind |
+| [11 · Phrases, and their recordings](11-phrases.md) | **In progress**, until the end of January 2027 | – | Claude | Start the slow run |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | – | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
 | [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | –; better with 09 | Claude | Try the exercises |

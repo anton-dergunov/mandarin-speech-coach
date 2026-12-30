@@ -134,6 +134,39 @@ def test_another_voice_or_a_question_is_another_recording(references, speaker):
     assert len(made) == 3
 
 
+@pytest.mark.parametrize(
+    ("voice", "id"),
+    [
+        ("gemini-charon", "784759c56ab39065c04ae267"),
+        ("gemini-kore", "cb989bcbb247d78234b46bd1"),
+        ("wavenet-c", "1c518667620a6c65ccb01d9f"),
+    ],
+)
+def test_what_was_paid_for_is_still_found(references, voice, id):
+    assert references.get("你好", voice_named(voice)).id == id
+
+
+def test_a_slow_recording_is_another_one_with_its_own_direction(references, monkeypatch):
+    slow = voice_named("gemini-kore-slow")
+    asked = []
+    monkeypatch.setattr(google_voices, "speak", lambda *given: asked.append(given[-1]))
+
+    speak("你好", parse_phrase("你好"), slow)
+    speak("你好", parse_phrase("你好"), GEMINI)
+
+    assert asked == [google_voices.SLOW_PROMPT, google_voices.PROMPT]
+    assert references.get("你好", slow).voice == slow.id
+    assert references.get("你好", slow).id != references.get("你好", GEMINI).id
+
+
+def test_a_slow_word_may_be_said_twice(references, speaker):
+    speaker.sound = np.tile(SOUND, 5)  # 水果 took Kore 5.05 seconds
+
+    assert references.get("水果", voice_named("gemini-kore-slow")).voice == "gemini-kore-slow"
+    with pytest.raises(VoiceError):  # the local voice, which is asked next, says no more
+        references.get("水果", GEMINI)
+
+
 def test_new_tones_are_said_anew_only_by_a_voice_that_is_told_them(references, monkeypatch):
     before = {one: references.get("你好", one).id for one in (GEMINI, WAVENET)}
 

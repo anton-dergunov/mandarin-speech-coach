@@ -4,7 +4,7 @@ from pathlib import Path
 import joined
 import numpy as np
 import pytest
-from joined import LONGEST, MOST, Clip, check, groups, judge
+from joined import LONGEST, MOST, Clip, check, groups, judge, twice
 from record import write
 
 from mandarin_speech_coach.reference import RATE
@@ -27,6 +27,25 @@ def test_the_same_sounds_count_whatever_the_characters():
 )
 def test_a_wrong_one_does_not_spoil_its_neighbours(heard, good):
     assert judge(["梦", "毛", "准"], heard) == good
+
+
+@pytest.mark.parametrize(
+    ("heard", "again"),
+    [
+        ("鱼，水果，水果，谢谢", [False, True, False]),
+        ("雨鱼水果谢谢谢谢", [False, False, True]),
+        ("鱼，水果，谢谢", [False, False, False]),
+        ("鱼，水狗，谢谢", [False, False, False]),  # a wrong syllable
+        ("鱼，水果啊，谢谢", [False, False, False]),  # another sound too many
+        ("", [False, False, False]),
+    ],
+)
+def test_what_was_said_twice_is_found_and_its_neighbours_are_not_blamed(heard, again):
+    assert twice(["鱼", "水果", "谢谢"], heard) == again
+
+
+def test_an_invented_sentence_is_no_repetition_of_the_next_phrase():
+    assert twice(["孩子", "再见"], "孩子，我们在谈什么呢？再见") == [False, False]
 
 
 def test_a_neutral_syllable_is_written_with_a_character_that_has_a_tone():

@@ -23,6 +23,11 @@ PROMPT = (
 )
 """For the Gemini voices. They were chosen with these words, and others may sound different. The store
 finds recordings by it, so another direction needs a name of its own."""
+SLOW_PROMPT = (
+    "Say this in standard Mandarin Chinese, clearly and naturally, a little more slowly than usual, "
+    "as a teacher who gives a learner an example."
+)
+"""Chosen by the owner in experiments/slow-speech, where it is called `gentle`."""
 
 login = GoogleLogin()
 

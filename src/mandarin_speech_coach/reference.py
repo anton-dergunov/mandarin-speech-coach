@@ -8,7 +8,7 @@ import os
 import re
 import unicodedata
 from collections.abc import Callable, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Literal
 
@@ -29,6 +29,9 @@ _SHORTEST = 0.3
 _LONGEST = (1.0, 1.5)
 """Seconds for a phrase and for each syllable, twice what the slowest take. Gemini once made a whole
 sentence of 老师."""
+_LONGEST_SLOW = (3.0, 2.0)
+"""Room for a word said twice, as Gemini does when asked to be slow. That is a small fault, and the
+recognizer finds it."""
 _ID = re.compile(r"[0-9a-f]{24}")
 _NOT_INSTALLED = "The voices are not installed. Install them with: uv sync --extra voice"
 
@@ -50,6 +53,14 @@ class ReferenceVoice:
     pitch: pitch.Voice
     """Measured over 20 phrases, because one short phrase says little about a voice."""
     pace: float = 1.0
+    slow: bool = False
+
+    @property
+    def prompt(self) -> str | None:
+        """The direction, which only Gemini takes."""
+        if not self.model.startswith("gemini"):
+            return None
+        return google_voices.SLOW_PROMPT if self.slow else google_voices.PROMPT
 
 
 def _kokoro(
@@ -92,6 +103,20 @@ owner heard them in experiments/reference-voice, the best first."""
 FALLBACK = next(one for one in VOICES if one.runs == "local")
 """Speaks when Google does not."""
 
+
+def _slowly(id: str, *hertz: float) -> ReferenceVoice:
+    clear = next(one for one in VOICES if one.id == id)
+    name = f"{clear.name}, slow"
+    return replace(clear, id=f"{id}-slow", name=name, slow=True, pitch=pitch.Voice(*hertz))
+
+
+SLOW_VOICES = (
+    _slowly("gemini-charon", 112.0, 50.0, 269.8),
+    _slowly("gemini-kore", 178.0, 81.2, 402.8),
+)
+"""The same speakers asked to speak slowly, which makes them lower. Not for the choice on the page:
+only recordings made in advance have been checked."""
+
 Speak = Callable[[str, Sequence[PhraseSyllable], ReferenceVoice], np.ndarray]
 
 
@@ -106,7 +131,7 @@ class Reference:
 
 
 def voice_named(id: str) -> ReferenceVoice:
-    for one in VOICES:
+    for one in (*VOICES, *SLOW_VOICES):
         if one.id == id:
             return one
     raise SpeechCoachError(f"There is no voice “{id}”.")
@@ -128,7 +153,8 @@ def speak(phrase: str, syllables: Sequence[PhraseSyllable], voice: ReferenceVoic
     said = reading(syllables) if voice.told else None
     try:
         if voice.runs == "google":
-            return google_voices.speak(phrase, syllables, said, voice.called, voice.model)
+            prompt = voice.prompt or google_voices.PROMPT
+            return google_voices.speak(phrase, syllables, said, voice.called, voice.model, prompt)
         assert said is not None
         return kokoro_voices.speak(syllables, said, voice.called, voice.pace)
     except ImportError as error:
@@ -140,12 +166,13 @@ def reading(syllables: Sequence[PhraseSyllable]) -> list[str]:
     return [with_tone(one, one.spoken[0]) for one in syllables]
 
 
-def impossible(samples: np.ndarray, syllables: int) -> str | None:
+def impossible(samples: np.ndarray, syllables: int, slow: bool = False) -> str | None:
     """What is wrong with sound that cannot be the phrase, whoever listens."""
     seconds = samples.size / RATE
     if seconds < _SHORTEST or np.abs(samples / 32_768).max() < _QUIETEST:
         return "nothing"
-    if seconds > _LONGEST[0] + _LONGEST[1] * syllables:
+    whole, each = _LONGEST_SLOW if slow else _LONGEST
+    if seconds > whole + each * syllables:
         return "more than the phrase"
     return None
 
@@ -189,7 +216,7 @@ class References:
         if found := self.find(id):
             return found
         samples = self._speak(phrase, syllables, voice)
-        if wrong := impossible(samples, len(syllables)):
+        if wrong := impossible(samples, len(syllables), voice.slow):
             raise VoiceError(f"{voice.name} said {wrong}.")
         made = Reference(id, phrase, voice.id)
         about = {part: value for part, value in asdict(made).items() if part != "id"}
@@ -222,7 +249,7 @@ def _digest(phrase: str, syllables: Sequence[PhraseSyllable], voice: ReferenceVo
         "model": voice.model,
         "voice": voice.called,
         "pace": voice.pace,
-        "prompt": google_voices.PROMPT if voice.model.startswith("gemini") else None,
+        "prompt": voice.prompt,
     }
     text = json.dumps(parts, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:24]

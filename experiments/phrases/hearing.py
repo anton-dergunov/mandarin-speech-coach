@@ -20,6 +20,21 @@ def as_written(phrase: str, heard: str) -> bool:
     return any(_same(wanted, without_r(one)) for one in readings(heard))
 
 
+def repeated(phrase: str, heard: str) -> bool:
+    """Whether it was said twice or more, and nothing else. Gemini does that with short words when it
+    is asked to speak slowly."""
+    if as_written(phrase, heard):
+        return False
+    wanted = without_r(phrase)
+    try:
+        length = len(parse_phrase(wanted))
+        times = {len(parse_phrase(without_r(one))) / length for one in readings(heard)}
+    except PhraseError:
+        return False
+    # A comma, or the end of one would change the tones of the next.
+    return any(as_written("，".join([wanted] * int(n)), heard) for n in times if n in (2, 3, 4))
+
+
 def readings(heard: str) -> Iterator[str]:
     """`8:30` as 八点三十 and 八点半, `2个` as 二个 and 两个, `110` as 一百一十 and 一一零."""
     heard = re.sub(r"(\d):30", r"\1点半", heard) if ":30" in heard else heard

@@ -2,6 +2,7 @@
 
     uv run python experiments/phrases/joined.py                    # every take that the app has
     uv run python experiments/phrases/joined.py --syllables 1 2
+    uv run python experiments/phrases/joined.py --slow             # the slow recordings
 
 Alone, a single syllable gives Whisper too little to go by: it wrote "Punk" for 胖. Joined in random
 order, with a pause between them, it mostly writes the right sounds, and the order gives no hint what a
@@ -16,6 +17,7 @@ import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 import torch
@@ -23,11 +25,10 @@ import torchaudio
 from hearing import number, without_r
 from opencc import OpenCC
 from pypinyin import Style, pinyin
-from record import OUTPUT, RECOGNIZE, STORE, VOICES, Takes, read, write
+from record import OUTPUT, RECOGNIZE, Takes, read, recorded, write
 
 from mandarin_speech_coach.audio import SAMPLE_RATE
 from mandarin_speech_coach.phrase import parse_phrase
-from mandarin_speech_coach.phrases import collection
 from mandarin_speech_coach.pinyin import NEUTRAL_TONE, is_chinese
 from mandarin_speech_coach.reference import RATE
 
@@ -48,6 +49,14 @@ class Clip:
     file: Path
     speaker: str
     """Only recordings of one speaker are joined."""
+
+
+class Heard(NamedTuple):
+    good: bool
+    twice: bool
+    """Said twice, which `good` forgives."""
+    text: str
+    """Of the whole group."""
 
 
 def wanted(phrase: str) -> list[Readings]:
@@ -72,6 +81,21 @@ def judge(phrases: Sequence[str], heard: str) -> list[bool]:
         good.append(all(found[at : at + len(part)]))
         at += len(part)
     return good
+
+
+def twice(phrases: Sequence[str], heard: str) -> list[bool]:
+    """For each phrase of a joined clip whether all of its syllables are there once more. Some of them can
+    also belong to what a neighbour said too much."""
+    parts = [wanted(one) for one in phrases]
+    flat = [syllable for part in parts for syllable in part]
+    have = _readings(flat, heard)
+    once = _costs(flat, have)[-1, -1]
+    found, at = [], 0
+    for part in parts:
+        at += len(part)
+        again = _costs([*flat[:at], *part, *flat[at:]], have)[-1, -1]
+        found.append(bool(again == once - len(part)))
+    return found
 
 
 def _readings(flat: list[Readings], heard: str) -> list[Readings]:
@@ -141,8 +165,7 @@ def groups(clips: Sequence[tuple[Clip, float]]) -> list[list[Clip]]:
     return found
 
 
-def check(clips: Sequence[Clip], name: str) -> dict[str, tuple[bool, str]]:
-    """For each clip whether it was heard as written, and the text of its whole group."""
+def check(clips: Sequence[Clip], name: str) -> dict[str, Heard]:
     folder = FOLDER / name
     folder.mkdir(parents=True, exist_ok=True)
     kept = folder / "groups.json"
@@ -171,21 +194,22 @@ def check(clips: Sequence[Clip], name: str) -> dict[str, tuple[bool, str]]:
     return _results(folder, of)
 
 
-def _results(folder: Path, of: dict[str, Clip]) -> dict[str, tuple[bool, str]]:
+def _results(folder: Path, of: dict[str, Clip]) -> dict[str, Heard]:
     kept = folder / "groups.json"
     joined = json.loads(kept.read_text("utf-8")) if kept.exists() else {}
     simplified = OpenCC("t2s").convert
-    found: dict[str, tuple[bool, str]] = {}
+    found: dict[str, Heard] = {}
     for one in _lines(folder / "jobs-whisper.jsonl"):
         members = [id for id in joined[one["id"]] if id in of]
         if len(members) == len(joined[one["id"]]):
             text = simplified(one["text"])
-            good = judge([of[id].phrase for id in members], text)
-            found |= {id: (fine, text) for id, fine in zip(members, good, strict=True)}
+            phrases = [of[id].phrase for id in members]
+            both = zip(members, judge(phrases, text), twice(phrases, text), strict=True)
+            found |= {id: Heard(good, again, text) for id, good, again in both}
     return found
 
 
-def results(name: str, takes: Takes) -> dict[str, tuple[bool, str]]:
+def results(name: str, takes: Takes) -> dict[str, Heard]:
     """What an earlier `check` of the takes found, without hearing anything again."""
     of = {one.id: one for one in published(takes)}
     return _results(FOLDER / name, of)
@@ -209,10 +233,10 @@ def published(takes: Takes) -> list[Clip]:
     """The take of each phrase that the app has."""
     found = []
     for phrase in takes.phrases:
-        for voice in VOICES:
+        for voice in takes.voices:
             row = takes.in_app(phrase, voice)
             if row:
-                file = OUTPUT / "flac" / f"{row['id']}.flac"
+                file = takes.folder / "flac" / f"{row['id']}.flac"
                 found.append(Clip(row["id"], phrase, file, voice.id))
     return found
 
@@ -220,14 +244,19 @@ def published(takes: Takes) -> list[Clip]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("--syllables", type=int, nargs=2, default=(1, 99), metavar=("FROM", "TO"))
+    parser.add_argument("--slow", action="store_true", help="the slow recordings")
     given = parser.parse_args()
-    takes = Takes(OUTPUT, STORE, [one.text for one in collection()])
+    takes = recorded(given.slow)
     low, high = given.syllables
     clips = [one for one in published(takes) if low <= len(parse_phrase(one.phrase)) <= high]
-    found = check(clips, f"takes-{low}-{high}")
-    doubted = [one for one in clips if one.id in found and not found[one.id][0]]
+    found = check(clips, f"{'slow' if given.slow else 'takes'}-{low}-{high}")
+    doubted = [one for one in clips if one.id in found and not found[one.id].good]
     print(f"{len(doubted)} of {len(found)} doubted")
     for one in doubted:
+        print(f"  {one.speaker} {one.phrase}")
+    again = [one for one in clips if one.id in found and found[one.id].twice]
+    print(f"{len(again)} said twice")
+    for one in again:
         print(f"  {one.speaker} {one.phrase}")
 
 

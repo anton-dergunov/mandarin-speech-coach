@@ -11,7 +11,7 @@ Small, reproducible investigations that decide something. One directory each, wi
 | [Test sets](test-sets/README.md) | 29 December 2026 | Complete | One command scores any verdict. Without training we find 42% of learners' wrong tones where one teacher finds 57%. What the page shows now blames over 20% of native tones at normal speed |
 | [Words of the guide](guide-words/README.md) | 30 December 2026 | Complete | Gemini Kore, best for phrases, is the weakest of Google's voices for single words: 63 of 83 heard as written, Gemini 3.1 Charon 76. The guide names another voice where the owner heard a better one |
 | [Recording the phrases](phrases/README.md) | 30 December 2026 | Recorded and marked, listening open | 3,244 of 3,267 phrases have a good recording in both Gemini voices, for $5.37. Kore needs a second take for 30% of single syllables, but for 2% of phrases. Whisper judges short words well only when several are joined into one clip |
-| [Slow recordings](slow-speech/README.md) | 30 December 2026 | Listened to, decision open | Asked to speak slowly, Gemini takes 1.6 to 3.3 times as long and puts pauses between the words, while 0.75× is 1.33 times. The owner likes it, above all in longer phrases, but its lead over stretching is smaller than the owner's marks vary |
+| [Slow recordings](slow-speech/README.md) | 30 December 2026 | Complete: the owner chose to record all phrases slowly | Asked to speak slowly, Gemini takes 1.6 to 3.3 times as long and puts pauses between the words, while 0.75× is 1.33 times. The owner likes it, above all in longer phrases, but its lead over stretching is smaller than the owner's marks vary |
 
 ## A report says
 

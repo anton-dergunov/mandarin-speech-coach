@@ -79,7 +79,7 @@ def sorted_by_doubt(takes: Takes) -> dict[str, list[dict[str, Any]]]:
     """For each of `WHY` the recordings: phrase, voice, why, and the takes."""
     second = whisper()
     heard = results("takes-1-2", takes) | results("takes-3-99", takes)
-    joined = {id: good for id, (good, _) in heard.items()}
+    joined = {id: one.good for id, one in heard.items()}
     groups: dict[str, list[dict[str, Any]]] = {why: [] for why in WHY}
     for phrase in takes.phrases:
         for voice in VOICES:
@@ -170,7 +170,7 @@ def references(phrases: Sequence[str]) -> dict[str, list[tuple[ReferenceVoice, P
     found: dict[str, list[tuple[ReferenceVoice, Path, bool]]] = {one: [] for one in phrases}
     good: Counter[str] = Counter()
     for id, one in clips.items():
-        fine = as_written(one.phrase, heard[id]) and joined[id][0]
+        fine = as_written(one.phrase, heard[id]) and joined[id].good
         good[f"{one.speaker}, {min(3, len(parse_phrase(one.phrase)))}"] += fine
         found[one.phrase].append((voices[id], one.file, fine))
     print("References heard as written, by syllables:", dict(sorted(good.items())))

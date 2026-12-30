@@ -43,13 +43,13 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
 - [ ] **Slow recordings of their own,** if they are worth it. The page can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
-  - **The [pilot](../experiments/slow-speech/README.md) is recorded and listened to** (24 screens). By the rule no direction wins, but the owner likes the slow voice, and `gentle` by Charon had the best marks and no fault. **Open for the owner:** record it or not, and in which voices. All phrases would cost about $5 for Charon (`gentle`) and $3.50 for Kore (`teacher`, which repeats short words), before second takes. No direction gives the pace of 0.75×: they are 1.6 times as slow or more, with pauses between the words.
-  - Find a direction that makes Gemini slow *and* natural. The owner has used this API: asked to, it does speak slower, but the character of the voice or the pronunciation may change.
-  - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
-  - If the voice changes, its range for the pitch curves has to be measured again.
-  - Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
-  - **Then exactly like the clear ones** (the owner, 30 December 2026): every phrase in both voices, checked by Qwen and by Whisper on several joined into one clip, doubts said again, and the same marks. Expected from the numbers above: about 1.6 times as much sound as the clear ones, so about $9, and again about 8 hours, because Google's limit counts requests. A pilot comes first, and the owner agrees to the amount.
-- [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
+  - [x] **Decided by the owner on 30 December 2026: all phrases, Charon and Kore, direction `gentle`** ([why](../experiments/slow-speech/README.md#the-decision)). Two voices, so that the other one can be heard where one is wrong. That a word is said twice is a small fault.
+  - [x] **The store, the recorder and the checks** know slow recordings, and [a trial](../experiments/phrases/README.md#slow-recordings) of 30 phrases is made. Expected for all: about $8 and 9 hours.
+  - [ ] **The whole run,** started by the owner: `record.py run --slow`.
+  - [ ] **Whisper on all of them:** `joined.py --slow`.
+  - [ ] **The marks,** as for the clear ones. What failed three times goes to the app too, a take that is only said twice before any other.
+  - [ ] Measure the pitch range of both voices again, over more than the 30 phrases of the trial.
+- [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones are voices of their own there.
 - [ ] **Keep the uncompressed originals too,** as FLAC, outside the app: 216 MB in `data/phrases/flac/`. These recordings cannot be made again for nothing.
 - [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.
 - [x] **The owner listens to what is still doubted:** 37 of 354 questions answered on 30 December 2026, 21 recordings rejected ([report](../experiments/phrases/README.md#the-listening)). The rest is [Plan 20](20-check-the-recordings.md).
@@ -99,7 +99,7 @@ The example words of the guide, each said once by Gemini Kore on 29 December 202
 ## C. On the page
 
 - [ ] **Choosing:** the menu becomes a panel. First what to practise (a sound, a tone pair, everyday), then the phrases from easy to hard. "Next" goes to the following phrase without opening it again.
-- [ ] **Slower:** 0.75× and 0.5× stretch the sound today. Where there is a slow recording, play that instead.
+- [ ] **Slower:** 0.75× and 0.5× stretch the sound today. Where there is a slow recording, 0.75× plays that instead, with a way to hear the other voice.
 - [ ] **Own phrases:** type or paste, keep, delete. They appear under the sounds that they contain, like all others.
 
 ## Left out

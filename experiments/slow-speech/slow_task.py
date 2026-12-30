@@ -103,7 +103,7 @@ def record_voice(voice: ReferenceVoice) -> None:
                 raise SystemExit("The limit is reached.")
             began = time.monotonic()
             samples = ask(voice, prompt, phrase)
-            cost = REQUEST + SECOND[voice.id] * samples.size / RATE
+            cost = REQUEST + SECOND[voice.model] * samples.size / RATE
             row = {"voice": voice.id, "direction": direction, "phrase": phrase, "cost": cost}
             with LEDGER.open("a", encoding="utf-8") as file:
                 file.write(json.dumps(row, ensure_ascii=False) + "\n")

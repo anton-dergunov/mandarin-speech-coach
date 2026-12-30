@@ -1,6 +1,6 @@
 # Slow recordings, or stretched ones?
 
-**30 December 2026. Status: listened to. By the rule no slow direction wins; whether to record is for the owner to decide.**
+**30 December 2026. Status: complete. By the rule no slow direction wins, but the owner decided to record all phrases slowly, with `gentle` in both voices.**
 
 The page plays every recording at 0.75× by stretching it, which sounds a little artificial to the owner. Gemini can also be asked to speak slowly. Is that better to learn from? If yes, the phrases of the collection are recorded slowly too. If no, nothing is.
 
@@ -54,6 +54,16 @@ All 24 screens are answered ([`labels.json`](labels.json)). Average marks of the
 - **`teacher` is good for phrases and risky for words:** Kore says 水果 twice, which Qwen had noticed, and Charon says it like "shuee", which Qwen had not.
 - **Nothing falls into single words** to the owner's ear, although the program counted 5 to 13 silent gaps.
 - **The split by length was made after seeing the answers,** with four and six phrases in a group. It is a hint, not a result.
+
+### The decision
+
+**`gentle` for Charon and Kore,** decided by the owner on 30 December 2026, after also hearing Kore's ten `gentle` recordings, this time not blind. The rules above had excluded them, for a pace of 2.03 and two doubts.
+
+- `teacher` by Kore has many stops, as if she were teaching. `gentle` is better.
+- 鱼 and 水果 are said twice. That is a small fault to the owner.
+- The last syllable of 你叫什么名字？ sounds wrong. Qwen had heard the phrase as written.
+
+[The recordings](../phrases/README.md#slow-recordings) are made and checked like the clear ones.
 
 ## What this cannot say
 
