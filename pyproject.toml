@@ -59,7 +59,7 @@ voice = [
 ]
 
 [dependency-groups]
-dev = ["google-auth>=2.40,<3", "httpx>=0.28,<1", "requests>=2.32,<3", "mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
+dev = ["google-auth>=2.40,<3", "httpx>=0.28,<1", "opencc-python-reimplemented>=0.1.7,<0.2", "requests>=2.32,<3", "mypy>=2,<3", "pytest>=9,<10", "ruff>=0.17,<0.18"]
 experiments = [
     "jieba>=0.42,<0.43",
     "matplotlib>=3.10,<4",
