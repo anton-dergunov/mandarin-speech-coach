@@ -147,15 +147,27 @@ it("says a word in a second voice, but never sends one when a voice on this comp
   openGuide();
   fireEvent.click(inGuide().getByRole("button", { name: "d" }));
 
-  // 大 has the second voice already, so the first one is the other.
-  fireEvent.click(await inGuide().findByLabelText("Hear 大 in another voice"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "cloud"));
-  fireEvent.click(inGuide().getByLabelText("Hear 对 in another voice"));
+  fireEvent.click(await inGuide().findByLabelText("Hear 对 in another voice"));
   await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE));
 
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Near/));
+  expect(inGuide().queryByLabelText("Hear 对 in another voice")).toBeNull();
+});
+
+it("does not offer a second voice that says the word or the pair badly", async () => {
+  await open("wrong-sound");
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
+  await inGuide().findByLabelText("Hear 对 in another voice");
   expect(inGuide().queryByLabelText("Hear 大 in another voice")).toBeNull();
+
+  fireEvent.click(inGuide().getByText("All sounds and tones"));
+  fireEvent.click(inGuide().getByRole("button", { name: "zh" }));
+  const seconds = [...guide()!.querySelectorAll(".pair")].map((one) =>
+    [read(one.querySelector("h4")!), one.querySelector("[aria-label='Both in another voice']") !== null]);
+  expect(seconds).toContainEqual(["zh or j", false]);
+  expect(seconds).toContainEqual(["zh or ch", true]);
 });
 
 it("names what is a person and what is a synthetic voice, on everything that can be heard", async () => {

@@ -14,6 +14,8 @@ export interface Word {
   voice?: string;
   /** A person says it better still. A key of `recordings`. */
   recording?: string;
+  /** The other voice to compare with failed the check or the owner's ear, so it is not offered. */
+  second?: false;
 }
 
 /** Where the drawing puts the tongue. */
@@ -69,6 +71,8 @@ export interface Pair {
   words: [string, string];
   /** Makes the difference clearer than the first of the voices does. */
   voice?: string;
+  /** As for a word. */
+  second?: false;
   tell: string;
 }
 
@@ -149,6 +153,7 @@ export interface Comparison {
   /** The one of this page first. */
   words: [string, string];
   voice?: string;
+  second?: false;
   tell: string;
 }
 
@@ -163,9 +168,9 @@ export const hasPage = (part: Pair["part"], id: string): boolean => id in TEXTS[
 export function comparisons(part: Pair["part"], id: string): Comparison[] {
   return GUIDE.pairs
     .filter((one) => one.part === part && one.between.includes(id))
-    .map(({ between, words, voice, tell }): Comparison => between[0] === id
-      ? { other: between[1], words, voice, tell }
-      : { other: between[0], words: [words[1], words[0]], voice, tell });
+    .map(({ between, words, voice, second, tell }): Comparison => between[0] === id
+      ? { other: between[1], words, voice, second, tell }
+      : { other: between[0], words: [words[1], words[0]], voice, second, tell });
 }
 
 /** Every syllable of Mandarin without its tone: how it is written, its initial and its final. */

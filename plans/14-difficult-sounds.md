@@ -8,7 +8,7 @@ Tones are not the only difficulty. Some letters of pinyin stand for sounds that 
 
 Teachers mark few of these as wrong in [OMPAL](../docs/models-and-data.md#speech-of-learners), under 2% of the consonants, but that says little about a single learner.
 
-[Plan 15](15-sounds-and-tones-explained.md) explains how each sound is made. This plan trains the ear and the mouth, and finds out what the program can judge.
+The [guide](../docs/design.md#the-guide-to-sounds-and-tones) explains how each sound is made. This plan trains the ear and the mouth, and finds out what the program can judge.
 
 ## Steps
 

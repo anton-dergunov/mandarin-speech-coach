@@ -338,7 +338,7 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
   return (
     <>
       {others && <h3>Easily confused</h3>}
-      {all.map(({ other, words, voice, tell }) => (
+      {all.map(({ other, words, voice, second, tell }) => (
         <div key={other} className={others ? "pair" : "pair heard-instead"}>
           <h4>
             {name(id)} or{" "}
@@ -355,7 +355,7 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
               </button>
             ))}
             <button className="button" disabled={tools.busy} onClick={() => tools.playPair(words, voice)}>▶ Both <By who="AI" /></button>
-            {tools.playOther && (
+            {tools.playOther && second !== false && (
               <button className="button" disabled={tools.busy} aria-label="Both in another voice"
                 onClick={() => tools.playOther!(words, voice)}>▶ Both <By who="AI 2" /></button>
             )}
@@ -367,7 +367,7 @@ function Confused({ part, id, beside, others, ...tools }: Tools & {
 }
 
 /** The same word in another voice, or in the only one beside a person. */
-const Second = ({ word, by, only, busy, playOther }: Tools & { word: string; by: string | null; only?: boolean }) => playOther && (
+const Second = ({ word, by, only, busy, playOther }: Tools & { word: string; by: string | null; only?: boolean }) => playOther && GUIDE.words[word]!.second !== false && (
   <button className="button hear" disabled={busy} aria-label={`Hear ${word} in another voice`}
     onClick={() => playOther([word], by)}>▶ <By who={only ? "AI" : "AI 2"} /></button>
 );

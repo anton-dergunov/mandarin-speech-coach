@@ -3,7 +3,7 @@
 Open work only. Each plan fits one focused session, or a few. A finished plan is deleted once everything lasting in it has moved to [`docs/`](../docs/design.md) or
 [`experiments/`](../experiments/index.md). Git keeps the text, and numbers are not reused.
 
-**Where things stand (29 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Nine [reference voices](../experiments/reference-voice/README.md) can say any phrase, chosen by the owner's ear, and the page plays them and draws them beside the learner's curve. How good a verdict is can be [measured](../experiments/test-sets/README.md) with one command: without any training we find 42% of learners' wrong tones where one teacher finds 57%, and what the page shows now is not yet a verdict. Next come phrases with recordings, and models of our own.
+**Where things stand (30 December 2026):** the clean library replaced the prototype, and a practice page in the browser shows what it finds. `speech-coach analyze` says what was heard, how it differs from the target, and when each syllable was said, which is [exact to 50 ms](../experiments/alignment/README.md) for 97% of the borders on clean speech. It expects the tones that people [really use](../experiments/spoken-tones/README.md), right for 98.6% of the syllables. It measures the [pitch](../experiments/pitch/README.md) of every syllable and shows it beside that of native speakers. Nine [reference voices](../experiments/reference-voice/README.md) can say any phrase, chosen by the owner's ear, and the page plays them and draws them beside the learner's curve. A [guide](../docs/design.md#the-guide-to-sounds-and-tones) inside the app explains every sound, tone and syllable, with words to hear and to try. How good a verdict is can be [measured](../experiments/test-sets/README.md) with one command: without any training we find 42% of learners' wrong tones where one teacher finds 57%, and what the page shows now is not yet a verdict. Next come phrases with recordings, and models of our own.
 
 **Next:** the phrases and their recordings (11, parts A and B), because Google's credits end about the end of January 2027. 08 can begin meanwhile: the [test sets](../experiments/test-sets/README.md) are ready.
 
@@ -18,12 +18,11 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | – | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
 | [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | –; better with 09 | Claude | Try the exercises |
-| [15 · Sounds and tones explained](15-sounds-and-tones-explained.md) | In progress | – | Claude | Read and listen |
 | [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
 | [18 · Own voice and reference equally loud](18-equal-loudness.md) | Planned | – | Claude | 15 minutes of listening |
 
-**Order.** The app (11, 14, 15, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. 15 explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (11, 14, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. The guide in the app explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
 
 Statuses: `Planned`, `Next`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 
@@ -49,7 +48,7 @@ In Plans 08 and 09 the owner writes the dataset, the model, the loss, the traini
 ## Later, not planned
 
 - **A model made only for mispronunciations,** if the verdicts of Plan 10 are not good enough on OMPAL.
-- **A native speaker's check** of phrases, reference recordings and verdicts.
+- **A native speaker's or teacher's check** of the guide's texts and its drawing of the tongue for zh ch sh r, of phrases, reference recordings and verdicts.
 - **A public write-up:** the model cards, the error rates, and what was learned.
 - **Practising words from [Acervo](https://github.com/anton-dergunov/acervo-llm-dictionary).** It left scoring the learner's speech out on purpose, as a product of its own. This is that product.
 - **Comparison with a paid service** on OMPAL.

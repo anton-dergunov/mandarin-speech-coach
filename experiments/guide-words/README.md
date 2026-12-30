@@ -69,6 +69,9 @@ The guide offers every word in a second voice, to compare: Gemini 3.1 Charon. Al
 
 - Of eleven doubted words nine were said twice more, and five of them were then right. 麻 and 卖 kept their first take, because the owner had approved it in the pairs.
 - **Six stay doubted:** 插 麻 卖 饿 外 玩. For 玩 the recognizer heard 玩儿, with an r at the end. 插 麻 外 are doubted in Kore's voice too, so there the recognizer may be at fault. The owner approved all three in Kore's voice.
+- **A second voice that failed is not offered:** Charon for these six and for three pairs with them, ch/c, tone 2/3 and ei/ai, and Kore for the words and pairs in which the owner rejected her.
+- None of Charon's recordings is cut off or falls into parts.
+- Apart from the words and pairs of the listening, nobody has listened to Charon's recordings: the check is the recognizer's alone.
 - The owner says that Charon is sometimes wrong too. So the second voice is there to compare with, and is not the default.
 
 ## What this cannot say
