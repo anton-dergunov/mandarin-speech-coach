@@ -43,7 +43,7 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
 - [ ] **Slow recordings of their own,** if they are worth it. The page can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
-  - **The [pilot](../experiments/slow-speech/README.md) is recorded and the blind listening waits for the owner** (24 screens). No direction gives the pace of 0.75×: they are 1.6 times as slow or more, with pauses between the words. `slow_task.py pull` gives the answer by the rule. If it is no, this step is done, and the backup can go on.
+  - **The [pilot](../experiments/slow-speech/README.md) is recorded and listened to** (24 screens). By the rule no direction wins, but the owner likes the slow voice, and `gentle` by Charon had the best marks and no fault. **Open for the owner:** record it or not, and in which voices. All phrases would cost about $5 for Charon (`gentle`) and $3.50 for Kore (`teacher`, which repeats short words), before second takes. No direction gives the pace of 0.75×: they are 1.6 times as slow or more, with pauses between the words.
   - Find a direction that makes Gemini slow *and* natural. The owner has used this API: asked to, it does speak slower, but the character of the voice or the pronunciation may change.
   - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
   - If the voice changes, its range for the pitch curves has to be measured again.

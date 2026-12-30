@@ -1,0 +1,306 @@
+[
+ {
+  "voice": "gemini-kore",
+  "phrase": "鱼",
+  "repeat": false,
+  "marks": {
+   "stretched": 5,
+   "teacher": 2
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "对不起",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4,
+   "gentle": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "明天我想跟老师一起去北京看电影",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4,
+   "gentle": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "明天我想跟老师一起去北京看电影",
+  "repeat": false,
+  "marks": {
+   "stretched": 4,
+   "teacher": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "不客气",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "水果",
+  "repeat": false,
+  "marks": {
+   "stretched": 5,
+   "teacher": 2
+  },
+  "wrong": [
+   "teacher"
+  ],
+  "apart": [],
+  "note": "B repeats twice"
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "谢谢",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 5,
+   "gentle": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "很好",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "鱼",
+  "repeat": false,
+  "marks": {
+   "gentle": 5,
+   "teacher": 4,
+   "stretched": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "谢谢",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "今天天气很好",
+  "repeat": false,
+  "marks": {
+   "stretched": 5,
+   "teacher": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "明天我想跟老师一起去北京看电影",
+  "repeat": true,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "水果",
+  "repeat": false,
+  "marks": {
+   "stretched": 5,
+   "teacher": 2,
+   "gentle": 5
+  },
+  "wrong": [
+   "teacher"
+  ],
+  "apart": [],
+  "note": "B says shuee"
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "你叫什么名字？",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "今天天气很好",
+  "repeat": false,
+  "marks": {
+   "gentle": 4,
+   "teacher": 5,
+   "stretched": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "你叫什么名字？",
+  "repeat": false,
+  "marks": {
+   "teacher": 4,
+   "stretched": 4,
+   "gentle": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "很好",
+  "repeat": false,
+  "marks": {
+   "stretched": 4,
+   "gentle": 5,
+   "teacher": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "明天我想跟老师一起去北京看电影",
+  "repeat": true,
+  "marks": {
+   "stretched": 3,
+   "gentle": 4,
+   "teacher": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "我想买水果",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 4,
+   "gentle": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "不客气",
+  "repeat": false,
+  "marks": {
+   "gentle": 5,
+   "stretched": 3,
+   "teacher": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "鱼",
+  "repeat": true,
+  "marks": {
+   "teacher": 5,
+   "stretched": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "我想买水果",
+  "repeat": false,
+  "marks": {
+   "stretched": 4,
+   "teacher": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-charon",
+  "phrase": "对不起",
+  "repeat": true,
+  "marks": {
+   "teacher": 5,
+   "gentle": 4,
+   "stretched": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "voice": "gemini-kore",
+  "phrase": "对不起",
+  "repeat": false,
+  "marks": {
+   "teacher": 5,
+   "stretched": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ }
+]
