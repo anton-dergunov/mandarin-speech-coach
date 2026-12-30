@@ -58,6 +58,19 @@ The same recognizer on the recordings to compare with. "As written" means the sa
 
 **Kokoro cannot say a single syllable well.** Often the recognizer hears a "wo" or "ni" before it. Two other Kokoro voices, tried on 15 words, are little better. In the app it speaks when Google does not, so a single word from it can mislead.
 
+## The second voice
+
+The guide offers every word in a second voice, to compare: Gemini 3.1 Charon. All 181 words were recorded and checked in the same way.
+
+| Heard as written in the first take | Kore | Charon |
+| --- | ---: | ---: |
+| Single characters | 110 of 139 | 128 of 139 |
+| Longer words | 39 of 42 | 42 of 42 |
+
+- Of eleven doubted words nine were said twice more, and five of them were then right. 麻 and 卖 kept their first take, because the owner had approved it in the pairs.
+- **Six stay doubted:** 插 麻 卖 饿 外 玩. For 玩 the recognizer heard 玩儿, with an r at the end. 插 麻 外 are doubted in Kore's voice too, so there the recognizer may be at fault. The owner approved all three in Kore's voice.
+- The owner says that Charon is sometimes wrong too. So the second voice is there to compare with, and is not the default.
+
 ## What this cannot say
 
 - The recognizer writes characters, so a slightly wrong sound or tone can pass.
@@ -68,6 +81,7 @@ The same recognizer on the recordings to compare with. "As written" means the sa
 ## Files
 
 - `results.json`: what was heard in each take, which take is kept, and whether it is still doubted. The recordings are not in the repository.
+- `results-second.json`: the same for the second voice.
 - `labels.json`: the owner's answers.
 - `phrases.json`: the words in a phrase.
 - `words_task.py`, `goldset_ui/`: the listening. Its first lines hold the commands.
