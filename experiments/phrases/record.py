@@ -1,0 +1,406 @@
+"""Records the collection in both Gemini voices, checks every recording, and gives the good ones to
+the app. It can be stopped at any time, and goes on where it was.
+
+    uv run --env-file .env python experiments/phrases/record.py run --limit 15
+    uv run python experiments/phrases/record.py report
+
+Under `data/phrases/`, which is ignored: `takes.jsonl` (every request that was paid for), `flac/`
+(every take, uncompressed) and `check-qwen.jsonl` (what the recognizer heard).
+"""
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import threading
+import time
+from collections import Counter, defaultdict
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any
+
+import av
+import numpy as np
+from hearing import as_written
+
+from mandarin_speech_coach import google_voices
+from mandarin_speech_coach.audio import SAMPLE_RATE, decode
+from mandarin_speech_coach.errors import VoiceError
+from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
+from mandarin_speech_coach.phrases import collection
+from mandarin_speech_coach.reference import (
+    RATE,
+    References,
+    ReferenceVoice,
+    impossible,
+    speak,
+    voice_named,
+)
+
+ROOT = Path(__file__).parents[2]
+OUTPUT = ROOT / "data/phrases"
+STORE = ROOT / "data/references"
+RECOGNIZE = ROOT / "experiments/test-sets/recognize.py"
+VOICES = (voice_named("gemini-kore"), voice_named("gemini-charon"))
+SECOND = {"gemini-kore": 0.00025, "gemini-charon": 0.0005}
+"""Dollars for a second of sound: 25 tokens, at $10 and $20 for a million."""
+REQUEST = 0.0001
+"""Dollars for the text and the direction, rounded up."""
+LOST = 0.002
+"""Dollars for a request without an answer, which Google may have charged all the same."""
+TAKES = 3
+PAUSE = 7.0
+"""Seconds from one request of a voice to the next. Google's limit is counted per minute and model."""
+WAIT = (30.0, 600.0)
+"""Seconds after a refusal, doubled each time, and the most."""
+GIVE_UP = 15
+"""Refusals in a row: about two hours."""
+PORTION = 40
+"""So many new takes are checked together."""
+
+Speak = Callable[[str, Sequence[PhraseSyllable], ReferenceVoice], np.ndarray]
+Hear = Callable[[dict[str, Path]], dict[str, str]]
+
+
+class NotThere(Exception):
+    """Not a `VoiceError`, for which `References` would let another voice speak."""
+
+
+class Takes:
+    """All that was recorded and heard, on disk after every step. Shared by the threads."""
+
+    def __init__(self, folder: Path, store: Path, phrases: Sequence[str]) -> None:
+        self.folder, self._store = folder, store
+        self.phrases = list(phrases)
+        (folder / "flac").mkdir(parents=True, exist_ok=True)
+        self._ledger = folder / "takes.jsonl"
+        self._heard = folder / "check-qwen.jsonl"
+        self._lock = threading.RLock()
+        self.rows: list[dict[str, Any]] = _lines(self._ledger)
+        self.heard = {one["id"]: one["text"] for one in _lines(self._heard)}
+        self._good: dict[str, bool] = {}
+        self._of: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+        for row in self.rows:
+            if row["take"]:
+                self._of[row["phrase"], row["voice"]].append(row)
+        self._stored = {
+            (phrase, voice.id)
+            for phrase in self.phrases
+            for voice in VOICES
+            if self._give(phrase, voice, None)
+        }
+
+    @property
+    def spent(self) -> float:
+        with self._lock:
+            return sum(row["cost"] for row in self.rows)
+
+    def of(self, phrase: str, voice: ReferenceVoice) -> list[dict[str, Any]]:
+        with self._lock:
+            return list(self._of[phrase, voice.id])
+
+    def stored(self, phrase: str, voice: ReferenceVoice) -> bool:
+        with self._lock:
+            return (phrase, voice.id) in self._stored
+
+    def add(self, phrase: str, voice: ReferenceVoice, samples: np.ndarray) -> None:
+        take = len(self.of(phrase, voice)) + 1
+        name = hashlib.sha256(f"{voice.id} {phrase}".encode()).hexdigest()[:20] + f"-{take}"
+        seconds = samples.size / RATE
+        # Paid for, whatever happens to the file.
+        cost = REQUEST + SECOND[voice.id] * seconds
+        path = self.folder / "flac" / f"{name}.flac"
+        write(path, samples, RATE)
+        self._note(phrase, voice, take, cost, id=name, seconds=round(seconds, 2),
+                   wrong=impossible(samples, len(parse_phrase(phrase))))  # fmt: skip
+
+    def refused(self, phrase: str, voice: ReferenceVoice, why: str) -> None:
+        """Google does not want to say this phrase. That counts as a take."""
+        self._note(phrase, voice, len(self.of(phrase, voice)) + 1, REQUEST, id=None, wrong=why)
+
+    def lost(self, phrase: str, voice: ReferenceVoice) -> None:
+        self._note(phrase, voice, 0, LOST)
+
+    def _note(
+        self, phrase: str, voice: ReferenceVoice, take: int, cost: float, **more: Any
+    ) -> None:
+        row = {"phrase": phrase, "voice": voice.id, "take": take, "cost": round(cost, 6), **more}
+        row["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        with self._lock:
+            with self._ledger.open("a", encoding="utf-8") as file:
+                file.write(json.dumps(row, ensure_ascii=False) + "\n")
+            self.rows.append(row)
+            if take:
+                self._of[phrase, voice.id].append(row)
+
+    def unheard(self, voice: ReferenceVoice | None = None) -> list[dict[str, Any]]:
+        with self._lock:
+            return [
+                row
+                for row in self.rows
+                if row["take"]
+                and not row["wrong"]
+                and row["id"] not in self.heard
+                and voice in (None, voice_named(row["voice"]))
+            ]
+
+    def hear(self, found: dict[str, str]) -> None:
+        with self._lock, self._heard.open("a", encoding="utf-8") as file:
+            for id, text in found.items():
+                file.write(json.dumps({"id": id, "text": text}, ensure_ascii=False) + "\n")
+                self.heard[id] = text
+
+    def good(self, row: dict[str, Any]) -> bool:
+        if row["wrong"] or row["id"] not in self.heard:
+            return False
+        if row["id"] not in self._good:
+            self._good[row["id"]] = as_written(row["phrase"], self.heard[row["id"]])
+        return self._good[row["id"]]
+
+    def publish(self) -> None:
+        """Only a take that was heard as written reaches the app."""
+        for phrase in self.phrases:
+            for voice in VOICES:
+                if self.stored(phrase, voice):
+                    continue
+                best = next((row for row in self.of(phrase, voice) if self.good(row)), None)
+                if best and self._give(phrase, voice, self.folder / "flac" / f"{best['id']}.flac"):
+                    with self._lock:
+                        self._stored.add((phrase, voice.id))
+
+    def _give(self, phrase: str, voice: ReferenceVoice, file: Path | None) -> bool:
+        """To the store of the app. Without a file it only says whether something is there."""
+
+        def saved(_: str, __: Sequence[PhraseSyllable], asked: ReferenceVoice) -> np.ndarray:
+            if file is None or asked is not voice:
+                raise NotThere
+            return read(file)
+
+        try:
+            return References(self._store, saved).get(phrase, voice).voice == voice.id
+        except NotThere:
+            return False
+
+    def wanted(self, voice: ReferenceVoice) -> str | None:
+        """The next phrase to say. First every phrase once, and only then the doubted ones again."""
+        again = []
+        for phrase in self.phrases:
+            if self.stored(phrase, voice):
+                continue
+            takes = self.of(phrase, voice)
+            if not takes:
+                return phrase
+            waiting = any(not row["wrong"] and row["id"] not in self.heard for row in takes)
+            if not waiting and len(takes) < TAKES and not any(map(self.good, takes)):
+                again.append(phrase)
+        return again[0] if again else None
+
+
+def record(
+    takes: Takes,
+    limit: float,
+    speak: Speak,
+    hear: Hear,
+    sleep: Callable[[float], object] | None = None,
+    say: Callable[[str], object] = print,
+) -> str | None:
+    """Until all is done, or the reason why it stopped."""
+    stop = threading.Event()
+    wait = sleep or stop.wait
+    reasons: list[str] = []
+
+    def halt(reason: str) -> None:
+        reasons.append(reason)
+        stop.set()
+
+    def voice_thread(voice: ReferenceVoice) -> None:
+        refusals = 0
+        while not stop.is_set():
+            # What the other voice is saying now is not in the ledger yet, and costs under a cent.
+            if takes.spent + 0.02 > limit:
+                return halt(f"The limit of ${limit:.2f} is reached.")
+            # Asked first: what is heard in the meantime may have to be said again.
+            waiting = takes.unheard(voice)
+            phrase = takes.wanted(voice)
+            if phrase is None:
+                if not waiting:
+                    return
+                wait(2)
+                continue
+            began = time.monotonic()
+            try:
+                samples = speak(phrase, parse_phrase(phrase), voice)
+            except VoiceError as error:
+                if error.status in (401, 403):
+                    return halt(str(error))
+                if error.status == 400:
+                    takes.refused(phrase, voice, str(error))
+                    wait(PAUSE)
+                    continue
+                if error.status is None:
+                    takes.lost(phrase, voice)
+                refusals += 1
+                if refusals == GIVE_UP:
+                    return halt(f"{voice.name}: {GIVE_UP} refusals in a row. {error}")
+                pause = min(WAIT[0] * 2 ** (refusals - 1), WAIT[1])
+                say(f"{voice.name}: {str(error)[:90]} Waits {pause:.0f} s.")
+                wait(pause)
+                continue
+            refusals = 0
+            takes.add(phrase, voice, samples)
+            wait(max(0.0, PAUSE - (time.monotonic() - began)))
+
+    def guarded(voice: ReferenceVoice) -> None:
+        try:
+            voice_thread(voice)
+        except Exception as error:  # a thread would die in silence
+            halt(f"{voice.name}: {type(error).__name__}: {error}")
+
+    threads = [threading.Thread(target=guarded, args=(voice,), daemon=True) for voice in VOICES]
+    for one in threads:
+        one.start()
+    failures = 0
+    try:
+        while True:
+            speaking = any(one.is_alive() for one in threads)
+            new = takes.unheard()
+            # At the end, or when both voices only wait to know what to repeat, a few are enough.
+            idle = all(takes.wanted(voice) is None for voice in VOICES)
+            if len(new) >= PORTION or new and (idle or not speaking):
+                files = {row["id"]: takes.folder / f"flac/{row['id']}.flac" for row in new}
+                try:
+                    takes.hear(hear(files))
+                except (subprocess.SubprocessError, OSError) as error:
+                    failures += 1
+                    say(f"The recognizer failed: {error}")
+                    if failures == 3:  # recording without a check would only cost money
+                        halt("The recognizer failed three times in a row.")
+                        break
+                    wait(60)
+                    continue
+                failures = 0
+                takes.publish()
+                say(f"{time.strftime('%H:%M')} {summary(takes)}")
+            elif not speaking:
+                break
+            else:
+                time.sleep(0.01 if sleep else 2)
+    finally:
+        stop.set()
+        for one in threads:
+            one.join(60)
+    return reasons[0] if reasons else None
+
+
+def recognize(files: dict[str, Path]) -> dict[str, str]:
+    """Qwen3-ASR, in a process of its own that gives its memory back."""
+    folder = OUTPUT / "check"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.iterdir():
+        old.unlink()
+    jobs = []
+    for id, file in files.items():
+        wav = folder / f"{id}.wav"
+        write(wav, (decode(file.read_bytes()).clip(-1, 1) * 32_767).astype(np.int16), SAMPLE_RATE)
+        jobs.append({"id": id, "wav": str(wav)})
+    (folder / "jobs.json").write_text(json.dumps(jobs), "utf-8")
+    command = ["nice", "-n", "15", "uv", "run", str(RECOGNIZE), "qwen", str(folder / "jobs.json")]
+    subprocess.run(command, check=True, stdout=subprocess.DEVNULL, cwd=folder, timeout=3600)
+    return {one["id"]: one["text"] for one in _lines(folder / "jobs-qwen.jsonl")}
+
+
+def summary(takes: Takes) -> str:
+    parts = []
+    for voice in VOICES:
+        stored = sum(takes.stored(one, voice) for one in takes.phrases)
+        rows = [row for one in takes.phrases for row in takes.of(one, voice)]
+        first = [
+            row for row in rows if row["take"] == 1 and (row["wrong"] or row["id"] in takes.heard)
+        ]
+        doubted = sum(not takes.good(row) for row in first)
+        parts.append(
+            f"{voice.name}: {stored} of {len(takes.phrases)} in the app, {len(rows)} takes, "
+            f"{doubted} of {len(first)} first takes doubted"
+        )
+    return "; ".join(parts) + f"; ${takes.spent:.2f}"
+
+
+def report(takes: Takes) -> None:
+    print(summary(takes))
+    for voice in VOICES:
+        wrong = Counter(
+            str(row["wrong"])
+            for one in takes.phrases
+            for row in takes.of(one, voice)
+            if row["wrong"]
+        )
+        failed = [
+            (one, [takes.heard.get(row["id"], row["wrong"]) for row in takes.of(one, voice)])
+            for one in takes.phrases
+            if not takes.stored(one, voice) and takes.of(one, voice)
+        ]
+        print(f"\n{voice.name}: {len(failed)} not in the app after a take. {dict(wrong)}")
+        for phrase, heard in failed:
+            print(f"  {phrase}: {' | '.join(map(str, heard))}")
+
+
+def write(path: Path, samples: np.ndarray, rate: int) -> None:
+    """Without loss. Named only when it is complete."""
+    codec = {".flac": "flac", ".wav": "pcm_s16le"}[path.suffix]
+    unfinished = path.with_name(f"{path.name}.part")
+    with av.open(str(unfinished), "w", format=path.suffix[1:]) as container:
+        stream = container.add_stream(codec, rate=rate, layout="mono")
+        assert isinstance(stream, av.AudioStream)
+        frame = av.AudioFrame.from_ndarray(
+            samples.astype(np.int16)[None], format="s16", layout="mono"
+        )
+        frame.sample_rate = rate
+        container.mux(stream.encode(frame))
+        container.mux(stream.encode(None))
+    unfinished.replace(path)
+
+
+def read(path: Path) -> np.ndarray:
+    with av.open(str(path)) as container:
+        blocks = [frame.to_ndarray().reshape(-1) for frame in container.decode(audio=0)]
+    return np.concatenate(blocks).astype(np.int16)
+
+
+def _lines(path: Path) -> list[dict[str, Any]]:
+    """A run that was killed may have left half a line at the end. The next one begins a new line."""
+    found = []
+    text = path.read_text("utf-8") if path.exists() else ""
+    if text and not text.endswith("\n"):
+        with path.open("a", encoding="utf-8") as file:
+            file.write("\n")
+    for line in text.splitlines():
+        try:
+            found.append(json.loads(line))
+        except json.JSONDecodeError:
+            print(f"{path.name}: a line cannot be read: {line[:80]}", file=sys.stderr)
+    return found
+
+
+def main(arguments: Sequence[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    parser.add_argument("stage", choices=("run", "report"))
+    parser.add_argument("--limit", type=float, default=15.0, help="dollars, of all runs together")
+    parser.add_argument("--first", type=int, help="only so many phrases that have no recording yet")
+    given = parser.parse_args(arguments)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    takes = Takes(OUTPUT, STORE, [one.text for one in collection()])
+    if given.stage == "report":
+        return report(takes)
+    if given.first:
+        missing = [one for one in takes.phrases if not all(takes.stored(one, v) for v in VOICES)]
+        takes.phrases = missing[: given.first]
+    google_voices.login.headers()  # a wrong login ends it here, before anything is sent
+    print(f"{time.strftime('%H:%M')} {summary(takes)}", flush=True)
+    reason = record(takes, given.limit, speak, recognize, say=lambda text: print(text, flush=True))
+    print(f"{time.strftime('%H:%M')} {reason or 'Done.'}", flush=True)
+    sys.exit(1 if reason else 0)
+
+
+if __name__ == "__main__":
+    main()

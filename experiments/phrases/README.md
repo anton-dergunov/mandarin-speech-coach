@@ -1,0 +1,76 @@
+# Recording the phrases
+
+**30 December 2026. Status: recorded; the doubted ones wait for the owner's ear.**
+
+**3,243 of 3,267 phrases have a good recording in both voices, and all but two in at least one.** That took 8 hours and $5.37, counted by the script from the seconds of sound and Google's prices.
+
+| | Kore | Charon |
+| --- | ---: | ---: |
+| In the app | 3,245 | 3,263 |
+| Of these, recorded before, for the guide | 184 | 181 |
+| Good at the first, second, third take | 2,945, 103, 13 | 3,042, 37, 3 |
+| Failed three times | 22 | 4 |
+| First takes doubted: one syllable | 64 of 214 | 22 of 214 |
+| two syllables | 30 of 879 | 12 of 880 |
+| three and more | 44 of 1,990 | 10 of 1,992 |
+
+- **Kore is weak at single words and good at phrases,** as the [words of the guide](../guide-words/README.md) had shown. Charon is better at both by this check.
+- **照得真好 failed by our own fault,** in both voices: the library reads 得 as `dé` there. The ear decides on the other 24.
+- **A second program agrees,** if it hears several recordings at once: Whisper doubts 48 of 2,167 short ones and 37 of 3,976 longer ones ([below](#whisper-as-a-second-check)).
+- **Google's limits:** 145 requests were refused (429), nearly all of Kore's model, and 57 of Charon's had no answer within 30 seconds, often several in a row. All went through later.
+
+Every phrase of the [collection](../../src/mandarin_speech_coach/data/phrases.txt) is said by both Gemini voices, Kore and Charon, clearly and at their normal pace. Nothing slower yet: that needs another direction, and a comparison by ear first.
+
+## How a recording reaches the app
+
+1. **Each voice says every phrase once,** with 7 seconds from request to request. After a refusal it waits 30 seconds, then twice as long each time.
+2. **Qwen3-ASR writes down what it hears,** 40 takes at a time. A take is good if it has the same sounds with a possible tone, whatever the characters. Numbers may be digits, and 一点 may stand for 一点儿.
+3. **A doubted phrase is said again,** at most twice, after all the others.
+4. **Only a good take is given to the app.** What fails three times waits for the owner's ear.
+
+The run stops at its limit in dollars, which counts all runs together, and at once if Google refuses the login. It can be stopped at any time and goes on where it was.
+
+## Whisper as a second check
+
+**Alone, a short word gives Whisper too little to go by.** It writes “Punk” for 胖. So [`joined.py`](joined.py) joins up to ten recordings of one voice in random order, with half a second between them, and looks for the syllables of each in the text. This was the owner's idea.
+
+| Of the recordings in the app, doubted by Whisper | Alone | Joined |
+| --- | ---: | ---: |
+| One syllable | 148 of 412 | 16 of 412 |
+| Two syllables | 102 of 1,755 | 32 of 1,755 |
+| Three and more | 0 of a sample of 75 | 37 of 3,976 |
+
+- **It still hears tones:** in a trial, with the expected tone changed on purpose, only 51 of 612 passed.
+- **A neutral syllable may have any tone,** because the character that Whisper writes for it has a full one: 宜 in 便宜.
+- **It forgives a sound too many,** so it does not replace the check of each recording alone.
+
+## The listening
+
+**354 questions wait for the owner in Goldset,** the most doubtful first: the 24 failures and the 51 that Whisper doubts both ways, then the 221 that it doubts only alone and the 34 only joined. 24 that nobody doubts are mixed in.
+
+Each question has two other voices to compare with, and the other Gemini voice unless that is doubted as well. A voice is offered if Qwen alone and Whisper joined both heard it right. What comes only as a makeshift is named "doubted too". Heard right by both, of the phrases in question:
+
+| | Kokoro 52 | Kokoro 78 | WaveNet A | WaveNet C |
+| --- | ---: | ---: | ---: | ---: |
+| One syllable (128) | 14 | 21 | 107 | 106 |
+| Two syllables (122) | 62 | 80 | 111 | 112 |
+| Three and more (39) | 30 | 31 | 35 | 33 |
+
+## What the check cannot say
+
+- The recognizer writes characters and prefers common words, so a slightly wrong sound or tone can pass, and a rare word may be doubted for nothing.
+- No native speaker has read the phrases or heard the recordings. The owner, a beginner, has looked through the list by its meanings.
+
+## Reproduce
+
+```bash
+uv run --env-file .env python experiments/phrases/record.py run --limit 15   # --first 30 for a trial
+uv run python experiments/phrases/record.py report
+uv run python experiments/phrases/joined.py --syllables 1 2               # and 3 99
+uv run --env-file .env python experiments/phrases/listen_task.py record  # the voices to compare with
+uv run --env-file .env python experiments/phrases/listen_task.py build   # then push, and pull
+```
+
+`listen_task.py` also needs what Whisper heard alone, in `data/phrases/whisper/`: `recognize.py whisper jobs.json` of the [test sets](../test-sets/README.md) writes it.
+
+`results/` holds what the run wrote: every take with its cost, and what each recognizer heard, alone and joined. Everything is kept in the ignored `data/phrases/`: `takes.jsonl` (every paid request with its cost), `flac/` (every take, uncompressed) and `check-qwen.jsonl` (what was heard).

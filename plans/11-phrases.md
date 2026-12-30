@@ -1,6 +1,6 @@
 # Plan 11: Phrases, and their recordings
 
-**Status:** Next. **Its recordings have a deadline:** the owner's trial credits at Google end about the end of January 2027. **Depends on:** nothing open. **Needs the owner:** look through the phrases, agree to the cost, listen to a sample.
+**Status:** In progress. The phrases are written, and recorded clearly in both voices on 30 December 2026. **Its recordings have a deadline:** the owner's trial credits at Google end about the end of January 2027. **Depends on:** nothing open. **Needs the owner:** look through the phrases, agree to the cost, listen to a sample.
 
 ## Outcome
 
@@ -14,9 +14,9 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 
 ## A. The phrases
 
-- [ ] **What a phrase practises is computed,** not written by hand: its initials, finals, tones as spoken, tone pairs and length all come from `parse_phrase`. So any phrase can be found by any of them, and [Plan 16](16-progress.md) can ask for "phrases with q".
+- [x] **What a phrase practises is computed,** not written by hand: its initials, finals, tones as spoken, tone pairs and length all come from `parse_phrase`. So any phrase can be found by any of them, and [Plan 16](16-progress.md) can ask for "phrases with q".
 - [ ] **First the words that other plans need:** the examples and pairs of the guide, `words` in `web/src/guide/guide.json`, and the pairs of [Plan 14](14-difficult-sounds.md).
-- [ ] **The collection: 3,000 to 5,000,** in one file in the repository, from single words to sentences of about 15 characters. Written by Claude in portions, each checked by program. A minimum for each group, and the counts in a table:
+- [x] **The collection: 3,000 to 5,000,** now 3,267 in [`phrases.txt`](../src/mandarin_speech_coach/data/phrases.txt), from single words to sentences of about 15 characters. Written by Claude in portions, each checked by program. A minimum for each group, and the counts in a table:
   - **every initial,** those that are easily confused first: j q x, zh ch sh r, z c s, and the pairs with and without a puff of air, b/p, d/t, g/k;
   - **every final,** ü, e, -n and -ng first;
   - **every syllable in use,** in at least one common word. Rare ones may stay without: list them;
@@ -25,7 +25,13 @@ There is always something sensible to practise: "words with q", "tone 2 before t
   - **everyday phrases,** the largest group: what one really says.
 - [ ] **Good before many.** Natural, useful, everyday words. A doubtful phrase is dropped, not kept for the count. No near copies of each other.
 - [ ] **Easy to hard,** in three steps, by a rule that can be written down: number of syllables, how common the words are (a word list with an open licence), and how many of the confusable sounds are in it.
-- [ ] **Checked:** accepted tones (`parse_phrase`, by hand where the rules are wrong), characters that the present model knows, and one look by the owner.
+- [x] **One look by the owner,** by the English meanings: approved on 30 December 2026.
+- [ ] **Wrong readings of our library,** found by listing every character with two readings in the collection. The recordings are right, because Gemini reads the characters itself, but the pinyin on the page is not:
+  - 得 after a verb as `dé`: 时间过得真快, 雪下得很大, 看得见, 照得真好;
+  - words cut in the wrong place: 说中文 as 说中 (`zhòng`), 没收到 as 没收 (`mò`), 一切都会 as 都会 (`dū`), 啤酒吧 as 酒吧 (`bā`), 要多长时间 (`zhǎng`);
+  - single words: 睡不着 (`zháo`), 弹吉他 (`tán`), 还没干 (`gān`), 佛 (`fó`), 妻子 (neutral).
+  - Correct them with tests, and measure the rules again with [spoken tones](../experiments/spoken-tones/README.md). Then 照得真好 can be given to the app: its recordings are fine, only our reading made the check doubt them.
+- **The present model's missing characters do not matter for the choice** (the owner, 30 December 2026). It lacks many popular ones, such as 碗 and 蔬, and [Plan 09](09-pinyin-model.md) replaces it. Until then the page refuses such a phrase, so part C has to show it as one to listen to only.
 - [ ] **Words from Acervo,** read through its export, as a small test of whether the two belong together.
 
 ## B. The recordings, before the credits end
@@ -45,20 +51,20 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
   - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
   - If the voice changes, its range for the pitch curves has to be measured again.
   - Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
-- [ ] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
+- [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
 - [ ] **Keep the uncompressed originals too,** as FLAC, about 2 GB, outside the app. These recordings cannot be made again for nothing. Opus for the app is about 0.6 GB.
-- [ ] **Check every recording** by program, in two ways: by our model (missing, added or wrong syllables, unusual length), and by Whisper, as [`recognize.py`](../experiments/test-sets/recognize.py) runs it already. What either one rejects is made again, twice at most.
-- [ ] **The owner listens to what is still rejected,** in Goldset: the clip, the phrase with its pinyin, and, only after the answer, what the program heard. If there are too many, the check is too strict: look at that first. A few accepted clips are mixed in, to see what the check misses.
+- [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.
+- [ ] **The owner listens to what is still rejected** (354 questions, the most doubtful first, published on 30 December 2026; `listen_task.py pull` fetches the answers, and then the chosen takes go into the store, and the ones rejected come out), in Goldset: the clip, the phrase with its pinyin, and, only after the answer, what the program heard. If there are too many, the check is too strict: look at that first. A few accepted clips are mixed in, to see what the check misses.
 - **Known limits of the check:**
-  - Compare Whisper's text as pinyin without tones: another character with the same sound is no mistake.
+  - Another character with the same sound is no mistake, so the texts are compared as pinyin, with tones.
   - Whisper writes what makes sense, so it can find missing, added or replaced words, but a wrong tone may pass. Tones need our pitch curves and the owner's ear.
   - Gemini speaks a phrase differently each time, and [one of two](../experiments/reference-voice/README.md#what-was-not-checked) recordings of 你得听我的 was doubtful.
   - In slow speech our model writes one long vowel twice. Such an added syllable is no mistake.
   - Acervo heard Gemini read its direction aloud, 3 times in 2,032.
   - Our check cannot hear another reading of the same character. The method of [`readings.py`](../experiments/reference-voice/readings.py) can, for phrases with such characters.
-- [ ] **Pilot with 100 phrases:** real cost, real share of doubtful ones, time. **Then the owner agrees to the whole amount.**
-- [ ] **All of them.** The run can stop and continue, keeps to Google's limit, and uses only the login of the [README](../README.md#reference-voices).
-  - **The limit is low:** about 8 recordings a minute, so 10,000 take about 21 hours. Look up the real quota first (`global_generate_content_requests_per_minute_per_project_per_base_model`), and ask for more early.
+- [x] **Pilot with 30 phrases** in both voices: 4 cents, 2 of 60 first takes doubted, no refusal. The owner agreed to $15 for all clear recordings.
+- [x] **All of them,** for $5.37 in 8 hours, with [`record.py`](../experiments/phrases/README.md). The run can stop and continue, keeps to Google's limit, and uses only the login of the [README](../README.md#reference-voices).
+  - **The limit is low:** about 8 recordings a minute, so 10,000 take about 21 hours. The quota says 5 a minute for `gemini-2.5-flash-tts` (`global_generate_content_requests_per_minute_per_project_per_base_model`), but about 8 pass. Charon's model records beside it at the same pace.
 - [ ] **A backup,** outside this computer.
 - [ ] **Afterwards:** does the owner's free Gemini key, of another account, offer the same voice? How many requests a day, on what terms? Then single phrases could still be made for nothing.
 

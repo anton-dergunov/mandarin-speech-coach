@@ -19,3 +19,8 @@ class AlignmentError(SpeechCoachError):
 
 class VoiceError(SpeechCoachError):
     """A reference voice cannot speak."""
+
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+        """Google's answer as a number, 429 for too many requests. None if it did not answer."""

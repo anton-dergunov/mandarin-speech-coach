@@ -85,7 +85,7 @@ include = ["/src", "/tests", "/README.md", "/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tools/mfa", "experiments/alignment", "experiments/spoken-tones", "experiments/pitch", "experiments/reference-voice", "experiments/test-sets"]
+pythonpath = ["tools/mfa", "experiments/alignment", "experiments/spoken-tones", "experiments/pitch", "experiments/reference-voice", "experiments/test-sets", "experiments/phrases"]
 addopts = "-q -m 'not slow'"
 markers = ["slow: needs the acoustic model (1.2 GB); excluded by default, run with -m slow"]
 
@@ -99,7 +99,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests", "tools", "experiments"]
-mypy_path = "tests:tools/mfa:experiments/alignment:experiments/spoken-tones:experiments/pitch:experiments/reference-voice:experiments/test-sets"
+mypy_path = "tests:tools/mfa:experiments/alignment:experiments/spoken-tones:experiments/pitch:experiments/reference-voice:experiments/test-sets:experiments/phrases"
 check_untyped_defs = true
 ignore_missing_imports = true
 warn_unused_configs = true

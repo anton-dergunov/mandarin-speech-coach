@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  #question { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  #meaning { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  #said { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
+  #said span { display: grid; justify-items: center; font-size: 30px; line-height: 1.3; }
+  #said small { font-size: 16px; color: var(--muted); }
+  .take { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 8px;
+    border: 2px solid var(--accent); border-radius: 12px; }
+  .take .heard { color: var(--muted); font-size: 15px; }
+  h2 { margin: 18px 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  #others { display: flex; flex-wrap: wrap; gap: 8px; }
+  .play { min-width: 84px; font-weight: 600; }
+  .play.playing, #slower[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  #answers { margin-top: 18px; }
+  #note { min-height: 48px; margin-top: 12px; }
+  .nav { margin-top: 14px; flex-wrap: nowrap; }
+  @media (max-width: 560px) { .nav kbd { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p id="question"></p>
+    <p id="meaning"></p>
+    <div id="said"></div>
+    <div id="takes"></div>
+    <h2>The same by others, to compare</h2>
+    <div id="others"></div>
+    <div id="answers" class="seg"></div>
+    <p id="hint" class="muted"></p>
+    <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <span class="spacer"></span>
+    <button id="slower" aria-pressed="false">Slower<kbd>S</kbd></button>
+    <span class="spacer"></span>
+    <button id="next">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+const t = await goldset.open();
+t.header();
+
+let value = {}, shown = null, noteTimer = null, playing = null, slower = false;
+const item = () => t.items[shown];       // not t.current: a late note still belongs to the item we leave
+
+// With one take the question is yes or no, with several which one. "take" counts from 1; 0 is none.
+const answers = () => item().takes.length === 1
+  ? [[1, "Yes, as written"], [0, "No"], [-1, "Not sure"]]
+  : [...item().takes.map((_, at) => [at + 1, `Take ${at + 1}`]), [0, "None"], [-1, "Not sure"]];
+
+// One element for all recordings: after the first tap, iPad and iPhone let it play again.
+const audio = new Audio();
+audio.preload = "auto";
+for (const name of ["ended", "pause"]) audio.addEventListener(name, () => {
+  if (!audio.paused && !audio.ended) return;   // the pause of the one before, reported late
+  playing = null;
+  paint();
+});
+audio.addEventListener("error", () => { $("hint").textContent = "This recording could not be loaded."; });
+function play(clip) {
+  audio.src = t.url(clip);
+  audio.playbackRate = slower ? 0.6 : 1;
+  audio.play().then(() => { playing = clip; paint(); }).catch(() => paint());
+}
+function paint() {
+  document.querySelectorAll(".play").forEach((button) => {
+    const now = playing === button.dataset.clip;
+    button.classList.toggle("playing", now);
+    button.firstChild.textContent = now ? "◼" : "▶";
+  });
+}
+const button = (clip, label) => el("button", { class: "play", type: "button", dataset: { clip }, onclick: () => play(clip) },
+  "▶", ` ${label}`);
+
+function save() {
+  clearTimeout(noteTimer);
+  noteTimer = null;
+  if (value.take !== undefined) t.save(shown, value);
+  else if (value.note) t.flag(shown, value);
+  else t.clear(shown);
+}
+function answer(take) {
+  value.take = value.take === take ? undefined : take;
+  save();
+  render();
+}
+function render() {
+  const { syllables, meaning, takes, others, heard } = item();
+  const answered = value.take !== undefined;
+  $("question").textContent = takes.length === 1 ? "Is this said as written, whole and clear?"
+    : "Which take says it as written, whole and clear?";
+  $("meaning").textContent = meaning;
+  $("said").replaceChildren(...syllables.map(([character, pinyin]) =>
+    el("span", {}, pinyin, el("small", { lang: "zh-Hans" }, character))));
+  $("takes").replaceChildren(...takes.map((clip, at) => el("div", { class: "take" },
+    button(clip, takes.length === 1 ? "Listen" : `Take ${at + 1}`),
+    // Only after the answer, or it would be suggested.
+    ...(answered && heard[at] ? [el("span", { class: "heard" }, `Programs heard: ${heard[at]}`)] : []))));
+  $("others").replaceChildren(...others.map((one) => button(one.clip, one.name)));
+  $("answers").replaceChildren(...answers().map(([take, label], at) => el("button", { type: "button",
+    "aria-pressed": String(value.take === take), onclick: () => answer(take) }, label, el("kbd", {}, String(at + 1)))));
+  paint();
+}
+
+t.onItem((id, _, label) => {
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  audio.pause();
+  shown = id;
+  value = JSON.parse(JSON.stringify((label && label.value) || {}));
+  $("hint").textContent = "";
+  $("note").value = value.note || "";
+  render();
+  goldset.prefetch([item(), ...t.upcoming(1).map((next) => t.items[next])].flatMap((one) =>
+    [...one.takes, ...one.others.map((row) => row.clip)]).map((one) => t.url(one)));
+});
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+const slow = () => {
+  slower = !slower;
+  $("slower").setAttribute("aria-pressed", String(slower));
+};
+$("slower").onclick = slow;
+t.navKeys({
+  " ": () => play(item().takes[0]),
+  s: slow,
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((at) => [String(at), () => { const one = answers()[at - 1]; if (one) answer(one[0]); }])),
+});
+</script>
+</body>
+</html>

@@ -50,7 +50,7 @@ def speak(
         if last or not passing:
             break
         time.sleep(1)
-    raise VoiceError(f"Google refuses ({answer.status_code}): {detail}")
+    raise VoiceError(f"Google refuses ({answer.status_code}): {detail}", answer.status_code)
 
 
 def request(

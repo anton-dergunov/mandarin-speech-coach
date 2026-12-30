@@ -139,6 +139,16 @@ def reading(syllables: Sequence[PhraseSyllable]) -> list[str]:
     return [with_tone(one, one.spoken[0]) for one in syllables]
 
 
+def impossible(samples: np.ndarray, syllables: int) -> str | None:
+    """What is wrong with sound that cannot be the phrase, whoever listens."""
+    seconds = samples.size / RATE
+    if seconds < _SHORTEST or np.abs(samples / 32_768).max() < _QUIETEST:
+        return "nothing"
+    if seconds > _LONGEST[0] + _LONGEST[1] * syllables:
+        return "more than the phrase"
+    return None
+
+
 class References:
     """The recordings in one folder. Used by one thread at a time."""
 
@@ -178,11 +188,8 @@ class References:
         if found := self.find(id):
             return found
         samples = self._speak(phrase, syllables, voice)
-        seconds = samples.size / RATE
-        if seconds < _SHORTEST or np.abs(samples / 32_768).max() < _QUIETEST:
-            raise VoiceError(f"{voice.name} said nothing.")
-        if seconds > _LONGEST[0] + _LONGEST[1] * len(syllables):
-            raise VoiceError(f"{voice.name} said more than the phrase.")
+        if wrong := impossible(samples, len(syllables)):
+            raise VoiceError(f"{voice.name} said {wrong}.")
         made = Reference(id, phrase, voice.id)
         about = {part: value for part, value in asdict(made).items() if part != "id"}
         self._folder.mkdir(parents=True, exist_ok=True)

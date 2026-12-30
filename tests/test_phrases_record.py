@@ -1,0 +1,216 @@
+import json
+import subprocess
+import threading
+from typing import Any
+
+import numpy as np
+import pytest
+import record as recorder
+from hearing import as_written
+from sounds import tone
+
+from mandarin_speech_coach.errors import VoiceError
+from mandarin_speech_coach.reference import RATE, References
+
+KORE, CHARON = recorder.VOICES
+SOUND = (tone(1, rate=RATE) * 32_767).astype(np.int16)
+PHRASES = ["你好", "谢谢", "再见"]
+
+
+@pytest.mark.parametrize(
+    ("phrase", "heard"),
+    [
+        ("他在家", "她在家。"),
+        ("今天是五月六号", "今天是5月6号。"),
+        ("三点半", "3:30"),
+        ("我有两个女儿", "我有2个女儿"),
+        ("一百一十块", "110块"),
+        ("二零二六年", "2026年"),
+        ("我今年十五岁", "我今年15岁"),
+        ("我有一点儿累", "我有一点累"),
+        ("看看", "看看"),
+        ("他一定不去", "他一定不去！"),
+    ],
+)
+def test_the_same_sounds_count_as_heard(phrase, heard):
+    assert as_written(phrase, heard)
+
+
+@pytest.mark.parametrize(
+    ("phrase", "heard"),
+    [
+        ("你好", "你好啊"),
+        ("我很好", "我好"),
+        ("买东西", "卖东西"),
+        ("七", "吃"),
+        ("我的女儿", "我的女"),
+        ("你好", "hello"),
+        ("你好", ""),
+    ],
+)
+def test_other_sounds_or_tones_do_not(phrase, heard):
+    assert not as_written(phrase, heard)
+
+
+class Studio:
+    """Google and the recognizer. Without a plan every phrase is said well."""
+
+    def __init__(self, folder, phrases=PHRASES):
+        self.folder, self.phrases = folder, phrases
+        self.asked: list[tuple[str, str]] = []
+        self.answers: dict[str, list[object]] = {}
+        """For a phrase, one after another: what is heard in it, a sound, or an error."""
+        self.waits: list[float] = []
+        self._heard: dict[bytes, str] = {}
+        self._level = 0
+        self._lock = threading.Lock()
+
+    def takes(self):
+        return recorder.Takes(self.folder / "takes", self.folder / "store", self.phrases)
+
+    def speak(self, phrase, syllables, voice):
+        self.asked.append((phrase, voice.id))
+        plan = self.answers.get(phrase) if voice is KORE else None
+        answer: Any = plan.pop(0) if plan else phrase
+        if isinstance(answer, Exception):
+            raise answer
+        if isinstance(answer, np.ndarray):
+            return answer
+        with self._lock:
+            self._level += 1  # so that each take can be told from the others
+            level = self._level
+        sound = SOUND.copy()
+        sound[0] = level
+        self._heard[sound.tobytes()] = answer
+        return sound
+
+    def hear(self, files):
+        return {id: self._heard[recorder.read(file).tobytes()] for id, file in files.items()}
+
+    def run(self, limit=1.0):
+        takes = self.takes()
+        reason = recorder.record(
+            takes, limit, self.speak, self.hear, sleep=self.waits.append, say=lambda _: None
+        )
+        return takes, reason
+
+
+@pytest.fixture
+def studio(tmp_path):
+    return Studio(tmp_path)
+
+
+def test_every_phrase_reaches_the_app_in_both_voices(studio):
+    takes, reason = studio.run()
+
+    assert reason is None
+    assert sorted(studio.asked) == sorted((p, v.id) for p in PHRASES for v in (KORE, CHARON))
+    store = References(studio.folder / "store", studio.speak)
+    assert store.get("你好", KORE).voice == KORE.id
+    assert store.get("你好", CHARON).voice == CHARON.id
+    assert len(studio.asked) == 6  # both were there
+
+
+def test_a_second_run_pays_for_nothing(studio):
+    first, _ = studio.run()
+    second, reason = studio.run()
+
+    assert reason is None
+    assert len(studio.asked) == 6
+    assert second.spent == first.spent > 0
+
+
+def test_a_doubted_phrase_is_said_again_after_all_others(studio):
+    studio.answers["你好"] = ["你号"]
+    takes, _ = studio.run()
+
+    assert [one for one, voice in studio.asked if voice == KORE.id] == [*PHRASES, "你好"]
+    assert takes.stored("你好", KORE)
+
+
+def test_what_stays_doubted_does_not_reach_the_app(studio):
+    studio.answers["你好"] = ["你号"] * 9
+    takes, reason = studio.run()
+
+    assert reason is None
+    assert len(takes.of("你好", KORE)) == recorder.TAKES
+    assert not takes.stored("你好", KORE)
+    assert takes.stored("你好", CHARON)
+
+
+def test_a_broken_recording_and_a_refused_phrase_are_tried_again(studio):
+    studio.answers["你好"] = [SOUND[: RATE // 10]]
+    studio.answers["谢谢"] = [VoiceError("usage guidelines", 400)]
+    takes, _ = studio.run()
+
+    assert all(takes.stored(one, KORE) for one in PHRASES)
+    assert len(takes.of("你好", KORE)) == len(takes.of("谢谢", KORE)) == 2
+
+
+def test_it_stops_at_the_limit_of_all_runs_together(studio, monkeypatch):
+    monkeypatch.setattr(recorder, "REQUEST", 0.01)
+    takes, reason = studio.run(limit=0.05)
+    asked = len(studio.asked)
+
+    assert "limit" in reason
+    assert asked < 6
+    assert takes.spent <= 0.05
+
+    studio.run(limit=0.05)
+    assert len(studio.asked) == asked
+
+
+def test_a_refused_login_stops_at_once(studio):
+    studio.answers["你好"] = [VoiceError("no", 403)]
+    _, reason = studio.run()
+
+    assert reason == "no"
+    assert [one for one, voice in studio.asked if voice == KORE.id] == ["你好"]
+
+
+def test_too_many_requests_wait_longer_and_longer_and_cost_nothing(studio):
+    studio.answers["你好"] = [VoiceError("slowly", 429)] * 3
+    takes, reason = studio.run()
+
+    assert reason is None
+    assert [one for one in studio.waits if one >= 30] == [30, 60, 120]
+    assert takes.stored("你好", KORE)
+    assert len(takes.rows) == 6
+
+
+def test_no_answer_is_counted_but_is_no_take(studio):
+    studio.answers["你好"] = [VoiceError("Google does not answer.")]
+    takes, reason = studio.run()
+
+    assert reason is None
+    assert len(takes.of("你好", KORE)) == 1
+    assert len(takes.rows) == 7
+
+
+def test_half_a_line_of_a_killed_run_harms_nothing(studio):
+    studio.run()
+    ledger = studio.folder / "takes/takes.jsonl"
+    with ledger.open("a") as file:
+        file.write('{"phrase": "你')
+    studio.phrases = [*PHRASES, "晚安"]
+    studio.run()
+
+    assert len(studio.takes().rows) == 8
+    assert json.loads(ledger.read_text().splitlines()[-1])["phrase"] == "晚安"
+
+
+def test_a_take_is_kept_without_loss(tmp_path):
+    recorder.write(tmp_path / "one.flac", SOUND, RATE)
+
+    assert np.array_equal(recorder.read(tmp_path / "one.flac"), SOUND)
+
+
+def test_without_a_recognizer_nothing_more_is_paid_for(studio):
+    def broken(_):
+        raise subprocess.SubprocessError("no memory")
+
+    studio.hear = broken
+    takes, reason = studio.run()
+
+    assert "recognizer" in reason
+    assert not any(takes.stored(one, KORE) for one in PHRASES)

@@ -1,0 +1,3364 @@
+# Phrases to practise: the phrase, a tab, its meaning. A line with ## begins a group. The first are recorded first.
+
+## Greetings and politeness
+你好	Hello
+您好	Hello (polite)
+你好吗？	How are you?
+我很好，你呢？	I'm well, and you?
+早上好	Good morning
+下午好	Good afternoon
+晚上好	Good evening
+晚安	Good night
+好久不见	Long time no see
+最近怎么样？	How have you been lately?
+最近忙吗？	Have you been busy lately?
+还可以	Not bad
+马马虎虎	So-so
+老样子	Same as always
+见到你很高兴	Nice to see you
+认识你很高兴	Nice to meet you
+我也很高兴认识你	Nice to meet you too
+欢迎欢迎	Welcome!
+欢迎来我家	Welcome to my home
+请进	Please come in
+请坐	Please sit down
+请喝茶	Please have some tea
+别客气	Don't be so formal; you're welcome
+不客气	You're welcome
+谢谢你	Thank you
+非常感谢	Thank you very much
+谢谢你的帮助	Thank you for your help
+太谢谢你了	Thank you so much
+不用谢	No need to thank me
+对不起	I'm sorry
+对不起，我来晚了	Sorry I'm late
+不好意思	Excuse me; sorry
+没关系	It doesn't matter
+没事	It's nothing; it's fine
+别担心	Don't worry
+请问	Excuse me, may I ask
+麻烦你了	Sorry to trouble you
+打扰一下	Sorry to interrupt
+请等一下	Please wait a moment
+请稍等	One moment, please
+再见	Goodbye
+明天见	See you tomorrow
+一会儿见	See you in a bit
+下次见	See you next time
+周末见	See you at the weekend
+回头见	See you later
+慢走	Take care (to a guest who leaves)
+路上小心	Be careful on the way
+保重身体	Take care of yourself
+祝你好运	Good luck
+祝你生日快乐	Happy birthday to you
+新年快乐	Happy New Year
+恭喜你	Congratulations
+恭喜发财	Wishing you a prosperous New Year
+周末愉快	Have a nice weekend
+一路平安	Have a safe trip
+加油	Come on, you can do it
+干杯	Cheers!
+替我问他好	Say hello to him for me
+我先走了	I'm off now
+让你久等了	Sorry to have kept you waiting
+辛苦了	Thank you for your hard work
+
+## Getting to know each other
+你叫什么名字？	What's your name?
+您贵姓？	What is your surname? (polite)
+我姓王	My surname is Wang
+我叫李明	My name is Li Ming
+怎么称呼您？	How should I address you?
+你是哪国人？	What country are you from?
+我是英国人	I'm British
+我是德国人	I'm German
+你是哪里人？	Where are you from?
+我是从北京来的	I come from Beijing
+你住在哪儿？	Where do you live?
+我住在伦敦	I live in London
+你多大了？	How old are you?
+我今年三十岁	I'm thirty this year
+你是做什么工作的？	What do you do for a living?
+我是工程师	I'm an engineer
+我是老师	I'm a teacher
+我是学生	I'm a student
+你在哪儿上班？	Where do you work?
+我在一家公司上班	I work at a company
+你结婚了吗？	Are you married?
+我结婚了	I'm married
+我还没结婚	I'm not married yet
+你有孩子吗？	Do you have children?
+我有一个儿子	I have a son
+我有两个女儿	I have two daughters
+你有兄弟姐妹吗？	Do you have brothers and sisters?
+我有一个哥哥和一个妹妹	I have an older brother and a younger sister
+你的爱好是什么？	What are your hobbies?
+我喜欢看书	I like reading
+你来中国多久了？	How long have you been in China?
+我来了三个月了	I've been here for three months
+这是我第一次来中国	This is my first time in China
+你以前来过这里吗？	Have you been here before?
+这是我的朋友	This is my friend
+这位是我的同事	This is my colleague
+我给你介绍一下	Let me introduce you
+我们是在学校认识的	We met at school
+你的中文说得真好	Your Chinese is really good
+哪里哪里	Not at all (answer to praise)
+我们可以加微信吗？	Can we add each other on WeChat?
+你的电话号码是多少？	What's your phone number?
+
+## Learning Chinese
+你会说中文吗？	Can you speak Chinese?
+我会说一点儿中文	I can speak a little Chinese
+我正在学中文	I'm learning Chinese
+我学中文学了半年	I've been learning Chinese for half a year
+中文很有意思	Chinese is very interesting
+中文难不难？	Is Chinese difficult?
+发音有点儿难	The pronunciation is a bit difficult
+声调很重要	Tones are important
+汉字太多了	There are too many characters
+请再说一遍	Please say it again
+请说慢一点儿	Please speak a little more slowly
+我听不懂	I don't understand (what I hear)
+我听懂了	I understood
+我没听清楚	I didn't hear clearly
+你听得懂吗？	Can you understand?
+你说什么？	What did you say?
+这是什么意思？	What does this mean?
+这个字怎么读？	How do you read this character?
+这个词怎么说？	How do you say this word?
+用中文怎么说？	How do you say it in Chinese?
+请写下来	Please write it down
+你能帮我写一下吗？	Can you write it for me?
+我说得对吗？	Did I say it right?
+我说错了吗？	Did I say it wrong?
+请帮我改一下	Please correct it for me
+我想练习口语	I want to practise speaking
+我每天练习半个小时	I practise for half an hour every day
+我需要多练习	I need to practise more
+慢慢来，不着急	Take your time, there's no hurry
+你说得太快了	You speak too fast
+我忘了这个词	I forgot this word
+我记不住	I can't remember it
+这两个字有什么区别？	What's the difference between these two characters?
+我们用中文聊天吧	Let's chat in Chinese
+你会说英语吗？	Do you speak English?
+他的汉语很流利	His Chinese is fluent
+我还在学习	I'm still learning
+熟能生巧	Practice makes perfect
+
+## Short answers
+是	Yes; it is
+不是	No; it isn't
+对	Right
+不对	Not right
+好的	OK
+好吧	All right then
+行	OK, that works
+不行	That won't do
+可以	You may; yes, that's possible
+不可以	You may not
+没问题	No problem
+当然	Of course
+当然可以	Of course you can
+真的吗？	Really?
+真的	It's true
+不会吧？	No way!
+是吗？	Is that so?
+原来如此	So that's how it is
+我知道	I know
+我不知道	I don't know
+我知道了	Got it
+我明白了	I understand now
+我同意	I agree
+我不同意	I don't agree
+我也这么想	I think so too
+你说得对	You're right
+有道理	That makes sense
+也许吧	Maybe
+可能吧	Possibly
+不一定	Not necessarily
+看情况	It depends
+随便	Anything is fine; as you like
+都可以	Either is fine
+无所谓	It doesn't matter to me
+没有	No; there isn't
+还没有	Not yet
+差不多	More or less
+一点儿也不	Not at all
+太好了	Great!
+太棒了	Awesome!
+真不错	Really good
+糟糕	Oh no!
+真可惜	What a pity
+真遗憾	What a shame
+算了	Forget it
+别管它	Leave it alone
+等等我	Wait for me
+快点儿	Hurry up
+马上来	Coming right away
+我来了	I'm coming; here I am
+让我想想	Let me think
+怎么了？	What's wrong?
+为什么？	Why?
+为什么不呢？	Why not?
+然后呢？	And then?
+还有呢？	What else?
+谁知道呢？	Who knows?
+那怎么办？	Then what should we do?
+怎么可能？	How is that possible?
+
+## Everyday needs
+我饿了	I'm hungry
+我渴了	I'm thirsty
+我累了	I'm tired
+我困了	I'm sleepy
+我想睡觉	I want to sleep
+我想喝水	I want to drink water
+我想回家	I want to go home
+我想休息一下	I want to rest for a bit
+我需要帮助	I need help
+你能帮我吗？	Can you help me?
+我能帮你什么忙吗？	Can I help you with anything?
+我可以坐这儿吗？	May I sit here?
+这里有人吗？	Is this seat taken?
+洗手间在哪儿？	Where is the bathroom?
+我找不到我的钥匙	I can't find my keys
+你看见我的手机了吗？	Have you seen my phone?
+我的手机没电了	My phone is out of battery
+可以借我用一下吗？	May I borrow it for a moment?
+请帮我开一下门	Please open the door for me
+请关上窗户	Please close the window
+请把灯打开	Please turn on the light
+别忘了关灯	Don't forget to turn off the light
+小心点儿	Be careful
+别动	Don't move
+别着急	Don't rush; don't worry
+别说话	Don't talk
+安静一点儿	Be a bit quieter
+过来一下	Come here a moment
+跟我来	Come with me
+给我看看	Let me see
+给你	Here you are
+拿着	Take it; hold this
+你要去哪儿？	Where are you going?
+你在干什么？	What are you doing?
+你在找什么？	What are you looking for?
+你想要什么？	What would you like?
+我什么都不要	I don't want anything
+这是谁的？	Whose is this?
+这是我的	This is mine
+那不是我的	That's not mine
+这是什么？	What is this?
+那是什么东西？	What is that thing?
+放在桌子上	Put it on the table
+放在这儿就行	Just put it here
+我马上回来	I'll be right back
+我准备好了	I'm ready
+你准备好了吗？	Are you ready?
+我们走吧	Let's go
+该走了	It's time to go
+时间不早了	It's getting late
+瞧	Look!
+你瞧	You see; look
+让我瞧瞧	Let me have a look
+别犹豫了	Stop hesitating
+请发给我链接	Please send me the link
+我想兑换一些钱	I'd like to exchange some money
+
+## Time and dates
+现在几点？	What time is it now?
+现在八点半	It's half past eight
+三点一刻	A quarter past three
+差五分十点	Five to ten
+今天星期几？	What day of the week is it?
+今天星期五	Today is Friday
+今天几号？	What's the date today?
+今天是五月六号	Today is the sixth of May
+明天是周末	Tomorrow is the weekend
+昨天是星期天	Yesterday was Sunday
+你几点起床？	What time do you get up?
+我每天七点起床	I get up at seven every day
+你几点下班？	What time do you finish work?
+我六点下班	I finish work at six
+什么时候？	When?
+你什么时候回来？	When are you coming back?
+我下个月回来	I'm coming back next month
+要多长时间？	How long does it take?
+大概半个小时	About half an hour
+只要十分钟	Only ten minutes
+我等了一个小时	I waited for an hour
+来得及	There's still time
+来不及了	It's too late; there's no time
+还早呢	It's still early
+太晚了	It's too late
+早点儿休息	Get some rest early
+今天早上	This morning
+昨天晚上	Last night
+后天下午	The day after tomorrow in the afternoon
+上个星期	Last week
+下个星期三	Next Wednesday
+去年夏天	Last summer
+明年春天	Next spring
+三天以后	Three days later
+两年以前	Two years ago
+从早到晚	From morning till night
+我刚到	I've just arrived
+我刚才在开会	I was in a meeting just now
+有时候	Sometimes
+我经常迟到	I'm often late
+他从来不迟到	He is never late
+时间过得真快	Time really flies
+
+## Food and eating
+你吃饭了吗？	Have you eaten?
+我还没吃饭	I haven't eaten yet
+你想吃什么？	What do you want to eat?
+我想吃面条	I want to eat noodles
+我们去吃火锅吧	Let's go and eat hotpot
+你喜欢吃辣的吗？	Do you like spicy food?
+我不能吃辣的	I can't eat spicy food
+不要太辣	Not too spicy
+我不吃肉	I don't eat meat
+我吃素	I'm vegetarian
+我对花生过敏	I'm allergic to peanuts
+这个菜很好吃	This dish is delicious
+味道怎么样？	How does it taste?
+有点儿咸	It's a bit salty
+太甜了	It's too sweet
+汤还很热	The soup is still hot
+多吃点儿	Eat some more
+慢慢吃	Enjoy your meal
+你会做饭吗？	Can you cook?
+我会做几个菜	I can cook a few dishes
+今天晚上我做饭	I'm cooking tonight
+冰箱里有什么？	What's in the fridge?
+牛奶喝完了	We've run out of milk
+米饭还没熟	The rice isn't cooked yet
+早饭吃什么？	What's for breakfast?
+我早上只喝咖啡	I only drink coffee in the morning
+面包和鸡蛋	Bread and eggs
+宫保鸡丁	Kung pao chicken
+北京烤鸭	Peking duck
+牛肉面	Beef noodles
+小笼包	Steamed soup dumplings
+一杯绿茶	A cup of green tea
+两杯咖啡	Two cups of coffee
+一瓶水	A bottle of water
+新鲜水果	Fresh fruit
+这个西瓜很甜	This watermelon is sweet
+我喜欢吃豆腐	I like tofu
+一块豆腐	a piece of tofu
+豆腐汤	tofu soup
+番茄鸡蛋面	noodles with tomato and egg
+炒青菜	stir-fried greens
+菠菜很有营养	Spinach is nutritious
+茄子和土豆	aubergine and potatoes
+西兰花	broccoli
+胡萝卜	carrot
+蘑菇	mushroom
+玉米	sweetcorn
+花生	peanuts
+豆子	beans
+红豆汤	sweet red bean soup
+素包子	vegetarian steamed bun
+我做了一个素菜	I made a vegetarian dish
+我不吃肉，也不吃鱼	I eat neither meat nor fish
+我吃鸡蛋，也喝牛奶	I eat eggs and drink milk
+我为什么吃素？	Why am I a vegetarian?
+我吃素五年了	I've been a vegetarian for five years
+吃素对环境好	Eating vegetarian food is good for the environment
+我喜欢吃青菜	I like green vegetables
+素菜比肉菜便宜	Vegetarian dishes are cheaper than meat dishes
+我吃饱了	I'm full
+趁热吃	Eat it while it's hot
+西红柿炒鸡蛋	Scrambled eggs with tomatoes
+苹果和香蕉	Apples and bananas
+我喜欢吃蔬菜	I like vegetables
+我每天吃很多蔬菜	I eat a lot of vegetables every day
+蔬菜和米饭	vegetables and rice
+蔬菜汤	vegetable soup
+蔬菜炒饭	fried rice with vegetables
+蔬菜	vegetables
+一碗米饭	a bowl of rice
+饺子	dumplings
+我们一起包饺子吧	Let's make dumplings together
+一瓶啤酒	a bottle of beer
+柠檬	lemon
+芹菜和菠菜	celery and spinach
+馒头	steamed bun without filling
+馄饨	wonton soup
+泡一壶茶	to make a pot of tea
+豆腐炒蔬菜	tofu fried with vegetables
+蔬菜咖喱饭	vegetable curry with rice
+
+## At a restaurant
+请问几位？	How many people? (in a restaurant)
+我们两个人	There are two of us
+有空位吗？	Do you have a free table?
+我订了位子	I've booked a table
+服务员	Waiter!
+请给我菜单	Please give me the menu
+有英文菜单吗？	Do you have an English menu?
+有什么推荐的？	What do you recommend?
+我们可以点菜了吗？	Can we order now?
+我要这个	I'll have this one
+再来一份	One more portion
+请给我一杯水	Please give me a glass of water
+要热的还是冰的？	Hot or iced?
+不要放糖	No sugar, please
+少放盐	Go easy on the salt
+不要香菜	No coriander
+这个不是我点的	This isn't what I ordered
+我们的菜还没来	Our food hasn't come yet
+买单	The bill, please
+我来付钱	I'll pay
+今天我请客	It's my treat today
+下次我请你	Next time it's on me
+可以打包吗？	Can I take it away?
+在这儿吃还是带走？	To eat here or take away?
+带走	To take away
+这家饭馆很有名	This restaurant is famous
+这家店要排队	You have to queue at this place
+我是素食者	I'm a vegetarian
+你们有素菜吗？	Do you have vegetarian dishes?
+哪些菜没有肉？	Which dishes have no meat?
+这个是素的吗？	Is this one vegetarian?
+请不要放肉	No meat, please
+也不要放鱼	No fish either, please
+可以不放肉吗？	Can you make it without meat?
+汤里有肉吗？	Is there meat in the soup?
+这个汤是用肉做的吗？	Is this soup made with meat?
+请用素油炒	Please fry it in vegetable oil
+我要一份麻婆豆腐，不要肉	One mapo tofu without meat, please
+两份米饭	Two portions of rice
+附近有素食餐厅吗？	Is there a vegetarian restaurant nearby?
+对不起，我不能吃这个，里面有肉	Sorry, I can't eat this, there's meat in it
+你可以推荐一个素菜吗？	Can you recommend a vegetarian dish?
+有素饺子吗？	Do you have vegetarian dumplings?
+来一个炒青菜和一碗米饭	Stir-fried greens and a bowl of rice, please
+来一份蔬菜炒面	One portion of fried noodles with vegetables
+请再拿一双筷子	Another pair of chopsticks, please
+你会用筷子吗？	Can you use chopsticks?
+有没有蔬菜饺子？	Do you have vegetable dumplings?
+
+## Shopping and money
+多少钱？	How much is it?
+这个多少钱？	How much is this one?
+一共多少钱？	How much is it altogether?
+太贵了	It's too expensive
+便宜一点儿吧	Make it a bit cheaper
+能不能便宜一点儿？	Could you make it a bit cheaper?
+打几折？	How big is the discount?
+今天打八折	Twenty percent off today
+我只是看看	I'm just looking
+我想买一件衣服	I want to buy a piece of clothing
+有没有大一点儿的？	Do you have a bigger one?
+有别的颜色吗？	Do you have other colours?
+可以试一下吗？	May I try it on?
+试衣间在哪儿？	Where is the fitting room?
+太小了	It's too small
+大小正合适	The size is just right
+这件我要了	I'll take this one
+我不买了，谢谢	I won't buy it, thanks
+可以刷卡吗？	Can I pay by card?
+可以用手机付吗？	Can I pay by phone?
+我没带现金	I didn't bring any cash
+请给我发票	Please give me a receipt
+我想退货	I'd like to return this
+可以换一个吗？	Can I exchange it?
+卖完了	Sold out
+超市几点关门？	When does the supermarket close?
+苹果怎么卖？	How much are the apples?
+十块钱一斤	Ten yuan for half a kilo
+来两斤橘子	Two jin of tangerines, please
+找您五块	Here's five yuan change
+这双鞋很舒服	These shoes are comfortable
+你穿红色很好看	You look good in red
+质量不错	The quality is good
+又便宜又好看	Cheap and good-looking
+
+## Getting around
+地铁站在哪儿？	Where is the metro station?
+怎么去火车站？	How do I get to the railway station?
+离这儿远不远？	Is it far from here?
+不太远	Not too far
+走路五分钟	A five-minute walk
+走路去还是坐车去？	Shall we walk or go by car?
+一直往前走	Go straight ahead
+往左拐	Turn left
+往右拐	Turn right
+到路口往左拐	Turn left at the crossing
+过马路要小心	Be careful crossing the road
+就在对面	It's just across the street
+在银行旁边	Next to the bank
+在楼上	Upstairs
+在楼下等我	Wait for me downstairs
+我迷路了	I'm lost
+请问这是什么地方？	Excuse me, what is this place?
+你可以在地图上指给我看吗？	Can you show me on the map?
+我坐地铁上班	I take the metro to work
+坐几路车？	Which bus should I take?
+在哪儿换车？	Where do I change?
+下一站是哪儿？	What is the next stop?
+我要下车	I want to get off
+还有几站？	How many more stops?
+请上车	Please get in
+堵车了	There's a traffic jam
+路上堵车	There was traffic on the way
+我们打车去吧	Let's take a taxi
+师傅，去机场	To the airport, please (to a driver)
+请在这儿停车	Please stop here
+请开慢一点儿	Please drive more slowly
+我骑自行车去公园	I go to the park by bike
+你会开车吗？	Can you drive?
+这儿不能停车	You can't park here
+我错过了最后一班车	I missed the last bus
+
+## Travel and hotels
+我想去中国旅行	I want to travel to China
+你去过长城吗？	Have you been to the Great Wall?
+我没去过上海	I haven't been to Shanghai
+我明天飞北京	I'm flying to Beijing tomorrow
+飞机几点起飞？	When does the plane take off?
+飞机晚点了	The plane is delayed
+火车几点到？	What time does the train arrive?
+我要买一张票	I want to buy a ticket
+去上海的票还有吗？	Are there still tickets to Shanghai?
+单程还是往返？	One way or return?
+靠窗的座位	A window seat
+在几号站台？	On which platform?
+请出示护照	Please show your passport
+我的行李不见了	My luggage is missing
+行李太重了	The luggage is too heavy
+我订了一个房间	I've booked a room
+还有房间吗？	Are there any rooms left?
+我要住三个晚上	I'm staying for three nights
+包括早饭吗？	Is breakfast included?
+房间在几楼？	Which floor is the room on?
+我的房卡不见了	I've lost my room card
+房间里没有热水	There's no hot water in the room
+空调坏了	The air conditioning is broken
+无线网密码是什么？	What's the wifi password?
+我想退房	I'd like to check out
+可以寄存行李吗？	Can I leave my luggage here?
+可以帮我们拍张照吗？	Could you take a photo of us?
+这里风景真美	The scenery here is really beautiful
+门票多少钱一张？	How much is an entrance ticket?
+博物馆星期一不开门	The museum is closed on Mondays
+旅行怎么样？	How was the trip?
+玩儿得开心吗？	Did you have fun?
+
+## Weather and seasons
+今天天气很好	The weather is good today
+今天天气怎么样？	How's the weather today?
+外面很冷	It's cold outside
+今天真热	It's really hot today
+下雨了	It's raining
+外面在下大雨	It's raining heavily outside
+明天会下雨吗？	Will it rain tomorrow?
+别忘了带雨伞	Don't forget to take an umbrella
+下雪了	It's snowing
+雪下得很大	It's snowing heavily
+风很大	It's very windy
+天气越来越冷	It's getting colder and colder
+太阳出来了	The sun has come out
+今天多云	It's cloudy today
+今天零下五度	It's minus five today
+多穿点儿衣服	Put on more clothes
+春天来了	Spring is here
+我最喜欢秋天	I like autumn best
+夏天太热了	Summer is too hot
+这里四季如春	It's like spring here all year round
+空气很新鲜	The air is fresh
+北京的冬天很干燥	Winter in Beijing is dry
+
+## Health and body
+我不舒服	I don't feel well
+你怎么了？	What's the matter with you?
+你哪儿不舒服？	Where does it hurt?
+我头疼	I have a headache
+我肚子疼	I have a stomach ache
+我牙疼	I have toothache
+我感冒了	I have a cold
+我发烧了	I have a fever
+我嗓子疼	I have a sore throat
+我昨天没睡好	I didn't sleep well last night
+我要去看医生	I need to see a doctor
+医院在哪儿？	Where is the hospital?
+附近有药店吗？	Is there a pharmacy nearby?
+这个药怎么吃？	How do I take this medicine?
+一天三次，一次两片	Three times a day, two tablets each time
+饭后吃	Take it after meals
+多喝热水	Drink lots of hot water
+好好休息	Have a good rest
+你好点儿了吗？	Are you feeling better?
+我好多了	I'm much better
+祝你早日康复	Get well soon
+我的手很冷	My hands are cold
+我的脚很疼	My feet hurt
+他受伤了	He is injured
+要打针吗？	Do I need an injection?
+深呼吸	Breathe deeply
+张开嘴	Open your mouth
+抽烟对身体不好	Smoking is bad for your health
+我在减肥	I'm trying to lose weight
+运动对身体好	Exercise is good for you
+我咳嗽	I have a cough
+我一直咳嗽	I keep coughing
+我的脚肿了	My foot is swollen
+我嗓子肿了	My throat is swollen
+我拉肚子了	I have diarrhoea
+我扭了手腕	I've sprained my wrist
+我有点儿喘不过气	I'm a bit short of breath
+
+## Home and family
+我家有四口人	There are four people in my family
+我爸爸是医生	My father is a doctor
+我妈妈退休了	My mother is retired
+爷爷奶奶	Grandpa and grandma
+哥哥比我大三岁	My older brother is three years older than me
+弟弟还在上学	My younger brother is still at school
+姐姐在银行工作	My older sister works at a bank
+孩子睡着了	The child has fallen asleep
+他长得像爸爸	He looks like his father
+我很想家	I miss home
+我跟父母住在一起	I live with my parents
+我一个人住	I live alone
+我给妈妈打电话	I call my mother
+回家吃饭	To go home and eat
+该起床了	Time to get up
+快起来	Get up quickly
+去洗手	Go and wash your hands
+我先洗个澡	I'll take a shower first
+刷牙洗脸	To brush your teeth and wash your face
+我在洗衣服	I'm doing the laundry
+房间很乱	The room is messy
+该打扫房间了	It's time to clean the room
+把垃圾扔了	Throw away the rubbish
+谁在敲门？	Who's knocking at the door?
+门没锁	The door isn't locked
+我把钥匙忘在家里了	I left my keys at home
+厨房在那边	The kitchen is over there
+客厅很大	The living room is big
+沙发很舒服	The sofa is comfortable
+灯坏了	The lamp is broken
+我刚搬家	I've just moved
+我想租房子	I want to rent a flat
+房租多少钱？	How much is the rent?
+我们的邻居很友好	Our neighbours are friendly
+家里没人	Nobody is at home
+你在家吗？	Are you at home?
+我在家等你	I'll wait for you at home
+做家务很累	Housework is tiring
+请把椅子搬过来	Please bring the chair over here
+谁洗碗？	Who's washing the dishes?
+
+## Work and study
+我去上班了	I'm off to work
+我今天加班	I'm working overtime today
+工作太多了	There's too much work
+我正在开会	I'm in a meeting
+会议几点开始？	When does the meeting start?
+会议取消了	The meeting has been cancelled
+请发邮件给我	Please send me an email
+我收到你的邮件了	I got your email
+我看一下日程	Let me check my schedule
+这件事很急	This is urgent
+什么时候能做完？	When can it be finished?
+已经做完了	It's already done
+还差一点儿	Almost there
+我今天请假	I'm taking the day off
+老板不在	The boss isn't here
+我换工作了	I changed jobs
+我在找工作	I'm looking for a job
+他很有经验	He is very experienced
+大家辛苦了	Good work, everyone
+你学什么专业？	What's your major?
+我学经济	I study economics
+我喜欢机器学习	I like machine learning
+明天有考试	There's an exam tomorrow
+我考试通过了	I passed the exam
+作业写完了吗？	Have you finished your homework?
+请打开书	Please open your book
+翻到第十页	Turn to page ten
+有问题吗？	Any questions?
+我有一个问题	I have a question
+请举手	Please raise your hand
+这个问题很简单	This question is simple
+答案是什么？	What is the answer?
+图书馆很安静	The library is quiet
+我在准备考试	I'm preparing for an exam
+学习要努力	One has to study hard
+毕业以后你想做什么？	What do you want to do after graduation?
+我们下课了	Our class is over
+老师，您好	Hello, teacher
+
+## Phone, computer, internet
+请问你找谁？	Who are you calling for?
+他不在	He's not here
+你打错了	You have the wrong number
+信号不好	The signal is bad
+我听不见	I can't hear you
+你能听见我说话吗？	Can you hear me?
+我等会儿给你打电话	I'll call you later
+给我发短信	Send me a text message
+我没收到短信	I didn't receive the message
+手机在充电	The phone is charging
+有充电器吗？	Do you have a charger?
+网速太慢了	The internet is too slow
+电脑死机了	The computer has frozen
+重启一下试试	Try restarting it
+我忘了密码	I forgot the password
+请扫二维码	Please scan the QR code
+请下载这个软件	Please download this app
+文件找不到了	I can't find the file
+我把照片发给你	I'll send you the photos
+你看新闻了吗？	Have you seen the news?
+我在网上买的	I bought it online
+视频很有意思	The video is interesting
+别玩儿手机了	Stop playing with your phone
+喂，你好	Hello (on the phone)
+喂？	Hello? (on the phone)
+喂，听得见吗？	Hello, can you hear me?
+
+## Plans and invitations
+你周末有空吗？	Are you free at the weekend?
+你今天晚上有时间吗？	Do you have time this evening?
+对不起，我没空	Sorry, I'm not free
+我已经有安排了	I already have plans
+我们一起去吧	Let's go together
+要不要一起去？	Do you want to come along?
+好主意	Good idea
+我很想去	I'd love to go
+我不想去	I don't want to go
+我们几点见？	What time shall we meet?
+在哪儿见面？	Where shall we meet?
+六点在门口见	See you at the entrance at six
+不见不散	I'll be there, don't leave without me
+我到了给你打电话	I'll call you when I arrive
+你到哪儿了？	Where have you got to?
+我快到了	I'm nearly there
+我可能会晚一点儿	I might be a little late
+改天吧	Another day, then
+下次吧	Next time, then
+明天我想跟老师一起去北京看电影	Tomorrow I want to go to Beijing with my teacher to see a film
+周末我们去爬山	We're going hiking at the weekend
+晚上去看电影怎么样？	How about a film this evening?
+我请你喝咖啡	Let me buy you a coffee
+欢迎来参加我的生日聚会	Come to my birthday party
+说好了	It's a deal
+就这么定了	That's settled then
+我改变主意了	I've changed my mind
+
+## Hobbies and free time
+你喜欢听什么音乐？	What music do you like?
+我喜欢古典音乐	I like classical music
+你会弹钢琴吗？	Can you play the piano?
+我会弹吉他	I can play the guitar
+他唱歌很好听	He sings very well
+我不会跳舞	I can't dance
+我喜欢拍照	I like taking photos
+你喜欢画画儿吗？	Do you like painting?
+我爱看电影	I love watching films
+这部电影很好看	This film is very good
+这本书很有意思	This book is interesting
+我每天跑步	I run every day
+你会游泳吗？	Can you swim?
+我们去打篮球吧	Let's go and play basketball
+他踢足球踢得很好	He plays football very well
+比赛几点开始？	When does the match start?
+谁赢了？	Who won?
+我们输了	We lost
+我喜欢下棋	I like playing chess
+你玩儿游戏吗？	Do you play games?
+我想学太极拳	I want to learn tai chi
+我最近在学做菜	I've been learning to cook lately
+公园里人很多	There are many people in the park
+我们去散步吧	Let's go for a walk
+在家看电视	To watch TV at home
+周末我想睡懒觉	At the weekend I want to sleep in
+
+## Feelings and opinions
+我很高兴	I'm very happy
+我很开心	I'm happy
+我有点儿累	I'm a bit tired
+我很紧张	I'm nervous
+别紧张	Don't be nervous
+我很生气	I'm angry
+别生气	Don't be angry
+他很难过	He is sad
+你为什么哭？	Why are you crying?
+别哭了	Stop crying
+笑一笑	Give me a smile
+我害怕	I'm scared
+别怕	Don't be afraid
+我很担心你	I'm worried about you
+我想你	I miss you
+我爱你	I love you
+我喜欢你	I like you
+我相信你	I believe you
+你放心吧	You can rest assured
+我很失望	I'm disappointed
+真烦人	How annoying
+太无聊了	It's so boring
+真有意思	How interesting
+真奇怪	How strange
+真漂亮	So beautiful
+太可爱了	So cute
+我很感动	I'm touched
+我非常喜欢	I like it very much
+我不喜欢	I don't like it
+我觉得很好	I think it's good
+我觉得不太好	I don't think it's very good
+你觉得怎么样？	What do you think?
+我也觉得	I think so too
+我不确定	I'm not sure
+听起来不错	Sounds good
+看起来很好吃	It looks delicious
+没你想的那么难	It's not as hard as you think
+这很重要	This is important
+我希望明天天气好	I hope the weather is good tomorrow
+你开玩笑吧？	You're joking, right?
+别开玩笑了	Stop joking
+我是认真的	I'm serious
+不是我的错	It's not my fault
+是我的错	It's my fault
+我后悔了	I regret it
+我为你骄傲	I'm proud of you
+我很惊讶	I'm surprised
+我有点儿犹豫	I'm a bit hesitant
+别瞒着我	Don't hide it from me
+他悄悄地走了	He left quietly
+别勉强自己	Don't force yourself
+
+## Problems and emergencies
+救命	Help!
+请帮帮我	Please help me
+出事了	Something has happened
+快叫救护车	Quick, call an ambulance
+请叫警察	Please call the police
+我的钱包丢了	I've lost my wallet
+我的护照丢了	I've lost my passport
+有人偷了我的包	Somebody stole my bag
+着火了	Fire!
+危险	Danger
+小心，别摔倒	Careful, don't fall over
+这里很危险	It's dangerous here
+我被锁在门外了	I'm locked out
+电梯坏了	The lift is broken
+停电了	There's a power cut
+厕所堵了	The toilet is blocked
+车坏了	The car has broken down
+我需要翻译	I need an interpreter
+怎么会这样？	How could this happen?
+别担心，会好的	Don't worry, it'll be fine
+有办法	There is a way
+没办法	Nothing can be done
+
+## Similar sounds: words in pairs
+七	seven (qī)
+鸡	chicken (jī)
+吃	to eat (chī)
+西	west (xī)
+诗	poem (shī)
+知道	to know
+迟到	to be late
+机会	chance
+汽车	car
+骑车	to ride a bike
+期中	middle of the term
+其中	among them
+激动	excited
+七点	seven o'clock
+几点	what time
+实际	in reality
+十七	seventeen
+杂志	magazine
+咱们	we (you and I)
+站着	standing
+暂时	for the time being
+战士	soldier
+自己	oneself
+知己	close friend
+字	character
+早到	to arrive early
+找到	to find
+资源	resources
+支援	to support
+私人	private
+诗人	poet
+四十	forty
+十四	fourteen
+四十四	forty-four
+是四还是十？	Is it four or ten?
+三个	three (of something)
+山歌	folk song
+桑树	mulberry tree
+上树	to climb a tree
+散步	to take a walk
+闪电	lightning
+粗	thick, rough
+出	to go out
+擦手	to wipe one's hands
+插手	to meddle
+刺	thorn
+翅	wing
+词	word
+迟	late
+藏	to hide
+长	long
+村子	village
+春天	spring
+推迟	to postpone
+脆	crisp
+吹	to blow
+小	small
+少	few
+想	to want
+享受	to enjoy
+希望	to hope
+失望	disappointed
+西方	the West
+施工	to do construction work
+修	to repair
+收	to receive
+先生	Mr; sir
+闪	to flash
+交	to hand over
+找	to look for
+叫	to call
+照	to shine; to take (a photo)
+江	river
+张	(a surname); sheet
+将来	the future
+张开	to open wide
+家人	family members
+结婚	to marry
+今天	today
+真甜	really sweet
+秋天	autumn
+抽烟	to smoke
+抢	to grab
+厂	factory
+桥	bridge
+潮	damp
+钱	money
+缠	to wind around
+全	whole
+船	ship
+爸爸	dad
+怕	to be afraid
+肚子	belly
+兔子	rabbit
+跑步	to run
+包	bag
+抛	to throw
+被子	quilt
+皮子	leather
+鼻子	nose
+白天	daytime
+排队	to queue
+搬家	to move house
+攀登	to climb
+半天	a long while
+盼望	to look forward to
+大	big
+到	to arrive
+套	a set; to cover
+得到	to get
+特别	special
+弟弟	younger brother
+替	on behalf of
+点头	to nod
+甜头	sweet taste; benefit
+读书	to read, to study
+图书	books
+多少	how much
+拖鞋	slippers
+高兴	happy
+考试	exam
+哥哥	older brother
+科学	science
+关门	to close the door
+宽	wide
+干净	clean
+看见	to see
+贵	expensive
+亏	to lose money
+狗	dog
+口	mouth
+工作	work
+空气	air
+路	road
+绿	green
+努力	to work hard
+女儿	daughter
+旅行	to travel
+炉子	stove
+驴子	donkey
+鹿	deer
+绿色	green (colour)
+雨	rain
+五	five
+鱼	fish
+无	without
+去	to go
+处	place
+雪	snow
+血	blood
+月	moon; month
+夜	night
+有月亮的夜晚	a night with a moon
+元	yuan
+盐	salt
+远	far
+眼	eye
+云	cloud
+银	silver
+军人	soldier
+运气	luck
+音乐	music
+语言	language
+预言	prophecy
+遇见	to meet by chance
+意见	opinion
+热	hot
+乐	happy
+人	person
+日	sun; day
+立	to stand
+肉	meat
+漏	to leak
+软	soft
+入口	entrance
+路口	crossing
+然后	then
+蓝天	blue sky
+融化	to melt
+龙	dragon
+让	to let
+浪	wave
+容易	easy
+认真	serious, careful
+冷	cold
+男	male
+蓝	blue
+牛	cow
+流	to flow
+年	year
+连	to connect
+脑子	brain
+老子	Laozi
+难民	refugee
+你	you
+里	inside
+奶奶	grandma
+无奈	helpless
+未来	the future
+年代	decade
+女人	woman
+旅客	passenger
+饭	meal
+换	to change
+飞	to fly
+灰	grey
+发现	to discover
+花钱	to spend money
+方	square
+慌	to panic
+开发	to develop
+开花	to bloom
+附近	nearby
+湖	lake
+互相	each other
+风	wind
+横	horizontal
+翻	to turn over
+欢	merry
+饱满	full, plump
+
+## Similar endings: words in pairs
+金	gold
+京	capital city
+进	to enter
+静	quiet
+心	heart
+星	star
+信	letter
+姓	surname
+亲	dear, close
+轻	light (not heavy)
+人民	the people
+人名	a person's name
+民	people
+名	name
+今年	this year
+宾馆	hotel
+信息	information
+姓名	full name
+心情	mood
+辛勤	hard-working
+真	real
+蒸	to steam
+身	body
+声	sound
+深	deep
+生	to be born; raw
+分	minute; to divide
+门	door
+梦	dream
+陈	(a surname)
+城	city wall; town
+盆	basin
+朋友	friend
+很	very
+恒	lasting
+目标	goal
+三百	three hundred
+伤	wound
+山	mountain
+担心	to worry
+当心	to be careful
+蓝色	blue (colour)
+狼	wolf
+烂	rotten
+胖	fat
+盼	to hope for
+反问	to ask in reply
+访问	to visit
+开饭	to serve a meal
+开放	open
+赞	to praise
+藏族	Tibetan people
+班	class
+帮	to help
+搬	to move (a thing)
+忙	busy
+满	full
+盐水	salt water
+羊	sheep
+眼睛	eye
+仰	to look up
+新鲜	fresh
+想念	to miss somebody
+现	now, present
+象	elephant
+险	danger
+鲜花	fresh flowers
+香	fragrant
+前面	in front
+强	strong
+检查	to check
+讲课	to give a lecture
+船长	captain
+床	bed
+关	to close
+光	light
+官	official
+广	wide
+晚	late
+网	net
+万	ten thousand
+忘	to forget
+完	to finish
+王	king
+专心	to concentrate
+装	to pretend; to load
+转	to turn
+欢迎	to welcome
+慌忙	in a rush
+黄	yellow
+坏	bad
+怪	strange
+快	fast
+块	piece
+多	many
+都	all
+我	I, me
+偶然	by chance
+肉和菜	meat and vegetables
+过	to pass
+够	enough
+国	country
+后果	consequence
+左	left
+走	to walk
+做	to do
+揍	to beat up
+火	fire
+吼	to roar
+否	or not
+饿	hungry
+恶	evil
+二	two
+啊	ah
+儿子	son
+耳朵	ear
+而且	moreover
+哥	older brother
+鸽子	pigeon
+盖	to cover
+给	to give
+改	to change
+卖	to sell
+妹	younger sister
+买	to buy
+美	beautiful
+来	to come
+累	tired
+白	white
+杯	cup
+北	north
+百	hundred
+排	row
+陪	to keep company
+内	inside
+耐心	patience
+黑	black
+海	sea
+飞机	plane
+肺	lung
+高	tall, high
+勾	hook
+好	good
+厚	thick
+老	old
+楼	building
+猫	cat
+毛	hair, fur
+某	some, a certain
+包子	steamed bun
+烧	to burn
+手	hand
+少了	there is less now
+瘦	thin
+票	ticket
+笑	to laugh
+谢	to thank
+写	to write
+鞋	shoe
+学	to learn
+切	to cut
+缺	to lack
+街	street
+姐	older sister
+觉得	to feel, to think
+决定	to decide
+接	to pick up
+节日	festival
+也	also
+牙	tooth
+夏	summer
+下	down
+家	home
+价	price
+九	nine
+酒	alcohol
+教	to teach
+脚	foot
+油	oil
+药	medicine
+又	again
+要	to want
+会	can; meeting
+回	to return
+水	water
+睡	to sleep
+谁	who
+虽然	although
+孙子	grandson
+酸	sour
+算	to count
+端	to hold level
+短	short
+准	accurate
+春	spring
+唇	lip
+滚	to roll
+管	pipe; to manage
+困	sleepy
+昏	dim
+婚	marriage
+文	writing
+问	to ask
+玩	to play
+东	east
+冬	winter
+灯	lamp
+等	to wait
+动	to move
+冻	to freeze
+空	empty
+坑	pit
+红	red
+中	middle
+重	heavy
+用	to use
+硬	hard
+熊	bear
+穷	poor
+晴	clear (sky)
+请	please
+蹲	to squat
+
+## Two tones together
+咖啡	coffee
+开车	to drive
+医生	doctor
+公司	company
+中国	China
+公园	park
+非常	very
+英国	Britain
+刚才	just now
+身体	body
+开始	to begin
+香港	Hong Kong
+机场	airport
+喝酒	to drink alcohol
+商店	shop
+车站	station
+吃饭	to eat
+方便	convenient
+东西	thing
+妈妈	mum
+衣服	clothes
+休息	to rest
+窗户	window
+昨天	yesterday
+房间	room
+时间	time
+国家	country
+毛巾	towel
+牛奶	milk
+苹果	apple
+游泳	to swim
+门口	doorway
+学习	to study
+银行	bank
+足球	football
+同学	classmate
+回答	to answer
+韩国	Korea
+颜色	colour
+学校	school
+名字	name
+孩子	child
+便宜	cheap
+什么	what
+时候	time, moment
+老师	teacher
+北京	Beijing
+手机	mobile phone
+好吃	tasty
+打开	to open
+美国	America
+法国	France
+以前	before
+草莓	strawberry
+水果	fruit
+所以	therefore
+洗澡	to take a bath
+手表	wristwatch
+很好	very good
+老板	boss
+雨伞	umbrella
+小狗	puppy
+总理	prime minister
+简短	brief
+感冒	to have a cold
+比较	rather
+准备	to prepare
+米饭	cooked rice
+早上	morning
+我们	we
+怎么	how
+喜欢	to like
+姐姐	older sister
+晚上	evening
+大家	everybody
+面包	bread
+唱歌	to sing
+上班	to go to work
+健康	healthy
+问题	question
+大学	university
+面条	noodles
+不同	different
+去年	last year
+练习	to practise
+电脑	computer
+地铁	metro
+下午	afternoon
+汉语	Chinese language
+跳舞	to dance
+电影	film
+电视	television
+现在	now
+睡觉	to sleep
+饭店	hotel, restaurant
+重要	important
+谢谢	thank you
+漂亮	beautiful
+客气	polite
+告诉	to tell
+月亮	moon
+地方	place
+铅笔	pencil
+椅子	chair
+
+## Three and four syllables
+图书馆	library
+火车站	railway station
+飞机场	airport
+出租车	taxi
+自行车	bicycle
+办公室	office
+洗衣机	washing machine
+电影院	cinema
+大使馆	embassy
+博物馆	museum
+体育馆	sports hall
+停车场	car park
+高速路	motorway
+游泳池	swimming pool
+信用卡	credit card
+身份证	identity card
+矿泉水	mineral water
+巧克力	chocolate
+冰淇淋	ice cream
+牛仔裤	jeans
+太阳镜	sunglasses
+星期天	Sunday
+有意思	interesting
+来不及	too late to do it
+了不起	amazing
+看不见	cannot see
+听不懂	cannot understand
+吃不完	cannot finish eating
+买不起	cannot afford
+想不到	unexpected
+找不到	cannot find
+睡不着	cannot fall asleep
+打电话	to make a phone call
+开玩笑	to joke
+做作业	to do homework
+看医生	to see a doctor
+发脾气	to lose one's temper
+普通话	standard Chinese
+年轻人	young people
+小朋友	child
+老人家	elderly person
+中国人	Chinese person
+外国人	foreigner
+女朋友	girlfriend
+男朋友	boyfriend
+高高兴兴	very happy
+漂漂亮亮	very pretty
+干干净净	very clean
+舒舒服服	very comfortable
+清清楚楚	very clear
+认认真真	very careful
+安安静静	very quiet
+平平安安	safe and sound
+公共汽车	bus
+高速铁路	high-speed railway
+中华文化	Chinese culture
+人工智能	artificial intelligence
+互联网	internet
+男女老少	men and women, old and young
+春夏秋冬	spring, summer, autumn, winter
+东南西北	east, south, west, north
+酸甜苦辣	sour, sweet, bitter, spicy: the ups and downs of life
+自言自语	to talk to oneself
+一心一意	with all one's heart
+不知不觉	without noticing
+千山万水	a long, hard journey
+人山人海	a sea of people
+入乡随俗	when in Rome, do as the Romans do
+半途而废	to give up halfway
+对牛弹琴	to talk to somebody who cannot understand
+井底之蛙	a narrow-minded person (a frog in a well)
+守株待兔	to wait for luck instead of working
+亡羊补牢	better late than never
+井井有条	neat and orderly
+津津有味	with great enjoyment
+丰富多彩	rich and colourful
+实事求是	to go by the facts
+心想事成	may your wishes come true
+万事如意	may everything go as you wish
+年年有余	may there be plenty every year
+身体健康	good health
+好好学习，天天向上	study hard and improve every day
+西红柿	tomato
+画蛇添足	to spoil something by overdoing it
+
+## Daily life in sentences
+我每天早上喝一杯咖啡	I drink a cup of coffee every morning
+我去超市买点儿东西	I'm going to the supermarket to buy a few things
+他每天坐地铁上班	He goes to work by metro every day
+我昨天晚上十一点才睡觉	I didn't go to bed until eleven last night
+今天早上我起晚了	I got up late this morning
+我还没起床	I haven't got up yet
+我已经起床了	I'm already up
+我先去刷牙	I'll brush my teeth first
+等我五分钟	Give me five minutes
+我正在做饭	I'm cooking right now
+饭做好了，快来吃吧	Dinner's ready, come and eat
+你帮我洗一下菜	Wash the vegetables for me, please
+晚饭想吃什么？	What do you want for dinner?
+吃完饭我们去散步吧	Let's take a walk after dinner
+我来洗，你休息吧	I'll wash up, you have a rest
+衣服还没干	The clothes aren't dry yet
+把衣服挂起来	Hang up the clothes
+这件衣服要洗了	This piece of clothing needs washing
+今天轮到你做饭了	It's your turn to cook today
+家里没有鸡蛋了	We're out of eggs at home
+顺便买点儿水果	Buy some fruit on the way
+你要我带什么吗？	Shall I bring anything?
+快递到了	The parcel has arrived
+我去拿快递	I'm going to get the parcel
+请把门关上	Please close the door
+外面太吵了	It's too noisy outside
+把声音开小一点儿	Turn the volume down a bit
+太暗了，开灯吧	It's too dark, turn on the light
+房间里有点儿冷	It's a bit cold in the room
+我把空调打开了	I've turned on the air conditioning
+你今天过得怎么样？	How was your day?
+今天很顺利	Today went smoothly
+今天真倒霉	I've had such bad luck today
+我累死了	I'm dead tired
+我要早点儿睡	I want to go to bed early
+明天要早起	I have to get up early tomorrow
+做个好梦	Sweet dreams
+你睡得好吗？	Did you sleep well?
+我做了一个奇怪的梦	I had a strange dream
+闹钟响了	The alarm clock is ringing
+再睡五分钟	Five more minutes of sleep
+今天是星期天，不用上班	It's Sunday, no work today
+我想在家休息	I want to rest at home
+我们叫外卖吧	Let's order a takeaway
+外卖什么时候到？	When will the takeaway arrive?
+垃圾桶在哪儿？	Where is the rubbish bin?
+牙膏用完了	The toothpaste is finished
+纸巾在哪儿？	Where are the tissues?
+水开了	The water is boiling
+小心，很烫	Careful, it's hot
+这杯是给你的	This cup is for you
+杯子在桌子上	The cup is on the table
+书在书架上	The book is on the shelf
+猫在床下面	The cat is under the bed
+狗想出去玩儿	The dog wants to go out and play
+花该浇水了	The flowers need watering
+我把杯子打破了	I broke the cup
+没关系，我来收拾	Never mind, I'll clean it up
+手机放哪儿了？	Where did I put my phone?
+在沙发上	On the sofa
+眼镜在你头上	Your glasses are on your head
+我出门了	I'm going out
+路上慢点儿	Don't rush on the way
+到家给我发个信息	Send me a message when you get home
+我到家了	I'm home
+我在回家的路上	I'm on my way home
+我得去遛狗	I have to walk the dog
+
+## Asking and answering
+哪里？	Where?
+哪个？	Which one?
+多久？	How long?
+怎么办？	What now?
+他是谁？	Who is he?
+她是我姐姐	She's my older sister
+那个人是谁？	Who is that person?
+你认识他吗？	Do you know him?
+我不认识他	I don't know him
+你们认识多久了？	How long have you known each other?
+你在等谁？	Who are you waiting for?
+你跟谁一起去？	Who are you going with?
+你要去哪里？	Where do you want to go?
+你从哪里来？	Where do you come from?
+你为什么学中文？	Why are you learning Chinese?
+因为我喜欢中国文化	Because I like Chinese culture
+因为工作需要	Because I need it for work
+你怎么知道的？	How do you know?
+是他告诉我的	He told me
+你是怎么来的？	How did you get here?
+我是坐飞机来的	I came by plane
+你什么时候来的？	When did you come?
+我是昨天来的	I came yesterday
+这个字怎么写？	How do you write this character?
+这个东西有什么用？	What is this thing for?
+这个用中文叫什么？	What is this called in Chinese?
+哪个更好？	Which one is better?
+你喜欢哪一个？	Which one do you like?
+你要红的还是蓝的？	Do you want the red one or the blue one?
+你喝茶还是喝咖啡？	Do you drink tea or coffee?
+有多远？	How far is it?
+有多高？	How tall is it?
+有多重？	How heavy is it?
+你有多高？	How tall are you?
+你能等我一会儿吗？	Can you wait a while for me?
+你可以再说一遍吗？	Could you say that again?
+你可以帮我一个忙吗？	Could you do me a favour?
+可以问你一个问题吗？	May I ask you a question?
+你听说了吗？	Have you heard?
+你记得我吗？	Do you remember me?
+我当然记得	Of course I remember
+你明白我的意思吗？	Do you see what I mean?
+不太明白	I don't quite understand
+你有什么建议？	What do you suggest?
+你确定吗？	Are you sure?
+我非常确定	I'm quite sure
+是这样吗？	Is it like this?
+是的，没错	Yes, that's right
+不是这样的	It's not like that
+对不对？	Right?
+好不好？	OK?
+行不行？	Will that do?
+是不是？	Isn't it?
+能不能快一点儿？	Can it be a bit faster?
+你去不去？	Are you going or not?
+有没有问题？	Are there any problems?
+你吃不吃？	Do you want to eat or not?
+你想不想试试？	Do you want to try?
+还有别的吗？	Anything else?
+没有别的了	Nothing else
+有人在吗？	Is anybody there?
+这样可以吗？	Is it all right like this?
+要我帮忙吗？	Do you want me to help?
+不用了，谢谢	No need, thanks
+我自己来	I'll do it myself
+
+## People
+他个子很高	He is tall
+她的头发很长	Her hair is long
+他戴眼镜	He wears glasses
+她的眼睛很大	She has big eyes
+他长得很帅	He is handsome
+她笑起来很好看	She looks lovely when she smiles
+他很聪明	He is clever
+她很努力	She works hard
+他有点儿懒	He's a bit lazy
+他人很好	He's a nice person
+她很有礼貌	She is polite
+他很幽默	He is funny
+她很害羞	She is shy
+他脾气不好	He has a bad temper
+他很安静	He is quiet
+她很热情	She is warm-hearted
+他是一个好人	He is a good person
+我们是好朋友	We are good friends
+她是我最好的朋友	She is my best friend
+我们从小就认识	We've known each other since childhood
+他比我高	He is taller than me
+我没有他高	I'm not as tall as him
+她跟我一样大	She is as old as me
+他看起来很年轻	He looks young
+他今年八十岁了	He is eighty this year
+他身体很健康	He is in good health
+我的老师姓陈	My teacher's surname is Chen
+这个孩子真可爱	This child is so cute
+宝宝在睡觉	The baby is sleeping
+他们在谈恋爱	They are dating
+他们下个月结婚	They're getting married next month
+祝你们幸福	I wish you happiness
+他们分手了	They have broken up
+我单身	I'm single
+他是我男朋友	He is my boyfriend
+她是我妻子	She is my wife
+他是我丈夫	He is my husband
+我叔叔住在农村	My uncle lives in the countryside
+阿姨好	Hello, auntie
+外婆给我讲故事	Grandma tells me stories
+我们是一家人	We are one family
+别跟陌生人说话	Don't talk to strangers
+她很有魅力	She is charming
+他做事很谨慎	He is careful in what he does
+
+## Giving instructions
+请跟我读	Please read after me
+请看这里	Please look here
+请听我说	Please listen to me
+听录音	Listen to the recording
+再听一遍	Listen once more
+再试一次	Try once more
+大声一点儿	A bit louder
+小声一点儿	A bit quieter
+说得清楚一点儿	Speak a bit more clearly
+坐下	Sit down
+站起来	Stand up
+进来吧	Come in
+出去	Go out
+上来	Come up
+下来	Come down
+回来	Come back
+过去看看	Go over and have a look
+往前走	Walk ahead
+往后退	Step back
+向左看	Look left
+向右转	Turn right
+抬头	Raise your head
+低头	Lower your head
+闭上眼睛	Close your eyes
+放松一点儿	Relax a little
+不要动	Don't move
+不要害怕	Don't be afraid
+别碰	Don't touch
+别迟到	Don't be late
+别告诉别人	Don't tell anybody
+别忘了	Don't forget
+记住这个词	Remember this word
+按这个按钮	Press this button
+点这里	Tap here
+请排队	Please queue
+请不要拍照	No photos, please
+请不要抽烟	No smoking, please
+请脱鞋	Please take off your shoes
+请系好安全带	Please fasten your seat belt
+请带好随身物品	Please take your belongings with you
+请保持安静	Please keep quiet
+请在这里签字	Please sign here
+请填这张表	Please fill in this form
+请出示您的车票	Please show your ticket
+推门	Push the door
+拉门	Pull the door
+小心地滑	Caution, slippery floor
+禁止停车	No parking
+欢迎光临	Welcome (in a shop)
+睁开眼睛	Open your eyes
+
+## Grammar in use
+我去过三次中国	I've been to China three times
+我没吃过北京烤鸭	I've never eaten Peking duck
+我看过这本书	I've read this book
+我买了一本新书	I bought a new book
+我把书放在桌子上了	I put the book on the table
+请把盐给我	Please pass me the salt
+把名字写在这里	Write your name here
+他把蛋糕吃完了	He finished the cake
+我的自行车被偷了	My bicycle was stolen
+杯子被他打破了	The cup was broken by him
+书被借走了	The book has been borrowed
+今天比昨天冷	Today is colder than yesterday
+这个比那个贵	This one is more expensive than that one
+中文比英文难吗？	Is Chinese harder than English?
+火车比汽车快得多	The train is much faster than the car
+他跑得比我快	He runs faster than me
+她唱得很好	She sings very well
+你做得很好	You did very well
+他写字写得很漂亮	He writes beautifully
+我说得不好	I don't speak well
+雨越下越大	It's raining harder and harder
+东西越来越贵	Things are getting more and more expensive
+我越来越喜欢中文	I like Chinese more and more
+虽然很累，但是很开心	Although I'm tired, I'm happy
+因为下雨，所以我没去	I didn't go because it was raining
+如果有时间，我就去	If I have time, I'll go
+如果明天下雨，我们就不去了	If it rains tomorrow, we won't go
+只要努力，就能学好	If you work hard, you can learn it well
+他一到家就睡觉了	He went to sleep as soon as he got home
+我一紧张就说不出话	I can't speak when I get nervous
+又大又圆	Big and round
+又高又瘦	Tall and thin
+又累又饿	Tired and hungry
+一边走一边说	To talk while walking
+我一边听音乐一边做饭	I listen to music while I cook
+先吃饭，再说	Let's eat first, then we'll see
+先买票，然后上车	Buy a ticket first, then get on
+除了星期天，我每天都上班	I work every day except Sunday
+连孩子都知道	Even children know it
+我一个字也不认识	I don't know a single character
+什么都可以	Anything is fine
+哪儿都不想去	I don't want to go anywhere
+谁都喜欢他	Everybody likes him
+我想试试看	I'd like to give it a try
+你尝尝这个	Taste this
+我们聊聊天吧	Let's have a chat
+让我看一下	Let me have a look
+他让我等他	He asked me to wait for him
+老师叫你去办公室	The teacher wants you in the office
+我请他吃饭	I invite him to a meal
+我帮你拿行李	I'll carry your luggage for you
+我替你高兴	I'm happy for you
+从这儿到那儿要多久？	How long does it take from here to there?
+从星期一到星期五	From Monday to Friday
+离我家很近	It's close to my home
+对我来说很难	For me it's difficult
+我对历史感兴趣	I'm interested in history
+关于这个问题	About this question
+为了健康	For the sake of one's health
+按时吃药	To take medicine on time
+应该没问题	It should be fine
+你应该多休息	You should rest more
+你不应该这样做	You shouldn't do that
+你得小心	You have to be careful
+我不得不走	I have no choice but to leave
+你不用来	You needn't come
+可能会下雨	It might rain
+一定会成功	It will surely succeed
+我差点儿忘了	I nearly forgot
+我好像见过你	I think I've seen you before
+幸好你来了	Luckily you came
+果然是他	It was him, just as expected
+其实我不太喜欢	Actually I don't like it much
+反正我不去	I'm not going anyway
+终于到了	Here at last
+我刚要出门	I was just about to go out
+他快要毕业了	He is about to graduate
+火车就要开了	The train is about to leave
+春节快到了	Spring Festival is coming soon
+我还没想好	I haven't decided yet
+看得见吗？	Can you see it?
+看不清楚	I can't see it clearly
+我听得见	I can hear it
+这个字我不会写	I can't write this character
+拿不动	Too heavy to carry
+进不去	Can't get in
+打不开	It won't open
+我想起来了	Now I remember
+想不起来	I can't recall it
+看起来不错	It looks good
+坐下来谈谈	Let's sit down and talk
+跑过来	To run over here
+走进房间	To walk into the room
+拿出来	To take out
+放进去	To put in
+门开着	The door is open
+他穿着黑色的衣服	He is wearing black clothes
+墙上挂着一张画	A picture is hanging on the wall
+外面下着雨	It's raining outside
+桌子上有一本书	There is a book on the table
+前面来了一个人	Somebody is coming towards us
+他会来的	He will come
+我是昨天买的	I bought it yesterday
+这是我自己做的	I made this myself
+是谁说的？	Who said that?
+我最喜欢的颜色是蓝色	My favourite colour is blue
+你买的水果很新鲜	The fruit you bought is fresh
+我认识的那个人	The person I know
+坐在窗边的女孩儿	The girl sitting by the window
+
+## Numbers and measures
+零	zero
+一	one
+四	four
+六	six
+八	eight
+十	ten
+十一	eleven
+十二	twelve
+十五	fifteen
+二十	twenty
+二十一	twenty-one
+三十五	thirty-five
+九十九	ninety-nine
+一百	one hundred
+一百零一	one hundred and one
+两百五十	two hundred and fifty
+三千	three thousand
+一千八百	one thousand eight hundred
+一万	ten thousand
+十万	a hundred thousand
+一百万	a million
+一亿	a hundred million
+第一	first
+第二次	the second time
+第三名	third place
+一半	half
+三分之一	one third
+百分之二十	twenty percent
+二零二七年	the year 2027
+一九九五年	the year 1995
+一月	January
+十二月	December
+星期二	Tuesday
+星期四	Thursday
+星期六	Saturday
+一个人	one person
+两个人	two people
+三本书	three books
+四张票	four tickets
+五只猫	five cats
+六条鱼	six fish
+七把刀	seven knives
+八辆车	eight cars
+九件衣服	nine pieces of clothing
+十杯水	ten cups of water
+一双鞋	a pair of shoes
+一条裤子	a pair of trousers
+一顶大伞	a large umbrella
+一朵花	a flower
+一座山	a mountain
+一座桥	a bridge
+一匹马	a horse
+一头牛	a cow
+一封信	a letter
+一首歌	a song
+一部电影	a film
+一家商店	a shop
+一块蛋糕	a piece of cake
+一片面包	a slice of bread
+一点儿盐	a little salt
+一些朋友	some friends
+几个问题	a few questions
+很多人	many people
+每个人	everybody
+每天	every day
+一斤苹果	half a kilo of apples
+两公里	two kilometres
+一米八	one metre eighty
+三十分钟	thirty minutes
+半年	half a year
+一个半小时	an hour and a half
+两个星期	two weeks
+下午四点	four in the afternoon
+早上六点四十	six forty in the morning
+一加一等于二	one plus one is two
+三乘五等于十五	three times five is fifteen
+九块九	nine yuan ninety
+一千块	a thousand yuan
+温度是二十五度	The temperature is twenty-five degrees
+我的房间号是三零二	My room number is 302
+一棵树	a tree
+
+## Colours, clothes and things
+红色	red
+黄色	yellow
+黑色	black
+白色	white
+灰色	grey
+紫色	purple
+粉色	pink
+棕色	brown
+橙色	orange (colour)
+浅蓝色	light blue
+深绿色	dark green
+衬衫	shirt
+裙子	skirt
+裤子	trousers
+外套	coat
+毛衣	sweater
+袜子	socks
+手套	gloves
+围巾	scarf
+眼镜	glasses
+钱包	wallet
+书包	school bag
+钥匙	key
+镜子	mirror
+桌子	table
+床单	sheet
+枕头	pillow
+冰箱	fridge
+空调	air conditioning
+电梯	lift
+楼梯	stairs
+厨房	kitchen
+卧室	bedroom
+客厅	living room
+阳台	balcony
+花园	garden
+院子	courtyard
+刀子	knife
+叉子	fork
+盘子	plate
+瓶子	bottle
+盒子	box
+袋子	bag
+箱子	suitcase
+报纸	newspaper
+词典	dictionary
+本子	notebook
+照片	photo
+地图	map
+礼物	present
+玩具	toy
+牙刷	toothbrush
+香皂	soap
+洗发水	shampoo
+电池	battery
+耳机	headphones
+键盘	keyboard
+屏幕	screen
+打印机	printer
+毯子	blanket
+窗帘	curtain
+地毯	carpet
+勺子	spoon
+帽子	hat
+筷子	chopsticks
+碗	bowl
+勺子和叉子	spoon and fork
+戴上帽子，外面很冷	Put on your hat, it's cold outside
+
+## Words for the rarer syllables
+昂贵	costly
+山崩	landslide
+层次	level, layer
+曾经	once, formerly
+拆开	to take apart
+火柴	match (for fire)
+叠衣服	to fold clothes
+蝴蝶	butterfly
+碟子	small plate
+感恩	to be grateful
+哈哈大笑	to laugh out loud
+捐钱	to donate money
+疲倦	worn out
+肯定	certainly
+中肯	to the point
+夸奖	to praise
+跨过	to step over
+我们俩	the two of us
+排列	to line up
+强烈	strong, intense
+分裂	to split
+落后	to fall behind
+螺丝	screw
+萝卜	radish
+策略	strategy
+省略	to leave out
+寺庙	temple
+描写	to describe
+瞄准	to take aim
+消灭	to wipe out
+姑娘	girl, young woman
+新娘	bride
+小鸟	little bird
+撒尿	to pee
+凝固	to become solid
+宁静	peaceful
+温暖	warm
+暖和	nice and warm
+承诺	promise
+挪开	to move aside
+虐待	to mistreat
+解剖	to dissect
+恰好	just right
+锐利	sharp
+瑞士	Switzerland
+湿润	moist
+利润	profit
+弱点	weak point
+如果	if
+潇洒	natural and at ease
+撒谎	to tell a lie
+森林	forest
+僧人	Buddhist monk
+晒太阳	to sit in the sun
+社会	society
+设计	design
+舌头	tongue
+宿舍	dormitory
+搜索	to search
+团队	team
+吞下去	to swallow it down
+寻找	to look for
+训练	to train
+通讯	communication
+选择	to choose
+责任	responsibility
+规则	rule
+小偷	thief
+增加	to increase
+赠送	to give as a present
+扎针	to give an injection
+炸鸡	fried chicken
+爆炸	to explode
+住宅	house, residence
+窄	narrow
+摘花	to pick flowers
+欠债	to owe money
+抓住	to grab hold of
+追求	to pursue
+钻石	diamond
+尊重	to respect
+遵守	to obey (a rule)
+骄傲	proud
+宾客	guest
+参加	to take part
+残忍	cruel
+灿烂	splendid
+仓库	warehouse
+操场	sports field
+草地	lawn
+测试	test
+厕所	toilet
+生产	to produce
+吹风	to blow (wind)
+促进	to promote
+酱油和醋	soy sauce and vinegar
+催	to hurry somebody
+翠绿	bright green
+掉下来	to fall down
+钓鱼	to go fishing
+调查	to investigate
+盾牌	shield
+停顿	to pause
+是否	whether or not
+更好	better
+三更半夜	in the middle of the night
+冰棍儿	ice lolly
+俊男美女	handsome men and beautiful women
+平均	average
+菌类	fungi
+挖坑	to dig a pit
+宽敞	spacious
+扩大	to expand
+包括	to include
+混乱	chaos
+某人	somebody
+阴谋	plot
+内容	content
+农民	farmer
+浓茶	strong tea
+弄坏	to break something
+哦，我懂了	Oh, I get it
+偶像	idol
+呕吐	to vomit
+佩服	to admire
+配合	to cooperate
+花盆	flowerpot
+喷水	to spray water
+普通	ordinary
+瀑布	waterfall
+贫穷	poor
+打扰	to disturb
+围绕	to surround
+仍然	still
+扔掉	to throw away
+损失	loss
+竹笋	bamboo shoot
+老翁	old man
+宣布	to announce
+悬崖	cliff
+旋转	to spin
+杂乱	messy
+心脏	heart (organ)
+强壮	strong
+装满	to fill up
+状态	condition
+熊猫	panda
+凶	fierce
+胸口	chest
+永远	forever
+勇敢	brave
+英雄	hero
+兄弟	brothers
+运动	sport
+允许	to allow
+怀孕	to be pregnant
+均匀	even
+裙子很短	The skirt is short
+群众	the masses
+人群	crowd
+教训	lesson
+圆圈	circle
+权利	right (noun)
+劝告	to advise
+元旦	New Year's Day
+原因	reason
+愿意	to be willing
+怀疑	to doubt
+损坏	to damage
+奇怪	strange
+率先	to take the lead
+摔倒	to fall over
+帅哥	handsome guy
+甩掉	to shake off
+爽快	frank and quick
+双胞胎	twins
+霜	frost
+窗口	window, counter
+创造	to create
+闯红灯	to run a red light
+矿山	mine
+狂风	gale
+疯狂	crazy
+况且	besides
+挂号	to register (at a hospital)
+西瓜	watermelon
+画家	painter
+划船	to row a boat
+滑冰	to ice-skate
+刷卡	to pay by card
+刷子	brush
+耍	to play
+鲜血	fresh blood
+穴位	acupuncture point
+确实	indeed
+缺点	shortcoming
+麻雀	sparrow
+月饼	mooncake
+大约	approximately
+越南	Vietnam
+儿童	child
+二月	February
+耳环	earring
+女儿和儿子	daughter and son
+佛	Buddha
+佛教	Buddhism
+很嫩	very tender
+凑合	to make do
+拴住	to tie up
+戳破	to poke a hole in
+尴尬	awkward
+小贼	petty thief
+拽住	to grab and pull
+惭愧	ashamed
+肮脏	filthy
+刮风	the wind is blowing
+捏一下	to pinch
+逃窜	to flee in disorder
+一瞥	a glance
+荒谬	absurd
+
+## One sound again and again
+七个小学生	seven pupils
+去西边骑车	to cycle in the west
+请坐九路汽车	Please take bus number nine
+小心青椒	Watch out for the green peppers
+今天下雪，新鲜极了	It snowed today, it's so fresh
+姐姐想去北京学习	My sister wants to go to Beijing to study
+清清的小溪	a clear little stream
+叫他进去休息	Tell him to go in and rest
+下个星期去旅行	to travel next week
+吃的是什么？	What is it that you're eating?
+这是中山装	This is a Zhongshan suit
+老师说是真的	The teacher says it's true
+茶水是热的	The tea is hot
+市长正在说话	The mayor is speaking
+长城真长	The Great Wall is really long
+超市找不到车	can't find the car at the supermarket
+认真读书的人	people who study seriously
+这件衬衫是谁的？	Whose shirt is this?
+三次参赛	to compete three times
+四季青草	green grass all year round
+早餐在左边	Breakfast is on the left
+坐在草地上	to sit on the grass
+做菜的材料	ingredients for cooking
+自己做早餐	to make one's own breakfast
+从早走到晚	to walk from morning till night
+他最近总在猜字	Lately he's always guessing characters
+四十四只石狮子	forty-four stone lions
+四是四，十是十	Four is four, ten is ten
+十四是十四，四十是四十	Fourteen is fourteen, forty is forty
+吃葡萄不吐葡萄皮	to eat grapes without spitting out the skins
+妈妈骑马	Mum rides a horse
+妈妈骂马	Mum scolds the horse
+去女儿家	to go to one's daughter's home
+绿色的裙子	a green skirt
+下雨去钓鱼	to go fishing in the rain
+学院的月光	the moonlight over the college
+雨水和雪水	rainwater and meltwater
+居民区	residential area
+语言和音乐	language and music
+女律师穿绿裙子	The lawyer (a woman) wears a green skirt
+军训很辛苦	Military training is hard
+安全带	seat belt
+看长安的山	to look at the mountains of Chang'an
+上班很忙	busy at work
+晚上帮忙搬床	to help move a bed in the evening
+南方的蓝天	the blue sky of the south
+当然很难忘	Of course it's hard to forget
+您今天请进	Please come in today
+金星很明亮	Venus is very bright
+信心和决心	confidence and determination
+冰心在听音乐	Bingxin is listening to music
+亲近大自然	to be close to nature
+真正的朋友	a true friend
+门缝里的风	the draught through the crack of the door
+生日蛋糕	birthday cake
+很冷的城市	a very cold city
+身上很疼	My body aches
+跑步对肚子好	Running is good for the belly
+爸爸怕胖	Dad is afraid of getting fat
+白盘子和黑瓶子	white plates and black bottles
+弟弟踢球	My little brother plays football
+大家都听到了	Everybody heard it
+东西都太多了	There's too much of everything
+哥哥开口唱歌	My older brother starts to sing
+可口可乐	Coca-Cola
+快过来看看	Come over quickly and have a look
+天天锻炼	to exercise every day
+日历	calendar
+日落	sunset
+热狗	hot dog
+老人很热情	The old man is warm-hearted
+肉太辣了	The meat is too spicy
+人人都乐	Everybody is happy
+牛奶和梨	milk and pears
+奶奶来了	Grandma is here
+南边有蓝色的湖	There's a blue lake in the south
+你冷不冷？	Are you cold?
+留你在那里	to leave you there
+红花和黄花	red flowers and yellow flowers
+飞机飞回来了	The plane has flown back
+风和日丽	a sunny day with a gentle breeze
+发黄的画	a yellowed painting
+回家换衣服	to go home and change
+饭后喝红茶	to drink black tea after a meal
+楼上有六个人	There are six people upstairs
+走过十座桥	to walk across ten bridges
+快来买鞋	Come and buy shoes quickly
+有油又有肉	with oil and with meat
+家家有花	flowers in every home
+外国话	foreign language
+我说错了	I said it wrong
+多说多错	The more one says, the more mistakes one makes
+
+## Chains of the same tone
+今天星期一	Today is Monday
+他今天喝咖啡	He's drinking coffee today
+咖啡加冰	coffee with ice
+春天开花	Flowers bloom in spring
+公司关门	The company is closing
+明年回国	to return home next year
+学习文学	to study literature
+昨晚停电	There was a power cut last night
+谁来拿钱？	Who will come and get the money?
+人民银行	People's Bank
+我想买水果	I want to buy fruit
+你有几把雨伞？	How many umbrellas do you have?
+我也很好	I'm well too
+请给我五百	Please give me five hundred
+手表很小	The watch is small
+我很了解你	I know you well
+现在上课	Class begins now
+看电视	to watch TV
+大树下面	under the big tree
+后天见面	to meet the day after tomorrow
+再见，路上注意安全	Goodbye, stay safe on the way
+最近太累	too tired lately
+饭后再看电视	to watch TV after dinner
+爸爸的朋友	Dad's friend
+我的东西呢？	Where are my things?
+老李想买五把椅子	Old Li wants to buy five chairs
+
+## Longer sentences
+今天天气不错，我们出去走走吧	The weather is nice, let's go out for a walk
+我想学好中文，然后去中国旅行	I want to learn Chinese well and then travel to China
+你能告诉我洗手间在哪儿吗？	Can you tell me where the bathroom is?
+这附近有没有好吃的饭馆？	Is there a good restaurant around here?
+我觉得中国菜比西餐好吃	I think Chinese food tastes better than Western food
+你平时周末都做些什么？	What do you usually do at the weekend?
+我周末一般在家看书或者看电影	At the weekend I usually read or watch films at home
+我在中国生活了两年	I lived in China for two years
+我每个星期上两次中文课	I have Chinese lessons twice a week
+我的中文老师是北京人	My Chinese teacher is from Beijing
+我听得懂，但是说得不好	I understand it, but I don't speak it well
+这个字我学过，可是忘了	I've learned this character, but I forgot it
+你能不能再给我解释一遍？	Could you explain it to me again?
+我希望有一天能说一口流利的中文	I hope to speak fluent Chinese one day
+学语言最重要的是坚持	The most important thing in learning a language is to keep going
+别怕说错，多说就会了	Don't be afraid of mistakes, you learn by speaking
+请问去火车站怎么走？	Excuse me, how do I get to the railway station?
+从这儿走到地铁站要十分钟	It's a ten-minute walk from here to the metro
+你先坐二号线，然后换一号线	First take line two, then change to line one
+下一班去上海的火车几点开？	When does the next train to Shanghai leave?
+飞机晚点了两个小时	The plane was two hours late
+我想换一个安静一点儿的房间	I'd like to change to a quieter room
+这个房间能看到大海	You can see the sea from this room
+我把护照忘在酒店了	I left my passport at the hotel
+你有没有去过中国的南方？	Have you ever been to the south of China?
+我最想去的地方是云南	The place I most want to visit is Yunnan
+那里的人非常热情	The people there are very friendly
+这条河有多长？	How long is this river?
+这座城市有两千年的历史	This city has two thousand years of history
+这里的夜景特别美	The night view here is especially beautiful
+我们可以在这儿拍照吗？	May we take photos here?
+这家饭馆的菜又便宜又好吃	The food at this restaurant is cheap and tasty
+你们这儿有什么特色菜？	What are your specialities here?
+这个菜里有没有肉？	Is there any meat in this dish?
+我点的菜怎么还没来？	Why hasn't my order come yet?
+吃了饭再走吧	Stay for a meal before you go
+我第一次吃这个，味道很特别	It's my first time eating this, it tastes special
+这件衣服有没有小一号的？	Do you have this in a smaller size?
+这个颜色不太适合我	This colour doesn't suit me
+如果不合适，可以退吗？	Can I return it if it doesn't fit?
+我在网上买了一双鞋	I bought a pair of shoes online
+这个手机比我的便宜多了	This phone is much cheaper than mine
+对不起，我不是故意的	Sorry, I didn't do it on purpose
+对不起，让你等了这么久	Sorry to have made you wait so long
+谢谢你一直帮助我	Thank you for always helping me
+没有你的帮助，我做不到	I couldn't do it without your help
+有什么事就给我打电话	Call me if there's anything
+有时间的话来我家玩儿	Come to my place when you have time
+我们很久没有见面了	We haven't seen each other for a long time
+时间过得太快了，又一年了	Time flies, another year has passed
+你变了很多，我差点儿没认出来	You've changed so much, I hardly recognised you
+替我向你父母问好	Give my regards to your parents
+我得走了，明天还要上班	I have to go, I'm working tomorrow
+天黑了，早点儿回家吧	It's dark, go home early
+我从昨天开始就头疼	I've had a headache since yesterday
+医生说我需要多休息	The doctor says I need more rest
+这个药一天吃几次？	How many times a day do I take this medicine?
+你应该少喝酒，多运动	You should drink less and exercise more
+我已经两天没睡好觉了	I haven't slept well for two days
+我对这个工作很满意	I'm satisfied with this job
+他工作很忙，常常加班	He is busy at work and often does overtime
+我们下午三点开会	We have a meeting at three in the afternoon
+这个问题我们明天再讨论	Let's discuss this question tomorrow
+请把文件发到我的邮箱	Please send the file to my mailbox
+你什么时候能给我答复？	When can you give me an answer?
+我需要一点儿时间考虑	I need a little time to think it over
+这件事不是你想的那样	It's not what you think
+我完全同意你的看法	I completely agree with you
+我不太同意你的意见	I don't quite agree with you
+每个人都有自己的想法	Everybody has their own ideas
+你说得有道理，但是太难了	You have a point, but it's too hard
+听说你要去中国工作？	I hear you're going to work in China?
+我打算明年去中国留学	I plan to study in China next year
+我还没决定去哪个大学	I haven't decided which university to go to
+他一边工作一边学习	He works and studies at the same time
+我弟弟今年上大学了	My younger brother started university this year
+小时候我住在奶奶家	As a child I lived at my grandma's
+我爸爸做的菜最好吃	My dad's cooking is the best
+过年的时候全家人在一起	At New Year the whole family is together
+中国人过年吃什么？	What do Chinese people eat at New Year?
+孩子们在院子里玩儿	The children are playing in the courtyard
+那只小猫是我朋友的	That kitten is my friend's
+我家的狗喜欢在公园里跑	Our dog likes to run in the park
+冬天的时候这里常常下雪	It often snows here in winter
+看样子要下雨了	It looks like rain
+外面太冷，多穿点儿再出去	It's too cold outside, dress warmly before you go
+我不喜欢夏天，因为太热了	I don't like summer because it's too hot
+春天的时候，公园里开满了花	In spring the park is full of flowers
+这首歌我听了很多遍	I've listened to this song many times
+你能教我唱这首歌吗？	Can you teach me to sing this song?
+他吉他弹得比我好	He plays the guitar better than me
+这部电影我已经看过两次了	I've already seen this film twice
+昨天的比赛你看了吗？	Did you watch yesterday's match?
+我每天早上跑五公里	I run five kilometres every morning
+我不会游泳，你能教我吗？	I can't swim, can you teach me?
+下棋很有意思，但是很难	Chess is fun but difficult
+我正在找我的眼镜	I'm looking for my glasses
+你把我的书放在哪儿了？	Where did you put my book?
+这台电脑有问题，打不开	There's something wrong with this computer, it won't start
+手机只剩百分之五的电了	The phone has only five percent battery left
+这里的网络不太好	The internet here isn't very good
+请先输入您的手机号码	Please enter your phone number first
+别把密码告诉别人	Don't tell anyone your password
+不管多难，我都不会放弃	However hard it is, I won't give up
+只有多练习，才能说得好	Only with much practice can you speak well
+世界上没有完美的人	Nobody in the world is perfect
+生活就是这样	That's life
+健康比钱重要	Health is more important than money
+一切都会好起来的	Everything will be fine
+相信自己，你能做到	Believe in yourself, you can do it
+活到老，学到老	One is never too old to learn
+百闻不如一见	Seeing once is better than hearing a hundred times
+千里之行，始于足下	A journey of a thousand miles begins with a single step
+失败是成功之母	Failure is the mother of success
+有志者事竟成	Where there's a will, there's a way
+三人行，必有我师	Among any three people, one can teach me something
+世上无难事，只怕有心人	Nothing is difficult for a determined person
+海内存知己，天涯若比邻	A true friend is near, however far away
+学而时习之，不亦说乎	Isn't it a joy to learn and practise often?
+欲速则不达	More haste, less speed
+车到山前必有路	Things will work out when the time comes
+一分钱一分货	You get what you pay for
+说起来容易，做起来难	Easier said than done
+我不太会用筷子	I'm not very good with chopsticks
+麻烦你，再给我一双筷子	Could I have another pair of chopsticks, please?
+昨天刮了一夜的风	The wind blew all night
+己所不欲，勿施于人	Don't do to others what you don't want done to you
+
+## Talking on
+对了	By the way; that's right
+那好吧	Well, all right
+那太好了	That's great then
+那就好	That's good to hear
+后来呢？	And after that?
+结果呢？	And what came of it?
+比如说	For example
+也就是说	In other words
+换句话说	To put it differently
+总的来说	All in all
+说实话	To be honest
+老实说	Frankly
+首先	First of all
+最后	Finally
+另外	Besides
+而且很便宜	And it's cheap too
+不过有点儿远	But it's a bit far
+可是我没钱	But I have no money
+所以我没来	So I didn't come
+当然不是	Of course not
+绝对不行	Absolutely not
+我也是	Me too
+我也不知道	I don't know either
+你也一样	You too (same to you)
+我就知道	I knew it
+我猜也是	I guess so
+我不这么认为	I don't think so
+你说呢？	What do you say?
+怎么说呢？	How shall I put it?
+你听我说	Listen to me
+说来话长	It's a long story
+别提了	Don't mention it (it was awful)
+没什么大不了的	It's no big deal
+没什么	It's nothing
+没那么简单	It's not that simple
+想得美	In your dreams
+开什么玩笑！	Are you kidding?
+你疯了吗？	Are you crazy?
+有什么好笑的？	What's so funny?
+关你什么事？	What's it to you?
+跟你没关系	It has nothing to do with you
+随你的便	Do as you like
+听你的	As you say
+你决定吧	You decide
+轮到你了	It's your turn
+该我了	It's my turn
+你先请	After you
+我请你	My treat
+别客气，随便吃	Help yourself, eat what you like
+多亏了你	Thanks to you
+真有你的	You're really something
+说得好	Well said
+做得好	Well done
+继续努力	Keep up the good work
+坚持就是胜利	Persistence is victory
+别放弃	Don't give up
+你一定行	You can surely do it
+祝你成功	I wish you success
+祝你旅途愉快	Have a nice trip
+祝你考试顺利	Good luck with your exam
+早日康复	Get well soon
+节日快乐	Happy holidays
+中秋节快乐	Happy Mid-Autumn Festival
+圣诞快乐	Merry Christmas
+生日快乐	Happy birthday
+新婚快乐	Happy wedding
+欢迎再来	Come again
+有空常来玩儿	Come and visit often
+常联系	Keep in touch
+我会想你的	I'll miss you
+后会有期	We'll meet again
+太晚了，该睡觉了	It's late, time to sleep
+
+## Small talk
+你周末过得好吗？	Did you have a good weekend?
+周末去哪儿了？	Where did you go at the weekend?
+我哪儿也没去	I didn't go anywhere
+我去看朋友了	I went to see friends
+你最近在忙什么？	What have you been busy with lately?
+还是老样子	Same as ever
+工作顺利吗？	Is work going well?
+身体怎么样？	How's your health?
+家里人都好吗？	Is your family well?
+孩子多大了？	How old is your child?
+孩子上几年级？	Which year is your child in at school?
+你看起来有点儿累	You look a bit tired
+你今天真漂亮	You look beautiful today
+你换发型了？	Have you changed your hairstyle?
+你的衣服真好看	Your clothes look great
+在哪儿买的？	Where did you buy it?
+你瘦了	You've lost weight
+我胖了三公斤	I've gained three kilos
+你喜欢这里吗？	Do you like it here?
+我很喜欢这个城市	I like this city very much
+这里生活很方便	Life here is convenient
+你习惯了吗？	Have you got used to it?
+我慢慢习惯了	I'm slowly getting used to it
+你想家吗？	Do you miss home?
+有时候会想	Sometimes I do
+你吃得惯中国菜吗？	Are you used to Chinese food?
+你最喜欢什么菜？	What's your favourite dish?
+你喜欢什么颜色？	What colour do you like?
+你喜欢猫还是狗？	Do you prefer cats or dogs?
+我养了一只猫	I have a cat
+它叫什么名字？	What's its name?
+你属什么？	What's your Chinese zodiac animal?
+我属龙	I was born in the year of the dragon
+你的生日是哪天？	When is your birthday?
+你会骑自行车吗？	Can you ride a bike?
+你喝酒吗？	Do you drink alcohol?
+我不会喝酒	I don't drink
+你抽烟吗？	Do you smoke?
+我不抽烟	I don't smoke
+你看过这部电影吗？	Have you seen this film?
+好看吗？	Is it good? (to look at)
+好吃吗？	Is it tasty?
+好玩儿吗？	Is it fun?
+贵不贵？	Is it expensive?
+远不远？	Is it far?
+累不累？	Are you tired?
+忙不忙？	Are you busy?
+热不热？	Is it hot?
+饿不饿？	Are you hungry?
+难不难？	Is it hard?
+快不快？	Is it fast?
+是真的吗？	Is it true?
+听说他要结婚了	I hear he's getting married
+听说那家店关门了	I hear that shop has closed
+你猜我看见谁了？	Guess who I saw?
+告诉你一个好消息	I have good news for you
+有一个坏消息	There's bad news
+太巧了	What a coincidence
+世界真小	It's a small world
+我们以前见过面吗？	Have we met before?
+你长得像我的一个朋友	You look like a friend of mine
+你说话真有意思	You're fun to talk to
+跟你聊天很愉快	It was nice talking to you
+时间不早了，我该走了	It's late, I should go
+
+## In class
+上课了	Class begins
+下课了	Class is over
+大家早上好	Good morning, everybody
+请安静	Quiet, please
+请坐好	Please sit properly
+请看黑板	Please look at the blackboard
+请回答问题	Please answer the question
+你来回答	You answer
+回答得很好	Good answer
+谁知道答案？	Who knows the answer?
+我来试试	Let me try
+老师，我不懂	Teacher, I don't understand
+老师，我有问题	Teacher, I have a question
+请再解释一下	Please explain again
+请给我一个例子	Please give me an example
+这个词是什么意思？	What does this word mean?
+这个字是第几声？	Which tone does this character have?
+是第三声	It's the third tone
+这两个音很像	These two sounds are similar
+我听不出区别	I can't hear the difference
+注意你的发音	Watch your pronunciation
+声音再高一点儿	A little higher, please
+我的发音准不准？	Is my pronunciation accurate?
+你的声调不对	Your tone is wrong
+这次对了	This time it's right
+进步很大	Great progress
+今天的作业是什么？	What's today's homework?
+作业太多了	There's too much homework
+我忘了带课本	I forgot my textbook
+借我一支笔	Lend me a pen
+请把书合上	Please close your book
+我们休息十分钟	Let's have a ten-minute break
+明天有听写	There's a dictation tomorrow
+请复习第三课	Please revise lesson three
+这一课很难	This lesson is hard
+我每天背十个生词	I memorise ten new words every day
+用这个词造句	Make a sentence with this word
+请翻译成中文	Please translate into Chinese
+把这段话读一遍	Read this passage aloud once
+
+## In the city
+这儿有自动取款机吗？	Is there a cash machine here?
+我想换钱	I'd like to change money
+今天的汇率是多少？	What's the exchange rate today?
+我要寄一个包裹	I'd like to send a parcel
+邮局在哪儿？	Where is the post office?
+我想理发	I'd like a haircut
+剪短一点儿	Cut it a bit shorter
+别剪太短	Don't cut it too short
+附近有洗衣店吗？	Is there a laundry nearby?
+这条路叫什么名字？	What's this street called?
+警察局在哪儿？	Where is the police station?
+公园里有很多老人	There are many old people in the park
+他们在打太极拳	They are doing tai chi
+广场上很热闹	The square is lively
+有人在跳舞	People are dancing
+那座高楼是什么？	What's that tall building?
+那是一家酒店	That's a hotel
+我们在桥上见	Let's meet on the bridge
+从这儿能看到全城	You can see the whole city from here
+夜市几点开始？	When does the night market start?
+这条街很有名	This street is famous
+周末商场人很多	The shopping centre is crowded at the weekend
+这里禁止吸烟	Smoking is forbidden here
+请走人行道	Please use the pavement
+等绿灯再走	Wait for the green light
+司机，前面停	Driver, stop ahead, please
+请打表	Please use the meter
+师傅，还有多远？	Driver, how much further is it?
+就停在路边吧	Just stop at the roadside
+后备箱可以打开吗？	Can you open the boot?
+这趟车去机场吗？	Does this bus go to the airport?
+去市中心坐几路？	Which bus goes to the city centre?
+末班车是几点？	When is the last bus?
+首班车五点半	The first bus is at half past five
+车来了	The bus is here
+车上人太多了	There are too many people on the bus
+让一让	Make way, please
+请让我过去	Please let me through
+这个座位有人吗？	Is this seat taken?
+您请坐	Please have a seat (polite)
+我下一站下车	I'm getting off at the next stop
+坐过站了	I've missed my stop
+走错路了	I've gone the wrong way
+这边走	This way, please
+在三楼	On the third floor
+出口在哪儿？	Where is the exit?
+从东门出去	Leave by the east gate
+
+## Nature and animals
+太阳	sun
+星星	star
+天空	sky
+大海	sea
+河边	riverside
+高山	high mountain
+沙漠	desert
+小岛	small island
+沙滩	beach
+树叶	leaf
+草原	grassland
+花朵	blossom
+下雪天	snowy day
+彩虹	rainbow
+打雷了	It's thundering
+地震	earthquake
+台风	typhoon
+老虎	tiger
+狮子	lion
+大象	elephant
+猴子	monkey
+老鼠	mouse
+小猪	piglet
+母鸡	hen
+鸭子	duck
+青蛙	frog
+金鱼	goldfish
+蜜蜂	bee
+蚊子	mosquito
+大熊猫	giant panda
+小鸟在唱歌	The little bird is singing
+熊猫吃竹子	Pandas eat bamboo
+月亮很圆	The moon is full
+满天都是星星	The sky is full of stars
+海水是咸的	Sea water is salty
+树叶都黄了	The leaves have all turned yellow
+花开了	The flowers are out
+湖面结冰了	The lake has frozen over
+太阳从东边升起	The sun rises in the east
+我被蚊子咬了	I've been bitten by a mosquito
+那只鸟真漂亮	That bird is so pretty
+蛇	snake
+蚂蚁	ant
+蜘蛛	spider
+狐狸	fox
+松鼠	squirrel
+你有宠物吗？	Do you have a pet?
+海豚很聪明	Dolphins are clever
+
+## Useful words
+明天	tomorrow
+昨晚	last night
+中午	noon
+半夜	midnight
+周末	weekend
+生日	birthday
+春节	Spring Festival
+假期	holidays
+刚刚	just now
+马上	at once
+已经	already
+经常	often
+总是	always
+一直	all along; straight
+突然	suddenly
+终于	finally
+可能	maybe
+应该	should
+需要	to need
+愿望	wish
+希望你喜欢	I hope you like it
+别人	other people
+自己来	to do it oneself
+这里	here
+那里	there
+上面	above
+下面	below
+里面	inside
+外面	outside
+后面	behind
+左边	left side
+右边	right side
+旁边	beside
+中间	in the middle
+对面	opposite
+城市	city
+农村	countryside
+邮局	post office
+医院	hospital
+药店	pharmacy
+超市	supermarket
+饭馆	restaurant
+酒店	hotel
+教室	classroom
+宿舍楼	dormitory building
+工厂	factory
+市场	market
+书店	bookshop
+面包店	bakery
+理发店	hairdresser's
+加油站	petrol station
+警察	police officer
+护士	nurse
+律师	lawyer
+司机	driver
+厨师	cook
+记者	journalist
+演员	actor
+歌手	singer
+作家	writer
+经理	manager
+秘书	secretary
+科学家	scientist
+程序员	programmer
+军官	officer
+邻居	neighbour
+客人	guest
+顾客	customer
+父母	parents
+丈夫	husband
+妻子	wife
+爷爷	grandfather
+叔叔	uncle
+阿姨	auntie
+同事	colleague
+同屋	roommate
+头发	hair
+脸	face
+嘴	mouth
+脖子	neck
+后背	back
+手指	finger
+膝盖	knee
+牙齿	teeth
+皮肤	skin
+血压	blood pressure
+发烧	to have a fever
+头晕	dizzy
+过敏	allergic
+早饭	breakfast
+午饭	lunch
+晚饭	dinner
+点心	snack
+米粥	rice porridge
+豆腐	tofu
+豆浆	soy milk
+鸡肉	chicken (meat)
+牛肉	beef
+羊肉	lamb
+猪肉	pork
+海鲜	seafood
+白菜	Chinese cabbage
+黄瓜	cucumber
+土豆	potato
+辣椒	chilli
+洋葱	onion
+生姜	ginger
+橙子	orange (fruit)
+葡萄	grapes
+桃子	peach
+梨	pear
+酸奶	yoghurt
+果汁	fruit juice
+白酒	Chinese spirits
+葡萄酒	wine
+糖	sugar
+酱油	soy sauce
+春卷	spring roll
+炒饭	fried rice
+酸辣汤	hot and sour soup
+麻婆豆腐	mapo tofu
+糖醋鱼	sweet and sour fish
+红烧肉	braised pork
+蛋炒饭	egg fried rice
+珍珠奶茶	bubble tea
+飞机票	plane ticket
+行李	luggage
+护照	passport
+签证	visa
+海关	customs
+旅馆	inn
+导游	tour guide
+风景	scenery
+故宫	the Forbidden City
+天安门	Tian'anmen
+长江	the Yangtze
+黄河	the Yellow River
+上海	Shanghai
+广州	Guangzhou
+西安	Xi'an
+四川	Sichuan
+台湾	Taiwan
+亚洲	Asia
+欧洲	Europe
+德国	Germany
+日本	Japan
+俄罗斯	Russia
+西班牙	Spain
+意大利	Italy
+篮球	basketball
+网球	tennis
+乒乓球	table tennis
+羽毛球	badminton
+爬山	to climb a mountain
+跑步机	treadmill
+电子邮件	email
+网站	website
+短信	text message
+密码	password
+软件	software
+新闻	news
+节目	programme
+游戏	game
+故事	story
+小说	novel
+历史	history
+文化	culture
+艺术	art
+数学	maths
+物理	physics
+化学	chemistry
+科技	technology
+环境	environment
+经济	economy
+法律	law
+安全	safe
+危险品	dangerous goods
+新的	new
+旧的	old, used
+高的	tall
+矮	short (in height)
+大小	size
+长短	length
+轻松	relaxed
+严重	serious
+简单	simple
+复杂	complicated
+热闹	lively
+安静	quiet
+漂亮的花	beautiful flowers
+聪明	clever
+可爱	cute
+可怕	terrible
+可惜	it's a pity
+难受	to feel unwell
+开心	happy
+难过	sad
+生气	angry
+害怕	to be afraid
+紧张	nervous
+兴奋	excited
+满意	satisfied
+舒服	comfortable
+累坏了	worn out
+着急	anxious
+帮助	to help
+介绍	to introduce
+参观	to visit (a place)
+讨论	to discuss
+同意	to agree
+反对	to be against
+解释	to explain
+解决	to solve
+发展	to develop
+变化	change
+影响	influence
+提高	to improve
+完成	to complete
+继续	to go on
+停止	to stop
+离开	to leave
+到达	to arrive
+出发	to set out
+搬走	to move away
+打扫	to clean
+修理	to repair
+使用	to use
+决心	determination
+忘记	to forget
+记得	to remember
+相信	to believe
+怀念	to look back fondly
+感谢	to thank
+祝贺	to congratulate
+原谅	to forgive
+道歉	to apologise
+答应	to promise
+拒绝	to refuse
+邀请	to invite
+约会	date, appointment
+聊天	to chat
+吵架	to quarrel
+离婚	to divorce
+出生	to be born
+长大	to grow up
+去世	to pass away
+毕业	to graduate
+退休	to retire
+开会	to have a meeting
+出差	to go on a business trip
+请假	to ask for leave
+加班	to work overtime
+赚钱	to earn money
+存钱	to save money
+借钱	to borrow money
+还钱	to pay back money
+付钱	to pay
+打折	discount
+排名	ranking
+机器人	robot
+机器学习	machine learning
+展览馆	exhibition hall
+肩膀	shoulder
+大蒜	garlic
+洗碗机	dishwasher
+等一秒	Wait one second
+一秒钟	one second
+三十秒	thirty seconds
+茶壶	teapot
+一壶茶	a pot of tea
+水壶	kettle
+宠物	pet
+宠物医院	veterinary clinic
+链接	link
+脖子和手腕	neck and wrist
+陌生人	stranger
+惊讶	surprised
+魅力	charm
+窍门	knack, trick
+钞票	banknote
+英镑	British pound
+兑换	to exchange (money)
+艰难	difficult, hard
+疑惑	puzzled
+和谐	harmony
+谨慎	cautious
+犹豫	to hesitate
+诱惑	temptation
+气愤	angry, indignant
+愤怒	furious
+悄悄话	whispered words
+匆忙	in a hurry
+勉强	reluctantly; barely
+忙碌	busy
+失踪	to go missing
+喇叭	horn, loudspeaker
+锤子	hammer
+斧头	axe
+婶婶	aunt
+海豚	dolphin
+瓷碗	china bowl
+糯米	sticky rice
+红枣	red dates
+榨菜	pickled mustard stem
+莲藕	lotus root
+咖喱	curry
+蜡烛	candle
+橡皮	eraser
+抽屉	drawer
+拖把	mop
+扫帚	broom
+吸尘器	vacuum cleaner
+牙膏	toothpaste
+梳子	comb
+拉链	zip
+纽扣	button (on clothes)
+戒指	ring
+项链	necklace
+口罩	face mask
+感慨	to sigh with emotion
+尝一尝	to have a taste
+
+## More at work
+早，昨天休息得好吗？	Morning! Did you rest well yesterday?
+今天有几个会？	How many meetings are there today?
+会议室在二楼	The meeting room is on the second floor
+我们开始吧	Let's begin
+大家都到了吗？	Is everybody here?
+还差一个人	One person is still missing
+我先说两句	Let me say a few words first
+你先说	You go first
+我说完了	I've finished speaking
+还有什么问题吗？	Are there any other questions?
+今天就到这里	That's all for today
+这个项目很重要	This project is important
+计划有变化	The plan has changed
+我们需要更多时间	We need more time
+下周一之前完成	Finish it before next Monday
+截止日期是哪天？	What's the deadline?
+进展怎么样？	How is it progressing?
+一切正常	Everything is normal
+出了一点儿小问题	There's a small problem
+我来处理	I'll take care of it
+交给我吧	Leave it to me
+这个主意不错	That's a good idea
+我有不同的看法	I have a different view
+我们再想想办法	Let's think of another way
+请把资料发给我	Please send me the documents
+打印机没纸了	The printer is out of paper
+帮我复印一下	Please copy this for me
+经理在开会	The manager is in a meeting
+他出差了	He's away on business
+他下午才回来	He won't be back until the afternoon
+您有预约吗？	Do you have an appointment?
+我约了张经理	I have an appointment with Manager Zhang
+这是我的名片	This is my business card
+合作愉快	Pleased to work with you
+期待您的回复	I look forward to your reply
+有消息我通知你	I'll let you know when there's news
+我今天在家办公	I'm working from home today
+中午一起吃饭吧	Let's have lunch together
+我快忙死了	I'm swamped
+终于下班了	Finally off work
+明天放假	Tomorrow is a day off
+工资不高	The pay isn't high
+压力很大	There's a lot of pressure
+
+## More at the doctor's
+你好，我要挂号	Hello, I'd like to register
+你有什么症状？	What are your symptoms?
+从什么时候开始的？	When did it start?
+从前天开始的	Since the day before yesterday
+这里疼吗？	Does it hurt here?
+按这里会疼	It hurts when you press here
+我有点儿头晕	I feel a bit dizzy
+我晚上睡不着	I can't sleep at night
+我量一下体温	Let me take your temperature
+三十八度五	thirty-eight point five degrees
+有点儿发烧	You have a slight fever
+你对什么药过敏？	Are you allergic to any medicine?
+我给你开点儿药	I'll prescribe you some medicine
+饭前吃还是饭后吃？	Before or after meals?
+要住院吗？	Do I have to stay in hospital?
+不严重，别担心	It's not serious, don't worry
+过几天就好了	It'll be fine in a few days
+三天以后再来	Come back in three days
+我的腿断了	My leg is broken
+我的背很疼	My back hurts
+手指流血了	My finger is bleeding
+我一直流鼻涕	My nose keeps running
+
+## More in shops
+欢迎光临，请随便看	Welcome, feel free to look around
+您想买什么？	What would you like to buy?
+您穿多大号的？	What size do you wear?
+我穿中号	I wear a medium
+这个有点儿大	This one is a bit big
+有没有便宜一点儿的？	Do you have a cheaper one?
+这是最便宜的	This is the cheapest
+这个质量更好	This one is better quality
+是真皮的吗？	Is it real leather?
+保修多长时间？	How long is the guarantee?
+可以便宜五十块吗？	Can you take fifty yuan off?
+最低多少钱？	What's your lowest price?
+那我去别家看看	Then I'll look somewhere else
+给你优惠一点儿	I'll give you a small discount
+买一送一	Buy one, get one free
+在哪儿付钱？	Where do I pay?
+您要袋子吗？	Would you like a bag?
+请慢走	Take care (to a customer)
+这个太大，那个太小	This one is too big, that one is too small
+我再看看	I'll look around some more
+水果在哪儿卖？	Where is the fruit?
+称一下	Weigh it, please
+一共八十六块	Eighty-six yuan altogether
+你算错了	You've added it up wrong
+没有零钱	I have no change
+钱找错了	You gave me the wrong change
+
+## More with friends
+晚上出来吗？	Are you coming out tonight?
+你想看什么电影？	Which film do you want to see?
+我来买票	I'll buy the tickets
+你迟到了	You're late
+对不起，我睡过头了	Sorry, I overslept
+下不为例	Just this once
+你在哪儿？我怎么看不见你？	Where are you? I can't see you
+我在门口，穿蓝色外套	I'm at the door, in a blue coat
+我看见你了	I see you
+想喝点儿什么？	What would you like to drink?
+我们为友谊干杯	Let's drink to friendship
+吃点儿什么？	What shall we eat?
+你来点菜吧	You order
+我都行	I'm fine with anything
+太好吃了，再来一个	So tasty, one more please
+今天玩得真高兴	I had a great time today
+下次还来	Let's come again
+谢谢你陪我	Thanks for keeping me company
+你能保守秘密吗？	Can you keep a secret?
+我不会告诉别人	I won't tell anybody
+你骗我	You're fooling me
+我没骗你	I'm not lying to you
+你误会了	You misunderstood
+我不是那个意思	That's not what I meant
+我错了，原谅我吧	I was wrong, forgive me
+我原谅你了	I forgive you
+别吵了	Stop arguing
+我们和好吧	Let's make up
+有我在，别怕	I'm here, don't be afraid
+你可以相信我	You can trust me
+想哭就哭吧	Cry if you feel like it
+心情不好吗？	Are you in a bad mood?
+跟我说说	Tell me about it
+我想一个人待一会儿	I want to be alone for a while
+送你一个礼物	A present for you
+打开看看	Open it and have a look
+太漂亮了，谢谢	It's beautiful, thank you
+你太客气了	You're too kind
+这是我的一点儿心意	It's just a small token
+你怎么不早说？	Why didn't you say so earlier?
+真羡慕你	I really envy you
+运气真好	What luck
+祝贺你找到新工作	Congratulations on your new job
+我们拍张照片吧	Let's take a photo
+一二三，茄子	One, two, three, cheese!
+照得真好	What a good photo
+发给我	Send it to me
+来两瓶啤酒吧	Let's have two bottles of beer
+
+## More about home
+你的房间真干净	Your room is so clean
+我家有三个房间	My home has three rooms
+我们住在五楼	We live on the fifth floor
+楼下有一家超市	There's a supermarket downstairs
+邻居家的狗总是叫	The neighbour's dog is always barking
+水龙头漏水	The tap is leaking
+得找人来修	We need someone to repair it
+洗衣机坏了	The washing machine is broken
+厕所没纸了	There's no paper in the toilet
+谁把灯关了？	Who turned off the light?
+你把窗户关好	Close the window properly
+把鞋放在门口	Leave your shoes at the door
+桌子擦干净了	The table has been wiped clean
+地上都是水	There's water all over the floor
+冰箱是空的	The fridge is empty
+我去买菜	I'm going to buy groceries
+帮我拿一下	Hold this for me
+你先洗澡吧	You take a shower first
+我要换床单	I need to change the sheets
+孩子们都睡了	The children are all asleep
+给孩子讲个故事吧	Tell the children a story
+作业做完才能玩儿	You can play once your homework is done
+别看电视了，快去睡觉	Stop watching TV and go to bed
+宝贝，该起床了	Darling, time to get up
+早饭在桌子上	Breakfast is on the table
+快点儿，要迟到了	Hurry, we'll be late
+带钥匙了吗？	Have you got your keys?
+记得锁门	Remember to lock the door
+今天晚上不回来吃饭	I won't be home for dinner tonight
+妈，我回来了	Mum, I'm back
+爸，电话	Dad, phone!
+我爱我的家	I love my home
+
+## Challenges: long sentences
+我是素食者，请问你们这儿有没有不放肉的菜？	I'm a vegetarian, do you have any dishes without meat here?
+虽然我学中文的时间不长，但是我已经能说一些简单的句子了	Although I haven't learned Chinese for long, I can already say some simple sentences
+如果明天不下雨的话，我们就带着孩子一起去公园玩儿吧	If it doesn't rain tomorrow, let's take the children to the park
+我昨天在路上遇见了一个很多年没有见面的老朋友	Yesterday I ran into an old friend I hadn't seen for many years
+请问，从这里到火车站坐地铁大概需要多长时间？	Excuse me, how long does it take by metro from here to the railway station?
+因为今天早上起得太晚，所以我没吃早饭就去上班了	I got up too late this morning, so I went to work without breakfast
+我觉得学习一门新的语言，最重要的是每天都要练习	I think the most important thing in learning a new language is to practise every day
+他不但会说英语和法语，而且中文也说得非常流利	He speaks not only English and French but also very fluent Chinese
+我本来打算去旅行，可是工作太忙，只好取消了	I had planned a trip, but I was too busy at work and had to cancel it
+你要是有什么不明白的地方，可以随时给我打电话	If there's anything you don't understand, you can call me at any time
+我们先去超市买点儿菜，然后回家一起做晚饭，怎么样？	How about we first buy some food at the supermarket and then cook dinner together at home?
+这个周末我想在家好好休息，看看书，听听音乐	This weekend I want to rest at home, read a bit and listen to music
+我第一次来北京的时候，一句中文也不会说	When I first came to Beijing I couldn't speak a word of Chinese
+只要你坚持每天说半个小时，你的发音一定会越来越好	If you keep speaking for half an hour every day, your pronunciation will surely get better and better
+刚开始的时候我觉得声调很难，现在慢慢习惯了	At first I found the tones hard, now I'm slowly getting used to them
+这家餐厅的豆腐做得特别好吃，下次我带你一起来	The tofu at this restaurant is especially good, next time I'll bring you along
+昨天晚上雨下得很大，我的衣服和鞋子全都湿了	It rained heavily last night, and my clothes and shoes got soaked
+妈妈告诉我，出门以前一定要检查一下门窗有没有关好	Mum told me always to check that doors and windows are shut before going out
+我把钱包忘在出租车上了，请问我应该怎么办？	I left my wallet in the taxi, what should I do?
+听说这部电影很有意思，你想不想跟我一起去看？	I hear this film is interesting, would you like to go and see it with me?
+我朋友在上海工作，每年春节他都坐火车回老家	My friend works in Shanghai, and every Spring Festival he goes home by train
+如果你没有时间，我们可以换一天见面，没关系	If you don't have time, we can meet another day, no problem
+我不是不想去，而是真的没有时间	It's not that I don't want to go, I really don't have time
+与其在家看电视，不如出去走一走	Better to go out for a walk than to watch TV at home
+我一边喝茶一边看书，不知不觉天已经黑了	I drank tea and read, and before I knew it, it was dark
+科学家们发现，每天走路半个小时对身体很有好处	Scientists have found that walking half an hour a day is very good for you
+中国的南方人喜欢吃米饭，北方人更喜欢吃面条	People in the south of China like rice, people in the north prefer noodles
+长城是中国最有名的地方之一，每年有很多人去参观	The Great Wall is one of the most famous places in China, and many people visit it every year
+随着科技的发展，我们的生活变得越来越方便	As technology develops, our lives become more and more convenient
+请大家注意，去往广州的火车马上就要开了	Attention please, the train to Guangzhou is about to leave
+四是四，十是十，十四是十四，四十是四十	Four is four, ten is ten, fourteen is fourteen, forty is forty (tongue twister)
+吃葡萄不吐葡萄皮，不吃葡萄倒吐葡萄皮	Eat grapes without spitting out skins; eat no grapes, yet spit out skins (tongue twister)
+红凤凰，粉凤凰，红粉凤凰花凤凰	Red phoenix, pink phoenix, red and pink phoenix, colourful phoenix (tongue twister)
+妈妈骑马，马慢，妈妈骂马	Mum rides a horse, the horse is slow, Mum scolds the horse (tongue twister)
+黑化肥发灰，灰化肥发黑	Black fertiliser turns grey, grey fertiliser turns black (tongue twister)
+牛郎恋刘娘，刘娘念牛郎	The cowherd loves Miss Liu, Miss Liu longs for the cowherd (tongue twister)
+床前明月光，疑是地上霜	Before my bed the bright moonlight, like frost upon the ground (Li Bai)
+举头望明月，低头思故乡	I raise my head to the bright moon, and lower it, thinking of home (Li Bai)
+夜来风雨声，花落知多少	Last night the sound of wind and rain; who knows how many blossoms fell? (Meng Haoran)
+白日依山尽，黄河入海流	The white sun sets behind the hills, the Yellow River flows into the sea (Wang Zhihuan)
+欲穷千里目，更上一层楼	To see a thousand miles further, climb one more storey (Wang Zhihuan)
+春眠不觉晓，处处闻啼鸟	Asleep in spring I missed the dawn; everywhere I hear birds sing (Meng Haoran)
+
+## Words of the guide
+天气	weather
+茶	tea
+车	car
+书	book
+只	only
+纸	paper
+几	how many
+三	three
+早	early
+擦	to wipe
+插	to stick in
+丝	silk
+很忙	very busy
+看书	to read
+妈	mum
+麻	hemp
+马	horse
+骂	to scold
+不去	not go
+不好	not good
+一定	certainly
+一天	one day
+一起	together
+看一看	to have a look
+炒	to stir-fry
+唱	to sing
+杯子	cup
+跑	to run
+慢	slow
+房子	house
+读	to read
+他	he
+图	picture
+听	to listen
+女	female
+看	to look
+喝	to drink
+花	flower
+在	to be at
+菜	dish, vegetables
+从	from
+错	wrong
+村	village
+岁	year of age
+送	to give, to see off
+哦	oh
+放	to put
+次	time (once, twice)
+有	to have
+面	noodles
+两	two (of something)
+墙	wall
+哟	oh!
+画	to draw
+外	outside
+嗡	buzz
+选	to choose
+爸	dad
+赛	match
+扫	to sweep
+入	to enter
+神	god
+考	to take an exam
+裙	skirt
+琴	musical instrument
+锅	pot
+葱	spring onion

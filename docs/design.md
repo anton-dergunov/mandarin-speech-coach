@@ -99,7 +99,7 @@ A tap on a letter, a tone or a reason in the details opens the page that explain
 
 ## The reference voice
 
-`reference.py` has the table of voices, best first, and the store. [How they were chosen](../experiments/reference-voice/README.md).
+`phrases.py` reads the collection of phrases to practise and computes what each one practises. `reference.py` has the table of voices, best first, and the store. [How they were chosen](../experiments/reference-voice/README.md).
 
 - **The learner chooses** the voice in the page, for each browser. "Automatic" is the first of the table. If another voice speaks in its place, the page says so once, and asks Google again after a minute.
 - **A recording is made once** and kept in `data/references/`: Ogg Opus and a small JSON. It is found by what was sent to the voice, so another phrase, voice, pace or model is another recording. For a voice that is told our pinyin the tones count too. For one that reads the characters itself they do not, so a better tone rule does not throw away recordings that cost money.

@@ -10,6 +10,7 @@ Small, reproducible investigations that decide something. One directory each, wi
 | [Reference voice](reference-voice/README.md) | 29 December 2026 | Voices chosen | In a blind listening Google's Gemini Kore wins; the best local voice is Kokoro `zm_052`. Told our pinyin, voices say it: 198 of 200 readings right, but Chirp 3 then adds syllables. Our check cannot hear another reading of the same character |
 | [Test sets](test-sets/README.md) | 29 December 2026 | Complete | One command scores any verdict. Without training we find 42% of learners' wrong tones where one teacher finds 57%. What the page shows now blames over 20% of native tones at normal speed |
 | [Words of the guide](guide-words/README.md) | 30 December 2026 | Complete | Gemini Kore, best for phrases, is the weakest of Google's voices for single words: 63 of 83 heard as written, Gemini 3.1 Charon 76. The guide names another voice where the owner heard a better one |
+| [Recording the phrases](phrases/README.md) | 30 December 2026 | Recorded, listening open | 3,243 of 3,267 phrases have a good recording in both Gemini voices, for $5.37. Kore needs a second take for 30% of single syllables, but for 2% of phrases. Whisper judges short words well only when several are joined into one clip |
 
 ## A report says
 
