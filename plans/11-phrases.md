@@ -47,10 +47,17 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
   - Then compare on ten phrases, blind in Goldset: stretched against really slow. Do the tones stay? 很好 must not become two separate words, which would lose its `hén hǎo`.
   - If the voice changes, its range for the pitch curves has to be measured again.
   - Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
+  - **Then exactly like the clear ones** (the owner, 30 December 2026): every phrase in both voices, checked by Qwen and by Whisper on several joined into one clip, doubts said again, and the same marks. Expected from the numbers above: about 1.6 times as much sound as the clear ones, so about $9, and again about 8 hours, because Google's limit counts requests. A pilot comes first, and the owner agrees to the amount.
 - [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
 - [ ] **Keep the uncompressed originals too,** as FLAC, outside the app: 216 MB in `data/phrases/flac/`. These recordings cannot be made again for nothing.
 - [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.
-- [ ] **The owner listens to what is still rejected** (354 questions, the most doubtful first, published on 30 December 2026; `listen_task.py pull` fetches the answers, and then the chosen takes go into the store, and the ones rejected come out), in Goldset: the clip, the phrase with its pinyin, and, only after the answer, what the program heard. If there are too many, the check is too strict: look at that first. A few accepted clips are mixed in, to see what the check misses.
+- [x] **The owner listens to what is still doubted:** 37 of 354 questions answered on 30 December 2026, 21 recordings rejected ([report](../experiments/phrases/README.md#the-listening)). The rest is [Plan 20](20-check-the-recordings.md).
+- [ ] **Act on the answers.** Decided by the owner on 30 December 2026: do not hold recordings back, but say honestly what they are.
+  - **What the owner rejected is never played again.** The voice that the owner named speaks instead. Deleting the file is not enough: the page would ask Google, and play a new recording that nobody checked. So the app needs a list of rejected recordings, which `listen_task.py` makes from `labels.json`.
+  - **What failed three times and was not rejected comes into the app too,** with a mark: the take that the owner chose, or else the first one.
+  - **A mark, "not sure",** on every recording that a program doubted. It stays when the owner accepted the recording, because a beginner's ear is an impression and not a proof.
+  - **Everything synthetic says "AI",** also on the practice page. The guide does it already. A recording without a mark is not a proven one, and the page should not suggest that.
+  - Reporting a bad recording from the page [comes later](20-check-the-recordings.md).
 - **Known limits of the check:**
   - Another character with the same sound is no mistake, so the texts are compared as pinyin, with tones.
   - Whisper writes what makes sense, so it can find missing, added or replaced words, but a wrong tone may pass. Tones need our pitch curves and the owner's ear.

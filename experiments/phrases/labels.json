@@ -1,0 +1,717 @@
+[
+ {
+  "phrase": "他每天坐地铁上班",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "1002062c69492647fd2e-1"
+  ],
+  "heard": [
+   [
+    "他每天坐地铁上班。",
+    "他每天坐地姐上班"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "厕所没纸了",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "c26237690f9dc609e969-1"
+  ],
+  "heard": [
+   [
+    "厕所没纸了。",
+    "岔索没纸了。"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "长城真长",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "3ea557d53b495aa3f2d7-1"
+  ],
+  "heard": [
+   [
+    "长城真长。",
+    "长城沾场"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "茶壶",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "dedda5d030de6b1eb8f5-1"
+  ],
+  "heard": [
+   [
+    "茶壶。",
+    "茶火"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "点心",
+  "voice": "gemini-charon",
+  "why": "control",
+  "takes": [
+   "a5bb63d77a70cade3b2a-1"
+  ],
+  "heard": [
+   [
+    "点心。",
+    "点心"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "今年",
+  "voice": "gemini-kore",
+  "why": "control",
+  "takes": [
+   "368e0a0cbdb3c9f6a6ea-1"
+  ],
+  "heard": [
+   [
+    "今年。",
+    "今年"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "链接",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "3f20d7c631511e01a0df-1",
+   "3f20d7c631511e01a0df-2",
+   "3f20d7c631511e01a0df-3"
+  ],
+  "heard": [
+   [
+    "连接。",
+    ""
+   ],
+   [
+    "连接。",
+    ""
+   ],
+   [
+    "连接。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 2
+ },
+ {
+  "phrase": "春眠不觉晓，处处闻啼鸟",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "209c23929aa52a46abcb-1"
+  ],
+  "heard": [
+   [
+    "春眠不觉晓，处处闻啼鸟。",
+    "春眠不觉晓,处处闻踢鸟。"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "咖啡加冰",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "c5c22d0850649ee9c453-1"
+  ],
+  "heard": [
+   [
+    "咖啡加冰。",
+    "咖啡嘉宾"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "承诺",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "aa4b8bd93e87bf41a7bc-1"
+  ],
+  "heard": [
+   [
+    "承诺。",
+    "沉默"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "油",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "a112a002d41e0361bb7e-1",
+   "a112a002d41e0361bb7e-2",
+   "a112a002d41e0361bb7e-3"
+  ],
+  "heard": [
+   [
+    "有。",
+    ""
+   ],
+   [
+    "有。",
+    ""
+   ],
+   [
+    "有。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "大学",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "7b90ecbb2a5a6a0fc38d-2"
+  ],
+  "heard": [
+   [
+    "大学。",
+    "大写"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "鲜血",
+  "voice": "gemini-charon",
+  "why": "failed",
+  "takes": [
+   "dfef1919740f7f4b2e3a-1",
+   "dfef1919740f7f4b2e3a-2",
+   "dfef1919740f7f4b2e3a-3"
+  ],
+  "heard": [
+   [
+    "先写。",
+    ""
+   ],
+   [
+    "先写。",
+    ""
+   ],
+   [
+    "先写。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "切",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "d35bc92bf92ab13f0fef-1"
+  ],
+  "heard": [
+   [
+    "切。",
+    "其"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "买单",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "b5f5b07a0fc48c04aded-2"
+  ],
+  "heard": [
+   [
+    "买单。",
+    "买班"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "我做了一个素菜",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "59f3b3e5a3ebc73db7eb-2"
+  ],
+  "heard": [
+   [
+    "我做了一个素菜。",
+    "我做了一个素材"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "妈妈骂马",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "d983dd66dee528a7d6af-2"
+  ],
+  "heard": [
+   [
+    "妈妈骂马。",
+    "妈妈妈妈"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "难民",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "793de72617f40fe7b48d-1"
+  ],
+  "heard": [
+   [
+    "难民。",
+    "男民"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "姓",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "18e322617b76667937b9-1",
+   "18e322617b76667937b9-2",
+   "18e322617b76667937b9-3"
+  ],
+  "heard": [
+   [
+    "县。",
+    ""
+   ],
+   [
+    "信。",
+    ""
+   ],
+   [
+    "sing。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "卧室",
+  "voice": "gemini-charon",
+  "why": "control",
+  "takes": [
+   "67040da1056404112202-1"
+  ],
+  "heard": [
+   [
+    "卧室。",
+    "卧室"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "现",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "d0be9e9caf11496d05a6-1",
+   "d0be9e9caf11496d05a6-2",
+   "d0be9e9caf11496d05a6-3"
+  ],
+  "heard": [
+   [
+    "现在。",
+    ""
+   ],
+   [
+    "现在。",
+    ""
+   ],
+   [
+    "现在。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "客厅",
+  "voice": "gemini-kore",
+  "why": "control",
+  "takes": [
+   "eccfa7e0d8aab067052e-1"
+  ],
+  "heard": [
+   [
+    "客厅。",
+    "客厅"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "海内存知己，天涯若比邻",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "77b7c2188dfcd3376b9d-1",
+   "77b7c2188dfcd3376b9d-2",
+   "77b7c2188dfcd3376b9d-3"
+  ],
+  "heard": [
+   [
+    "海内知己，天涯若比邻。",
+    ""
+   ],
+   [
+    "海内之指，天涯若比邻。",
+    ""
+   ],
+   [
+    "海内能知己，天涯若比邻。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "note": "Use wavenet",
+  "take": 0
+ },
+ {
+  "phrase": "深",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "dd665201c707c71245a4-1"
+  ],
+  "heard": [
+   [
+    "深。",
+    "圈"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "可爱",
+  "voice": "gemini-charon",
+  "why": "control",
+  "takes": [
+   "1f6bad3492dff5a487a0-1"
+  ],
+  "heard": [
+   [
+    "可爱。",
+    "可爱"
+   ]
+  ],
+  "status": "flag",
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "湖",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "0e3611dc9ddc055b6e4f-1"
+  ],
+  "heard": [
+   [
+    "湖。",
+    "虎"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "翅",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "fae4f8be6ea3c1827cba-1",
+   "fae4f8be6ea3c1827cba-2",
+   "fae4f8be6ea3c1827cba-3"
+  ],
+  "heard": [
+   [
+    "是。",
+    ""
+   ],
+   [
+    "去。",
+    ""
+   ],
+   [
+    "去。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 1,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "词",
+  "voice": "gemini-charon",
+  "why": "both",
+  "takes": [
+   "b3964daaede3e6ba4ebf-2"
+  ],
+  "heard": [
+   [
+    "词。",
+    "呲"
+   ]
+  ],
+  "status": "done",
+  "take": 1
+ },
+ {
+  "phrase": "我很担心你",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "0789f0ff0005d879735b-1"
+  ],
+  "heard": [
+   [
+    "我很担心你。",
+    "我很担心米。"
+   ]
+  ],
+  "status": "done",
+  "note": "Use Komodo 52",
+  "take": 0
+ },
+ {
+  "phrase": "电子邮件",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "b077e90c15214f6acb86-1",
+   "b077e90c15214f6acb86-2",
+   "b077e90c15214f6acb86-3"
+  ],
+  "heard": [
+   [
+    "电邮件。",
+    ""
+   ],
+   [
+    "电邮件。",
+    ""
+   ],
+   [
+    "电邮件。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "恶",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "c4d9d547f7ce9f1f1b16-1",
+   "c4d9d547f7ce9f1f1b16-2",
+   "c4d9d547f7ce9f1f1b16-3"
+  ],
+  "heard": [
+   [
+    "饿啊！",
+    ""
+   ],
+   [
+    "二。",
+    ""
+   ],
+   [
+    "二。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "牛郎恋刘娘，刘娘念牛郎",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "4d180b145fab3ad5a6d4-2"
+  ],
+  "heard": [
+   [
+    "牛郎恋刘娘，刘娘念牛郎。",
+    "牛郎练流娘,流娘念流郎。"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "宝贝，该起床了",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "ef9fc302d73521d17e00-1"
+  ],
+  "heard": [
+   [
+    "宝贝，该起床了。",
+    "宝贝,该起船了!"
+   ]
+  ],
+  "status": "done",
+  "take": 1,
+  "note": "Gemini wrong here"
+ },
+ {
+  "phrase": "村子",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "c1e7675549c92b075849-1"
+  ],
+  "heard": [
+   [
+    "村子。",
+    "穿著"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "杯",
+  "voice": "gemini-kore",
+  "why": "failed",
+  "takes": [
+   "daa08daa4d7b12fad414-1",
+   "daa08daa4d7b12fad414-2",
+   "daa08daa4d7b12fad414-3"
+  ],
+  "heard": [
+   [
+    "对。",
+    ""
+   ],
+   [
+    "a。",
+    ""
+   ],
+   [
+    "P。",
+    ""
+   ]
+  ],
+  "status": "done",
+  "take": 1,
+  "note": "Use gemini"
+ },
+ {
+  "phrase": "好玩儿吗？",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "b832b65eb1018e47336e-1"
+  ],
+  "heard": [
+   [
+    "好玩吗？",
+    "好娃吗?"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use kokoro, but really not sure"
+ },
+ {
+  "phrase": "菌类",
+  "voice": "gemini-kore",
+  "why": "both",
+  "takes": [
+   "58e01b3d82eb13a59c32-1"
+  ],
+  "heard": [
+   [
+    "菌类。",
+    "君雷"
+   ]
+  ],
+  "status": "done",
+  "take": 0,
+  "note": "Use gemini"
+ }
+]

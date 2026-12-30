@@ -1,6 +1,6 @@
 # Recording the phrases
 
-**30 December 2026. Status: recorded; the doubted ones wait for the owner's ear.**
+**30 December 2026. Status: recorded and checked by program; the owner has listened to a tenth of the doubted ones.**
 
 **3,244 of 3,267 phrases have a good recording in both voices, and all but one in at least one.** That took 8 hours and $5.37, counted by the script from the seconds of sound and Google's prices.
 
@@ -46,7 +46,7 @@ The run stops at its limit in dollars, which counts all runs together, and at on
 
 ## The listening
 
-**354 questions wait for the owner in Goldset,** the most doubtful first: the 24 failures and the 49 that Whisper doubts both ways, then the 219 that it doubts only alone and the 34 only joined. 28 that nobody doubts are mixed in: 24 on purpose, and 4 that became good when [readings of ours](../spoken-tones/README.md#characters-with-several-readings) were corrected.
+**354 questions for the owner in Goldset,** the most doubtful first: the 24 failures and the 49 that Whisper doubts both ways, then the 219 that it doubts only alone and the 34 only joined. 28 that nobody doubts are mixed in: 24 on purpose, and 4 that became good when [readings of ours](../spoken-tones/README.md#characters-with-several-readings) were corrected.
 
 Each question has two other voices to compare with, and the other Gemini voice unless that is doubted as well. A voice is offered if Qwen alone and Whisper joined both heard it right. What comes only as a makeshift is named "doubted too". Heard right by both, of the phrases in question:
 
@@ -55,6 +55,19 @@ Each question has two other voices to compare with, and the other Gemini voice u
 | One syllable (128) | 12 | 22 | 108 | 109 |
 | Two syllables (122) | 59 | 80 | 111 | 112 |
 | Three and more (39) | 28 | 32 | 34 | 33 |
+
+**The owner answered the first 37 and rejected 21 recordings.** The answers are in [`labels.json`](labels.json). They compare with other voices and are the impression of a beginner, not a proof.
+
+| Doubted by | Answered | Rejected |
+| --- | ---: | ---: |
+| Qwen, three times | 10 | 6 |
+| Whisper, alone and joined | 22 | 13 |
+| Nobody | 5 | 2 |
+
+- **The strong doubts are mostly right:** 19 of 32.
+- **The checks overlook mistakes:** the owner rejected Charon's 卧室 and 可爱, which both programs wrote down correctly. Five answers are too few for a share. [Plan 20](../../plans/20-check-the-recordings.md) measures it.
+- **Some mistakes come back in every take.** By what Qwen heard, Kore leaves out 子 in 电子邮件 all three times, and never says 存 in 海内存知己 clearly, so a fourth take would hardly help. Another voice does.
+- **切 was judged by a wrong reading:** the answer came minutes before `qiè` was corrected to `qiē`. It stays rejected, because another voice says it.
 
 ## What the check cannot say
 

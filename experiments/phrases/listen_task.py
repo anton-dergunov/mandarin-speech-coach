@@ -245,9 +245,9 @@ def pull() -> None:
     key = json.loads(KEY.read_text("utf-8"))
     latest = json.loads((folder / f"{TASK.name}.latest.json").read_text("utf-8"))
     answers = [
-        {**key[name], **event["value"]}
+        {**key[name], "status": event["status"], **event["value"]}
         for name, event in latest.items()
-        if event["status"] == "done" and name in key
+        if event["status"] in ("done", "flag") and name in key
     ]
     text = json.dumps(answers, ensure_ascii=False, indent=1) + "\n"
     (HERE / "labels.json").write_text(text, "utf-8")

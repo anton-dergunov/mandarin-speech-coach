@@ -14,7 +14,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [08 · Tone classifier](08-tone-classifier.md) | Planned | – | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 08; better with 09 | Claude | A week of use |
-| [11 · Phrases, and their recordings](11-phrases.md) | **In progress**, until the end of January 2027 | – | Claude | Listen to the doubted recordings |
+| [11 · Phrases, and their recordings](11-phrases.md) | **In progress**, until the end of January 2027 | – | Claude | Compare slow recordings, blind |
 | [12 · Characters that the baseline does not know](12-unknown-characters.md) | Optional | – | Claude | – |
 | [13 · Where the app runs](13-where-the-app-runs.md) | Planned | 09 | Claude | Try it on phone and tablet, and choose |
 | [14 · Telling similar sounds apart](14-difficult-sounds.md) | Planned | –; better with 09 | Claude | Try the exercises |
@@ -22,6 +22,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
 | [18 · Own voice and reference equally loud](18-equal-loudness.md) | Planned | – | Claude | 15 minutes of listening |
 | [19 · Check every Chinese text](19-check-the-texts.md) | Planned | – | Claude | At the end, for the open cases |
+| [20 · Listen to the doubted recordings](20-check-the-recordings.md) | Waiting for a quiet time | 11 | Claude | Listening, in portions |
 
 **Order.** The app (11, 14, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. The guide in the app explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed. 19 should come before the app is shown to others, and before many more phrases are written.
 
