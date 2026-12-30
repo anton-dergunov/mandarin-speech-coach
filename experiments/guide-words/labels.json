@@ -8,8 +8,8 @@
  {
   "word": "只",
   "doubted": true,
-  "answer": "unsure",
-  "note": null
+  "answer": "no",
+  "note": "Use Gemini 3.1"
  },
  {
   "word": "朋友",
@@ -26,7 +26,7 @@
  {
   "word": "嗡",
   "doubted": true,
-  "answer": "unsure",
+  "answer": "yes",
   "note": null
  },
  {
@@ -45,18 +45,582 @@
   "word": "大",
   "doubted": true,
   "answer": "no",
-  "note": null
+  "note": "Use Gemini 3.1"
  },
  {
   "word": "一定",
   "doubted": true,
-  "answer": "unsure",
-  "note": null
+  "answer": "no",
+  "note": "Use gemini"
  },
  {
   "word": "奶奶",
   "doubted": false,
-  "answer": "unsure",
+  "answer": "no",
+  "note": "Use gemini"
+ },
+ {
+  "word": "七",
+  "doubted": false,
+  "answer": "no",
+  "note": "Use person"
+ },
+ {
+  "word": "飞",
+  "doubted": true,
+  "answer": "no",
+  "note": "Use person"
+ },
+ {
+  "word": "骂",
+  "doubted": true,
+  "answer": "yes",
+  "note": "Use person, better"
+ },
+ {
+  "word": "小",
+  "doubted": false,
+  "answer": "yes",
   "note": null
+ },
+ {
+  "word": "看",
+  "doubted": false,
+  "answer": "no",
+  "note": "Use Gemini 3.1"
+ },
+ {
+  "word": "牙",
+  "doubted": true,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "国家",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "肉",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "熊",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "外",
+  "doubted": true,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "今天",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "马",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "七",
+   "鸡"
+  ],
+  "between": [
+   "q",
+   "j"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "七",
+   "吃"
+  ],
+  "between": [
+   "q",
+   "ch"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "七",
+   "西"
+  ],
+  "between": [
+   "q",
+   "x"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "几",
+   "只"
+  ],
+  "between": [
+   "j",
+   "zh"
+  ],
+  "answer": "no",
+  "note": "Use Gemini 3.1"
+ },
+ {
+  "pair": [
+   "西",
+   "诗"
+  ],
+  "between": [
+   "x",
+   "sh"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "西",
+   "丝"
+  ],
+  "between": [
+   "x",
+   "s"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "炒",
+   "找"
+  ],
+  "between": [
+   "ch",
+   "zh"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "山",
+   "三"
+  ],
+  "between": [
+   "sh",
+   "s"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "插",
+   "擦"
+  ],
+  "between": [
+   "ch",
+   "c"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "找",
+   "早"
+  ],
+  "between": [
+   "zh",
+   "z"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "妈",
+   "麻"
+  ],
+  "between": [
+   "1",
+   "2"
+  ],
+  "answer": "yes",
+  "note": "Gemini 3.1 better"
+ },
+ {
+  "pair": [
+   "麻",
+   "马"
+  ],
+  "between": [
+   "2",
+   "3"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "买",
+   "卖"
+  ],
+  "between": [
+   "3",
+   "4"
+  ],
+  "answer": "yes",
+  "note": "Gemini 3.1 better"
+ },
+ {
+  "pair": [
+   "妈",
+   "骂"
+  ],
+  "between": [
+   "1",
+   "4"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "怕",
+   "爸"
+  ],
+  "between": [
+   "p",
+   "b"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "图",
+   "读"
+  ],
+  "between": [
+   "t",
+   "d"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "口",
+   "狗"
+  ],
+  "between": [
+   "k",
+   "g"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "菜",
+   "在"
+  ],
+  "between": [
+   "c",
+   "z"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "菜",
+   "赛"
+  ],
+  "between": [
+   "c",
+   "s"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "早",
+   "扫"
+  ],
+  "between": [
+   "z",
+   "s"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "入",
+   "路"
+  ],
+  "between": [
+   "r",
+   "l"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "人",
+   "神"
+  ],
+  "between": [
+   "r",
+   "sh"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "男",
+   "蓝"
+  ],
+  "between": [
+   "n",
+   "l"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "黑",
+   "飞"
+  ],
+  "between": [
+   "h",
+   "f"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "好",
+   "考"
+  ],
+  "between": [
+   "h",
+   "k"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "绿",
+   "路"
+  ],
+  "between": [
+   "ü",
+   "u"
+  ],
+  "answer": "yes",
+  "note": "Wavenet better"
+ },
+ {
+  "pair": [
+   "女",
+   "你"
+  ],
+  "between": [
+   "ü",
+   "i"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "学",
+   "鞋"
+  ],
+  "between": [
+   "üe",
+   "ie"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "全",
+   "钱"
+  ],
+  "between": [
+   "üan",
+   "ian"
+  ],
+  "answer": "no",
+  "note": "Use Gemini 3.1"
+ },
+ {
+  "pair": [
+   "裙",
+   "琴"
+  ],
+  "between": [
+   "ün",
+   "in"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "哥",
+   "锅"
+  ],
+  "between": [
+   "e",
+   "uo"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "饭",
+   "放"
+  ],
+  "between": [
+   "an",
+   "ang"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "分",
+   "风"
+  ],
+  "between": [
+   "en",
+   "eng"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "心",
+   "星"
+  ],
+  "between": [
+   "in",
+   "ing"
+  ],
+  "answer": "no",
+  "note": "Use chirp"
+ },
+ {
+  "pair": [
+   "钱",
+   "墙"
+  ],
+  "between": [
+   "ian",
+   "iang"
+  ],
+  "answer": "no",
+  "note": "Use wavenet"
+ },
+ {
+  "pair": [
+   "关",
+   "光"
+  ],
+  "between": [
+   "uan",
+   "uang"
+  ],
+  "answer": "yes",
+  "note": "Use wavenet"
+ },
+ {
+  "pair": [
+   "村",
+   "葱"
+  ],
+  "between": [
+   "uen",
+   "ong"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "东",
+   "灯"
+  ],
+  "between": [
+   "ong",
+   "eng"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "走",
+   "左"
+  ],
+  "between": [
+   "ou",
+   "uo"
+  ],
+  "answer": "no",
+  "note": "Use wavenet"
+ },
+ {
+  "pair": [
+   "妹",
+   "卖"
+  ],
+  "between": [
+   "ei",
+   "ai"
+  ],
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "pair": [
+   "早",
+   "走"
+  ],
+  "between": [
+   "ao",
+   "ou"
+  ],
+  "answer": "yes",
+  "note": "Use chirp"
  }
 ]

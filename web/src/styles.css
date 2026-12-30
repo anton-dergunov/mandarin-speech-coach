@@ -173,7 +173,10 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 .guide .button { background: var(--paper); border-color: var(--rule); }
 .guide .button:not(:disabled):hover { background: var(--ink); }
 .person { gap: 6px; font-size: 17px; }
-.person small { font-size: 13px; font-weight: 400; opacity: .7; }
+.by { padding: 1px 6px; border: 1px solid currentColor; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.guide .by.real { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.guide .button:not(:disabled):hover .by.real { border-color: var(--paper); }
+.button.hear { gap: 5px; padding: 0 9px; border-color: var(--rule); }
 .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
 .tiles button { display: grid; justify-items: center; align-content: center; min-width: 58px; min-height: 52px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); }
 .tiles button:hover { border-color: var(--ink); }
@@ -199,13 +202,14 @@ figcaption .key-band::before { height: 11px; border: 0; border-radius: 3px; back
 .said-as { color: var(--tone); font-weight: 500; }
 .button:not(:disabled):hover .said-as { color: inherit; }
 .words, .credit-list { margin: 0; padding: 0; list-style: none; }
-.words li { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rule); }
+.words li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rule); }
 .words li + li { margin: 0; }
 .words li > span { flex: 1; font-size: 18px; }
+.words + .caption { margin-top: 10px; }
 .words small, .example > small { font-size: 14px; color: var(--ink-2); }
 .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
 .example { padding: 10px; border-radius: 12px; background: var(--paper); text-align: center; }
-.example .actions { justify-content: center; margin-top: 8px; }
+.example .actions { flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 .syllables { display: flex; }
 .syllable { flex: 1; display: flex; flex-direction: column; align-items: center; }
 .syllable .contour { font-size: 18px; }

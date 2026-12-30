@@ -19,7 +19,9 @@
   },
   "七": {
    "pinyin": "qi1",
-   "meaning": "seven"
+   "meaning": "seven",
+   "voice": "gemini-charon",
+   "recording": "qi1"
   },
   "去": {
    "pinyin": "qu4",
@@ -83,7 +85,8 @@
   },
   "只": {
    "pinyin": "zhi3",
-   "meaning": "only"
+   "meaning": "only",
+   "voice": "gemini-charon"
   },
   "纸": {
    "pinyin": "zhi3",
@@ -159,7 +162,8 @@
   },
   "奶奶": {
    "pinyin": "nai3 nai5",
-   "meaning": "grandmother"
+   "meaning": "grandmother",
+   "voice": "gemini-charon"
   },
   "爸爸": {
    "pinyin": "ba4 ba5",
@@ -179,7 +183,8 @@
   },
   "骂": {
    "pinyin": "ma4",
-   "meaning": "to scold"
+   "meaning": "to scold",
+   "recording": "ma4"
   },
   "买": {
    "pinyin": "mai3",
@@ -226,7 +231,8 @@
   "一定": {
    "pinyin": "yi1 ding4",
    "spoken": "yi2 ding4",
-   "meaning": "certainly"
+   "meaning": "certainly",
+   "voice": "gemini-charon"
   },
   "一天": {
    "pinyin": "yi1 tian1",
@@ -297,7 +303,9 @@
   },
   "飞": {
    "pinyin": "fei1",
-   "meaning": "to fly"
+   "meaning": "to fly",
+   "voice": "gemini-charon",
+   "recording": "fei1"
   },
   "饭": {
    "pinyin": "fan4",
@@ -313,7 +321,8 @@
   },
   "大": {
    "pinyin": "da4",
-   "meaning": "big"
+   "meaning": "big",
+   "voice": "gemini-charon"
   },
   "对": {
    "pinyin": "dui4",
@@ -385,7 +394,8 @@
   },
   "看": {
    "pinyin": "kan4",
-   "meaning": "to look"
+   "meaning": "to look",
+   "voice": "gemini-charon"
   },
   "快": {
    "pinyin": "kuai4",
@@ -2550,6 +2560,7 @@
     "几",
     "只"
    ],
+   "voice": "gemini-charon",
    "tell": "For j the tip of the tongue is down, for zh it is up. The i sounds different too: “ee” only after j."
   },
   {
@@ -2634,6 +2645,7 @@
     "妈",
     "麻"
    ],
+   "voice": "gemini-charon",
    "tell": "1 stays high. 2 starts lower and climbs."
   },
   {
@@ -2658,6 +2670,7 @@
     "买",
     "卖"
    ],
+   "voice": "gemini-charon",
    "tell": "4 starts high and falls. 3 is low from the start."
   },
   {
@@ -2814,6 +2827,7 @@
     "绿",
     "路"
    ],
+   "voice": "wavenet-c",
    "tell": "Both have round lips. For ü the tongue is in front, for u it is far back."
   },
   {
@@ -2850,6 +2864,7 @@
     "全",
     "钱"
    ],
+   "voice": "gemini-charon",
    "tell": "Only the lips differ: round at the beginning of üan, spread for ian."
   },
   {
@@ -2910,6 +2925,7 @@
     "心",
     "星"
    ],
+   "voice": "chirp-charon",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. This is the hardest of these pairs, also for many speakers in Taiwan."
   },
   {
@@ -2922,6 +2938,7 @@
     "钱",
     "墙"
    ],
+   "voice": "wavenet-c",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The vowels differ clearly: “yen” against a dark “yahng”."
   },
   {
@@ -2934,6 +2951,7 @@
     "关",
     "光"
    ],
+   "voice": "wavenet-c",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The a of uan is brighter, the a of uang darker."
   },
   {
@@ -2970,6 +2988,7 @@
     "走",
     "左"
    ],
+   "voice": "wavenet-c",
    "tell": "ou begins open and closes to “oo”. uo begins with “oo” and opens."
   },
   {
@@ -2994,6 +3013,7 @@
     "早",
     "走"
    ],
+   "voice": "chirp-charon",
    "tell": "ao begins with a wide open “ah”, ou with round lips."
   }
  ],

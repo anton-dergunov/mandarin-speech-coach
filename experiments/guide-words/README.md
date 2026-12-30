@@ -1,10 +1,12 @@
 # The example words of the guide
 
-**29 December 2026. Status: the owner's listening is open.**
+**30 December 2026. Status: complete.**
+
+**Gemini Kore, the best voice for phrases, is not good enough for every single word.** The guide now names another voice, or a recording of a person, for 8 words and 10 pairs.
 
 Are the example words of the [guide](../../web/src/guide/guide.json) said well enough to learn from? Each of the 181 words was said once by Gemini Kore (`gemini-2.5-flash-tts`, the prompt of the app), and Qwen3-ASR 1.7B (8 bit) wrote down what it heard. A word counts as doubted if its pinyin differs, or its tone cannot be the written one.
 
-## Found so far
+## What the recognizer heard
 
 | | Words | Doubted |
 | --- | ---: | ---: |
@@ -29,6 +31,19 @@ After ten answers the owner, a beginner, said that a word alone cannot be judged
 
 A "Not sure" from before that is asked again.
 
+### What the owner heard
+
+| | Asked | Kore is good | Kore is not |
+| --- | ---: | ---: | ---: |
+| Words that the recognizer doubted | 10 | 6 | 4: 只 大 一定 飞 |
+| Words that it did not | 12 | 9 | 3: 七 看 奶奶 |
+| Pairs: is the difference heard? | 41 | 36 | 5: j/zh, üan/ian, in/ing, ian/iang, ou/uo |
+
+- **The notes name what to use instead.** For words Gemini 3.1 (5), a person (3, for 骂 only as the better one). For pairs Gemini 3.1 (4), WaveNet (4) and Chirp (2), five of them where Kore was good enough.
+- "Use gemini" for 一定 and 奶奶 is read as Gemini 3.1, because the framed voice was the rejected one.
+- 七 and 飞 are said by a person in the guide. On the practice page, which needs a voice for its curves, Gemini 3.1 says them. That was not asked.
+- **The recognizer and the ear find different things.** Of the ten doubted words six are good. Of the five bad pairs it had heard both words right in four.
+
 ## Which voice can say one syllable
 
 The same recognizer on the recordings to compare with. "As written" means the same pinyin and a possible tone.
@@ -38,18 +53,21 @@ The same recognizer on the recordings to compare with. "As written" means the sa
 | Gemini 3.1 Charon | 76 of 83 | – |
 | WaveNet C | 73 of 83 | – |
 | Chirp 3 Charon | 66 of 83 | – |
+| Gemini Kore, first take | 63 of 83 | 21 of 22 |
 | Kokoro 52 | 20 of 83 | 22 of 22 |
-| Gemini Kore | – | 21 of 22 |
 
 **Kokoro cannot say a single syllable well.** Often the recognizer hears a "wo" or "ni" before it. Two other Kokoro voices, tried on 15 words, are little better. In the app it speaks when Google does not, so a single word from it can mislead.
 
 ## What this cannot say
 
 - The recognizer writes characters, so a slightly wrong sound or tone can pass.
-- The owner is a beginner. "Not sure" is an answer, and no answer proves that a recording is right.
+- The owner is a beginner, and judged by comparing. No answer proves that a recording is right.
+- The names of the voices were shown, so a liking for one of them may play a part.
+- Of the 139 single characters the owner judged 16 alone and 61 in pairs only. 62 only the recognizer has heard.
 
 ## Files
 
 - `results.json`: what was heard in each take, which take is kept, and whether it is still doubted. The recordings are not in the repository.
+- `labels.json`: the owner's answers.
 - `phrases.json`: the words in a phrase.
 - `words_task.py`, `goldset_ui/`: the listening. Its first lines hold the commands.

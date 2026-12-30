@@ -10,6 +10,10 @@ export interface Word {
   /** As they are said, if that differs: `ni2 hao3`. */
   spoken?: string;
   meaning: string;
+  /** Says it better than the first of the voices does. Chosen by ear, word by word. */
+  voice?: string;
+  /** A person says it better still. A key of `recordings`. */
+  recording?: string;
 }
 
 /** Where the drawing puts the tongue. */
@@ -63,6 +67,8 @@ export interface Pair {
   part: "initial" | "final" | "tone";
   between: [string, string];
   words: [string, string];
+  /** Makes the difference clearer than the first of the voices does. */
+  voice?: string;
   tell: string;
 }
 
@@ -142,17 +148,24 @@ export interface Comparison {
   other: string;
   /** The one of this page first. */
   words: [string, string];
+  voice?: string;
   tell: string;
 }
+
+/** Who says it best, if that is not the first of the voices. */
+export const voiceOf = (phrase: string): string | null => GUIDE.words[phrase]?.voice ?? null;
+
+/** To compare with, because no voice says every single word well. */
+export const SECOND_VOICE = "gemini-charon";
 
 export const hasPage = (part: Pair["part"], id: string): boolean => id in TEXTS[part];
 
 export function comparisons(part: Pair["part"], id: string): Comparison[] {
   return GUIDE.pairs
     .filter((one) => one.part === part && one.between.includes(id))
-    .map(({ between, words, tell }): Comparison => between[0] === id
-      ? { other: between[1], words, tell }
-      : { other: between[0], words: [words[1], words[0]], tell });
+    .map(({ between, words, voice, tell }): Comparison => between[0] === id
+      ? { other: between[1], words, voice, tell }
+      : { other: between[0], words: [words[1], words[0]], voice, tell });
 }
 
 /** Every syllable of Mandarin without its tone: how it is written, its initial and its final. */

@@ -73,12 +73,12 @@ def _google(
 
 
 VOICES = (
-    _google("gemini-kore", "Gemini Kore", "woman", "gemini-2.5-flash-tts", "Kore",
+    _google("gemini-kore", "Gemini 2.5 Kore", "woman", "gemini-2.5-flash-tts", "Kore",
             184.8, 84.5, 379.3),
     _kokoro("kokoro-052", "Kokoro 52", "man", "zm_052", 142.7, 64.7, 273.1),
     _kokoro("kokoro-029", "Kokoro 29", "man", "zm_029", 104.9, 51.7, 173.4),
     _google("wavenet-c", "WaveNet C", "man", "wavenet", "cmn-CN-Wavenet-C", 118.6, 50.0, 249.9),
-    _google("gemini-charon", "Gemini Charon", "man", "gemini-3.1-flash-tts-preview", "Charon",
+    _google("gemini-charon", "Gemini 3.1 Charon", "man", "gemini-3.1-flash-tts-preview", "Charon",
             119.8, 51.5, 280.0),
     _kokoro("kokoro-078", "Kokoro 78", "woman", "zf_078", 210.6, 98.9, 377.1),
     _google("wavenet-a", "WaveNet A", "woman", "wavenet", "cmn-CN-Wavenet-A", 198.5, 90.6, 366.4),

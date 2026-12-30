@@ -9,7 +9,7 @@ import {
 } from "./comparison";
 import { Detail } from "./Detail";
 import { Guide } from "./guide/Guide";
-import type { Page } from "./guide/content";
+import { type Page, SECOND_VOICE, voiceOf } from "./guide/content";
 import { remember, remembered } from "./memory";
 import { Menu } from "./Menu";
 import type { Part, Player } from "./player";
@@ -85,9 +85,14 @@ export function App({ coach, record, player }: Props) {
   const covered = guide && large;
 
   const phrase = outline?.phrase ?? "";
+  /** Some words another voice says better than the best one. Whoever has chosen a voice hears that one. */
+  const speakerOf = (wanted: string) => voice ?? voiceOf(wanted);
+  /** Google's second voice. Whoever has chosen a voice on this computer sends nothing, so there is none. */
+  const comparable = voices.some((one) => one.id === SECOND_VOICE && one.speaks_new_phrases)
+    && voices.find((one) => one.id === voice)?.runs !== "local";
   const tries = useMemo(() => attempts[phrase] ?? [], [attempts, phrase]);
   const attempt = tries[current];
-  const model = reference.known(phrase, voice)?.analysis ?? null;
+  const model = reference.known(phrase, speakerOf(phrase))?.analysis ?? null;
   const columns = useMemo(
     () => columnsOf(outline?.syllables ?? [], attempt?.analysis ?? null, model),
     [outline, attempt, model]);
@@ -177,7 +182,7 @@ export function App({ coach, record, player }: Props) {
     if (phase !== "idle" || !ready) return;
     coach.wake();
     begin();
-    ask(phrase, voice);
+    ask(phrase, speakerOf(phrase));
     setSheet(false);
     setProblem(undefined);
     setPhase("starting");
@@ -209,11 +214,11 @@ export function App({ coach, record, player }: Props) {
   const playReference = async (index?: number, by: Unit = unit) => {
     if (!ready || phase !== "idle") return;
     const wanted = begin();
-    const there = reference.known(phrase, voice);
+    const there = reference.known(phrase, speakerOf(phrase));
     const enough = index === undefined ? there : there?.analysis;
-    if (!enough || !reference.wanted(phrase, voice)) setFetching(true);
+    if (!enough || !reference.wanted(phrase, speakerOf(phrase))) setFetching(true);
     try {
-      const asked = ask(phrase, voice);
+      const asked = ask(phrase, speakerOf(phrase));
       const spoken: Spoken = await asked.spoken;
       let at: { start: number; end: number } | null = null;
       if (index !== undefined) {
@@ -240,12 +245,12 @@ export function App({ coach, record, player }: Props) {
     if (phase !== "idle" || !columns[index]?.target) return;
     const yours = attempt && saidAt(columns, index, unit);
     if (!yours) return void playReference(index);
-    const spoken = reference.known(phrase, voice)?.spoken;
+    const spoken = reference.known(phrase, speakerOf(phrase))?.spoken;
     const theirs = referenceAt(columns, index, unit);
     begin();
     const parts: Part[] = [{ recording: attempt.recording, volume: OWN_VOLUME, ...yours }];
     if (spoken && theirs) parts.push({ recording: spoken.sound, ...theirs });
-    else if (ready) ask(phrase, voice); // for the next tap
+    else if (ready) ask(phrase, speakerOf(phrase)); // for the next tap
     void play(parts);
   };
   const step = (by: 1 | -1) =>
@@ -253,7 +258,7 @@ export function App({ coach, record, player }: Props) {
       : (selected + by + columns.length) % columns.length);
   const nextSpeed = () => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]!);
   const chooseVoice = (id: string | null) => {
-    if (reference.wanted(phrase, voice)) ask(phrase, id);
+    if (reference.wanted(phrase, speakerOf(phrase))) ask(phrase, id ?? voiceOf(phrase));
     setChosen(id);
     remember("voice", id);
   };
@@ -275,7 +280,7 @@ export function App({ coach, record, player }: Props) {
     const phraseLeft = left ?? text.trim();
     setLeft(phraseLeft && phraseLeft !== word ? phraseLeft : undefined);
     setText(word);
-    ask(word, voice);
+    ask(word, speakerOf(word));
     setLarge(false);
     if (!wide) setGuide(false);
   };
@@ -334,8 +339,10 @@ export function App({ coach, record, player }: Props) {
       onGo={(page) => setPages((all) => [...all, page])}
       onBack={() => pages.length > 1 ? setPages(pages.slice(0, -1)) : setGuide(false)}
       onClose={() => setGuide(false)} onTry={tryWord} hear={hear} prepare={player.prepare}
-      say={async (word) => (await ask(word, voice).spoken).sound}
-      known={(word) => reference.known(word, voice)?.analysis} />
+      say={async (word, by) => (await ask(word, voice ?? by).spoken).sound}
+      compare={comparable ? async (word, by) =>
+        (await ask(word, (voice ?? by) === SECOND_VOICE ? voices[0]!.id : SECOND_VOICE).spoken).sound : undefined}
+      known={(word) => reference.known(word, speakerOf(word))?.analysis} />
   );
   const list = <Attempts attempts={tries} current={current} onChoose={(index) => {
     setCurrent(index);
@@ -358,7 +365,7 @@ export function App({ coach, record, player }: Props) {
           {(close) => EXAMPLES.map((one) => (
             <button key={one} lang="zh-Hans" onClick={() => {
               choose(one);
-              ask(one, voice);
+              ask(one, speakerOf(one));
               close();
             }}>{one}</button>
           ))}

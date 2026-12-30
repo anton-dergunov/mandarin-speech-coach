@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { CoachError } from "./coach";
-import { hasPage, lettersOf, SYLLABLES } from "./guide/content";
+import { hasPage, lettersOf, SECOND_VOICE, SYLLABLES } from "./guide/content";
 import { attempts, columns, open, press, read, setWidth, speak, THEIRS } from "./page";
 import { outlineOf, stored } from "./stored";
 
@@ -118,6 +118,58 @@ it("plays both words of a pair as one sound, the one of this page first", async 
 
   await waitFor(() => expect(player.play).toHaveBeenLastCalledWith(
     [{ recording: said["鸡"] }, { recording: said["七"] }], 1));
+});
+
+it("lets another voice say what it says better, a pair in one voice, and a chosen voice everything", async () => {
+  const { coach } = await open("wrong-sound");
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
+  fireEvent.click(inGuide().getByLabelText("Hear 大"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", SECOND_VOICE));
+  fireEvent.click(inGuide().getByText("All sounds and tones"));
+  fireEvent.click(inGuide().getByRole("button", { name: "q" }));
+
+  // 七 alone has another voice, but 七 and 鸡 have none.
+  fireEvent.click(inGuide().getAllByText("▶ Both")[0]!);
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("鸡", null));
+  expect(coach.say).toHaveBeenCalledWith("七", null);
+
+  await userEvent.click(screen.getByLabelText("Voice"));
+  await userEvent.click(screen.getByText(/^Near/));
+  fireEvent.click(inGuide().getByText("All sounds and tones"));
+  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
+  fireEvent.click(inGuide().getByLabelText("Hear 大"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "near"));
+});
+
+it("says a word in a second voice, but never sends one when a voice on this computer was chosen", async () => {
+  const { coach } = await open("wrong-sound");
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "d" }));
+
+  // 大 has the second voice already, so the first one is the other.
+  fireEvent.click(await inGuide().findByLabelText("Hear 大 in another voice"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "cloud"));
+  fireEvent.click(inGuide().getByLabelText("Hear 对 in another voice"));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE));
+
+  await userEvent.click(screen.getByLabelText("Voice"));
+  await userEvent.click(screen.getByText(/^Near/));
+  expect(inGuide().queryByLabelText("Hear 大 in another voice")).toBeNull();
+});
+
+it("names what is a person and what is a synthetic voice, on everything that can be heard", async () => {
+  await open("wrong-sound");
+  openGuide();
+  fireEvent.click(inGuide().getByRole("button", { name: "q" }));
+  const tag = (one: HTMLElement) => one.querySelector(".by")?.textContent;
+
+  expect(tag(inGuide().getByLabelText("Hear 七, a person"))).toBe("Person");
+  expect(tag(await inGuide().findByLabelText("Hear 七 in another voice"))).toBe("AI");
+  expect(tag(inGuide().getByLabelText("Hear 去"))).toBe("AI");
+  expect(tag(inGuide().getByLabelText("Hear 去 in another voice"))).toBe("AI 2");
+  const played = [...guide()!.querySelectorAll("button")].filter((one) => one.textContent!.includes("▶"));
+  expect(played.filter((one) => !tag(one))).toEqual([]);
 });
 
 it("plays the person also when no voice can speak, and says why the voice is silent", async () => {

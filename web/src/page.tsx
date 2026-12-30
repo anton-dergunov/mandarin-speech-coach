@@ -7,6 +7,7 @@ import { App, OWN_VOLUME } from "./App";
 import type { Coach, Spoken, Voice } from "./coach";
 import type { Player } from "./player";
 import type { Take } from "./recorder";
+import { SECOND_VOICE } from "./guide/content";
 import { type Name, outlineOf, stored } from "./stored";
 
 let width = 1200;
@@ -27,6 +28,7 @@ afterEach(() => {
 
 export const VOICES: Voice[] = [
   { id: "cloud", name: "Cloud", speaker: "woman", runs: "google", speaks_new_phrases: true },
+  { id: SECOND_VOICE, name: "Second", speaker: "man", runs: "google", speaks_new_phrases: true },
   { id: "near", name: "Near", speaker: "man", runs: "local", speaks_new_phrases: true },
 ];
 /** What the reference voice says comes later in its recording than in the learner's. */
