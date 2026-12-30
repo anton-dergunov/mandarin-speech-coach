@@ -1,0 +1,62 @@
+[
+ {
+  "word": "麻",
+  "doubted": true,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "只",
+  "doubted": true,
+  "answer": "unsure",
+  "note": null
+ },
+ {
+  "word": "朋友",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "看一看",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "嗡",
+  "doubted": true,
+  "answer": "unsure",
+  "note": null
+ },
+ {
+  "word": "车",
+  "doubted": false,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "插",
+  "doubted": true,
+  "answer": "yes",
+  "note": null
+ },
+ {
+  "word": "大",
+  "doubted": true,
+  "answer": "no",
+  "note": null
+ },
+ {
+  "word": "一定",
+  "doubted": true,
+  "answer": "unsure",
+  "note": null
+ },
+ {
+  "word": "奶奶",
+  "doubted": false,
+  "answer": "unsure",
+  "note": null
+ }
+]

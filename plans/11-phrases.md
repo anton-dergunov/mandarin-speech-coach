@@ -83,6 +83,7 @@ The example words of the guide, each said once by Gemini Kore on 29 December 202
 - **Qwen3-ASR is the better check, our model is no use for single syllables:** ours doubted 90 of 181, Qwen 32. `recognize.py qwen` runs it; all 181 took a minute and a half.
 - **Another take often helps:** of 33 poor or doubted recordings, 19 were heard as written in the second take and 4 more in the third ([report](../experiments/guide-words/README.md)).
 - **Prefer words to single characters:** Qwen doubted 29 of 139 single characters, but only 3 of 42 longer words. Part of that is the recognizer, which has no context to go by.
+- **Never let Kokoro say a single syllable:** the recognizer heard 20 of 83 as written, against 73 for WaveNet C. In phrases it is as good as Gemini.
 - **Nothing has checked the tones yet.** Qwen writes characters, and `melody.tone` is the closest of the *accepted* tones, so it never disagrees. To check a tone, compare the curve with the shapes of all tones.
 
 **Open for the owner:** the exact day on which the credits end, and where the recordings live for good. A public dataset, for example on Hugging Face, would also serve other users. Read Google's terms on sharing generated speech first.
