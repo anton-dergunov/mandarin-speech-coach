@@ -21,7 +21,8 @@ PROMPT = (
     "Say this in standard Mandarin Chinese, clearly and naturally, "
     "as a teacher who gives a learner an example."
 )
-"""For the Gemini voices. They were chosen with these words, and others may sound different."""
+"""For the Gemini voices. They were chosen with these words, and others may sound different. The store
+finds recordings by it, so another direction needs a name of its own."""
 
 login = GoogleLogin()
 
@@ -32,11 +33,12 @@ def speak(
     said: Sequence[str] | None,
     name: str,
     model: str,
+    prompt: str = PROMPT,
 ) -> np.ndarray:
     """Sound of 16 bits at ``RATE``. Without ``said`` the voice reads the characters itself."""
     import httpx
 
-    body = request(phrase, syllables, said, name, model)
+    body = request(phrase, syllables, said, name, model, prompt)
     for last in (False, True):
         try:
             answer = httpx.post(URL, headers=login.headers(), json=body, timeout=30)
@@ -59,12 +61,13 @@ def request(
     said: Sequence[str] | None,
     name: str,
     model: str,
+    prompt: str = PROMPT,
 ) -> dict[str, Any]:
     voice = {"languageCode": "cmn-CN", "name": name}
     given = {"text": phrase} if said is None else {"ssml": ssml(syllables, said)}
     if model.startswith("gemini"):
         voice["modelName"] = model
-        given["prompt"] = PROMPT
+        given["prompt"] = prompt
     # The uncompressed original: Google's own MP3 is audibly worse, and costs the same.
     sound = {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE}
     return {"input": given, "voice": voice, "audioConfig": sound}

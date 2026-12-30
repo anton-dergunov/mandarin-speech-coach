@@ -1,0 +1,1239 @@
+{
+ "summary": [
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "pace": 1.0,
+   "gaps": 2,
+   "doubted": 0,
+   "pitch": [
+    189.9,
+    86.6,
+    414.6
+   ]
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "pace": 2.63,
+   "gaps": 17,
+   "doubted": 4,
+   "pitch": [
+    171.9,
+    78.3,
+    369.6
+   ]
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "pace": 1.97,
+   "gaps": 13,
+   "doubted": 1,
+   "pitch": [
+    172.6,
+    83.1,
+    349.9
+   ]
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "pace": 3.01,
+   "gaps": 23,
+   "doubted": 0,
+   "pitch": [
+    172.3,
+    81.8,
+    359.2
+   ]
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "pace": 2.03,
+   "gaps": 15,
+   "doubted": 2,
+   "pitch": [
+    172.3,
+    81.9,
+    367.6
+   ]
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "pace": 1.13,
+   "gaps": 2,
+   "doubted": 1,
+   "pitch": [
+    184.8,
+    84.0,
+    388.4
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "pace": 1.0,
+   "gaps": 1,
+   "doubted": 0,
+   "pitch": [
+    120.3,
+    51.7,
+    261.6
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "pace": 2.54,
+   "gaps": 18,
+   "doubted": 0,
+   "pitch": [
+    111.1,
+    50.0,
+    255.8
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "pace": 1.78,
+   "gaps": 7,
+   "doubted": 0,
+   "pitch": [
+    105.0,
+    50.0,
+    240.1
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "pace": 3.31,
+   "gaps": 13,
+   "doubted": 0,
+   "pitch": [
+    106.8,
+    50.0,
+    259.2
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "pace": 1.61,
+   "gaps": 5,
+   "doubted": 1,
+   "pitch": [
+    112.1,
+    50.0,
+    279.4
+   ]
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "pace": 1.18,
+   "gaps": 1,
+   "doubted": 0,
+   "pitch": [
+    111.6,
+    50.1,
+    241.9
+   ]
+  }
+ ],
+ "listened_to": {
+  "gemini-kore": [
+   "teacher"
+  ],
+  "gemini-charon": [
+   "gentle",
+   "teacher"
+  ]
+ },
+ "takes": [
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "鱼",
+   "seconds": 0.47,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "很好",
+   "seconds": 0.68,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "水果",
+   "seconds": 1.19,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "谢谢",
+   "seconds": 0.67,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "不客气",
+   "seconds": 0.89,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "对不起",
+   "seconds": 0.94,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "今天天气很好",
+   "seconds": 2.13,
+   "gaps": 0,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "我想买水果",
+   "seconds": 2.09,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "你叫什么名字？",
+   "seconds": 1.85,
+   "gaps": 0,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "clear",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 4.95,
+   "gaps": 2,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "鱼",
+   "seconds": 1.25,
+   "gaps": 0,
+   "heard": "咦。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "很好",
+   "seconds": 5.17,
+   "gaps": 1,
+   "heard": "很好，很好。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "水果",
+   "seconds": 1.96,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "谢谢",
+   "seconds": 1.29,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "不客气",
+   "seconds": 2.12,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "对不起",
+   "seconds": 8.23,
+   "gaps": 1,
+   "heard": "对不起，对不起。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "今天天气很好",
+   "seconds": 5.52,
+   "gaps": 2,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "我想买水果",
+   "seconds": 4.77,
+   "gaps": 2,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "你叫什么名字？",
+   "seconds": 6.3,
+   "gaps": 3,
+   "heard": "你叫什名字？",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "connected",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 14.02,
+   "gaps": 8,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "鱼",
+   "seconds": 0.94,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "很好",
+   "seconds": 1.25,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "水果",
+   "seconds": 4.2,
+   "gaps": 1,
+   "heard": "水果，水果。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "谢谢",
+   "seconds": 1.19,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "不客气",
+   "seconds": 1.72,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "对不起",
+   "seconds": 1.54,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "今天天气很好",
+   "seconds": 4.01,
+   "gaps": 1,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "我想买水果",
+   "seconds": 5.35,
+   "gaps": 3,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "你叫什么名字？",
+   "seconds": 4.78,
+   "gaps": 3,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "teacher",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 10.71,
+   "gaps": 5,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "鱼",
+   "seconds": 1.39,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "很好",
+   "seconds": 2.8,
+   "gaps": 1,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "水果",
+   "seconds": 3.15,
+   "gaps": 1,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "谢谢",
+   "seconds": 1.56,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "不客气",
+   "seconds": 3.98,
+   "gaps": 2,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "对不起",
+   "seconds": 2.6,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "今天天气很好",
+   "seconds": 6.47,
+   "gaps": 2,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "我想买水果",
+   "seconds": 6.95,
+   "gaps": 4,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "你叫什么名字？",
+   "seconds": 8.04,
+   "gaps": 5,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "melody",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 14.78,
+   "gaps": 8,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "鱼",
+   "seconds": 2.91,
+   "gaps": 2,
+   "heard": "雨，雨。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "很好",
+   "seconds": 1.53,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "水果",
+   "seconds": 4.65,
+   "gaps": 3,
+   "heard": "水果，水果。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "谢谢",
+   "seconds": 1.27,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "不客气",
+   "seconds": 1.19,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "对不起",
+   "seconds": 1.59,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "今天天气很好",
+   "seconds": 4.57,
+   "gaps": 2,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "我想买水果",
+   "seconds": 3.57,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "你叫什么名字？",
+   "seconds": 4.43,
+   "gaps": 2,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "gentle",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 9.5,
+   "gaps": 6,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "鱼",
+   "seconds": 0.51,
+   "gaps": 0,
+   "heard": "雨。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "很好",
+   "seconds": 0.84,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "水果",
+   "seconds": 1.29,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "谢谢",
+   "seconds": 0.74,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "不客气",
+   "seconds": 0.86,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "对不起",
+   "seconds": 1.25,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "今天天气很好",
+   "seconds": 2.4,
+   "gaps": 0,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "我想买水果",
+   "seconds": 2.37,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "你叫什么名字？",
+   "seconds": 2.36,
+   "gaps": 0,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-kore",
+   "way": "unhurried",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 6.01,
+   "gaps": 2,
+   "heard": "明天我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "鱼",
+   "seconds": 0.41,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "很好",
+   "seconds": 0.64,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "水果",
+   "seconds": 0.86,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "谢谢",
+   "seconds": 0.49,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "不客气",
+   "seconds": 0.46,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "对不起",
+   "seconds": 0.47,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "今天天气很好",
+   "seconds": 1.24,
+   "gaps": 0,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "我想买水果",
+   "seconds": 2.02,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "你叫什么名字？",
+   "seconds": 1.57,
+   "gaps": 0,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "clear",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 4.31,
+   "gaps": 1,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "鱼",
+   "seconds": 0.62,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "很好",
+   "seconds": 1.18,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "水果",
+   "seconds": 1.57,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "谢谢",
+   "seconds": 0.81,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "不客气",
+   "seconds": 1.8,
+   "gaps": 2,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "对不起",
+   "seconds": 1.29,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "今天天气很好",
+   "seconds": 3.9,
+   "gaps": 2,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "我想买水果",
+   "seconds": 5.88,
+   "gaps": 3,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "你叫什么名字？",
+   "seconds": 4.12,
+   "gaps": 3,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "connected",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 10.6,
+   "gaps": 8,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "鱼",
+   "seconds": 0.73,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "很好",
+   "seconds": 0.83,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "水果",
+   "seconds": 1.28,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "谢谢",
+   "seconds": 0.87,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "不客气",
+   "seconds": 1.13,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "对不起",
+   "seconds": 1.31,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "今天天气很好",
+   "seconds": 3.8,
+   "gaps": 2,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "我想买水果",
+   "seconds": 2.91,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "你叫什么名字？",
+   "seconds": 2.32,
+   "gaps": 0,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "teacher",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 8.95,
+   "gaps": 5,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "鱼",
+   "seconds": 1.23,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "很好",
+   "seconds": 2.24,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "水果",
+   "seconds": 2.25,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "谢谢",
+   "seconds": 1.6,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "不客气",
+   "seconds": 1.77,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "对不起",
+   "seconds": 3.01,
+   "gaps": 1,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "今天天气很好",
+   "seconds": 4.15,
+   "gaps": 1,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "我想买水果",
+   "seconds": 6.6,
+   "gaps": 4,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "你叫什么名字？",
+   "seconds": 5.28,
+   "gaps": 3,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "melody",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 9.59,
+   "gaps": 4,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "鱼",
+   "seconds": 0.8,
+   "gaps": 0,
+   "heard": "咦。",
+   "doubted": true
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "很好",
+   "seconds": 0.9,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "水果",
+   "seconds": 1.04,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "谢谢",
+   "seconds": 0.65,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "不客气",
+   "seconds": 1.16,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "对不起",
+   "seconds": 0.8,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "今天天气很好",
+   "seconds": 2.62,
+   "gaps": 1,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "我想买水果",
+   "seconds": 2.81,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "你叫什么名字？",
+   "seconds": 3.01,
+   "gaps": 1,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "gentle",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 6.57,
+   "gaps": 3,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "鱼",
+   "seconds": 0.47,
+   "gaps": 0,
+   "heard": "鱼。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "很好",
+   "seconds": 0.76,
+   "gaps": 0,
+   "heard": "很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "水果",
+   "seconds": 1.2,
+   "gaps": 0,
+   "heard": "水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "谢谢",
+   "seconds": 0.46,
+   "gaps": 0,
+   "heard": "谢谢。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "不客气",
+   "seconds": 0.65,
+   "gaps": 0,
+   "heard": "不客气。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "对不起",
+   "seconds": 0.92,
+   "gaps": 0,
+   "heard": "对不起。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "今天天气很好",
+   "seconds": 1.6,
+   "gaps": 0,
+   "heard": "今天天气很好。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "我想买水果",
+   "seconds": 2.38,
+   "gaps": 0,
+   "heard": "我想买水果。",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "你叫什么名字？",
+   "seconds": 1.66,
+   "gaps": 0,
+   "heard": "你叫什么名字？",
+   "doubted": false
+  },
+  {
+   "voice": "gemini-charon",
+   "way": "unhurried",
+   "phrase": "明天我想跟老师一起去北京看电影",
+   "seconds": 4.62,
+   "gaps": 1,
+   "heard": "明天，我想跟老师一起去北京看电影。",
+   "doubted": false
+  }
+ ]
+}

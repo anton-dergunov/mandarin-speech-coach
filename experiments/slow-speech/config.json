@@ -1,0 +1,43 @@
+{
+  "written_before_any_recording": "30 December 2026",
+  "question": "Is a recording that Gemini speaks slowly better to learn from than the clear one stretched to 0.75 by the browser?",
+  "seed": 20261230,
+  "voices": ["gemini-kore", "gemini-charon"],
+  "stretched": 0.75,
+  "phrases": [
+    ["鱼", "one syllable, ü"],
+    ["很好", "third before third"],
+    ["水果", "third before third in one word"],
+    ["谢谢", "a neutral syllable"],
+    ["不客气", "不 before a fourth"],
+    ["对不起", "a neutral syllable in the middle"],
+    ["今天天气很好", "example of the page"],
+    ["我想买水果", "a chain of thirds"],
+    ["你叫什么名字？", "a question, neutral syllables"],
+    ["明天我想跟老师一起去北京看电影", "example of the page, long"]
+  ],
+  "directions": {
+    "connected": "Say this in standard Mandarin Chinese, slowly and clearly, for a beginner who will repeat it. Keep it one connected, natural phrase, without pauses between the words.",
+    "teacher": "Say this in standard Mandarin Chinese, as a patient teacher who speaks slowly to a beginner, calm, warm and natural.",
+    "melody": "Say this in standard Mandarin Chinese at a slow pace, about two thirds of the normal speed. Lengthen the vowels evenly, and keep the natural melody and the tone changes of the whole phrase.",
+    "gentle": "Say this in standard Mandarin Chinese, clearly and naturally, a little more slowly than usual, as a teacher who gives a learner an example.",
+    "unhurried": "Say this in standard Mandarin Chinese, clearly, naturally and fluently, at an unhurried pace, as a teacher who gives a learner an example."
+  },
+  "changed_after_measuring_and_before_any_listening": {
+    "directions": "`gentle` and `unhurried` were added. The first three made the voices 1.8 to 3.3 times as slow, with pauses between the words, while the stretched recording is 1.33 times as slow. The new ones are the direction of the clear recordings with a few words more",
+    "out": "a direction whose median pace is over 2 times as slow is out too: that is the slowest speed that the page offers"
+  },
+  "rules": {
+    "out": "for a voice a direction whose median pace is under 1.2 times as slow as the clear recording, or of which Qwen3-ASR doubts more than one phrase",
+    "listened_to": "for each voice the two directions that are left with the fewest doubted phrases and silent gaps together; if equal, the one whose pace is nearer to that of the stretched recording",
+    "gap": "0.2 seconds or more inside the phrase that are 30 decibels below its loudest moment, where the text has no punctuation",
+    "wins": "for each voice: a direction whose average mark on first showings beats that of the stretched recording by more than the average difference between the owner's marks on repeated screens, and that is not marked as wrong, nor as falling into single words, more often. If two win, the one with the higher mark. If none does, nothing slow is recorded"
+  },
+  "least_slow": 1.2,
+  "most_slow": 2.0,
+  "most_doubted": 1,
+  "gap_seconds": 0.2,
+  "gap_decibels": 30,
+  "repeated_screens": 4,
+  "limit_dollars": 0.5
+}
