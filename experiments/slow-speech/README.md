@@ -1,6 +1,6 @@
 # Slow recordings, or stretched ones?
 
-**30 December 2026. Status: complete. By the rule no slow direction wins, but the owner decided to record all phrases slowly, with `gentle` in both voices.**
+**30 December 2026. Status: complete. By the rule no slow direction wins, but the owner decided to record all phrases slowly, with `gentle`, in two voices of the newer Gemini 3.8.**
 
 The page plays every recording at 0.75× by stretching it, which sounds a little artificial to the owner. Gemini can also be asked to speak slowly. Is that better to learn from? If yes, the phrases of the collection are recorded slowly too. If no, nothing is.
 
@@ -63,7 +63,45 @@ All 24 screens are answered ([`labels.json`](labels.json)). Average marks of the
 - 鱼 and 水果 are said twice. That is a small fault to the owner.
 - The last syllable of 你叫什么名字？ sounds wrong. Qwen had heard the phrase as written.
 
-[The recordings](../phrases/README.md#slow-recordings) are made and checked like the clear ones.
+**Kore did not stay.** In a trial of 30 phrases she said short words twice and made up a sentence, more than the owner wanted.
+
+## A newer model
+
+**Vindemiatrix and Charon of Gemini 3.8 say all phrases, slowly and at the normal pace.** 30 December 2026. The rules are in [`women.json`](women.json), written before recording and before listening.
+
+Eight voices said the same 30 phrases with `gentle`, and six of them also with the direction of the clear recordings. First takes that Qwen doubted, of 30:
+
+| | Slow | Clear | Said twice |
+| --- | ---: | ---: | ---: |
+| *Kore of 2.5, the trial before* | *6* | – | *3* |
+| Kore of 3.1 | 0 | – | 0 |
+| **Charon of 3.8** | 0 | 0 | 0 |
+| **Vindemiatrix** | 1 | 1 | 0 |
+| Leda | 1 | 0 | 0 |
+| Kore of 3.8 | 1 | 2 | 0 |
+| `zh-cn-techagent-1`, the only Mandarin woman in Google's library | 1 | 1 | 0 |
+| Erinome | 3 | 1 | 0 |
+| Sulafat, out: never right with 词 | 3 | – | 0 |
+
+**The fault was the model's, not the speaker's:** Kore of a newer model repeats nothing. Kore of 3.1 was not listened to, because Google retires that model in February 2027.
+
+The owner's average marks, 23 blind screens, nothing marked as wrong ([`women-labels.json`](women-labels.json)):
+
+| | Slow | Clear | Both |
+| --- | ---: | ---: | ---: |
+| **Vindemiatrix** | 4.71 | 4.60 | **4.67** |
+| Erinome | 4.29 | 4.80 | 4.50 |
+| Kore of 3.8 | 4.71 | 4.00 | 4.42 |
+| Leda | 4.86 | 3.60 | 4.33 |
+| `zh-cn-techagent-1` | 4.71 | 3.60 | 4.25 |
+| *Kore of 2.5, as in the app* | – | *4.40* | – |
+| **Charon of 3.8** | **5.00** | 4.25 | |
+| *Charon of 3.1, as in the app* | *4.00* | ***4.75*** | |
+
+- **The woman:** Vindemiatrix leads Erinome by 0.17, less than the 0.21 by which the marks differ on repeated screens. So the owner chose, after hearing both once more by name: Vindemiatrix is clearer where it matters, with a lower and fuller voice.
+- **Charon, clear:** by the rule the present recordings stay, and they stay the default. The new ones are made as well, so that he sounds the same at both paces and has a model that goes on.
+- **Few phrases:** 7 slow and 5 clear ones for the women, 4 and 4 for Charon.
+- **Some sounds are cut off at the top:** Google delivers them too loud. It is short, at most half a millisecond. Recordings with three or more samples in a row at the limit: Erinome 3%, Vindemiatrix 7 to 10%, Charon 27 to 47%, Kore of 2.5 in the app 40%. The owner did not mark them lower.
 
 ## What this cannot say
 
@@ -73,4 +111,4 @@ All 24 screens are answered ([`labels.json`](labels.json)). Average marks of the
 
 ## Reproduce
 
-The commands are in the first lines of [`slow_task.py`](slow_task.py). `results.json` holds every take with its length, gaps and what was heard. The recordings stay in the ignored `data/slow-speech/`.
+The commands are in the first lines of [`slow_task.py`](slow_task.py), and of [`women.py`](women.py) for the newer model. `results.json` holds every take with its length, gaps and what was heard. The recordings stay in the ignored `data/slow-speech/`.

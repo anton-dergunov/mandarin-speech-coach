@@ -117,7 +117,8 @@ function fault(key, index) {
 }
 
 function render() {
-  const { clips, syllables } = item();
+  const { clips, syllables, question } = item();
+  if (question) $("question").textContent = question;
   $("phrase").replaceChildren(...syllables.map(([character, pinyin]) =>
     el("span", {}, el("small", {}, pinyin), character)));
   $("voices").replaceChildren(...clips.map((_, index) => {

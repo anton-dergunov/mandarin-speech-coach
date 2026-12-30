@@ -1,0 +1,115 @@
+[
+ {
+  "voice": "Gemini 3.8 Kore, clear",
+  "first_takes": 30,
+  "doubted": 2,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 52.4,
+  "hertz": [
+   175.5,
+   78.5,
+   340.6
+  ],
+  "doubts": [
+   [
+    "词",
+    1,
+    "此。"
+   ],
+   [
+    "图",
+    1,
+    "土。"
+   ]
+  ]
+ },
+ {
+  "voice": "Gemini 3.8 zh-cn-techagent-1, clear",
+  "first_takes": 30,
+  "doubted": 1,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 50.6,
+  "hertz": [
+   191.9,
+   83.7,
+   385.9
+  ],
+  "doubts": [
+   [
+    "词",
+    1,
+    "此。"
+   ]
+  ]
+ },
+ {
+  "voice": "Gemini 3.8 Erinome, clear",
+  "first_takes": 30,
+  "doubted": 1,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 51.1,
+  "hertz": [
+   185.7,
+   83.6,
+   374.6
+  ],
+  "doubts": [
+   [
+    "拿着",
+    1,
+    "哪吒。"
+   ]
+  ]
+ },
+ {
+  "voice": "Gemini 3.8 Vindemiatrix, clear",
+  "first_takes": 30,
+  "doubted": 1,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 52.0,
+  "hertz": [
+   167.1,
+   73.2,
+   344.7
+  ],
+  "doubts": [
+   [
+    "这里",
+    1,
+    "Jelly。"
+   ]
+  ]
+ },
+ {
+  "voice": "Gemini 3.8 Leda, clear",
+  "first_takes": 30,
+  "doubted": 0,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 49.8,
+  "hertz": [
+   202.5,
+   91.3,
+   394.6
+  ],
+  "doubts": []
+ },
+ {
+  "voice": "Gemini 3.8 Charon, clear",
+  "first_takes": 30,
+  "doubted": 0,
+  "said_twice": 0,
+  "failed": [],
+  "seconds": 49.1,
+  "hertz": [
+   117.5,
+   50.5,
+   234.4
+  ],
+  "doubts": []
+ }
+]

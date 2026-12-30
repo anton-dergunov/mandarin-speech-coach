@@ -47,17 +47,17 @@ Here a synthetic voice said `hào` for `hǎo` on purpose, and the page noticed. 
 
 ## Reference voices
 
-The page can say every phrase well, in nine voices. The loudspeaker at the top chooses one.
+The page can say every phrase well, in eleven voices. The loudspeaker at the top chooses one.
 
 ```bash
 uv sync --extra server --extra voice    # Python 3.12, for the voices on this computer
 ```
 
 - **Three voices run on this computer** ([Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), 330 MB, downloaded once) and send nothing.
-- **Six are Google's,** among them the one that [won a blind listening](experiments/reference-voice/README.md). They get **the text of the phrase**, never a recording. A phrase is sent when you play it, record it or choose it as an example, never while you type. Without a login a local voice speaks, and the page says so.
+- **Eight are Google's,** among them the one that [won a blind listening](experiments/reference-voice/README.md). They get **the text of the phrase**, never a recording. A phrase is sent when you play it, record it or choose it as an example, never while you type. Without a login a local voice speaks, and the page says so.
 - **Every phrase is made once** and kept in `data/references/`, about 22 KB each.
 
-Google's voices need a Google Cloud project with the Text-to-Speech API, which may cost money, and three variables, for example in an ignored `.env` that `uv run --env-file .env speech-coach serve` reads:
+Google's voices need a Google Cloud project with the Text-to-Speech API, and for Gemini 3.8 the Agent Platform API, which may cost money, and three variables, for example in an ignored `.env` that `uv run --env-file .env speech-coach serve` reads:
 
 ```bash
 SPEECH_COACH_GOOGLE_ACCOUNT=you@example.com

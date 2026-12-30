@@ -4,7 +4,8 @@ the app. It can be stopped at any time, and goes on where it was.
     uv run --env-file .env python experiments/phrases/record.py run --limit 15
     uv run python experiments/phrases/record.py report
 
-With `--slow` the same voices speak slowly, into `data/phrases-slow/`, with a limit of its own.
+With `--set` other recordings than those of the first two voices (`SETS`), each in a folder of its own.
+Several are made one after the other, and the limit counts them together.
 
 Under `data/phrases/`, which is ignored: `takes.jsonl` (every request that was paid for), `flac/`
 (every take, uncompressed), `check-qwen.jsonl` (what the recognizer heard) and `published.jsonl` (the
@@ -21,6 +22,7 @@ import threading
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable, Sequence
+from datetime import date
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -46,12 +48,25 @@ from mandarin_speech_coach.reference import (
 
 ROOT = Path(__file__).parents[2]
 OUTPUT = ROOT / "data/phrases"
-SLOW_OUTPUT = ROOT / "data/phrases-slow"
 STORE = ROOT / "data/references"
 RECOGNIZE = ROOT / "experiments/test-sets/recognize.py"
 VOICES = (voice_named("gemini-kore"), voice_named("gemini-charon"))
-SECOND = {"gemini-2.5-flash-tts": 0.00025, "gemini-3.1-flash-tts-preview": 0.0005}
-"""Dollars for a second of sound: 25 tokens, at $10 and $20 for a million."""
+SETS: dict[str, tuple[Path, tuple[ReferenceVoice, ...]]] = {
+    "clear": (OUTPUT, VOICES),
+    "slow": (ROOT / "data/phrases-slow", SLOW_VOICES),
+    "clear-3.8": (
+        ROOT / "data/phrases-3.8",
+        (voice_named("gemini-3.8-charon"), voice_named("gemini-3.8-vindemiatrix")),
+    ),
+}
+"""Two voices each. Google counts by model, so more at once would only be refused more often."""
+SECOND = {
+    "gemini-2.5-flash-tts": 0.00025,
+    "gemini-3.1-flash-tts-preview": 0.0005,
+    "gemini-3.8-flash-tts": 0.000225 if date.today() < date(2027, 1, 1) else 0.00045,
+}
+"""Dollars for a second of sound: 25 tokens, at $10 and $20 for a million, and for 3.8 at $9 until the
+end of 2026 and $18 after it."""
 REQUEST = 0.0001
 """Dollars for the text and the direction, rounded up."""
 LOST = 0.002
@@ -59,6 +74,8 @@ LOST = 0.002
 TAKES = 3
 PAUSE = 7.0
 """Seconds from one request of a voice to the next. Google's limit is counted per minute and model."""
+PAUSES = {"gemini-3.8-flash-tts": 10.0}
+"""For a model with another limit: about 12 requests a minute, which two voices share."""
 WAIT = (30.0, 600.0)
 """Seconds after a refusal, doubled each time, and the most."""
 GIVE_UP = 15
@@ -159,7 +176,7 @@ class Takes:
                 if row["take"]
                 and not row["wrong"]
                 and row["id"] not in self.heard
-                and voice in (None, voice_named(row["voice"]))
+                and (voice is None or row["voice"] == voice.id)
             ]
 
     def hear(self, found: dict[str, str]) -> None:
@@ -254,6 +271,7 @@ def record(
 
     def voice_thread(voice: ReferenceVoice) -> None:
         refusals = 0
+        pause_after = PAUSES.get(voice.model, PAUSE)
         while not stop.is_set():
             # What the other voice is saying now is not in the ledger yet, and costs under a cent.
             if takes.spent + 0.02 > limit:
@@ -274,7 +292,7 @@ def record(
                     return halt(str(error))
                 if error.status == 400:
                     takes.refused(phrase, voice, str(error))
-                    wait(PAUSE)
+                    wait(pause_after)
                     continue
                 if error.status is None:
                     takes.lost(phrase, voice)
@@ -287,7 +305,7 @@ def record(
                 continue
             refusals = 0
             takes.add(phrase, voice, samples)
-            wait(max(0.0, PAUSE - (time.monotonic() - began)))
+            wait(max(0.0, pause_after - (time.monotonic() - began)))
 
     def guarded(voice: ReferenceVoice) -> None:
         try:
@@ -441,32 +459,37 @@ def _lines(path: Path) -> list[dict[str, Any]]:
     return found
 
 
-def recorded(slow: bool = False) -> Takes:
+def recorded(name: str = "clear") -> Takes:
     """Of the whole collection."""
-    folder, voices = (SLOW_OUTPUT, SLOW_VOICES) if slow else (OUTPUT, VOICES)
+    folder, voices = SETS[name]
     return Takes(folder, STORE, [one.text for one in collection()], voices)
 
 
 def main(arguments: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("stage", choices=("run", "report"))
-    parser.add_argument("--slow", action="store_true", help="the slow recordings")
-    parser.add_argument("--limit", type=float, help="dollars, of all runs of this kind together")
+    parser.add_argument("--set", nargs="+", default=["clear"], choices=SETS, dest="sets")
+    parser.add_argument("--limit", type=float, help="dollars, of all runs of these sets together")
     parser.add_argument("--trial", type=int, help="only so many phrases, short and long ones")
     given = parser.parse_args(arguments)
     if given.stage == "run" and given.limit is None:
         parser.error("run needs a --limit in dollars")
-    takes = recorded(given.slow)
     if given.stage == "report":
-        return report(takes)
-    if given.trial:
-        takes.phrases = trial(takes, given.trial)
+        for name in given.sets:
+            report(recorded(name))
+        return
     google_voices.login.headers()  # a wrong login ends it here, before anything is sent
-    print(f"{time.strftime('%H:%M')} {summary(takes)}", flush=True)
-    hear = partial(recognize, folder=takes.folder / "check")
-    reason = record(takes, given.limit, speak, hear, say=lambda text: print(text, flush=True))
-    print(f"{time.strftime('%H:%M')} {reason or 'Done.'}", flush=True)
-    sys.exit(1 if reason else 0)
+    for name in given.sets:
+        takes = recorded(name)
+        if given.trial:
+            takes.phrases = trial(takes, given.trial)
+        others = sum(recorded(one).spent for one in given.sets if one != name)
+        hear = partial(recognize, folder=takes.folder / "check")
+        print(f"{time.strftime('%H:%M')} {summary(takes)}", flush=True)
+        say = partial(print, flush=True)
+        if reason := record(takes, given.limit - others, speak, hear, say=say):
+            sys.exit(f"{time.strftime('%H:%M')} {reason}")
+    print(f"{time.strftime('%H:%M')} Done.", flush=True)
 
 
 if __name__ == "__main__":

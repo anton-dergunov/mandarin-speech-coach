@@ -91,6 +91,33 @@ def test_only_a_told_voice_gets_pinyin_and_only_gemini_a_direction():
     assert "modelName" not in wavenet["voice"]
 
 
+def test_the_newest_gemini_gets_the_direction_apart_from_the_text(monkeypatch):
+    sent = []
+    wav = io.BytesIO()
+    with wave.open(wav, "wb") as file:
+        file.setparams((1, 2, RATE, 0, "NONE", ""))
+        file.writeframes(SOUND.tobytes())
+    data = {"inlineData": {"data": base64.b64encode(wav.getvalue()).decode()}}
+    answers = [{"candidates": [{"content": {"parts": [data]}}]}, {"candidates": [{}]}]
+
+    def post(url, headers, json, timeout):
+        sent.append((url, json))
+        return httpx.Response(200, json=answers.pop(0))
+
+    monkeypatch.setattr(httpx, "post", post)
+    monkeypatch.setattr(google_voices.login, "headers", lambda: {"x-goog-user-project": "ours"})
+    given = ("你好", parse_phrase("你好"), None, "Kore", "gemini-3.8-flash-tts", "Slowly.")
+
+    assert np.array_equal(google_voices.speak(*given), SOUND)
+    url, body = sent[0]
+    assert "/projects/ours/" in url and "gemini-3.8-flash-tts:" in url
+    assert body["contents"][0]["parts"] == [
+        {"text": "你好", "speechMetadata": {"style": "Slowly."}}
+    ]
+    with pytest.raises(VoiceError, match="without sound"):
+        google_voices.speak(*given)
+
+
 def test_kokoro_gets_signs_with_words_and_pauses():
     pytest.importorskip("misaki.zh_frontend")
     syllables = parse_phrase("你好，我吃四个")
@@ -147,22 +174,28 @@ def test_what_was_paid_for_is_still_found(references, voice, id):
 
 
 def test_a_slow_recording_is_another_one_with_its_own_direction(references, monkeypatch):
-    slow = voice_named("gemini-kore-slow")
+    slow = voice_named("gemini-3.8-charon-slow")
     asked = []
     monkeypatch.setattr(google_voices, "speak", lambda *given: asked.append(given[-1]))
 
     speak("你好", parse_phrase("你好"), slow)
-    speak("你好", parse_phrase("你好"), GEMINI)
+    speak("你好", parse_phrase("你好"), voice_named("gemini-3.8-charon"))
 
     assert asked == [google_voices.SLOW_PROMPT, google_voices.PROMPT]
     assert references.get("你好", slow).voice == slow.id
-    assert references.get("你好", slow).id != references.get("你好", GEMINI).id
+    assert (
+        references.get("你好", slow).id
+        != references.get("你好", voice_named("gemini-3.8-charon")).id
+    )
 
 
 def test_a_slow_word_may_be_said_twice(references, speaker):
     speaker.sound = np.tile(SOUND, 5)  # 水果 took Kore 5.05 seconds
 
-    assert references.get("水果", voice_named("gemini-kore-slow")).voice == "gemini-kore-slow"
+    assert (
+        references.get("水果", voice_named("gemini-3.8-charon-slow")).voice
+        == "gemini-3.8-charon-slow"
+    )
     with pytest.raises(VoiceError):  # the local voice, which is asked next, says no more
         references.get("水果", GEMINI)
 

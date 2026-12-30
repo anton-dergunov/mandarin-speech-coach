@@ -1,0 +1,350 @@
+[
+ {
+  "part": "man, clear",
+  "phrase": "在哪儿付钱？",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-charon": 5,
+   "gemini-3.8-charon-clear": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "这里",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-erinome-clear": 5,
+   "gemini-3.8-vindemiatrix-clear": 3,
+   "gemini-kore": 5,
+   "gemini-3.8-zh-cn-techagent-1-clear": 3,
+   "gemini-3.8-leda-clear": 2,
+   "gemini-3.8-kore-clear": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "床",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-erinome-clear": 5,
+   "gemini-3.8-vindemiatrix-clear": 5,
+   "gemini-kore": 4,
+   "gemini-3.8-leda-clear": 3,
+   "gemini-3.8-kore-clear": 5,
+   "gemini-3.8-zh-cn-techagent-1-clear": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "两公里",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-kore-clear": 5,
+   "gemini-3.8-erinome-clear": 5,
+   "gemini-3.8-vindemiatrix-clear": 5,
+   "gemini-3.8-zh-cn-techagent-1-clear": 3,
+   "gemini-3.8-leda-clear": 5,
+   "gemini-kore": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, clear",
+  "phrase": "闪电",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-charon": 4,
+   "gemini-3.8-charon-clear": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, slow",
+  "phrase": "有",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-charon-slow": 5,
+   "gemini-charon-slow": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "我每天吃很多蔬菜",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-kore-clear": 4,
+   "gemini-3.8-vindemiatrix-clear": 5,
+   "gemini-3.8-leda-clear": 3,
+   "gemini-3.8-erinome-clear": 4,
+   "gemini-3.8-zh-cn-techagent-1-clear": 3,
+   "gemini-kore": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, slow",
+  "phrase": "欲穷千里目，更上一层楼",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-charon-slow": 5,
+   "gemini-3.8-charon-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "我每天吃很多蔬菜",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-vindemiatrix-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 5,
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-erinome-slow": 4,
+   "gemini-3.8-leda-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "孩子",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-vindemiatrix-slow": 5,
+   "gemini-3.8-erinome-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 5,
+   "gemini-3.8-leda-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "意见",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-vindemiatrix-clear": 5,
+   "gemini-3.8-erinome-clear": 5,
+   "gemini-3.8-leda-clear": 5,
+   "gemini-3.8-zh-cn-techagent-1-clear": 4,
+   "gemini-3.8-kore-clear": 3,
+   "gemini-kore": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "图",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 5,
+   "gemini-3.8-leda-slow": 5,
+   "gemini-3.8-vindemiatrix-slow": 4,
+   "gemini-3.8-erinome-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, clear",
+  "phrase": "欲穷千里目，更上一层楼",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-charon-clear": 4,
+   "gemini-charon": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "这里",
+  "repeat": true,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-erinome-clear": 5,
+   "gemini-3.8-leda-clear": 3,
+   "gemini-kore": 5,
+   "gemini-3.8-kore-clear": 4,
+   "gemini-3.8-vindemiatrix-clear": 4,
+   "gemini-3.8-zh-cn-techagent-1-clear": 3
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, slow",
+  "phrase": "这一课很难",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-charon-slow": 5,
+   "gemini-charon-slow": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "两公里",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-erinome-slow": 5,
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-leda-slow": 5,
+   "gemini-3.8-vindemiatrix-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "师傅，还有多远？",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-erinome-slow": 4,
+   "gemini-3.8-vindemiatrix-slow": 5,
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-leda-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "高",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-vindemiatrix-slow": 5,
+   "gemini-3.8-kore-slow": 3,
+   "gemini-3.8-leda-slow": 5,
+   "gemini-3.8-erinome-slow": 5,
+   "gemini-3.8-zh-cn-techagent-1-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, slow",
+  "phrase": "拿着",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-charon-slow": 3,
+   "gemini-3.8-charon-slow": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, clear",
+  "phrase": "词",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-charon-clear": 5,
+   "gemini-charon": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "man, clear",
+  "phrase": "在哪儿付钱？",
+  "repeat": true,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-charon-clear": 3,
+   "gemini-charon": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, clear",
+  "phrase": "床",
+  "repeat": true,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-vindemiatrix-clear": 5,
+   "gemini-3.8-leda-clear": 3,
+   "gemini-kore": 4,
+   "gemini-3.8-kore-clear": 5,
+   "gemini-3.8-zh-cn-techagent-1-clear": 5,
+   "gemini-3.8-erinome-clear": 5
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ },
+ {
+  "part": "women, slow",
+  "phrase": "礼物",
+  "repeat": false,
+  "status": "done",
+  "marks": {
+   "gemini-3.8-leda-slow": 4,
+   "gemini-3.8-kore-slow": 5,
+   "gemini-3.8-erinome-slow": 2,
+   "gemini-3.8-zh-cn-techagent-1-slow": 4,
+   "gemini-3.8-vindemiatrix-slow": 4
+  },
+  "wrong": [],
+  "apart": [],
+  "note": null
+ }
+]

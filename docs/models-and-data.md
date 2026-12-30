@@ -81,14 +81,19 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 ### Google's voices
 
-[Chosen by ear](../experiments/reference-voice/README.md) on 29 December 2026. [Prices](https://cloud.google.com/text-to-speech/pricing) of the same day:
+[Chosen by ear](../experiments/reference-voice/README.md) on 29 December 2026. [Prices](https://cloud.google.com/text-to-speech/pricing) and [retirement dates](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts) of 30 December 2026:
 
 | Voices | Told our pinyin | Price |
 | --- | --- | --- |
-| **Gemini 3.1 Flash (preview), "Charon", the default** | no | no free use; $20 for a million tokens of sound, which is about $0.03 a minute |
-| Gemini 2.5 Flash, "Kore" | no | no free use; half of that |
+| **Gemini 3.8 Flash,** "Vindemiatrix" and "Charon" | no | no free use; $9 for a million tokens of sound until the end of 2026, then $18 |
+| **Gemini 3.1 Flash (preview), "Charon", the default** | no | no free use; $20 for a million tokens of sound, which is about $0.03 a minute. **Retired on 28 February 2027** |
+| Gemini 2.5 Flash, "Kore" | no | no free use; half of that. Retired on 15 June 2027 |
 | WaveNet A and C | yes | 4 million characters a month free, then $4 for a million |
 | Chirp 3 HD, "Kore" and "Charon" | no: told, it [adds syllables](../experiments/reference-voice/README.md#chirp-3-must-not-be-told-the-pinyin) | 1 million characters a month free, then $30 for a million |
+
+- **What is recorded keeps playing** when Google retires a model. Only new phrases need another voice.
+- **Gemini 3.8 is not in the Text-to-Speech API** but in the [Agent Platform API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/overview), with the same login. The direction has a field of its own there. About 12 requests a minute pass.
+- **Its library of 2,150 voices has one woman and one man from China;** all others are general or for other languages. [Compared](../experiments/slow-speech/README.md#a-newer-model) with the general ones, she was not the best.
 
 We found no ready model that writes pinyin with tones and may be used in an app; `snu-nia-12` has no licence. The nearest research: [phonological features with wav2vec2](https://arxiv.org/abs/2606.22022) (2026, [code](https://github.com/Evanchan1923/MDD_SpeechAttribute)) and
 [HuBERT with pitch](https://arxiv.org/abs/2406.04595) (2024). Both train on native speech only and test on LATIC, where [wrong tones are not marked](#speech-of-learners). Both reject about a quarter of the sounds that were right, far too many for a learner.

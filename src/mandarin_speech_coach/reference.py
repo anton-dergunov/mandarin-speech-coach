@@ -88,6 +88,10 @@ VOICES = (
             119.8, 51.5, 280.0),
     _google("gemini-kore", "Gemini 2.5 Kore", "woman", "gemini-2.5-flash-tts", "Kore",
             184.8, 84.5, 379.3),
+    _google("gemini-3.8-vindemiatrix", "Gemini 3.8 Vindemiatrix", "woman", "gemini-3.8-flash-tts",
+            "Vindemiatrix", 167.1, 73.2, 344.7),
+    _google("gemini-3.8-charon", "Gemini 3.8 Charon", "man", "gemini-3.8-flash-tts", "Charon",
+            117.5, 50.5, 234.4),
     _kokoro("kokoro-052", "Kokoro 52", "man", "zm_052", 142.7, 64.7, 273.1),
     _kokoro("kokoro-029", "Kokoro 29", "man", "zm_029", 104.9, 51.7, 173.4),
     _google("wavenet-c", "WaveNet C", "man", "wavenet", "cmn-CN-Wavenet-C", 118.6, 50.0, 249.9),
@@ -111,10 +115,10 @@ def _slowly(id: str, *hertz: float) -> ReferenceVoice:
 
 
 SLOW_VOICES = (
-    _slowly("gemini-charon", 112.0, 50.0, 269.8),
-    _slowly("gemini-kore", 178.0, 81.2, 402.8),
+    _slowly("gemini-3.8-charon", 108.8, 50.0, 246.8),
+    _slowly("gemini-3.8-vindemiatrix", 168.3, 76.6, 354.3),
 )
-"""The same speakers asked to speak slowly, which makes them lower. Not for the choice on the page:
+"""The same speakers asked to speak slowly, which moves their range. Not for the choice on the page:
 only recordings made in advance have been checked."""
 
 Speak = Callable[[str, Sequence[PhraseSyllable], ReferenceVoice], np.ndarray]

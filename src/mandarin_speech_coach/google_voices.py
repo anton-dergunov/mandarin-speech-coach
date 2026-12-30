@@ -16,6 +16,12 @@ from mandarin_speech_coach.google_login import GoogleLogin
 from mandarin_speech_coach.phrase import PhraseSyllable
 
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
+AGENT_URL = (
+    "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global"
+    "/publishers/google/models/{model}:generateContent"
+)
+"""For Gemini 3.8, which the address above does not know."""
+AGENT_MODELS = "gemini-3.8"
 RATE = 24_000
 PROMPT = (
     "Say this in standard Mandarin Chinese, clearly and naturally, "
@@ -43,14 +49,24 @@ def speak(
     """Sound of 16 bits at ``RATE``. Without ``said`` the voice reads the characters itself."""
     import httpx
 
-    body = request(phrase, syllables, said, name, model, prompt)
+    agent = model.startswith(AGENT_MODELS)
+    if agent:
+        body = agent_request(phrase, name, prompt)
+    else:
+        body = request(phrase, syllables, said, name, model, prompt)
     for last in (False, True):
         try:
-            answer = httpx.post(URL, headers=login.headers(), json=body, timeout=30)
+            headers = login.headers()
+            project = headers["x-goog-user-project"]
+            url = AGENT_URL.format(project=project, model=model) if agent else URL
+            answer = httpx.post(url, headers=headers, json=body, timeout=30)
         except httpx.HTTPError as error:
             raise VoiceError("Google does not answer.") from error
         if answer.is_success:
-            return _samples(base64.b64decode(answer.json()["audioContent"]))
+            found = answer.json()
+            return _samples(
+                base64.b64decode(_agent_sound(found) if agent else found["audioContent"])
+            )
         detail = _detail(answer)
         # A Gemini voice now and then refuses words that it says a moment later.
         passing = answer.status_code in (429, 500, 503) or "usage guidelines" in detail
@@ -76,6 +92,24 @@ def request(
     # The uncompressed original: Google's own MP3 is audibly worse, and costs the same.
     sound = {"audioEncoding": "LINEAR16", "sampleRateHertz": RATE}
     return {"input": given, "voice": voice, "audioConfig": sound}
+
+
+def agent_request(phrase: str, name: str, prompt: str) -> dict[str, Any]:
+    """The direction has a field of its own, so that it is not read aloud."""
+    part = {"text": phrase, "speechMetadata": {"style": prompt}}
+    voice = {"voiceConfig": {"voice": name}}
+    return {
+        "contents": [{"role": "user", "parts": [part]}],
+        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": voice},
+    }
+
+
+def _agent_sound(answer: dict[str, Any]) -> str:
+    try:
+        return str(answer["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    except (KeyError, IndexError) as error:
+        # As if it had refused the phrase: asking again at once would give the same.
+        raise VoiceError("Google answers without sound.", 400) from error
 
 
 def ssml(syllables: Sequence[PhraseSyllable], said: Sequence[str]) -> str:

@@ -20,7 +20,7 @@
 - **A second program agrees,** if it hears several recordings at once: Whisper doubts 48 of 2,167 short ones and 35 of 3,978 longer ones ([below](#whisper-as-a-second-check)).
 - **Google's limits:** 145 requests were refused (429), nearly all of Kore's model, and 57 of Charon's had no answer within 30 seconds, often several in a row. All went through later.
 
-Every phrase of the [collection](../../src/mandarin_speech_coach/data/phrases.txt) is said by both Gemini voices, Kore and Charon, clearly and at their normal pace. [Slow ones](#slow-recordings) are being made in the same way.
+Every phrase of the [collection](../../src/mandarin_speech_coach/data/phrases.txt) is said by both Gemini voices, Kore and Charon, clearly and at their normal pace. [Slow ones, and new voices,](#slow-recordings-and-a-newer-model) are made in the same way.
 
 ## How a recording reaches the app
 
@@ -79,23 +79,23 @@ Each question has two other voices to compare with, and the other Gemini voice u
 - **What failed three times and was not rejected is in the app too,** 18 recordings: the take that the owner chose, otherwise the first.
 - **The notes were read by hand.** [`decisions.json`](decisions.json) says what each means. The stage stops at a note that nobody has read yet.
 
-## Slow recordings
+## Slow recordings, and a newer model
 
-**Status: a trial of 30 phrases is recorded, the whole run is not started.** The owner decided on 30 December 2026 to have every phrase said slowly by both voices, with the direction `gentle` of the [pilot](../slow-speech/README.md). Two voices, so that the other one can be heard where one is wrong.
+**Status: the trials are recorded, the whole run is not started.** Charon and Vindemiatrix of Gemini 3.8 say every phrase twice: slowly, with the direction `gentle` of the [pilot](../slow-speech/README.md), and at the normal pace like the recordings above, which stay. [Why these two](../slow-speech/README.md#a-newer-model). Two voices, so that the other one can be heard where one is wrong.
 
-The trial has 10 phrases of one syllable, 10 of two and 10 longer ones, chosen at random. It took 5 minutes and $0.08.
+**The first trial, with Kore of 2.5 and Charon of 3.1, changed the voices.** Of 30 first takes Qwen doubted 6 by Kore and 1 by Charon. She said 床 twice in all three takes, and made up a sentence after 孩子.
 
-| | Kore | Charon |
-| --- | ---: | ---: |
-| Times as long as the clear recording: one, two, more syllables | 1.7, 2.2, 1.8 | 1.1, 1.2, 1.4 |
-| First takes doubted by Qwen | 6 of 30 | 1 of 30 |
-| Of these, said twice | 3 | 0 |
-| Not heard as written in three takes | 3 | 0 |
-| **Estimate for all 3,267 phrases** | **$3.60** | **$4.40** |
+45 random phrases by each voice of 3.8, those of one, two and more syllables equally often:
 
-- **Kore's faults are all in short words.** It says 床 twice in all three takes, and the third take of 词 too. After 孩子 it made up a sentence. All ten longer phrases were right at once.
-- **Charon hardly slows down single words.**
-- **Time:** about 9 hours, because Google's limit counts requests, not seconds.
+| | Charon, slow | Vindemiatrix, slow | Charon, clear | Vindemiatrix, clear |
+| --- | ---: | ---: | ---: | ---: |
+| First takes doubted by Qwen | 1 | 2 | 2 | 3 |
+| Said twice | 0 | 0 | 0 | 0 |
+| Never heard as written | 0 | 0 | 0 | 0 |
+| Estimate for all 3,267 phrases, at the price of December 2026 | $2.05 | $2.30 | $1.70 | $1.80 |
+
+- **Together about $8 and 19 to 22 hours.** Google lets about 12 requests a minute pass, for both voices together. From January 2027 the sound costs twice as much.
+- **The doubts are mostly 词 and 图,** which Qwen hears as 此 and 土, the same sound in another tone, also from other voices. That may be a weakness of Qwen.
 
 **Is a word that was said twice noticed?** 100 clear recordings were put twice in a row, with a pause of 0.35 seconds:
 
@@ -106,7 +106,7 @@ The trial has 10 phrases of one syllable, 10 of two and 10 longer ones, chosen a
 | three and more | 20 of 20 | 17 of 20 |
 | Blamed among 100 single ones | not tried | 0 |
 
-So Qwen finds repetitions during the run, and doubted the other two as well. Whisper stays the second check for wrong words. In the trial it called one more word repeated, Kore's 西方, but its length speaks against that.
+So Qwen finds repetitions during the run, and doubted the other two as well. Whisper stays the second check for wrong words. In Kore's trial it called one more word repeated, 西方, but its length speaks against that.
 
 **A wrong sound can pass both:** in the pilot the owner heard a wrong last syllable in Kore's 你叫什么名字？, and both programs wrote it down as correct.
 
@@ -121,7 +121,8 @@ So Qwen finds repetitions during the run, and doubted the other two as well. Whi
 uv run --env-file .env python experiments/phrases/record.py run --limit 15   # --trial 30 for a trial
 uv run python experiments/phrases/record.py report
 uv run python experiments/phrases/joined.py --syllables 1 2               # and 3 99
-uv run --env-file .env python experiments/phrases/record.py run --slow --limit 11   # also report --slow, joined.py --slow
+uv run --env-file .env python experiments/phrases/record.py run --set slow clear-3.8 --limit 11
+uv run python experiments/phrases/joined.py --set slow                   # and clear-3.8
 uv run --env-file .env python experiments/phrases/listen_task.py record  # the voices to compare with
 uv run --env-file .env python experiments/phrases/listen_task.py build   # then push, and pull
 uv run python experiments/phrases/listen_task.py marks                   # what the app plays and marks

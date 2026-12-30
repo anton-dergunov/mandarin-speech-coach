@@ -2,7 +2,7 @@
 
     uv run python experiments/phrases/joined.py                    # every take that the app has
     uv run python experiments/phrases/joined.py --syllables 1 2
-    uv run python experiments/phrases/joined.py --slow             # the slow recordings
+    uv run python experiments/phrases/joined.py --set slow         # or clear-3.8
 
 Alone, a single syllable gives Whisper too little to go by: it wrote "Punk" for 胖. Joined in random
 order, with a pause between them, it mostly writes the right sounds, and the order gives no hint what a
@@ -25,7 +25,7 @@ import torchaudio
 from hearing import number, without_r
 from opencc import OpenCC
 from pypinyin import Style, pinyin
-from record import OUTPUT, RECOGNIZE, Takes, read, recorded, write
+from record import OUTPUT, RECOGNIZE, SETS, Takes, read, recorded, write
 
 from mandarin_speech_coach.audio import SAMPLE_RATE
 from mandarin_speech_coach.phrase import parse_phrase
@@ -244,12 +244,12 @@ def published(takes: Takes) -> list[Clip]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("--syllables", type=int, nargs=2, default=(1, 99), metavar=("FROM", "TO"))
-    parser.add_argument("--slow", action="store_true", help="the slow recordings")
+    parser.add_argument("--set", default="clear", choices=SETS, dest="name")
     given = parser.parse_args()
-    takes = recorded(given.slow)
+    takes = recorded(given.name)
     low, high = given.syllables
     clips = [one for one in published(takes) if low <= len(parse_phrase(one.phrase)) <= high]
-    found = check(clips, f"{'slow' if given.slow else 'takes'}-{low}-{high}")
+    found = check(clips, f"{'takes' if given.name == 'clear' else given.name}-{low}-{high}")
     doubted = [one for one in clips if one.id in found and not found[one.id].good]
     print(f"{len(doubted)} of {len(found)} doubted")
     for one in doubted:

@@ -1,0 +1,158 @@
+{
+ "question": "Which voice of a newer Gemini says short words slowly without the faults of Kore of Gemini 2.5?",
+ "written_before_any_recording": "30 December 2026",
+ "direction": "gentle",
+ "voices": [
+  [
+   "gemini-3.8-flash-tts",
+   "Kore",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "zh-cn-techagent-1",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "Erinome",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "Sulafat",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "Vindemiatrix",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "Leda",
+   "woman"
+  ],
+  [
+   "gemini-3.8-flash-tts",
+   "Charon",
+   "man"
+  ],
+  [
+   "gemini-3.1-flash-tts-preview",
+   "Kore",
+   "woman"
+  ]
+ ],
+ "rules": {
+  "phrases": "the 30 of the trial in experiments/phrases, which were chosen at random before any voice had said them",
+  "out": "a voice of which Qwen3-ASR doubts more than 3 of the 30 first takes, or any phrase in all three takes",
+  "then": "the owner chooses by ear among those that are left"
+ },
+ "limit_dollars": 0.5,
+ "phrases": [
+  "请",
+  "床",
+  "炒",
+  "词",
+  "图",
+  "有",
+  "心",
+  "狼",
+  "修",
+  "高",
+  "礼物",
+  "这里",
+  "意见",
+  "西方",
+  "钻石",
+  "再见",
+  "永远",
+  "孩子",
+  "拿着",
+  "闪电",
+  "我每天吃很多蔬菜",
+  "在哪儿付钱？",
+  "打雷了",
+  "这一课很难",
+  "两公里",
+  "她唱得很好",
+  "我在门口，穿蓝色外套",
+  "舒舒服服",
+  "欲穷千里目，更上一层楼",
+  "师傅，还有多远？"
+ ],
+ "listening": {
+  "written_before_any_listening": "30 December 2026",
+  "left_out": "Sulafat, by the rule `out`. Kore of 3.1, because Google retires that model on 28 February 2027, so she could not say new phrases",
+  "parts": [
+   {
+    "name": "women, slow",
+    "clear": false,
+    "voices": [
+     "Kore",
+     "zh-cn-techagent-1",
+     "Erinome",
+     "Vindemiatrix",
+     "Leda"
+    ],
+    "present": null,
+    "phrases": [
+     2,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "women, clear",
+    "clear": true,
+    "voices": [
+     "Kore",
+     "zh-cn-techagent-1",
+     "Erinome",
+     "Vindemiatrix",
+     "Leda"
+    ],
+    "present": "gemini-kore",
+    "phrases": [
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "name": "man, slow",
+    "clear": false,
+    "voices": [
+     "Charon"
+    ],
+    "present": "gemini-charon-slow",
+    "phrases": [
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "name": "man, clear",
+    "clear": true,
+    "voices": [
+     "Charon"
+    ],
+    "present": "gemini-charon",
+    "phrases": [
+     1,
+     1,
+     2
+    ]
+   }
+  ],
+  "about_parts": "`present` is the voice as we have it now. `phrases` counts those of one syllable, of two and of more, chosen at random",
+  "repeated_screens": 3,
+  "rules": {
+   "woman": "the highest average mark over slow and clear together. If the lead is smaller than the average difference between the owner's marks on repeated screens, the owner decides freely among the first ones",
+   "clear_again": "the clear phrases are recorded again if the new voice is not marked lower than the present one by more than that difference, because the present models are retired in 2027"
+  }
+ },
+ "seed": 20261231
+}
