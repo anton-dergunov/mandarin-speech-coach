@@ -4,7 +4,7 @@
 
 **Decision: the library's rules stay, now with more words to split by.** On 7,982 sentences that no rule was made from, the tone that the speaker used is among the accepted ones for **98.6%** of the syllables (95% interval 98.6 to 98.7). More than one tone is accepted for 3.9% of them. The target was 97% and at most 5%.
 
-**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only. A last change, to [doubled adjectives](#doubled-adjectives), was not scored on them again: it touches 29 of their 129,783 syllables, so it can move no share by more than 0.02 points. Neither was [a correction for 不是](#words-that-meet), which occurs about 90 times in all sentences.
+**These sentences were scored three times.** The rules changed twice after the first time, because of [mistakes in everyday phrases](#words-that-meet) that the score had not shown. Both changes were chosen on such phrases and the working sentences only. A last change, to [doubled adjectives](#doubled-adjectives), was not scored on them again: it touches 29 of their 129,783 syllables, so it can move no share by more than 0.02 points. Neither was [a correction for 不是](#words-that-meet), which occurs about 90 times in all sentences, nor were the [characters with several readings](#characters-with-several-readings) of 30 December, which touch 75 syllables.
 
 **That holds for one professional speaker from the north, reading.** Other voices, southern ones above all, use fewer neutral tones.
 
@@ -58,14 +58,14 @@ The working sentences gave nearly the same, 98.7% and 3.9%, so the rules do not 
 
 ### What is still wrong
 
-437 of the 32,892 working syllables, sorted by a program:
+427 of the 32,892 working syllables, sorted by a program:
 
 | Kind | Syllables | Example |
 | --- | ---: | --- |
 | Neutral or not | 175 | 父亲 with a neutral 亲; 十 inside a number, 五十七 |
-| Another reading of the character | 132 | 血 as `xiě`, 长 as `cháng` |
+| Another reading of the character | 123 | 血 as `xiě`, 长 as `cháng` |
 | Second or third | 93 | A third tone kept before a third, probably at a small pause |
-| 一 and 不 | 22 | 一 as a plain number: 一加一 |
+| 一 and 不 | 21 | 一 as a plain number: 一加一 |
 | A tone that no dictionary gives | 15 | Names, slips, or mistakes in the labels |
 
 ## Words that meet
@@ -81,7 +81,8 @@ In 今天天气很好 the library once accepted a neutral tone for the 天 of �
 | Second round | 441 | 97.1% | 3.9% |
 | Third round | 440 | 97.1% | 3.9% |
 | With doubled adjectives | 439 | 97.1% | 3.9% |
-| **Now, with 不是 corrected** | **437** | **97.1%** | **3.9%** |
+| With 不是 corrected | 437 | 97.1% | 3.9% |
+| **Now, with [characters of several readings](#characters-with-several-readings)** | **427** | **97.1%** | **3.8%** |
 
 - **More words alone make it worse.** 朋友圈 as one word hides 朋友 with its neutral 友. So the new list, 65,740 words of two or three characters, only says where words end, and readings are still looked up without it.
 - **A verb is repeated before its object too:** 皱皱眉 is 皱 and 皱眉. The rule for 想想 now covers it.
@@ -98,6 +99,23 @@ In 今天天气很好 the library once accepted a neutral tone for the 天 of �
 - **Checked against CC-CEDICT,** which lists 114 such words whose AB we know: AB gives its reading for 111. The other three, such as 吱吱嘎嘎, are listed as a whole, so they stay right.
 - **A neutral B gets its full tone back:** 大方 is `dà fang`, but 大大方方 ends in `fāng fāng`, as CC-CEDICT writes it. The second A may be neutral, as [described](https://mangolanguages.com/resources/learn/grammar/mandarin-chinese/how-to-use-reduplications-in-mandarin-chinese) for `piàopiao`.
 - **爸爸妈妈 is not a doubled 爸妈:** where AA is a word with the same reading and a neutral second syllable, nothing changes.
+
+### Characters with several readings
+
+30 of the 3,267 [phrases to practise](../phrases/README.md) had a wrong reading, one each. They were found on 30 December 2026 by reading a list of all characters with several readings. The corpus had hardly shown them: it is news and blogs, and nobody plays the guitar there.
+
+| Cause | Examples | Correction |
+| --- | --- | --- |
+| Two words read as one | 说中文 with 说中 `zhòng`, 没收到 with 没收 `mò`, 做作业 with 做作 | These words end before certain characters |
+| A rare word of CC-CEDICT | 都会 as "metropolis" `dū`, 过得, 照得, 那是 | The list says what they mean today |
+| A character as a word of its own | 弹, 切, 教, 佛, 尽, 拽 | The reading of CC-CEDICT with the fitting meaning |
+| The same, where its neighbours decide | 量一下, 待一会儿, 睡不着, 睡好觉, 多长时间, 得找人 | Small rules |
+
+- **No general rule was better.** Cutting words from the right where both ways are equal, reading only inside our own words, and the words of `jieba` each corrected some phrases and broke others, 睡觉, 有空位 and 还钱 among them. On the working sentences they made between 6 syllables fewer and 7 more wrong.
+- **得 and 吧 as particles no longer accept a full tone:** `dé` and `bā` are other words.
+- **哦 accepts two tones,** because CC-CEDICT has `ó` for surprise and `ò` for "I see".
+- **衣服还没干 is a makeshift.** 干 is "dry" only after a thing that can dry, from a short list.
+- **There are surely more.** [Plan 19](../../plans/19-check-the-texts.md) looks for them systematically.
 
 ## Exceptions to the 10% rule
 

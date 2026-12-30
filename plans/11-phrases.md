@@ -26,11 +26,7 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 - [ ] **Good before many.** Natural, useful, everyday words. A doubtful phrase is dropped, not kept for the count. No near copies of each other.
 - [ ] **Easy to hard,** in three steps, by a rule that can be written down: number of syllables, how common the words are (a word list with an open licence), and how many of the confusable sounds are in it.
 - [x] **One look by the owner,** by the English meanings: approved on 30 December 2026.
-- [ ] **Wrong readings of our library,** found by listing every character with two readings in the collection. The recordings are right, because Gemini reads the characters itself, but the pinyin on the page is not:
-  - 得 after a verb as `dé`: 时间过得真快, 雪下得很大, 看得见, 照得真好;
-  - words cut in the wrong place: 说中文 as 说中 (`zhòng`), 没收到 as 没收 (`mò`), 一切都会 as 都会 (`dū`), 啤酒吧 as 酒吧 (`bā`), 要多长时间 (`zhǎng`);
-  - single words: 睡不着 (`zháo`), 弹吉他 (`tán`), 还没干 (`gān`), 佛 (`fó`), 妻子 (neutral).
-  - Correct them with tests, and measure the rules again with [spoken tones](../experiments/spoken-tones/README.md). Then 照得真好 can be given to the app: its recordings are fine, only our reading made the check doubt them.
+- [x] **Wrong readings of our library,** found by listing every character with several readings in the collection: one in each of 30 phrases, corrected [with tests](../experiments/spoken-tones/README.md#characters-with-several-readings). The recordings were right all the time, because Gemini reads the characters itself. [Plan 19](19-check-the-texts.md) checks all texts systematically.
 - **The present model's missing characters do not matter for the choice** (the owner, 30 December 2026). It lacks many popular ones, such as 碗 and 蔬, and [Plan 09](09-pinyin-model.md) replaces it. Until then the page refuses such a phrase, so part C has to show it as one to listen to only.
 - [ ] **Words from Acervo,** read through its export, as a small test of whether the two belong together.
 
@@ -52,7 +48,7 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
   - If the voice changes, its range for the pitch curves has to be measured again.
   - Do not change `PROMPT` for the clear ones: their recordings would no longer be found.
 - [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones need a pace that the store can tell apart.
-- [ ] **Keep the uncompressed originals too,** as FLAC, about 2 GB, outside the app. These recordings cannot be made again for nothing. Opus for the app is about 0.6 GB.
+- [ ] **Keep the uncompressed originals too,** as FLAC, outside the app: 216 MB in `data/phrases/flac/`. These recordings cannot be made again for nothing.
 - [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.
 - [ ] **The owner listens to what is still rejected** (354 questions, the most doubtful first, published on 30 December 2026; `listen_task.py pull` fetches the answers, and then the chosen takes go into the store, and the ones rejected come out), in Goldset: the clip, the phrase with its pinyin, and, only after the answer, what the program heard. If there are too many, the check is too strict: look at that first. A few accepted clips are mixed in, to see what the check misses.
 - **Known limits of the check:**
@@ -65,7 +61,7 @@ About $100 is left, shared with the owner's other projects. **Limit: $40.** The 
 - [x] **Pilot with 30 phrases** in both voices: 4 cents, 2 of 60 first takes doubted, no refusal. The owner agreed to $15 for all clear recordings.
 - [x] **All of them,** for $5.37 in 8 hours, with [`record.py`](../experiments/phrases/README.md). The run can stop and continue, keeps to Google's limit, and uses only the login of the [README](../README.md#reference-voices).
   - **The limit is low:** about 8 recordings a minute, so 10,000 take about 21 hours. The quota says 5 a minute for `gemini-2.5-flash-tts` (`global_generate_content_requests_per_minute_per_project_per_base_model`), but about 8 pass. Charon's model records beside it at the same pace.
-- [ ] **A backup,** outside this computer.
+- [ ] **A backup,** outside this computer. The owner prefers git (30 December 2026), or else a disk at home, once the listening is done. The uncompressed originals are 216 MB. In this repository everybody who clones it would download them, for ever, so better in a repository of their own.
 - [ ] **Afterwards:** does the owner's free Gemini key, of another account, offer the same voice? How many requests a day, on what terms? Then single phrases could still be made for nothing.
 
 ### Learned from the first 181 recordings

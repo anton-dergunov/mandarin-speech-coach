@@ -21,8 +21,9 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 | [16 · Progress, and what to practise next](16-progress.md) | Planned | –; better after 11 | Claude | A week of use |
 | [17 · The owner's voice](17-the-owners-voice.md) | Planned | –; better after 08 and 11 | Claude | Record about 30 phrases |
 | [18 · Own voice and reference equally loud](18-equal-loudness.md) | Planned | – | Claude | 15 minutes of listening |
+| [19 · Check every Chinese text](19-check-the-texts.md) | Planned | – | Claude | At the end, for the open cases |
 
-**Order.** The app (11, 14, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. The guide in the app explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed.
+**Order.** The app (11, 14, 16) and the models (08, 09) do not depend on each other and can alternate, whenever there is time for one of them. 10 joins them. The guide in the app explains the sounds, 14 trains them, 11 has the phrases for it, and 16 says which ones to take. 17 checks the app on the owner's own voice and devices. 13 brings the app to the phone, once 09 shows how big and how good our own model is. 12 is a stopgap until 09, only if it is needed. 19 should come before the app is shown to others, and before many more phrases are written.
 
 Statuses: `Planned`, `Next`, `In progress`, `Blocked`, `Waiting` (for a stated reason), `Optional`, `Later`.
 

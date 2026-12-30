@@ -157,3 +157,63 @@ def test_a_neutral_syllable_is_written_without_its_full_tone():
     assert written("他不是") == "ta1 bu4 shi4"
     assert written("东西") == "dong1 xi5"
     assert written("东西", "11") == "dong1 xi1"  # east and west
+
+
+# Phrases of the collection that were read wrongly, with the readings of CC-CEDICT, and beside them
+# phrases with the same characters that must stay as they are.
+@pytest.mark.parametrize(
+    ("phrase", "pinyin"),
+    [
+        # Two words, not the word that the dictionary has for the same characters
+        ("你会说中文吗", "ni3 hui4 shuo1 zhong1 wen2 ma5"),
+        ("你说中了", "ni3 shuo1 zhong4 le5"),
+        ("我没收到短信", "wo3 mei2 shou1 dao4 duan3 xin4"),
+        ("手机被没收了", "shou3 ji1 bei4 mo4 shou1 le5"),
+        ("做作业", "zuo4 zuo4 ye4"),
+        ("来两瓶啤酒吧", "lai2 liang3 ping2 pi2 jiu3 ba5"),
+        ("那家啤酒吧", "na4 jia1 pi2 jiu3 ba1"),
+        ("一切都会好的", "yi1 qie4 dou1 hui4 hao3 de5"),
+        ("那是什么东西", "na4 shi4 shen2 me5 dong1 xi5"),
+        # 得 after a verb, and as "must" at the beginning
+        ("时间过得真快", "shi2 jian1 guo4 de5 zhen1 kuai4"),
+        ("照得真好", "zhao4 de5 zhen1 hao3"),
+        ("得找人来修", "dei3 zhao3 ren2 lai2 xiu1"),
+        ("得奖了", "de2 jiang3 le5"),
+        # A character as a word of its own
+        ("要多长时间", "yao4 duo1 chang2 shi2 jian1"),
+        ("长", "chang2"),
+        ("孩子长高了", "hai2 zi5 zhang3 gao1 le5"),
+        ("睡不着", "shui4 bu4 zhao2"),
+        ("睡得着吗", "shui4 de5 zhao2 ma5"),
+        ("门开着", "men2 kai1 zhe5"),
+        ("我会弹吉他", "wo3 hui4 tan2 ji2 ta1"),
+        ("子弹", "zi3 dan4"),
+        ("衣服还没干", "yi1 fu5 hai2 mei2 gan1"),
+        ("你在干什么", "ni3 zai4 gan4 shen2 me5"),
+        ("切", "qie1"),
+        ("一切", "yi1 qie4"),
+        ("教", "jiao1"),
+        ("佛", "fo2"),
+        ("拽住", "zhuai4 zhu4"),
+        ("白日依山尽", "bai2 ri4 yi1 shan1 jin4"),
+        ("尽快", "jin3 kuai4"),
+        ("我两天没睡好觉了", "wo3 liang3 tian1 mei2 shui4 hao3 jiao4 le5"),
+        ("我觉得很好", "wo3 jue2 de5 hen3 hao3"),
+        ("量一下体温", "liang2 yi1 xia4 ti3 wen1"),
+        ("质量很好", "zhi4 liang4 hen3 hao3"),
+        ("一个人待一会儿", "yi1 ge4 ren2 dai1 yi1 hui4 er5"),
+        ("期待", "qi1 dai4"),
+        ("很好哦", "hen3 hao3 o5"),
+    ],
+)
+def test_a_character_with_several_readings_gets_the_one_that_fits(phrase, pinyin):
+    assert " ".join(one.written for one in parse_phrase(phrase)) == pinyin
+
+
+def test_oh_may_be_surprised_or_understanding():
+    assert parse_phrase("哦，我懂了")[0].spoken == (2, 4)
+    assert parse_phrase("很好哦")[2].spoken == (NEUTRAL_TONE,)
+
+
+def test_a_particle_has_no_full_tone():
+    assert [one.spoken for one in parse_phrase("他过得很好")][2] == (NEUTRAL_TONE,)

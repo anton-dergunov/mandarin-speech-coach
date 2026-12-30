@@ -39,8 +39,8 @@ The speech and the measurement were right, and the expectation was wrong. A tool
 
 The library works them out from the text, without a model, in `tones.py`. Each syllable gets its accepted tones, the usual one first, and the reason if they are not simply the dictionary's.
 
-1. **Read** each character with `pypinyin`, corrected by a list of 4,582 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子. A doubled adjective is read like the simple one: 漂漂亮亮 like 漂亮.
-2. **Split** into words, always the longest known one. A second list, 65,740 words from CC-CEDICT such as 今天 and 天气, serves only this step. Nothing reaches across punctuation.
+1. **Read** each character with `pypinyin`, corrected by a list of 4,585 words from CC-CEDICT: 照片 is `zhàopiàn`, 子 is neutral in 桌子 but not in 男子. A doubled adjective is read like the simple one: 漂漂亮亮 like 漂亮. For a character that is a word of its own, small rules look at its neighbours: 弹 is `tán`, and 着 is `zháo` in 睡不着.
+2. **Split** into words, always the longest known one. A second list, 65,738 words from CC-CEDICT such as 今天 and 天气, serves only this step. Nothing reaches across punctuation.
 3. **Apply the rules:**
 
 | Rule | Accepted | From |

@@ -22,6 +22,28 @@ _COUNTS = _DIGITS | frozenset("两几百千万这那每半")
 _PRONOUNS = frozenset("我你您他她它")
 _BEFORE_MUST = _PRONOUNS | frozenset("们也就只还都又")
 _DEGREES = frozenset("很太真最更不挺好多么")
+_ALONE = {
+    "切": "qie1",
+    "佛": "fo2",
+    "尽": "jin4",
+    "弹": "tan2",
+    "拽": "zhuai4",
+    "教": "jiao1",
+    "没": "mei2",
+}
+"""The reading of CC-CEDICT for the character as a word of its own, where `pypinyin` gives another."""
+_TWO_WORDS = {"说中": "文国午秋", "没收": "到拾听看", "做作": "业文"}
+"""Rarely one word before these characters: 说中文 is 说 and 中文, not 说中 (to hit the mark) and 文."""
+_CUT_BY_HAND = {
+    f"{one}啤酒吧": (reading, "pi2", "jiu3", "ba5")
+    for one, reading in (("瓶", "ping2"), ("杯", "bei1"))
+}
+"""Two bottles of beer, not a bar."""
+_NEEDED = frozenset("找走去做买问等想说看学写")
+"""Verbs before which a 得 that begins the sentence is "must"."""
+_CAN_DRY = ("衣服", "裤子", "袜子", "头发", "鞋", "毛巾", "油漆")
+_PARTICLES = frozenset("得吧")
+"""Another word than the same character with its full tone, which is no second answer then."""
 _FINAL_PARTICLES = {"哦": "o5", "哟": "yo5", "喽": "lou5", "咧": "lie5", "哩": "li5", "耶": "ye5"}
 
 
@@ -67,12 +89,15 @@ def say(characters: str) -> list[SpokenSyllable]:
     syllables = []
     neutral = set()
     for position, (one, correction) in enumerate(zip(read(characters), listed, strict=True)):
-        alone = single[position] and len(words[word_of[position]]) == 1
+        alone = single[position] and (
+            len(words[word_of[position]]) == 1 or characters[position:].startswith(("着", "得着"))
+        )
         reading = correction or (_reading_alone(characters, position) if alone else None)
         if one.character == "地" and position - 4 in adjectives:
             reading = "de5"  # 亲亲热热地吃, where 热地 looks like a word
         if reading and reading != one.pinyin:
-            if reading == f"{one.pinyin[:-1]}{NEUTRAL_TONE}" and correction:
+            becomes_neutral = reading == f"{one.pinyin[:-1]}{NEUTRAL_TONE}"
+            if becomes_neutral and correction and one.character not in _PARTICLES:
                 neutral.add(position)  # it keeps its full tone as a second answer
             else:
                 one = syllable(one.character, reading)
@@ -116,6 +141,8 @@ def say(characters: str) -> list[SpokenSyllable]:
         elif one.character == "个" and (word == "个" or not word.startswith("个")):
             set_tones(position, Reason.GE, NEUTRAL_TONE, 4)
         elif word == "为":
+            set_tones(position, Reason.TWO_READINGS, 2, 4)
+        elif characters == "哦":  # surprised, or having understood
             set_tones(position, Reason.TWO_READINGS, 2, 4)
         elif position in neutral:
             set_tones(position, Reason.NEUTRAL_IN_WORD, NEUTRAL_TONE, one.tone)
@@ -168,7 +195,16 @@ def _longest_matches(characters: str, known: Callable[[str], bool]) -> list[str]
     words = []
     while characters:
         lengths = range(min(_LONGEST_WORD, len(characters)), 1, -1)
-        length = next((length for length in lengths if known(characters[:length])), 1)
+        length = next(
+            (
+                length
+                for length in lengths
+                if known(characters[:length])
+                and characters[length : length + 1]
+                not in tuple(_TWO_WORDS.get(characters[:length], ()))
+            ),
+            1,
+        )
         words.append(characters[:length])
         characters = characters[length:]
     return words
@@ -181,7 +217,7 @@ def _has_reading(word: str) -> bool:
 @cache
 def corrections() -> dict[str, tuple[str, ...]]:
     """Words that ``pypinyin`` reads otherwise than CC-CEDICT, with the reading of the latter."""
-    return {word: tuple(readings) for word, *readings in _rows("words.txt")}
+    return {word: tuple(readings) for word, *readings in _rows("words.txt")} | _CUT_BY_HAND
 
 
 @cache
@@ -230,20 +266,34 @@ def _readings(word: str) -> tuple[str, ...]:
 def _reading_alone(characters: str, position: int) -> str | None:
     """For a character that is no part of a longer word, where ``pypinyin`` is often wrong."""
     one = characters[position]
-    if one == "教" and characters[position + 1 : position + 2] in _PRONOUNS:
-        return "jiao1"
-    if position == 0:
+    before, after = characters[:position], characters[position + 1 :]
+    if characters == "长":
+        return "chang2"
+    if one in _ALONE:
+        return _ALONE[one]
+    if one == "量" and after.startswith(("一", "了", "体", "血", "身")):  # 量一下, but 量很大
+        return "liang2"
+    if one == "待" and after.startswith(("一", "在", "了", "着", "几")):  # to stay, not to wait
+        return "dai1"
+    if one == "觉" and "睡" in before[-5:]:  # 睡好觉, 睡了一觉
+        return "jiao4"
+    if one == "干" and not after and any(thing in before for thing in _CAN_DRY):  # 衣服还没干
+        return "gan1"
+    if one == "得" and not before:
+        return "dei3" if after[:1] in _NEEDED else None  # 得找人, but 得奖
+    if not before:
         return None
-    if one == "只" and characters[position - 1] in _COUNTS:
+    if one == "只" and before[-1] in _COUNTS:
         return "zhi1"
     if one == "得":  # 你得听我的, but 冷得发抖
-        return "dei3" if characters[position - 1] in _BEFORE_MUST else "de5"
-    at_end = position == len(characters) - 1
-    if one == "长" and characters[position - 1] in _DEGREES:  # 路很长, but 他很长个儿
-        return "chang2" if at_end or characters[position + 1] in "的了吗吧" else None
-    if one == "地" and not at_end:
+        return "dei3" if before[-1] in _BEFORE_MUST else "de5"
+    if one == "着" and before[-1] in "不得":  # 睡不着
+        return "zhao2"
+    if one == "长" and before[-1] in _DEGREES:  # 路很长 and 多长时间, but 他很长个儿
+        return "chang2" if not after or after[0] in "的了吗吧时" else None
+    if one == "地" and after:
         return "de5"
-    return _FINAL_PARTICLES.get(one) if at_end else None
+    return None if after else _FINAL_PARTICLES.get(one)
 
 
 def _is_number(characters: str, position: int) -> bool:

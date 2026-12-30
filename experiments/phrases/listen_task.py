@@ -50,8 +50,6 @@ WHY = ("failed", "both", "alone", "joined", "control")
 """Failed three takes; doubted by Whisper alone and joined; only alone; only joined; by nobody."""
 CONTROLS = 24
 SEED = 11
-LEFT_OUT = {"照得真好"}
-"""Doubted only because our library reads 得 wrongly there."""
 
 
 def slowly(phrase: str, syllables: Sequence[PhraseSyllable], voice: ReferenceVoice) -> np.ndarray:
@@ -75,7 +73,7 @@ def whisper() -> dict[str, str]:
 
 def chosen(takes: Takes) -> list[dict[str, Any]]:
     """What to ask: phrase, voice, why, and the takes. Those that fewest programs heard right come
-    first, so that the listening can stop at any time."""
+    first, so that the listening can stop at any time. To choose anew, delete `key.json`."""
     second = whisper()
     heard = results("takes-1-2") | results("takes-3-99")
     joined = {id: good for id, (good, _) in heard.items()}
@@ -84,7 +82,7 @@ def chosen(takes: Takes) -> list[dict[str, Any]]:
         for voice in VOICES:
             # Left out are takes that Google refused or that cannot be the phrase.
             rows = [row for row in takes.of(phrase, voice) if row["id"] and not row["wrong"]]
-            if phrase in LEFT_OUT or not rows:
+            if not rows:
                 continue
             if takes.stored(phrase, voice):
                 rows = [next(row for row in rows if takes.good(row))]
@@ -102,6 +100,11 @@ def chosen(takes: Takes) -> list[dict[str, Any]]:
                 why = "failed"
             groups[why].append({"phrase": phrase, "voice": voice, "why": why, "rows": rows})
     print({why: len(found) for why, found in groups.items()})
+    if KEY.exists():
+        # Published, and perhaps half answered: the same questions in the same order.
+        of = {(one["phrase"], one["voice"].id): one for found in groups.values() for one in found}
+        asked = json.loads(KEY.read_text("utf-8")).values()
+        return [of[one["phrase"], one["voice"]] for one in asked]
     rng = random.Random(SEED)
     controls = rng.sample(groups["control"], CONTROLS)
     first = groups["failed"] + groups["both"] + controls[: CONTROLS // 2]

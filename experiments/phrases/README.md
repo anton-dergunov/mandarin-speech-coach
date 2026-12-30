@@ -2,21 +2,21 @@
 
 **30 December 2026. Status: recorded; the doubted ones wait for the owner's ear.**
 
-**3,243 of 3,267 phrases have a good recording in both voices, and all but two in at least one.** That took 8 hours and $5.37, counted by the script from the seconds of sound and Google's prices.
+**3,244 of 3,267 phrases have a good recording in both voices, and all but one in at least one.** That took 8 hours and $5.37, counted by the script from the seconds of sound and Google's prices.
 
 | | Kore | Charon |
 | --- | ---: | ---: |
-| In the app | 3,245 | 3,263 |
+| In the app | 3,246 | 3,264 |
 | Of these, recorded before, for the guide | 184 | 181 |
 | Good at the first, second, third take | 2,945, 103, 13 | 3,042, 37, 3 |
-| Failed three times | 22 | 4 |
+| Failed three times | 21 | 3 |
 | First takes doubted: one syllable | 64 of 214 | 22 of 214 |
 | two syllables | 30 of 879 | 12 of 880 |
 | three and more | 44 of 1,990 | 10 of 1,992 |
 
 - **Kore is weak at single words and good at phrases,** as the [words of the guide](../guide-words/README.md) had shown. Charon is better at both by this check.
-- **照得真好 failed by our own fault,** in both voices: the library reads 得 as `dé` there. The ear decides on the other 24.
-- **A second program agrees,** if it hears several recordings at once: Whisper doubts 48 of 2,167 short ones and 37 of 3,976 longer ones ([below](#whisper-as-a-second-check)).
+- **照得真好 first failed by our own fault,** in both voices: the library read 得 as `dé`. Since [that is corrected](../spoken-tones/README.md#characters-with-several-readings) both are in the app. The numbers of takes in this table are from before. The ear decides on the 24 failures.
+- **A second program agrees,** if it hears several recordings at once: Whisper doubts 48 of 2,167 short ones and 35 of 3,978 longer ones ([below](#whisper-as-a-second-check)).
 - **Google's limits:** 145 requests were refused (429), nearly all of Kore's model, and 57 of Charon's had no answer within 30 seconds, often several in a row. All went through later.
 
 Every phrase of the [collection](../../src/mandarin_speech_coach/data/phrases.txt) is said by both Gemini voices, Kore and Charon, clearly and at their normal pace. Nothing slower yet: that needs another direction, and a comparison by ear first.
@@ -38,7 +38,7 @@ The run stops at its limit in dollars, which counts all runs together, and at on
 | --- | ---: | ---: |
 | One syllable | 148 of 412 | 16 of 412 |
 | Two syllables | 102 of 1,755 | 32 of 1,755 |
-| Three and more | 0 of a sample of 75 | 37 of 3,976 |
+| Three and more | 0 of a sample of 75 | 35 of 3,978 |
 
 - **It still hears tones:** in a trial, with the expected tone changed on purpose, only 51 of 612 passed.
 - **A neutral syllable may have any tone,** because the character that Whisper writes for it has a full one: 宜 in 便宜.
@@ -46,15 +46,15 @@ The run stops at its limit in dollars, which counts all runs together, and at on
 
 ## The listening
 
-**354 questions wait for the owner in Goldset,** the most doubtful first: the 24 failures and the 51 that Whisper doubts both ways, then the 221 that it doubts only alone and the 34 only joined. 24 that nobody doubts are mixed in.
+**354 questions wait for the owner in Goldset,** the most doubtful first: the 24 failures and the 49 that Whisper doubts both ways, then the 219 that it doubts only alone and the 34 only joined. 28 that nobody doubts are mixed in: 24 on purpose, and 4 that became good when [readings of ours](../spoken-tones/README.md#characters-with-several-readings) were corrected.
 
 Each question has two other voices to compare with, and the other Gemini voice unless that is doubted as well. A voice is offered if Qwen alone and Whisper joined both heard it right. What comes only as a makeshift is named "doubted too". Heard right by both, of the phrases in question:
 
 | | Kokoro 52 | Kokoro 78 | WaveNet A | WaveNet C |
 | --- | ---: | ---: | ---: | ---: |
-| One syllable (128) | 14 | 21 | 107 | 106 |
-| Two syllables (122) | 62 | 80 | 111 | 112 |
-| Three and more (39) | 30 | 31 | 35 | 33 |
+| One syllable (128) | 12 | 22 | 108 | 109 |
+| Two syllables (122) | 59 | 80 | 111 | 112 |
+| Three and more (39) | 28 | 32 | 34 | 33 |
 
 ## What the check cannot say
 
