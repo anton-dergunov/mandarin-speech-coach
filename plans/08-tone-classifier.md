@@ -1,6 +1,6 @@
 # Plan 08: Tone classifier
 
-**Status:** Planned. **Depends on:** nothing open. **Who writes:** the owner writes the PyTorch ([how](README.md#pytorch-parts)). Runs on the Mac.
+**Status:** In progress: the data is ready, the exercises are next. **Depends on:** nothing open. **Who writes:** the owner writes the PyTorch ([how](README.md#pytorch-parts)). Runs on the Mac.
 
 ## Outcome
 
@@ -10,6 +10,8 @@ A small model hears which tone was said, for every syllable, and how sure it is.
 
 ## Data (Claude)
 
+**Done** on 30 December 2026: [`experiments/tone-classifier`](../experiments/tone-classifier/README.md) has the numbers and says how to load it. Varying the pitch is left to the training code.
+
 - AISHELL-3: a part of its 218 speakers, about 60 to begin with, aligned with our own aligner, which [won](../experiments/alignment/README.md). The 25 speakers in [`reserved.json`](../experiments/test-sets/reserved.json) stay out: they are for tests. Single files can be fetched, and 40 speakers are there already: [the pitch experiment](../experiments/pitch/README.md) has the code and the names. Its training part has only 29 men with more than a few sentences.
 - **Its pinyin gives the tones as spoken** (checked 28 December 2026): 可以 is `ke2 yi3` 643 times and `ke3 yi3` 4 times, and 不 before a fourth tone is `bu2` in 2,304 of 2,339 cases. No rules are needed. 1,880 pairs of two third tones remain, of 737,816 syllables; some may be at pauses.
 - **Mark the half third:** a third tone before a first, second, fourth or neutral one is mostly just low. It keeps the label 3, and a mark for its position, so that its errors can be counted apart.
@@ -17,14 +19,14 @@ A small model hears which tone was said, for every syllable, and how sure it is.
 - **A missing or broken curve is information,** not only a gap: creaky voice is typical of the third tone, and over a third of AISHELL-3's third tones before a break have no curve. Keep these syllables, with the unvoiced points marked.
 - Vary pitch height and range, because learners' voices differ from these speakers.
 
-**The simple rule to beat:** the nearest expected shape names [61.9%](../experiments/pitch/README.md#the-baseline) of the tones of CSMSC. It fails because voices differ in range, pitch sinks along a sentence, and low falling curves are alike. The position in the sentence and the neighbours should help.
+**The simple rule to beat:** the nearest expected shape names [61.9%](../experiments/pitch/README.md#the-baseline) of the tones of CSMSC, and [51.6%](../experiments/tone-classifier/README.md#the-numbers-to-beat) of those of our ten validation speakers. It fails because voices differ in range, pitch sinks along a sentence, and low falling curves are alike. The position in the sentence and the neighbours should help.
 
 ## Exercises (the owner)
 
-Each has a task card and a small test.
+In [`notebooks/`](../notebooks), which begin with [the data](../notebooks/00-tones-data.ipynb). Each has a task card and a small test.
 
-1. **`Dataset` and batches,** with padding and masks for missing neighbours.
-2. **A linear model** on the curve. The loss should start near ln 5 ≈ 1.61 and beat always guessing the most frequent tone.
+1. **A linear model** on the curve, first by hand with tensors only. The loss should start near ln 5 ≈ 1.61, and the model beat always guessing the most frequent tone.
+2. **`Dataset` and batches** of whole sentences, with padding and masks.
 3. **The training loop:** optimizer, validation, early stopping, saving the best. First **learn 32 examples by heart**; if that fails, there is a bug.
 4. **A small network:** convolution over the curve, then a GRU over the syllables of the phrase.
 5. **Class weights or not?** Neutral and third tones are rarer. Try both and look at the confusion matrix, not only at accuracy.
@@ -33,7 +35,7 @@ Each has a task card and a small test.
 
 ## Report
 
-`experiments/tone-classifier/`: confusion matrix on native test speakers (second against third tone is the interesting cell, apart for third tones inside a phrase and at its end), the exercise-7 table with three random seeds each, and the numbers of the [test sets](../experiments/test-sets/README.md): learners, and native speech read and at normal speed. For that, write a file of scores; the format is at the top of [`sets_run.py`](../experiments/test-sets/sets_run.py).
+`experiments/tone-classifier/`: confusion matrix on native test speakers (second against third tone is the interesting cell, apart for third tones inside a phrase and at its end), the exercise-7 table with three random seeds each, and the numbers of the [test sets](../experiments/test-sets/README.md): learners, and native speech read and at normal speed. For that, `save_scores` in [`tones_data.py`](../experiments/tone-classifier/tones_data.py) writes the file of scores.
 
 ## The rule
 

@@ -28,6 +28,8 @@ const WIDE = 980;
 const ROOM_FOR_BUTTONS = 700;
 const TYPING_MILLISECONDS = 350;
 const SPEEDS = [1, 0.75, 0.5];
+/** At this speed a slow recording plays instead of a stretched one, where there is one. */
+const SLOW_SPEED = 0.75;
 /** Four decibels below the reference. Chosen by ear: at the same level one's own voice seemed louder. */
 export const OWN_VOLUME = 0.6;
 
@@ -162,8 +164,8 @@ export function App({ coach, record, player }: Props) {
   };
 
   /** Every request goes through here. Only for a phrase that is complete: Google may get it. */
-  const ask = (wanted: string, by: string | null, exact = false) => {
-    const asked = reference.ask(wanted, by, exact);
+  const ask = (wanted: string, by: string | null, exact = false, slow = false) => {
+    const asked = reference.ask(wanted, by, exact, slow);
     asked.spoken.then((one) => {
       if (!one.fallback || substituteNamed.current) return;
       substituteNamed.current = true;
@@ -210,8 +212,8 @@ export function App({ coach, record, player }: Props) {
     await send(recording, phrase);
   };
 
-  const play = (parts: Part[]) =>
-    player.play(parts, speed).catch(() =>
+  const play = (parts: Part[], at = speed) =>
+    player.play(parts, at).catch(() =>
       setSilent({ message: "The browser cannot play this recording." }));
   const playYours = () => {
     if (!attempt || phase !== "idle") return;
@@ -222,11 +224,12 @@ export function App({ coach, record, player }: Props) {
   const playReference = async (index?: number, by: Unit = unit) => {
     if (!ready || phase !== "idle") return;
     const wanted = begin();
-    const there = reference.known(phrase, speakerOf(phrase));
+    const slowly = speed === SLOW_SPEED;
+    const there = reference.known(phrase, speakerOf(phrase), false, slowly);
     const enough = index === undefined ? there : there?.analysis;
-    if (!enough || !reference.wanted(phrase, speakerOf(phrase))) setFetching(true);
+    if (!enough || !reference.wanted(phrase, speakerOf(phrase), slowly)) setFetching(true);
     try {
-      const asked = ask(phrase, speakerOf(phrase));
+      const asked = ask(phrase, speakerOf(phrase), false, slowly);
       const spoken: Spoken = await asked.spoken;
       let at: { start: number; end: number } | null = null;
       if (index !== undefined) {
@@ -234,7 +237,9 @@ export function App({ coach, record, player }: Props) {
         at = referenceAt(columnsOf(outline.syllables, attempt?.analysis ?? null, analysis), index, by);
       }
       // If nothing was heard in it, there are no times, and the whole phrase plays.
-      if (wanted()) await play([{ recording: spoken.sound, ...at }]);
+      // A slow recording is slow already. Stretched, it would be slower than asked for.
+      const rate = spoken.voice.endsWith("-slow") ? 1 : speed;
+      if (wanted()) await play([{ recording: spoken.sound, ...at }], rate);
     } catch (error) {
       if (wanted()) setSilent({ message: messageOf(error) });
     }

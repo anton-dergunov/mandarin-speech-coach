@@ -15,8 +15,9 @@ export interface Coach {
   /**
    * Without a voice the best one speaks. Google's voices get the text of the phrase. Another one speaks
    * where the recording of the wanted voice was rejected, but not if it has to be `exact`.
+   * `slow`: the voice's slow recording, where one was made in advance.
    */
-  say(phrase: string, voice: string | null, exact: boolean): Promise<Spoken>;
+  say(phrase: string, voice: string | null, exact: boolean, slow?: boolean): Promise<Spoken>;
   /** Of what a voice has said. Waits for the speech model, which `say` does not. */
   analyzeSpoken(id: string): Promise<Analysis>;
 }
@@ -71,11 +72,11 @@ export const serverCoach: Coach = {
   voices() {
     return ask("/api/voices");
   },
-  async say(phrase, voice, exact) {
+  async say(phrase, voice, exact, slow) {
     const made = await ask<Omit<Spoken, "sound">>("/api/references", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ phrase, exact, ...(voice && { voice }) }),
+      body: JSON.stringify({ phrase, exact, ...(voice && { voice }), ...(slow && { slow }) }),
     });
     const answer = await reach(`/api/references/${made.id}/sound`);
     if (!answer.ok) throw await problemIn(answer);

@@ -123,7 +123,7 @@ it("asks for the reference on a wish, but never while somebody types", async () 
   expect(coach.say).not.toHaveBeenCalled();
 
   await userEvent.click(screen.getByText("谢谢"));
-  expect(coach.say.mock.calls).toEqual([["谢谢", null, false]]);
+  expect(coach.say.mock.calls).toEqual([["谢谢", null, false, false]]);
 });
 
 it("does not play a phrase that came too late", async () => {
@@ -218,15 +218,15 @@ it("remembers the chosen voice, and asks it for the phrase that was heard alread
   await userEvent.click(await screen.findByText("Near, man"));
   expect(coach.say).not.toHaveBeenCalled(); // nobody has asked for this phrase yet
   press("r");
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith(phrase, "near", false));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith(phrase, "near", false, false));
   await userEvent.click(screen.getByText("Cloud, woman"));
-  expect(coach.say).toHaveBeenLastCalledWith(phrase, "cloud", false);
+  expect(coach.say).toHaveBeenLastCalledWith(phrase, "cloud", false, false);
 
   view.unmount();
   render(<App coach={coach} record={record} player={player} />);
   await screen.findByText("Cloud, woman");
   await userEvent.click(screen.getByText("谢谢"));
-  expect(coach.say).toHaveBeenLastCalledWith("谢谢", "cloud", false);
+  expect(coach.say).toHaveBeenLastCalledWith("谢谢", "cloud", false, false);
 });
 
 it("falls back to the best voice when the chosen one is gone", async () => {
@@ -236,7 +236,7 @@ it("falls back to the best voice when the chosen one is gone", async () => {
 
   fireEvent.click(button("▶ Reference"));
 
-  await waitFor(() => expect(coach.say).toHaveBeenCalledWith(expect.anything(), null, false));
+  await waitFor(() => expect(coach.say).toHaveBeenCalledWith(expect.anything(), null, false, false));
 });
 
 it("says where the reference took another tone that is right too", async () => {
@@ -249,4 +249,24 @@ it("says where the reference took another tone that is right too", async () => {
 
   await waitFor(() => expect(read(document.querySelector(".other-tone")!))
     .toBe("The reference is closer to (neutral tone) here, which is right too."));
+});
+
+it("plays the slow recording at 0.75×, unstretched, and stretches where there is none", async () => {
+  const { coach, player } = await open("as-expected");
+  let recorded = true;
+  coach.say.mockImplementation(async (_, voice, __, slow) => ({
+    id: slow ? "slow" : "clear", voice: slow && recorded ? "cloud-slow" : voice ?? "cloud",
+    fallback: false, doubted: false, sound: THEIRS,
+  }));
+
+  fireEvent.click(button("1×"));
+  fireEvent.click(button("▶ Reference"));
+  await waitFor(() => expect(player.play).toHaveBeenLastCalledWith([{ recording: THEIRS }], 1));
+  expect(coach.say).toHaveBeenLastCalledWith(expect.anything(), null, false, true);
+
+  recorded = false;
+  fireEvent.change(screen.getByLabelText("Phrase"), { target: { value: "谢谢" } });
+  await waitFor(() => expect(button("▶ Reference").disabled).toBe(false));
+  fireEvent.click(button("▶ Reference"));
+  await waitFor(() => expect(player.play).toHaveBeenLastCalledWith([{ recording: THEIRS }], 0.75));
 });

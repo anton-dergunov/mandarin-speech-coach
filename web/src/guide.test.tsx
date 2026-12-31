@@ -1,8 +1,8 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it, vi } from "vitest";
+import { expect, it, vi, onTestFinished } from "vitest";
 import { CoachError } from "./coach";
-import { hasPage, lettersOf, SECOND_VOICE, SYLLABLES } from "./guide/content";
+import { GUIDE, hasPage, lettersOf, SECOND_VOICE, SYLLABLES } from "./guide/content";
 import { attempts, columns, open, press, read, setWidth, speak, THEIRS } from "./page";
 import { outlineOf, stored } from "./stored";
 
@@ -121,25 +121,28 @@ it("plays both words of a pair as one sound, the one of this page first", async 
 });
 
 it("lets another voice say what it says better, a pair in one voice, and a chosen voice everything", async () => {
+  // Whether the guide names another voice for a word depends on what its recordings are like.
+  GUIDE.words["饿"]!.voice = SECOND_VOICE;
+  onTestFinished(() => void delete GUIDE.words["饿"]!.voice);
   const { coach } = await open("wrong-sound");
   openGuide();
   fireEvent.click(inGuide().getByRole("button", { name: "e" }));
   fireEvent.click(inGuide().getByLabelText("Hear 饿"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("饿", SECOND_VOICE, false));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("饿", SECOND_VOICE, false, false));
   fireEvent.click(inGuide().getByText("All sounds and tones"));
   fireEvent.click(inGuide().getByRole("button", { name: "q" }));
 
   // Both by the very same voice, also where another one would say 七 alone.
   fireEvent.click(inGuide().getAllByText("▶ Both")[0]!);
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("鸡", null, true));
-  expect(coach.say).toHaveBeenCalledWith("七", null, true);
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("鸡", null, true, false));
+  expect(coach.say).toHaveBeenCalledWith("七", null, true, false);
 
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Near/));
   fireEvent.click(inGuide().getByText("All sounds and tones"));
   fireEvent.click(inGuide().getByRole("button", { name: "d" }));
   fireEvent.click(inGuide().getByLabelText("Hear 大"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "near", false));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("大", "near", false, false));
 });
 
 it("says a word in a second voice, but never sends one when a voice on this computer was chosen", async () => {
@@ -148,7 +151,7 @@ it("says a word in a second voice, but never sends one when a voice on this comp
   fireEvent.click(inGuide().getByRole("button", { name: "d" }));
 
   fireEvent.click(await inGuide().findByLabelText("Hear 对 in another voice"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE, false));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", SECOND_VOICE, false, false));
 
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Near/));
@@ -186,7 +189,7 @@ it("marks a doubted word once it was heard, and compares with the voice that doe
   await userEvent.click(screen.getByLabelText("Voice"));
   await userEvent.click(screen.getByText(/^Second/));
   fireEvent.click(inGuide().getByLabelText("Hear 对 in another voice"));
-  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", "cloud", false));
+  await waitFor(() => expect(coach.say).toHaveBeenLastCalledWith("对", "cloud", false, false));
 });
 
 it("names what is a person and what is a synthetic voice, on everything that can be heard", async () => {

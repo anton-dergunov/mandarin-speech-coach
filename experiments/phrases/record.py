@@ -50,6 +50,9 @@ ROOT = Path(__file__).parents[2]
 OUTPUT = ROOT / "data/phrases"
 STORE = ROOT / "data/references"
 RECOGNIZE = ROOT / "experiments/test-sets/recognize.py"
+GUIDE = ROOT / "web/src/guide/guide.json"
+EXAMPLES = ("你好，我很好", "他不是老师")
+"""Those of the page's menu that are not in the collection."""
 VOICES = (voice_named("gemini-kore"), voice_named("gemini-charon"))
 SETS: dict[str, tuple[Path, tuple[ReferenceVoice, ...]]] = {
     "clear": (OUTPUT, VOICES),
@@ -111,8 +114,15 @@ class Takes:
         self._lock = threading.RLock()
         self.rows: list[dict[str, Any]] = _lines(self._ledger)
         self.heard = {one["id"]: one["text"] for one in _lines(self._heard)}
-        self._doubted = {one["id"] for one in _lines(self._published)}
+        published = _lines(self._published)
+        self._doubted = {one["id"] for one in published if not one.get("chosen")}
         """Given to the app all the same."""
+        self._chosen = {one["id"] for one in published if one.get("chosen")}
+        """Given to the app in place of an earlier good take."""
+        self.most: dict[tuple[str, str], int] = {}
+        """For a phrase and voice that may have more than `TAKES`."""
+        self.again: dict[tuple[str, str], int] = {}
+        """Said until there are so many takes, although one is in the app."""
         self._good: dict[str, bool] = {}
         self._of: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
         for row in self.rows:
@@ -206,6 +216,8 @@ class Takes:
     def in_app(self, phrase: str, voice: ReferenceVoice) -> dict[str, Any] | None:
         """The take that the app has, if it was made here."""
         rows = self.of(phrase, voice)
+        if chosen := next((row for row in rows if row["id"] in self._chosen), None):
+            return chosen
         first = next((row for row in rows if self.good(row)), None)
         return first or next((row for row in rows if row["id"] in self._doubted), None)
 
@@ -224,6 +236,17 @@ class Takes:
             self._stored.add((phrase, voice.id))
         return True
 
+    def choose(self, phrase: str, voice: ReferenceVoice, take: dict[str, Any]) -> None:
+        """In place of what the app has. A browser that has played that keeps it for a year."""
+        with self._lock, self._published.open("a", encoding="utf-8") as file:
+            row = {"id": take["id"], "phrase": phrase, "chosen": True}
+            file.write(json.dumps(row, ensure_ascii=False) + "\n")
+            self._chosen.add(take["id"])
+        samples = read(self.folder / "flac" / f"{take['id']}.flac")
+        References(self._store).put(phrase, voice, samples)
+        with self._lock:
+            self._stored.add((phrase, voice.id))
+
     def _give(self, phrase: str, voice: ReferenceVoice, file: Path | None) -> bool:
         """To the store of the app. Without a file it only says whether something is there."""
 
@@ -241,13 +264,19 @@ class Takes:
         """The next phrase to say. First every phrase once, and only then the doubted ones again."""
         again = []
         for phrase in self.phrases:
+            key, takes = (phrase, voice.id), self.of(phrase, voice)
+            if len(takes) < self.again.get(key, 0):
+                return phrase
             if self.stored(phrase, voice):
                 continue
-            takes = self.of(phrase, voice)
             if not takes:
                 return phrase
             waiting = any(not row["wrong"] and row["id"] not in self.heard for row in takes)
-            if not waiting and len(takes) < TAKES and not any(map(self.good, takes)):
+            if (
+                not waiting
+                and len(takes) < self.most.get(key, TAKES)
+                and not any(map(self.good, takes))
+            ):
                 again.append(phrase)
         return again[0] if again else None
 
@@ -460,9 +489,13 @@ def _lines(path: Path) -> list[dict[str, Any]]:
 
 
 def recorded(name: str = "clear") -> Takes:
-    """Of the whole collection."""
+    """Of the whole collection, and for the newer voices of all else that the page offers."""
     folder, voices = SETS[name]
-    return Takes(folder, STORE, [one.text for one in collection()], voices)
+    texts = [one.text for one in collection()]
+    if name != "clear":
+        words = json.loads(GUIDE.read_text("utf-8"))["words"]
+        texts += [one for one in dict.fromkeys([*words, *EXAMPLES]) if one not in set(texts)]
+    return Takes(folder, STORE, texts, voices)
 
 
 def main(arguments: Sequence[str] | None = None) -> None:

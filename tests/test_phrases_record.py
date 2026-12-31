@@ -3,6 +3,8 @@ import subprocess
 import threading
 from typing import Any
 
+import follow_up
+import joined
 import numpy as np
 import pytest
 import record as recorder
@@ -272,3 +274,103 @@ def test_without_a_recognizer_nothing_more_is_paid_for(studio):
 
     assert "recognizer" in reason
     assert not any(takes.stored(one, KORE) for one in PHRASES)
+
+
+def allowed(studio, again=(), missing=()):
+    takes = studio.takes()
+    found = {"spent": takes.spent, "missing": list(missing), "again": list(again)}
+    follow_up.allow(takes, found)
+    recorder.record(takes, 1.0, studio.speak, studio.hear, studio.waits.append, lambda _: None)
+    return takes, found
+
+
+def passing(clips):
+    return {one.id: joined.Heard(True, False, "") for one in clips}
+
+
+def test_only_what_was_doubted_is_said_again_and_only_once(studio):
+    studio.run()
+
+    takes, _ = allowed(studio, again=[["你好", KORE.id, 3]])
+    allowed(studio, again=[["你好", KORE.id, 3]])
+
+    assert studio.asked[6:] == [("你好", KORE.id)] * 2
+    assert takes.in_app("你好", KORE)["take"] == 1  # until the second check has heard the new ones
+
+
+def test_a_take_that_both_checks_pass_replaces_the_doubted_one(studio):
+    studio.run()
+    takes, found = allowed(studio, again=[["你好", KORE.id, 3]])
+    store = References(studio.folder / "store")
+    before = store.sound(store.get("你好", KORE)).read_bytes()
+
+    assert follow_up.replace(takes, found, passing) == ["你好"]
+    assert follow_up.replace(takes, found, passing) == []
+
+    assert studio.takes().in_app("你好", KORE)["take"] == 2
+    assert store.sound(store.get("你好", KORE)).read_bytes() != before
+
+
+def test_nothing_is_replaced_by_a_take_that_a_check_doubts(studio):
+    studio.run()
+    studio.answers["你好"] = ["你号"]  # Qwen doubts the first of the new ones
+    takes, found = allowed(studio, again=[["你好", KORE.id, 3]])
+
+    def doubting(clips):
+        assert [one.id for one in clips] == [takes.of("你好", KORE)[2]["id"]]
+        return {one.id: joined.Heard(False, False, "") for one in clips}
+
+    assert follow_up.replace(takes, found, doubting) == []
+    assert takes.in_app("你好", KORE)["take"] == 1
+
+
+def test_what_failed_gets_more_takes(studio):
+    studio.answers["你好"] = ["你号"] * 4
+    studio.run()
+
+    takes, _ = allowed(studio, missing=[["你好", KORE.id, 6]])
+
+    assert len(takes.of("你好", KORE)) == 5
+    assert takes.stored("你好", KORE)
+
+
+def test_the_plan_takes_what_is_missing_and_what_whisper_doubts(studio):
+    studio.answers["你好"] = ["你号"] * 9
+    takes, _ = studio.run()
+    doubted = takes.in_app("谢谢", KORE)["id"]
+    heard = {
+        takes.in_app(phrase, voice)["id"]: joined.Heard(True, False, "")
+        for phrase in PHRASES
+        for voice in (KORE, CHARON)
+        if takes.stored(phrase, voice)
+    }
+    heard[doubted] = joined.Heard(False, False, "")
+
+    found = follow_up.plan(takes, heard)
+
+    assert found["missing"] == [["你好", KORE.id, 6]]
+    assert found["again"] == [["谢谢", KORE.id, 3]]
+
+
+def test_a_whole_follow_up_and_its_continuation(studio, monkeypatch):
+    studio.run()
+    takes = studio.takes()
+    doubted = takes.in_app("谢谢", KORE)["id"]
+
+    def whisper(clips, name):
+        return {one.id: joined.Heard(one.id != doubted, False, "") for one in clips}
+
+    monkeypatch.setattr(follow_up, "NAMES", ("slow",))
+    monkeypatch.setattr(follow_up, "recorded", lambda _: studio.takes())
+    monkeypatch.setattr(follow_up, "results", lambda _, takes: whisper(joined.published(takes), ""))
+    monkeypatch.setattr(follow_up, "check", whisper)
+    monkeypatch.setattr(follow_up, "speak", studio.speak)
+    monkeypatch.setattr(follow_up, "recognize", lambda files, folder: studio.hear(files))
+    monkeypatch.setattr(follow_up, "KEPT", studio.folder / "follow-up.json")
+    monkeypatch.setattr(follow_up.google_voices.login, "headers", dict)
+
+    follow_up.main(["--limit", "1"])
+    follow_up.main(["--limit", "1"])
+
+    assert studio.asked[6:] == [("谢谢", KORE.id)] * 2
+    assert studio.takes().in_app("谢谢", KORE)["take"] == 2

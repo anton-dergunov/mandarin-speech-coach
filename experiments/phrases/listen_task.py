@@ -33,7 +33,17 @@ import torchaudio
 from hearing import as_written
 from joined import Clip, check, results
 from opencc import OpenCC
-from record import OUTPUT, ROOT, STORE, VOICES, Takes, recognize, write
+from record import (
+    OUTPUT,
+    ROOT,
+    STORE,
+    VOICES,
+    Takes,
+    recognize,
+    recorded,
+    twice,
+    write,
+)
 
 from mandarin_speech_coach.audio import SAMPLE_RATE, decode
 from mandarin_speech_coach.phrase import PhraseSyllable, parse_phrase
@@ -325,6 +335,9 @@ def marks() -> None:
         if "word" in one and one["answer"] == "no":
             rejected[one["word"]] = {KORE: CHARON}
 
+    for name in ("slow", "clear-3.8"):
+        newer(name, rejected, doubted)
+
     place = {text: at for at, text in enumerate(texts)}
 
     def in_order(phrases: Iterable[str]) -> list[str]:
@@ -342,6 +355,30 @@ def marks() -> None:
     }
     MARKS.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"{len(rejected)} rejected;", {id: len(phrases) for id, phrases in marked.items()})
+
+
+def newer(name: str, rejected: Rejected, doubted: dict[str, set[str]]) -> None:
+    """The recordings of a later set, which the owner has not been asked about. What failed every take
+    goes to the app all the same, a take that is only said twice before any other."""
+    takes = recorded(name)
+    heard = results(f"{name}-1-99", takes)
+    for voice in takes.voices:
+        other = next(one for one in takes.voices if one is not voice)
+        marked = doubted.setdefault(voice.id, set())
+        for phrase in takes.phrases:
+            if not takes.stored(phrase, voice):
+                usable = [row for row in takes.of(phrase, voice) if row["id"] and not row["wrong"]]
+                usable.sort(key=lambda row: not twice(takes, row))
+                if usable and takes.publish_doubted(phrase, voice, usable[0]):
+                    print(f"Now in the app: {phrase}, {voice.name}")
+            row = takes.in_app(phrase, voice)
+            if row:
+                second = heard.get(row["id"])
+                if not takes.good(row) or second and (not second.good or second.twice):
+                    marked.add(phrase)
+            elif takes.of(phrase, voice) and takes.stored(phrase, other) and not voice.slow:
+                # No take with sound. A slow one needs no other voice: the clear one plays.
+                rejected.setdefault(phrase, {})[voice.id] = other.id
 
 
 class _NotThere(Exception):

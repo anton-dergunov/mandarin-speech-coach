@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pytest
-from sounds import encode, silence
+from sounds import encode, silence, tone
 from stored import CASES, StoredModel, recording, result
 from test_stored import assert_close
 
@@ -14,7 +14,13 @@ from fastapi.testclient import TestClient
 from mandarin_speech_coach import audio
 from mandarin_speech_coach.errors import VoiceError
 from mandarin_speech_coach.recordings import _Known
-from mandarin_speech_coach.reference import FALLBACK, VOICES, References
+from mandarin_speech_coach.reference import (
+    FALLBACK,
+    RATE,
+    VOICES,
+    References,
+    voice_named,
+)
 from mandarin_speech_coach.server import MAX_BYTES, create_app
 
 PHRASE = "今天天气很好"
@@ -286,3 +292,23 @@ def test_the_voices_are_listed_best_first(speaking, monkeypatch):
 
     assert [one["id"] for one in listed] == [one.id for one in VOICES]
     assert not any(one["speaks_new_phrases"] for one in listed if one["runs"] == "google")
+
+
+def test_a_slow_recording_plays_where_there_is_one_and_google_is_not_asked(model, tmp_path):
+    asked = []
+
+    def speak(phrase, syllables, voice):
+        asked.append(voice.id)
+        return (tone(1, rate=RATE) * 32_767).astype(np.int16)
+
+    references = References(tmp_path, speak)
+    clear = voice_named("gemini-3.8-charon")
+    wanted = {"phrase": PHRASE, "voice": clear.id, "slow": True}
+    with TestClient(create_app(lambda: model, references=references)) as client:
+        assert client.post("/api/references", json=wanted).json()["voice"] == clear.id
+
+        references.get(PHRASE, voice_named(f"{clear.id}-slow"))
+        made = client.post("/api/references", json=wanted).json()
+
+    assert (made["voice"], made["fallback"]) == (f"{clear.id}-slow", False)
+    assert asked == [clear.id, f"{clear.id}-slow"]

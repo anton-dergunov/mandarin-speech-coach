@@ -123,8 +123,7 @@
   "插": {
    "pinyin": "cha1",
    "meaning": "to stick in",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "丝": {
    "pinyin": "si1",
@@ -178,8 +177,7 @@
   "麻": {
    "pinyin": "ma2",
    "meaning": "hemp",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "马": {
    "pinyin": "ma3",
@@ -197,8 +195,7 @@
   "卖": {
    "pinyin": "mai4",
    "meaning": "to sell",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "你好": {
    "pinyin": "ni3 hao3",
@@ -482,8 +479,7 @@
   "饿": {
    "pinyin": "e4",
    "meaning": "hungry",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "来": {
    "pinyin": "lai2",
@@ -620,8 +616,7 @@
   "外": {
    "pinyin": "wai4",
    "meaning": "outside",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "坏": {
    "pinyin": "huai4",
@@ -638,8 +633,7 @@
   "玩": {
    "pinyin": "wan2",
    "meaning": "to play",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   "春": {
    "pinyin": "chun1",
@@ -2634,8 +2628,7 @@
     "擦"
    ],
    "tell": "For c the tip of the tongue is at the teeth, for ch it is further back.",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   {
    "part": "initial",
@@ -2672,8 +2665,7 @@
     "马"
    ],
    "tell": "2 ends high, 3 stays low. Listen to the end.",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   {
    "part": "tone",
@@ -2841,7 +2833,6 @@
     "绿",
     "路"
    ],
-   "voice": "wavenet-c",
    "tell": "Both have round lips. For ü the tongue is in front, for u it is far back."
   },
   {
@@ -2939,7 +2930,6 @@
     "心",
     "星"
    ],
-   "voice": "chirp-charon",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. This is the hardest of these pairs, also for many speakers in Taiwan."
   },
   {
@@ -2952,7 +2942,6 @@
     "钱",
     "墙"
    ],
-   "voice": "wavenet-c",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The vowels differ clearly: “yen” against a dark “yahng”."
   },
   {
@@ -2965,7 +2954,6 @@
     "关",
     "光"
    ],
-   "voice": "wavenet-c",
    "tell": "-n ends with the tip of the tongue up, -ng with the back of it. The a of uan is brighter, the a of uang darker."
   },
   {
@@ -3002,7 +2990,6 @@
     "走",
     "左"
    ],
-   "voice": "wavenet-c",
    "tell": "ou begins open and closes to “oo”. uo begins with “oo” and opens."
   },
   {
@@ -3016,8 +3003,7 @@
     "卖"
    ],
    "tell": "ai begins with a wide open mouth, ei with a half open one.",
-   "second": false,
-   "voice": "gemini-kore"
+   "second": false
   },
   {
    "part": "final",
@@ -3029,7 +3015,6 @@
     "早",
     "走"
    ],
-   "voice": "chirp-charon",
    "tell": "ao begins with a wide open “ah”, ou with round lips."
   }
  ],

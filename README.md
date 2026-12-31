@@ -40,7 +40,7 @@ Then open <http://localhost:8530>, press the button or the space bar, and say th
 - **Below:** what was heard. Yellow marks what differs: letters for a consonant or a vowel, the small line for the tone.
 - **A tap on a syllable** plays yours and then the reference, and compares its sound and its tone with what was heard. Before the first attempt it plays the reference alone.
 - **How to make it:** a tap on a letter, a tone or a reason in the details explains that sound: what tongue, lips and air do, how to check it, what it is easily confused with, and words to try. The book at the top opens the whole guide, with all 411 syllables; a button there gives it the whole page. No teacher has checked its texts yet; they name their sources.
-- **Slower:** 1×, 0.75× or 0.5×, without changing the pitch.
+- **Slower:** 1×, 0.75× or 0.5×, without changing the pitch. At 0.75× the phrases of the collection are really spoken slowly.
 - **Keys:** `Space` records, `P` plays you, `R` the reference, with `Shift` only the chosen syllable or word. `S` changes the speed, `←` and `→` go from syllable to syllable.
 
 Here a synthetic voice said `hào` for `hǎo` on purpose, and the page noticed. It does not notice everything, and it can be wrong about correct speech. Your recordings stay in the open page and in the memory of the server; they are never written to disk or sent anywhere.

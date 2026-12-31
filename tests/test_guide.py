@@ -74,7 +74,7 @@ def test_a_pair_differs_in_one_part_only():
 
 
 def test_the_guide_offers_no_voice_that_was_rejected_for_the_word():
-    first, second = (voice_named(id) for id in ("gemini-charon", "gemini-kore"))
+    first, second = (voice_named(id) for id in ("gemini-3.8-charon", "gemini-3.8-vindemiatrix"))
     assert first is VOICES[0]
     for text, one in GUIDE["words"].items():
         speaker = voice_named(one.get("voice", first.id))

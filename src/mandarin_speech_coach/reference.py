@@ -51,7 +51,7 @@ class ReferenceVoice:
     told: bool
     """Whether it is told our pinyin. The others read the characters themselves."""
     pitch: pitch.Voice
-    """Measured over 20 phrases, because one short phrase says little about a voice."""
+    """Measured over 20 phrases or more, because one short phrase says little about a voice."""
     pace: float = 1.0
     slow: bool = False
 
@@ -84,14 +84,14 @@ def _google(
 
 
 VOICES = (
+    _google("gemini-3.8-charon", "Gemini 3.8 Charon", "man", "gemini-3.8-flash-tts", "Charon",
+            120.5, 51.8, 248.6),
+    _google("gemini-3.8-vindemiatrix", "Gemini 3.8 Vindemiatrix", "woman", "gemini-3.8-flash-tts",
+            "Vindemiatrix", 187.1, 81.8, 369.7),
     _google("gemini-charon", "Gemini 3.1 Charon", "man", "gemini-3.1-flash-tts-preview", "Charon",
             119.8, 51.5, 280.0),
     _google("gemini-kore", "Gemini 2.5 Kore", "woman", "gemini-2.5-flash-tts", "Kore",
             184.8, 84.5, 379.3),
-    _google("gemini-3.8-vindemiatrix", "Gemini 3.8 Vindemiatrix", "woman", "gemini-3.8-flash-tts",
-            "Vindemiatrix", 167.1, 73.2, 344.7),
-    _google("gemini-3.8-charon", "Gemini 3.8 Charon", "man", "gemini-3.8-flash-tts", "Charon",
-            117.5, 50.5, 234.4),
     _kokoro("kokoro-052", "Kokoro 52", "man", "zm_052", 142.7, 64.7, 273.1),
     _kokoro("kokoro-029", "Kokoro 29", "man", "zm_029", 104.9, 51.7, 173.4),
     _google("wavenet-c", "WaveNet C", "man", "wavenet", "cmn-CN-Wavenet-C", 118.6, 50.0, 249.9),
@@ -102,8 +102,8 @@ VOICES = (
     _google("chirp-kore", "Chirp Kore", "woman", "chirp3-hd", "cmn-CN-Chirp3-HD-Kore",
             224.0, 99.3, 408.9),
 )  # fmt: skip
-"""The first is the default: it says the fewest wrong syllables (experiments/phrases). The others as the
-owner heard them in experiments/reference-voice, the best first."""
+"""The first is the default and the second its companion, both chosen by the owner (experiments/phrases).
+The others as the owner heard them in experiments/reference-voice, the best first."""
 FALLBACK = next(one for one in VOICES if one.runs == "local")
 """Speaks when Google does not."""
 
@@ -115,11 +115,17 @@ def _slowly(id: str, *hertz: float) -> ReferenceVoice:
 
 
 SLOW_VOICES = (
-    _slowly("gemini-3.8-charon", 108.8, 50.0, 246.8),
-    _slowly("gemini-3.8-vindemiatrix", 168.3, 76.6, 354.3),
+    _slowly("gemini-3.8-charon", 115.4, 50.1, 249.3),
+    _slowly("gemini-3.8-vindemiatrix", 182.8, 79.2, 367.6),
 )
 """The same speakers asked to speak slowly, which moves their range. Not for the choice on the page:
 only recordings made in advance have been checked."""
+
+
+def slow_of(voice: ReferenceVoice) -> ReferenceVoice | None:
+    """The same speaker asked to speak slowly, if there is one."""
+    return next((one for one in SLOW_VOICES if one.id == f"{voice.id}-slow"), None)
+
 
 Speak = Callable[[str, Sequence[PhraseSyllable], ReferenceVoice], np.ndarray]
 
@@ -209,6 +215,24 @@ class References:
             return None
         return Reference(id, **json.loads(about.read_text("utf-8")))
 
+    def has(self, phrase: str, voice: ReferenceVoice) -> bool:
+        phrase = tidy(phrase)
+        return self.find(_digest(phrase, parse_phrase(phrase), voice)) is not None
+
+    def put(self, phrase: str, voice: ReferenceVoice, samples: np.ndarray) -> Reference:
+        """Stores a recording that was made before, in place of any that is there."""
+        phrase = tidy(phrase)
+        syllables = parse_phrase(phrase)
+        if wrong := impossible(samples, len(syllables), voice.slow):
+            raise VoiceError(f"{voice.name} said {wrong}.")
+        made = Reference(_digest(phrase, syllables, voice), phrase, voice.id)
+        about = {part: value for part, value in asdict(made).items() if part != "id"}
+        self._folder.mkdir(parents=True, exist_ok=True)
+        self._write(f"{made.id}.ogg", audio.encode(samples, RATE))
+        # The last one: a recording without it does not count.
+        self._write(f"{made.id}.json", json.dumps(about, ensure_ascii=False).encode())
+        return made
+
     def sound(self, reference: Reference) -> Path:
         """Ogg Opus."""
         return self._folder / f"{reference.id}.ogg"
@@ -219,16 +243,7 @@ class References:
         id = _digest(phrase, syllables, voice)
         if found := self.find(id):
             return found
-        samples = self._speak(phrase, syllables, voice)
-        if wrong := impossible(samples, len(syllables), voice.slow):
-            raise VoiceError(f"{voice.name} said {wrong}.")
-        made = Reference(id, phrase, voice.id)
-        about = {part: value for part, value in asdict(made).items() if part != "id"}
-        self._folder.mkdir(parents=True, exist_ok=True)
-        self._write(f"{id}.ogg", audio.encode(samples, RATE))
-        # The last one: a recording without it does not count.
-        self._write(f"{id}.json", json.dumps(about, ensure_ascii=False).encode())
-        return made
+        return self.put(phrase, voice, self._speak(phrase, syllables, voice))
 
     def _write(self, name: str, content: bytes) -> None:
         unfinished = self._folder / f"{name}.part"

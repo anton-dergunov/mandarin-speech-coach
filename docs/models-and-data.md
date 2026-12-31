@@ -85,8 +85,8 @@ The last two columns take the cases in which the two others agree. *False alarms
 
 | Voices | Told our pinyin | Price |
 | --- | --- | --- |
-| **Gemini 3.8 Flash,** "Vindemiatrix" and "Charon" | no | no free use; $9 for a million tokens of sound until the end of 2026, then $18 |
-| **Gemini 3.1 Flash (preview), "Charon", the default** | no | no free use; $20 for a million tokens of sound, which is about $0.03 a minute. **Retired on 28 February 2027** |
+| **Gemini 3.8 Flash,** "Charon", the default, and "Vindemiatrix" | no | no free use; $9 for a million tokens of sound until the end of 2026, then $18 |
+| Gemini 3.1 Flash (preview), "Charon" | no | no free use; $20 for a million tokens of sound, which is about $0.03 a minute. **Retired on 28 February 2027** |
 | Gemini 2.5 Flash, "Kore" | no | no free use; half of that. Retired on 15 June 2027 |
 | WaveNet A and C | yes | 4 million characters a month free, then $4 for a million |
 | Chirp 3 HD, "Kore" and "Charon" | no: told, it [adds syllables](../experiments/reference-voice/README.md#chirp-3-must-not-be-told-the-pinyin) | 1 million characters a month free, then $30 for a million |

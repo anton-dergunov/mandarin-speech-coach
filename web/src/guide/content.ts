@@ -161,7 +161,7 @@ export interface Comparison {
 export const voiceOf = (phrase: string): string | null => GUIDE.words[phrase]?.voice ?? null;
 
 /** To compare with the first of the voices, because none says every single word well. */
-export const SECOND_VOICE = "gemini-kore";
+export const SECOND_VOICE = "gemini-3.8-vindemiatrix";
 
 export const hasPage = (part: Pair["part"], id: string): boolean => id in TEXTS[part];
 

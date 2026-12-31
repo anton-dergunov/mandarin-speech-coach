@@ -11,7 +11,7 @@ Open work only. Each plan fits one focused session, or a few. A finished plan is
 
 | Plan | Status | Depends on | Who writes | Needs the owner |
 | --- | --- | --- | --- | --- |
-| [08 · Tone classifier](08-tone-classifier.md) | Planned | – | **The owner writes the PyTorch** | The exercise |
+| [08 · Tone classifier](08-tone-classifier.md) | **In progress:** the data is ready | – | **The owner writes the PyTorch** | The exercise |
 | [09 · Pinyin model on Kaggle](09-pinyin-model.md) | Planned | 08 | **The owner writes the PyTorch** | The exercise, and the Kaggle runs |
 | [10 · Verdict and guidance](10-verdict-and-guidance.md) | Planned | 08; better with 09 | Claude | A week of use |
 | [11 · Phrases, and their recordings](11-phrases.md) | **In progress**, until the end of January 2027 | – | Claude | Start the slow run |

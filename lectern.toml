@@ -1,0 +1,4 @@
+# Settings for `lectern`, which shows the notebooks as pages. Nothing is published yet.
+title = "Mandarin speech coach: notebooks"
+description = "How the models of a Mandarin pronunciation app are made, one step at a time."
+repo_url = "https://github.com/anton-dergunov/mandarin-speech-coach"

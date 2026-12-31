@@ -31,6 +31,11 @@ htmlcov/
 
 # Jupyter
 .ipynb_checkpoints/
+# The notebook with its outputs is the version in git. Jupytext makes the paired script from it.
+*.nb.py
+# Rendered notebooks, and notes taken while reading them
+_site/
+*.notes.json
 
 # Environment and secrets
 .env

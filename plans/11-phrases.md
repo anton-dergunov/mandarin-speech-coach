@@ -42,14 +42,15 @@ There is always something sensible to practise: "words with q", "tone 2 before t
 
 About $100 is left, shared with the owner's other projects. **Limit: $40.** The script counts, and stops there.
 
-- [ ] **Slow recordings of their own,** if they are worth it. The page can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
+- [ ] **Slow recordings of their own,** if they are worth it. At 0.75× the page now plays the slow recording. It can stretch any recording to 0.75× and 0.5×. To the owner that does not sound metallic, but a little artificial (29 December 2026).
   - [x] **Decided by the owner on 30 December 2026: all phrases by Charon and Vindemiatrix of Gemini 3.8,** slowly (`gentle`) and at the normal pace too ([why](../experiments/slow-speech/README.md#a-newer-model)). Kore of 2.5 repeated words. That it is at half price until the end of December is a reason to do it now.
   - [x] **The store, the recorder and the checks** know them, and [the trials](../experiments/phrases/README.md#slow-recordings-and-a-newer-model) are made. Expected: about $8 and 19 to 22 hours.
-  - [ ] **The whole run,** started by the owner: `record.py run --set slow clear-3.8`.
-  - [ ] **Whisper on all of them:** `joined.py --set slow`, then `clear-3.8`.
+  - [x] **The whole run,** on 31 December 2026, for $7.77.
+  - [x] **Whisper on all of them:** it doubts 69 of 6,502 slow and 91 of 6,503 clear recordings.
+  - [ ] **A second, small run** over what failed or is doubted: `follow_up.py`, started by the owner.
   - [ ] **The marks,** as for the first recordings. What failed three times goes to the app too, a take that is only said twice before any other.
-  - [ ] Measure the pitch range of the new voices again, over more than the 30 phrases of the test.
-- [ ] **A new default before 28 February 2027,** when Google retires Gemini 3.1, the model of Charon as he is now. His recordings stay, but new phrases need another voice.
+  - [x] The pitch ranges of the new voices are measured again, over 300 recordings each.
+- [x] **A new default:** Charon of 3.8, and Vindemiatrix second (the owner, 31 December 2026).
 - [x] **Into the store of the app,** `References`, so that the page finds them without knowing about this plan. The slow ones are voices of their own there.
 - [ ] **Keep the uncompressed originals too,** as FLAC, outside the app: 216 MB in `data/phrases/flac/`. These recordings cannot be made again for nothing.
 - [x] **Check every recording** by program, in two ways: by Qwen, whose doubts were said again, twice at most, and by Whisper on [several joined into one clip](../experiments/phrases/README.md#whisper-as-a-second-check), whose doubts go to the owner. Not by our model, which is no use for single syllables.

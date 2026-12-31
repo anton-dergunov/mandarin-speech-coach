@@ -1,0 +1,19 @@
+{
+ "written_before_any_result": "30 December 2026",
+ "seen_before": "the results of the pitch experiment and of the test sets; how many sentences each speaker of AISHELL-3 has",
+ "seed": 20261230,
+ "aishell3": {
+  "from": "the training part, with the copy, the revision and the rules for a sentence of experiments/pitch/config.json",
+  "sentences_each": 120,
+  "known_speakers": "the 40 of the pitch experiment, all for training, with the 60 sentences that they have there and 60 more",
+  "new_men": 9,
+  "new_women": 11,
+  "validation": {"men": 5, "women": 5, "from": "the new speakers only, because the 40 made the average shapes of the simple rule"}
+ },
+ "features": "src/mandarin_speech_coach/features.py, the same for training, tests and the app",
+ "to_beat": {
+  "most_frequent": "always the tone that is the most frequent in the training part",
+  "nearest_shape": "the nearest expected shape between the labelled neighbours, as in experiments/pitch; a syllable without a curve gets the most frequent tone"
+ },
+ "choices": "are made on the validation speakers and on the development half of OMPAL's learners. The native test speakers are for the report, the test half of the learners for one look at a finished model"
+}

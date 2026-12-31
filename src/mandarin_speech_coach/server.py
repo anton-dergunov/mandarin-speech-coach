@@ -26,6 +26,7 @@ from mandarin_speech_coach.reference import (
     VOICES,
     Reference,
     References,
+    slow_of,
     speaks_new_phrases,
     voice_named,
 )
@@ -123,6 +124,8 @@ class WantedReference(BaseModel):
     exact: bool = False
     """This voice and no other, also for a phrase that it says badly. Two words that are compared need
     one voice."""
+    slow: bool = False
+    """The voice's slow recording, where there is one."""
 
 
 async def _finished(coach: Coach, analysis: "Future[Analysis]") -> dict[str, Any]:
@@ -201,6 +204,9 @@ def create_app(
         voice = voice_named(wanted.voice)
         if not wanted.exact:
             voice = recordings.instead_of(wanted.phrase, voice)
+        # Only what was recorded in advance, and so checked. Google is never asked for a slow one.
+        if wanted.slow and (slow := slow_of(voice)) and kept.has(wanted.phrase, slow):
+            voice = slow
         making = request.app.state.speaking.submit(kept.get, wanted.phrase, voice)
         found = await asyncio.wrap_future(making)
         return {

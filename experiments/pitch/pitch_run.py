@@ -56,28 +56,31 @@ Row = dict[str, Any]
 # ---------- data ------------------------------------------------------------------------------
 
 
-def aishell_items() -> list[Item]:
+def fetch_aishell(name: str) -> str:
+    """One file of AISHELL-3, downloaded if it is not there yet."""
     from huggingface_hub import hf_hub_download
 
     config = CONFIG["aishell3"]
+    return hf_hub_download(
+        config["repository"],
+        name,
+        repo_type="dataset",
+        revision=config["revision"],
+        local_dir=OUTPUT / "aishell3",
+    )
 
-    def fetch(name: str) -> str:
-        return hf_hub_download(
-            config["repository"],
-            name,
-            repo_type="dataset",
-            revision=config["revision"],
-            local_dir=OUTPUT / "aishell3",
-        )
 
+def usable_sentences() -> tuple[dict[str, str], dict[str, list[Item]]]:
+    """The sex of every speaker, and all sentences of the training part that fit the rules."""
     gender = {}
-    for line in Path(fetch("spk-info.txt")).read_text("utf-8").splitlines():
+    for line in Path(fetch_aishell("spk-info.txt")).read_text("utf-8").splitlines():
         if line.startswith("SSB"):
             speaker, _, sex, _ = line.split("\t")
             gender[speaker] = sex.strip()
     vocabulary = frozenset(acoustic.baseline().vocabulary)
     usable: dict[str, list[Item]] = defaultdict(list)
-    for line in Path(fetch("train/label_train-set.txt")).read_text("utf-8").splitlines():
+    labels = Path(fetch_aishell("train/label_train-set.txt")).read_text("utf-8")
+    for line in labels.splitlines():
         if not line.startswith("SSB"):
             continue
         name, sounds, text = line.split("|")
@@ -115,9 +118,16 @@ def aishell_items() -> list[Item]:
                 "text": "".join(characters),
                 "tones": [one.tone for one in parts],
                 "initials": [one.initial for one in parts],
+                "pinyin": [one.pinyin for one in parts],
                 "breaks": breaks,
             }
         )
+    return gender, usable
+
+
+def aishell_items() -> list[Item]:
+    config = CONFIG["aishell3"]
+    gender, usable = usable_sentences()
     draw = random.Random(CONFIG["seed"])
     items = []
     for sex, wanted in (("female", config["women"]), ("male", config["men"])):
@@ -133,7 +143,9 @@ def aishell_items() -> list[Item]:
 
     started = time.perf_counter()
     with ThreadPoolExecutor(16) as pool:
-        paths = pool.map(fetch, [f"train/wav/{one['speaker']}/{one['id']}.wav" for one in items])
+        paths = pool.map(
+            fetch_aishell, [f"train/wav/{one['speaker']}/{one['id']}.wav" for one in items]
+        )
         for number, (item, path) in enumerate(zip(items, paths, strict=True), 1):
             item["wav"] = path
             if number % 200 == 0:

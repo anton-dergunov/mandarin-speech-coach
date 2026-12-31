@@ -1,0 +1,71 @@
+{
+ "parts": {
+  "train": {
+   "speakers": 50,
+   "sentences": 6000,
+   "syllables": 69986,
+   "tones": {
+    "1": 14508,
+    "2": 16548,
+    "3": 11198,
+    "4": 23499,
+    "5": 4233
+   },
+   "half_thirds": 10045,
+   "without_a_curve": 0.0559,
+   "third_tones_without_a_curve": 0.1219
+  },
+  "validation": {
+   "speakers": 10,
+   "sentences": 1200,
+   "syllables": 14749,
+   "tones": {
+    "1": 3081,
+    "2": 3447,
+    "3": 2300,
+    "4": 5105,
+    "5": 816
+   },
+   "half_thirds": 2091,
+   "without_a_curve": 0.0645,
+   "third_tones_without_a_curve": 0.1265
+  }
+ },
+ "sentences_of_the_validation_also_read_in_training": 0.0017,
+ "most_frequent": {
+  "tone": 4,
+  "named": 0.3461
+ },
+ "nearest_shape": {
+  "shape": {
+   "named": 0.4868,
+   "interval": [
+    0.4766,
+    0.4963
+   ],
+   "named_of_those_with_a_curve": 0.5038,
+   "by_tone": {
+    "1": 0.6391,
+    "2": 0.5411,
+    "3": 0.3204,
+    "4": 0.4648,
+    "5": 0.2892
+   }
+  },
+  "both": {
+   "named": 0.5163,
+   "interval": [
+    0.5074,
+    0.5252
+   ],
+   "named_of_those_with_a_curve": 0.5354,
+   "by_tone": {
+    "1": 0.6485,
+    "2": 0.517,
+    "3": 0.4717,
+    "4": 0.4976,
+    "5": 0.2574
+   }
+  }
+ }
+}
